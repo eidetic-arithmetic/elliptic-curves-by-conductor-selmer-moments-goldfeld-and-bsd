@@ -1,0 +1,37 @@
+=== 1. Exact Dyadic j = 0 Law & Root-Number Matching (P <= 17, cap = 5000) ===
+Dyadic j = 0 exhaustive mod-2^11 check passed: Case 1 uniform, Case 2 = 5 mod 8 identically.
+Exact doubled Walsh multipliers for (1/2)Unif + (1/2)delta_(0,1): (2, +1, -1, -1).
+Largest twisting prime 17 last selected prime 4999
+dyadic index 0 bound in billionths 89236340
+dyadic index 1 bound in billionths 245495773
+dyadic index 2 bound in billionths 58721314
+dyadic index 3 bound in billionths 85186373
+dyadic index 5 bound in billionths 41225009
+dyadic index 6 bound in billionths 19281470
+total bound in billionths 539146282
+Exact rational F >= 539146282 * 10^-9 = 0.539146282694
+Average rank upper bound : <= 0.888256115 (< 0.89)
+Full BSD lower bound     : >= 0.836595524 (> 5/6 = 0.833333333)
+Rank 0 lower bound       : >= 0.202179856 (> 0.20)
+Rank 1 lower bound       : >= 0.256094484 (> 0.25)
+
+=== 2. Exact Local Euler Masses I_p(1) & Archimedean Beta Ratio ===
+Exact identity I_p(1) = 1 - p^-10 verified for p in {2, 3, 5, 7, 11, 13, 17, 19}.
+[float check] vol(Omega_-)/vol(Omega_+) = 1.732050807568877, sqrt(3) = 1.732050807568877
+
+=== 3. Exact 5-Selmer First-Moment Inequalities (Corollary 3.2) ===
+5-Selmer corank <= 1 proportion >= 19/24 (0.791667)
+5-Selmer average rank bound     <= 21/20 (1.050000)
+
+=== 4. Exact 7-Column Local G_2(Q_p)-Orbit Table (Lemma 4.9) ===
+All 7 columns of Lemma 4.9 (1111, 112, 13, 4, 22, (1^2)11, (1^2)2) verified exactly.
+
+=== 5. Exact C_3 Grassmannian Tuple-Count / Codimension Identity (Lemma 6.27) ===
+Verified exact w-cancellation, eq. (E_count - E_cost), and D_0-saving across 607 valid tuples.
+
+=== 6. Prime-Twist Polynomial Bounds & Alternating-Matrix Proofs (Section 7) ===
+Exact rational polynomial bounds for B_u (>= 1/3 and >= 5/6, hence 1/6 and 5/12) verified for r = 0..11.
+[float check] c_infty = 0.419422441795, c_infty/2 = 0.209711220898 (Euler product agrees to < 1e-15).
+Lemma 7.11 T_2/T_3 identities, E[T_2] >= 1/3 bounds, P(c=0) >= 1/81, and 1/243 > 1/300 -> 1/700 -> 1/1500 verified.
+
+ALL VERIFICATIONS PASSED.

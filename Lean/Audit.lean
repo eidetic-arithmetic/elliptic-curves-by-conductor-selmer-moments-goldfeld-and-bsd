@@ -1,0 +1,77 @@
+import EllipticCurvesByConductor
+
+-- Sections 2 & 5: Unconditional dyadic j = 0 congruence, Walsh–Hadamard transform,
+-- local Euler masses, moment phase transitions, parity-split 5-Selmer bounds, and
+-- Theorem 5.1/5.2 consequences
+#print axioms EllipticCurvesByConductor.dyadic_good_case2_mod8
+#print axioms EllipticCurvesByConductor.dyadic_good_case2_characters
+#print axioms EllipticCurvesByConductor.walsh_orthogonality
+#print axioms EllipticCurvesByConductor.walsh_involution
+#print axioms EllipticCurvesByConductor.j0Mixture_weights
+#print axioms EllipticCurvesByConductor.j0Mixture_prob
+#print axioms EllipticCurvesByConductor.dyadic_j0_walsh_transform
+#print axioms EllipticCurvesByConductor.local_euler_mass_p2
+#print axioms EllipticCurvesByConductor.local_euler_mass_p3
+#print axioms EllipticCurvesByConductor.local_euler_mass_prime
+#print axioms EllipticCurvesByConductor.moment_phase_transition_exponents
+#print axioms EllipticCurvesByConductor.five_selmer_even_excess
+#print axioms EllipticCurvesByConductor.five_selmer_odd_excess
+#print axioms EllipticCurvesByConductor.parity_matching_from_F_gt_539
+#print axioms EllipticCurvesByConductor.parity_matching_consequences
+
+-- Sections 3 & 4: Unconditional 5-Selmer rank/corank inequalities and geometry-of-numbers core
+#print axioms EllipticCurvesByConductor.five_selmer_rank_linear_bound
+#print axioms EllipticCurvesByConductor.five_selmer_corank_indicator_bound
+#print axioms EllipticCurvesByConductor.five_selmer_avg_rank_and_corank
+#print axioms EllipticCurvesByConductor.similitude_self_adjoint
+#print axioms EllipticCurvesByConductor.lemma_4_8_symmetric_similitude
+#print axioms EllipticCurvesByConductor.lemma_4_8_isotropic_plane_vanishing
+#print axioms EllipticCurvesByConductor.splitting_degree_sum_four
+#print axioms EllipticCurvesByConductor.lemma_4_9_local_orbit_table
+
+-- Sections 6 & 7: Unconditional Goldfeld tower combinatorics, C₃ Grassmannian exponents,
+-- signed Gauss sums, alternating-matrix bounds, antisymmetry, Kenku walk, and prime twists
+#print axioms EllipticCurvesByConductor.cube_alternating_sign_identity
+#print axioms EllipticCurvesByConductor.cube_group_ring_top_extraction
+#print axioms EllipticCurvesByConductor.boundary_transition_sum_one
+#print axioms EllipticCurvesByConductor.boundary_detailed_balance
+#print axioms EllipticCurvesByConductor.boundary_markov_recurrence
+#print axioms EllipticCurvesByConductor.c3_grassmannian_exponent_identity
+#print axioms EllipticCurvesByConductor.c3_grassmannian_b2_nat_bound
+#print axioms EllipticCurvesByConductor.c3_grassmannian_bounds
+#print axioms EllipticCurvesByConductor.signed_gauss_sum_cancellation
+#print axioms EllipticCurvesByConductor.lagrange_cutoff_exponent
+#print axioms EllipticCurvesByConductor.alternating_T3_T2_identity
+#print axioms EllipticCurvesByConductor.one_over_81_scalar
+#print axioms EllipticCurvesByConductor.rational_cauchy_schwarz
+#print axioms EllipticCurvesByConductor.cauchy_schwarz_one_over_81
+#print axioms EllipticCurvesByConductor.t2_lower_bounds_a_ge_3
+#print axioms EllipticCurvesByConductor.prime_twist_rational_torsion_chain
+#print axioms EllipticCurvesByConductor.antisymmetric_edge_invariant
+#print axioms EllipticCurvesByConductor.kenku_nonbacktracking_walk_wins
+#print axioms EllipticCurvesByConductor.prime_twist_polynomial_bounds
+#print axioms EllipticCurvesByConductor.s3_prime_twist_identities
+
+-- Appendix B (Lemma B.1): Unconditional Gauss valuation and local evaluation depth
+#print axioms EllipticCurvesByConductor.le_gaussVal_iff
+#print axioms EllipticCurvesByConductor.gauss_valuation_additive
+#print axioms EllipticCurvesByConductor.gaussVal_C_mul
+#print axioms EllipticCurvesByConductor.localGaussVal_congr_mod
+#print axioms EllipticCurvesByConductor.localGaussVal_le_eval
+#print axioms EllipticCurvesByConductor.localGaussVal_mono
+#print axioms EllipticCurvesByConductor.localGaussVal_stabilizes_at_eval
+#print axioms EllipticCurvesByConductor.localEvalDepth_le_eval
+#print axioms EllipticCurvesByConductor.localGaussVal_eq_eval_of_depth_le
+#print axioms EllipticCurvesByConductor.localGaussVal_strictMono_lt_depth
+#print axioms EllipticCurvesByConductor.localEvalDepth_const_mul
+#print axioms EllipticCurvesByConductor.localGaussVal_mul
+#print axioms EllipticCurvesByConductor.localEvalDepth_mul
+#print axioms EllipticCurvesByConductor.local_eval_depth_properties
+
+-- Headline Theorems A–F (typed Prop interface over EllipticConductorModel; zero custom axioms)
+#print axioms EllipticCurvesByConductor.theorem_A
+#print axioms EllipticCurvesByConductor.theorem_B
+#print axioms EllipticCurvesByConductor.theorem_C
+#print axioms EllipticCurvesByConductor.theorem_D
+#print axioms EllipticCurvesByConductor.theorem_E
+#print axioms EllipticCurvesByConductor.theorem_F
