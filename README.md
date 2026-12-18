@@ -2,7 +2,7 @@
 
 A 104-page arithmetic-statistics manuscript and companion Lean 4.36.0 + Mathlib v4.36.0 library establishing conductor and minimal-discriminant asymptotics over $\mathbb{Q}$ and varying number fields, $n$-Selmer first moments ($n = 2, 3, 4, 5$) by conductor, the Poonen–Rains $2$-Selmer second moment ($= 15$), root-number parity balancing yielding average rank $< 0.89$ and the full Birch–Swinnerton-Dyer (BSD) formula for $> 5/6$ of elliptic curves over $\mathbb{Q}$ by conductor, unrestricted uniform Goldfeld with all rank moments converging to $1/2$, and uniform small prime twists of ranks $0$ and $1$ for every elliptic curve over $\mathbb{Q}$. The proofs use the published literature cited in the paper and three public OpenAI preprints: effective truncated Vojta (December 11, 2026, Theorem A), the extended Riemann hypothesis for Dedekind zeta functions (December 11, 2026), and the exact BSD formula from low Selmer corank (October 7, 2026).
 
-Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
+Nick Etz and Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
 
 [Read the paper (PDF, 104 pp.)](papers/elliptic-curves-by-conductor-selmer-goldfeld-bsd/Elliptic-Curves-by-Conductor-Selmer-Goldfeld-and-BSD.pdf) · [LaTeX source](papers/elliptic-curves-by-conductor-selmer-goldfeld-bsd/Elliptic-Curves-by-Conductor-Selmer-Goldfeld-and-BSD.tex) · [Proof audit](papers/elliptic-curves-by-conductor-selmer-goldfeld-bsd/PROOF-AUDIT.md) · [Lean 4.36.0 library](Lean/EllipticCurvesByConductor.lean) · [Axiom audit](Lean/AXIOM-AUDIT.txt) · [Verification log](scripts/VERIFICATION-LOG.txt)
 
