@@ -15,7 +15,7 @@ db34499a4653f1e32d2ce47610d9e890197ee0b96e5e2d97fb9806d2c4c89420  ./Lean/Ellipti
 13ea93f193c0198e25c908193060085bf4ba733fc3e8753d1ba25665bb8dacb9  ./Lean/lake-manifest.json
 ece94ac559f40b132bc7e9996887bc06498b2a389e1d289df72fa96e8c4dc246  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-a91fbbf558dae4da54d25d7bed2c654a84e0a744162238b1174aade44a54dc3e  ./README.md
+16aaee7f0e390cb2d5ce2a28af3a0474d233bd53ec6284515f1c9a8c79cbe1b0  ./README.md
 3fbc266760edacdd5388b42b4c11391684bd6adaf5f6f77963299c1baa38fcaf  ./papers/elliptic-curves-by-conductor-selmer-goldfeld-bsd/Elliptic-Curves-by-Conductor-Selmer-Goldfeld-and-BSD.pdf
 ae060d05f2480e6288050a58f397c92e0e211ecd3160c7e3fb2b6774f715c754  ./papers/elliptic-curves-by-conductor-selmer-goldfeld-bsd/Elliptic-Curves-by-Conductor-Selmer-Goldfeld-and-BSD.tex
 9e1ff9bb570f3112b6e4db881742ddf2505885211c289749aeffab2638568c7e  ./papers/elliptic-curves-by-conductor-selmer-goldfeld-bsd/PROOF-AUDIT.md
