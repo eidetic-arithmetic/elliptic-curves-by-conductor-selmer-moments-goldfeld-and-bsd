@@ -1,6 +1,9 @@
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic
+module
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Sections 6 & 7: Goldfeld Tower Combinatorics, C₃ Grassmannian Exponents, and Prime-Twist Bounds

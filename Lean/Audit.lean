@@ -1,5 +1,13 @@
 import EllipticCurvesByConductor
 
+-- The analytic constants and the numerical consequences for twists through 19.
+#print axioms EllipticCurvesByConductor.beta_integral_eq
+#print axioms EllipticCurvesByConductor.archimedean_beta_ratio
+#print axioms EllipticCurvesByConductor.archimedean_beta_integral_ratio
+#print axioms EllipticCurvesByConductor.reciprocal_product_eq_odd
+#print axioms EllipticCurvesByConductor.prime_twist_product
+#print axioms EllipticCurvesByConductor.parity_matching_nineteen
+
 -- Sections 2 & 5: Unconditional dyadic j = 0 congruence, Walsh–Hadamard transform,
 -- local Euler masses, moment phase transitions, parity-split 5-Selmer bounds, and
 -- Theorem 5.1/5.2 consequences

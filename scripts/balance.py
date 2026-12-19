@@ -11,7 +11,11 @@ from math import prod
 import sys
 import numpy as np
 
+if not __debug__:
+    raise SystemExit("Run the certificate without -O or PYTHONOPTIMIZE.")
+
 S = 10**12
+J0_MULTIPLIERS = (2, 1, -1, -1)
 
 
 def sixth(n):
@@ -131,11 +135,12 @@ def primes_upto(n):
 
 
 def lower(last=17, cap=1000, use_dyadic_lemma=True):
+    if not 3 <= last <= cap or last >= 23:
+        raise ValueError('Require 3 <= last <= cap and last < 23 for the bounded Walsh arrays.')
     ps = primes_upto(last)[1:]
     P = [2, 8]+ps
     m = 2**len(P)
     assert m <= 512 and m*m*S < 2**63
-    assert 3 <= last <= cap
     outside = [q for q in primes_upto(cap) if q > ps[-1]]
     sh = shifts(P, outside)
     weights = [dyadic()] + [odd_profiles(p) for p in ps]
@@ -164,9 +169,8 @@ def lower(last=17, cap=1000, use_dyadic_lemma=True):
         fair = sum((1 << (i+2)) for i, j in enumerate(odd) if j)
         if use_dyadic_lemma and f == 1:
             fair |= 3
-        j0_mult = (2, 1, -1, -1)
         mult = [(0 if l & fair else
-                 (j0_mult[l & 3] if use_dyadic_lemma and f == 0 else 2))
+                 (J0_MULTIPLIERS[l & 3] if use_dyadic_lemma and f == 0 else 2))
                 for l in range(m)]
         kernel = [x*y for x, y in zip(sh, mult)]
         values = []
@@ -180,7 +184,7 @@ def lower(last=17, cap=1000, use_dyadic_lemma=True):
         results[f] += (prod(table[i] for table, i in zip(weights, profile))
                        * min(values))
     unit = 2*m*S**(len(weights)+2)
-    print('Largest twisting prime', ps[-1], 'last selected prime', outside[-1])
+    print('Largest twisting prime', ps[-1], 'last selected prime', outside[-1] if outside else 'none')
     for j, x in results.items():
         print('dyadic index', j, 'bound in billionths', x*10**9//unit)
     print('total bound in billionths', sum(results.values())*10**9//unit)

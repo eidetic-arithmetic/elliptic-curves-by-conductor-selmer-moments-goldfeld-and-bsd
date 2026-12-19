@@ -2,7 +2,7 @@
 
 Numbers refer to the compiled paper `Elliptic-Curves-by-Conductor-Selmer-Goldfeld-and-BSD.pdf` (104 pages).
 
-- **[L]** Checked in Lean 4.36.0 (`Lean/EllipticCurvesByConductor/LocalDepth.lean`, `SelmerAndGeometry.lean`, `Parity.lean`, `GoldfeldAndPrimeTwists.lean`, and `Paper.lean` — partial formalization of core algebraic, combinatorial, and local-depth ingredients; full analytic/cohomological theorems remain `[W]`).
+- **[L]** Checked in Lean 4.36.0 (`Lean/EllipticCurvesByConductor/LocalDepth.lean`, `SelmerAndGeometry.lean`, `Parity.lean`, `GoldfeldAndPrimeTwists.lean`, `Constants.lean`, `Products.lean`, and `Paper.lean` — partial formalization of core algebraic, combinatorial, and local-depth ingredients; full analytic/cohomological theorems remain `[W]`).
 - **[C]** Cited external result: OpenAI's three public preprints **(O1)** (*Vojta's conjecture and strong Bombieri–Lang*, December 11, 2026, Theorem A), **(O2)** (*The extended Riemann hypothesis for Dedekind zeta functions*, December 11, 2026), and **(O3)** (*Exact Birch–Swinnerton-Dyer formula from low Selmer corank*, October 7, 2026, Theorem 1.1); together with every classical arithmetic-geometry and number-theory reference cited in the bibliography ([BM], [BS2]–[BS5], [BSS], [BSW], [Cowan], [Deligne], [DD], [Goldfeld], [Halberstadt], [Hironaka1964], [Kenku], [KMR], [KMRM], [LO], [Malle], [Milne], [Morgan], [MS], [NSW], [PR], [Rohrlich], [Silverman], [Smith1]–[Smith3], [Tate], [Vojta1987], [Watkins], and [Wilkie]).
 - **[W]** Written in the paper only (including exact integer and rational interval-arithmetic certification described in Appendix C).
 
@@ -22,7 +22,7 @@ Numbers refer to the compiled paper `Elliptic-Curves-by-Conductor-Selmer-Goldfel
 | Theorem B ($n$-Selmer first moments for $n \in \{2,3,4,5\}$ by conductor over number fields) | [W] | Conditional on **(O1)** (and **(O3)** for the $\ge 19/24$ full BSD conclusion); summarizes Theorem 3.1 and Corollary 3.2. |
 | Theorem C (Short polynomial patches and the Poonen–Rains $2$-Selmer second moment) | [W] | Theorem 4.1 conditional on **(O1)** only; Corollary 4.6 and Theorem 4.7 conditional on **(O1)** and **(O2)**; summarizes Theorem 4.1, Corollary 4.6, and Theorem 4.7. |
 | Theorem D (Root-number parity balance, average rank $< 0.89$, and $> 5/6$ full BSD by conductor) | [W] | Theorem 5.2 and Theorem 5.1(i) conditional on **(O1)** only (plus exact integer/rational interval arithmetic certified in Appendix C yielding $F \ge 0.539146282 > 0.539$); Theorem 5.1(ii)–(iii) additionally use **(O3)** at $q = 5$. |
-| Theorem E (Joint $2^\infty$-Selmer towers and unrestricted uniform Goldfeld) | [W] | Part (i) conditional on **(O2)** and **(O3)** (tower law uses **(O2)** only); part (ii) conditional on **(O1)**, **(O2)**, and **(O3)**; summarizes Theorems 6.11, 6.14, 6.15, 6.21, and 6.22. |
+| Theorem E (Joint $2^\infty$-Selmer towers and uniform Goldfeld for $E(\mathbb Q)[2]=0$) | [W] | Part (i) conditional on **(O2)** and **(O3)** (tower law uses **(O2)** only); part (ii) conditional on **(O1)**, **(O2)**, and **(O3)**; summarizes Theorems 6.11, 6.14, 6.15, 6.21, and 6.22. |
 | Theorem F (Uniform small prime twists in short intervals for every elliptic curve over $\mathbb{Q}$) | [W] | Part (i) ($E(\mathbb{Q})[2] = 0$) conditional on **(O1)**, **(O2)**, and **(O3)**; part (ii) ($E(\mathbb{Q})[2] \ne 0$) conditional on **(O2)** and **(O3)** only; summarizes Theorems 7.1, 7.2, and 7.6. |
 
 ## Section 2: Conductor and Minimal Discriminant Asymptotics over $\mathbb{Q}$ and Number Fields
@@ -102,7 +102,7 @@ Numbers refer to the compiled paper `Elliptic-Curves-by-Conductor-Selmer-Goldfel
 | Proposition 6.18 (Last-Switch Reciprocity Formula) | [W] | Unconditional; Shapiro's lemma and Brauer reciprocity. |
 | Lemma 6.19 (Central-Involution Cancellation) | [W] | Unconditional; Nakayama's lemma, Lemma 6.8, normal $3$-subgroup invariance, and central commutators. |
 | Lemma 6.20 (Selecting Split Probes for Arbitrary Pairings) | [W] | Conditional on **(O2)**; inertia detection, Lemma 6.13, and effective Chebotarev ([LO]). |
-| Theorem 6.21 (Unrestricted Uniform Goldfeld) | [W] | Conditional on **(O1)**, **(O2)**, and **(O3)**; uses Lemma 6.27, Proposition 6.29, parity flip, Corollary A.8(iii), and **(O3)** at $q = 2$. |
+| Theorem 6.21 (Uniform Goldfeld without rational $2$-torsion) | [W] | Conditional on **(O1)**, **(O2)**, and **(O3)**; uses Lemma 6.27, Proposition 6.29, parity flip, Corollary A.8(iii), and **(O3)** at $q = 2$. |
 | Theorem 6.22 (Uniform Exponential Moments of $s_2$ and All Rank Moments) | [W] | Exponential moments conditional on **(O1)** and **(O2)** (rank moments additionally use **(O3)**); uses Theorem 6.21, Lemma 6.30, Corollary A.8(iii), and explicit Rankin-product bounds. |
 | Proposition 6.23 (Residual-Probe Group-Ring Matrix) | [W] | Unconditional; cone complex over $(\mathbb{Z}/2^n\mathbb{Z})[\Delta]$, torsion-filtration vanishing at $\mathcal{P}$, Poitou–Tate duality ([NSW]), split injectivity of $d^2|_P$, and Shapiro's lemma. |
 | Lemma 6.24 (Single Top-Entry Cancellation) | [W] | Conditional on **(O1)** and **(O2)**; uses Propositions 6.18 and 6.23, Corollary A.8(iii), Cauchy–Schwarz, and effective Chebotarev. |
@@ -166,13 +166,17 @@ Numbers refer to the compiled paper `Elliptic-Curves-by-Conductor-Selmer-Goldfel
 | Claim | Status | Dependencies / Notes on fidelity |
 | --- | --- | --- |
 | Exact-arithmetic lower bound $F \ge 0.539146282 > 0.539$ (Theorem 5.2) | [W] | Exact integer and rational interval arithmetic (`scripts/balance.py` with $P = \{2,3,5,7,11,13,17\}$, outside prime cutoff $5{,}000$, mesh $S = 10^{12}$, and dyadic $j = 0$ doubled Walsh multipliers $(2, +1, -1, -1)$); no floating-point rounding or random sampling. |
-| End-to-end algebraic and numerical verification suite (`scripts/verify_all.py`) | [W] | Exact integer/rational checks for Lemma 5.3, Theorem 5.2, Corollary 3.2, Lemma 4.9, Lemma 6.27, Lemma 7.11, and Theorems 7.1–7.2 and 7.6; high-precision floating-point checks for $\sqrt{3}$ and $c_\infty$. |
-| Lean 4.36.0 formalization (`Lean/EllipticCurvesByConductor/`) | [L] | Machine-checked Lean 4.36.0 + Mathlib v4.36.0 library (63 audited declarations: 57 unconditional algebraic, combinatorial, and local-depth theorems plus 6 typed conditional headline theorems `theorem_A`–`theorem_F`; zero `sorry`, zero custom axioms, verified by `Lean/Audit.lean` and `Lean/AXIOM-AUDIT.txt`). |
+| End-to-end algebraic and numerical verification suite (`scripts/verify_all.py`) | [W] | Exact integer/rational checks for Lemma 5.3, Theorem 5.2, Corollary 3.2, Lemma 4.9, Lemma 6.27, Lemma 7.11, and Theorems 7.1–7.2 and 7.6; double-precision checks for $\sqrt{3}$ and $c_\infty$. |
+| Direct matching calculation (Section 5) | [W] | `scripts/check_matching.py` groups shifts by cosets, counts both signs in each time interval, and uses rational rounding. It recovers all six dyadic rows and the same exact fractions as `balance.py` through both 17 and 19. The lower bounds for the two groups are 0.539146282 and 0.544808672. |
+| Lean 4.36.0 formalization | [L] | 69 audited declarations include 63 supporting results and 6 explicit conditional statements. The six headline conclusions enter the model as assumptions. The scripts are separate from the Lean proofs. |
 
-## Paper-to-Lean Map (`Lean/EllipticCurvesByConductor/`, 63 Audited Declarations)
+## Paper-to-Lean Map (`Lean/EllipticCurvesByConductor/`, 69 Audited Declarations)
 
 | Paper statement | Lean declaration(s) | Fidelity |
 | --- | --- | --- |
+| Section 5, archimedean ratio | `beta_integral_eq`, `archimedean_beta_ratio`, `archimedean_beta_integral_ratio` | Exact beta-integral identity. The reduction of volumes to integrals is written. |
+| Section 5, enlarged twisting set | `parity_matching_nineteen` | Five numerical deductions from the explicit matching bound on a real variable. The finite calculation and its use in the distributional argument are separate. |
+| Section 7, Euler product for $c_\infty$ | `reciprocal_product_eq_odd`, `prime_twist_product` | Exact identity for $0\le q<1$ and its specialization to $q=1/2$. |
 | Corollary 2.12 & Section 5 (local Euler masses $I_p(1) = 1 - p^{-10}$ & moment phase transitions $q_0, q_1$) | `local_euler_mass_p2`, `local_euler_mass_p3`, `local_euler_mass_prime`, `moment_phase_transition_exponents` (`Parity.lean`) | Full algebraic identities & thresholds (`[L]`, unconditional) |
 | Corollary 3.2 ($5$-Selmer rank & corank inequalities) | `five_selmer_rank_linear_bound`, `five_selmer_corank_indicator_bound`, `five_selmer_avg_rank_and_corank` (`SelmerAndGeometry.lean`) | Full statement (`[L]`, unconditional) |
 | Lemma 4.8 (symmetric-similitude identity & isotropic vanishing) | `similitude_self_adjoint`, `lemma_4_8_symmetric_similitude`, `lemma_4_8_isotropic_plane_vanishing` (`SelmerAndGeometry.lean`) | Full algebraic core (`[L]`, unconditional) |

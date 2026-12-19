@@ -1,5 +1,5 @@
 === 1. Exact Dyadic j = 0 Law & Root-Number Matching (P <= 17, cap = 5000) ===
-Dyadic j = 0 exhaustive mod-2^11 check passed: Case 1 uniform, Case 2 = 5 mod 8 identically.
+Dyadic j = 0, mod 2^11. Counts at residues 1, 3, 5, and 7: (1024, 1024, 1024, 1024) (0, 0, 4096, 0)
 Exact doubled Walsh multipliers for (1/2)Unif + (1/2)delta_(0,1): (2, +1, -1, -1).
 Largest twisting prime 17 last selected prime 4999
 dyadic index 0 bound in billionths 89236340
@@ -9,11 +9,11 @@ dyadic index 3 bound in billionths 85186373
 dyadic index 5 bound in billionths 41225009
 dyadic index 6 bound in billionths 19281470
 total bound in billionths 539146282
-Exact rational F >= 539146282 * 10^-9 = 0.539146282694
-Average rank upper bound : <= 0.888256115 (< 0.89)
-Full BSD lower bound     : >= 0.836595524 (> 5/6 = 0.833333333)
-Rank 0 lower bound       : >= 0.202179856 (> 0.20)
-Rank 1 lower bound       : >= 0.256094484 (> 0.25)
+Exact matching certificate F >= 539146282 * 10^-9 (rounded down).
+Average rank <= 0.888256116 (< 0.89)
+Full BSD proportion >= 0.836595523 (> 5/6)
+Rank 0 proportion >= 0.202179856 (> 0.20)
+Rank 1 proportion >= 0.256094484 (> 0.25)
 
 === 2. Exact Local Euler Masses I_p(1) & Archimedean Beta Ratio ===
 Exact identity I_p(1) = 1 - p^-10 verified for p in {2, 3, 5, 7, 11, 13, 17, 19}.

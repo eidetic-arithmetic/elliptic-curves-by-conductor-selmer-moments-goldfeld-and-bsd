@@ -1,7 +1,6 @@
 """Reproducibility and algebraic identity verifier for the manuscript.
 
-Independently verifies every numerical bound and finite algebraic or
-combinatorial identity cited in the paper:
+Checks selected finite identities and numerical estimates cited in the paper.
 
 1. Exact integer/rational verification of the dyadic j = 0 discriminant
    congruence (Lemma 5.3) by exhaustive enumeration mod 2^11, exact Walsh
@@ -10,7 +9,7 @@ combinatorial identity cited in the paper:
    all downstream rank (< 0.89), full BSD (> 5/6), rank-0 (> 20%), and
    rank-1 (> 25%) bounds (Theorems D, 5.1, and 5.2).
 2. Exact rational verification of the local Euler-factor normalization
-   I_p(1) = 1 - p^-10 for p = 2, 3, and odd primes p <= 19, plus high-precision
+   I_p(1) = 1 - p^-10 for p = 2, 3, and odd primes p <= 19, plus floating-point
    verification of the archimedean sign volume ratio
    vol(Omega_-)/vol(Omega_+) = sqrt(3).
 3. Exact rational verification of the 5-Selmer first-moment rank and corank
@@ -19,9 +18,9 @@ combinatorial identity cited in the paper:
    in Lemma 4.9 against |E[2](Q_p)|.
 5. Exact non-tautological verification of the C_3 Grassmannian tuple-count
    minus Hermitian-codimension identity and D_0-saving in Lemma 6.27 directly
-   from the combinatorial definitions across all valid tuples (w, h, b, a, v).
-6. Exact verification of the polynomial lower bounds yielding c_infty/2,
-   c_infty, 1/6, and 5/12 in Theorems 7.1 and 7.2 (plus Euler's product
+   from the combinatorial definitions on the sampled tuples (w, h, b, a, v).
+6. Exact checks through r = 11 of the polynomial bounds yielding c_infty/2,
+   c_infty, 1/6, and 5/12 in Theorems 7.1 and 7.2 (plus a numerical check of Euler's product
    identity for c_infty), and exact verification of the alternating-matrix
    identity, Cauchy-Schwarz P(c = 0) >= 1/81 bound, and proportion chain
    1/81 -> 1/243 > 1/300 -> 1/700 -> 1/1500 in Lemma 7.11 and Theorem 7.6.
@@ -30,46 +29,40 @@ from fractions import Fraction
 import math
 import balance
 
+if not __debug__:
+    raise SystemExit("Run the verifier without -O or PYTHONOPTIMIZE.")
+
 
 def verify_dyadic_j0_and_matching():
     print("=== 1. Exact Dyadic j = 0 Law & Root-Number Matching (P <= 17, cap = 5000) ===")
-    # Exhaustive check of Case 1 (A odd, v_2(B)=1, v_2(Delta)=12, shift A -> A + 64z)
-    # and Case 2 (A = 16a, B = 16b, b = 1 mod 4) modulo 2^11.
-    # For Case 1, take any (A0, B0) with A0 odd, v_2(B0)=1, v_2(Delta(A0, B0)) = 12;
-    # shifting A = A0 + 64*z varies Delta/2^12 mod 8 by -3*A0^2*z, hitting {1,3,5,7} uniformly.
-    c1_base_pairs = []
-    for A0 in range(1, 64, 2):
-        for B0 in range(2, 64, 4):
-            if (-16 * (4 * A0**3 + 27 * B0**2)) % (2**12) == 0:
-                c1_base_pairs.append((A0, B0))
-    assert len(c1_base_pairs) > 0
+    # Lemma 5.3, j = 0. Count both good-reduction branches in the
+    # same residue space. B = 2 (mod 8) belongs to the f_2 = 4 branch.
+    modulus = 2**11
     counts_c1 = {1: 0, 3: 0, 5: 0, 7: 0}
-    for A0, B0 in c1_base_pairs:
-        for z in range(8):
-            A = A0 + 64 * z
-            delta = -16 * (4 * A**3 + 27 * B0**2)
-            assert delta % (2**12) == 0
-            if (delta // (2**12)) % 2 == 1:
-                u = (delta // (2**12)) % 8
-                counts_c1[u] += 1
-    assert len(set(counts_c1.values())) == 1 and next(iter(counts_c1.values())) > 0, (
-        f"Case 1 not uniform: {counts_c1}"
-    )
-
-    counts_c2 = {1: 0, 3: 0, 5: 0, 7: 0}
-    for a in range(128):
-        A = 16 * a
-        for k in range(32):
-            B = 16 * (4 * k + 1)
+    counts_c2 = counts_c1.copy()
+    for A in range(1, modulus, 2):
+        for B in range(6, modulus, 8):
             delta = -16 * (4 * A**3 + 27 * B**2)
-            assert delta % (2**12) == 0
-            u = (delta // (2**12)) % 8
-            counts_c2[u] += 1
-    assert counts_c2 == {1: 0, 3: 0, 5: 4096, 7: 0}, f"Case 2 mismatch: {counts_c2}"
+            if delta % 8192 == 4096:  # v_2(Delta) = 12
+                counts_c1[(delta // 4096) % 8] += 1
+    for A in range(0, modulus, 16):
+        for B in range(16, modulus, 64):  # B = 16b with b = 1 (mod 4)
+            delta = -16 * (4 * A**3 + 27 * B**2)
+            assert delta % 8192 == 4096
+            counts_c2[(delta // 4096) % 8] += 1
+    assert counts_c1 == {1: 1024, 3: 1024, 5: 1024, 7: 1024}, counts_c1
+    assert counts_c2 == {1: 0, 3: 0, 5: 4096, 7: 0}, counts_c2
+    assert sum(counts_c1.values()) == sum(counts_c2.values()) == 4096
 
-    # Verify exact Walsh transform of mixture (1/2) Unif(F_2^2) + (1/2) delta_(0,1):
-    # bit 0 = chi_-4 (u = 3 mod 4), bit 1 = chi_8 (u in {3,5} mod 8).
-    probs = {
+    # Derive the j = 0 law from the counts before comparing with the
+    # proposed probabilities. The two bits encode chi_-4 and chi_8.
+    total = sum(counts_c1.values()) + sum(counts_c2.values())
+    probs = {}
+    for u in counts_c1:
+        bits = (int(u % 4 == 3), int(u in (3, 5)))
+        assert bits == (balance.character(2, u), balance.character(8, u))
+        probs[bits] = Fraction(counts_c1[u] + counts_c2[u], total)
+    assert probs == {
         (0, 0): Fraction(1, 8),
         (1, 0): Fraction(1, 8),
         (0, 1): Fraction(5, 8),
@@ -84,12 +77,14 @@ def verify_dyadic_j0_and_matching():
             )
             walsh_doubled.append(2 * val)
     assert walsh_doubled == [2, 1, -1, -1], f"Walsh mismatch: {walsh_doubled}"
-    print("Dyadic j = 0 exhaustive mod-2^11 check passed: Case 1 uniform, Case 2 = 5 mod 8 identically.")
+    assert tuple(walsh_doubled) == balance.J0_MULTIPLIERS
+    print("Dyadic j = 0, mod 2^11. Counts at residues 1, 3, 5, and 7:",
+          tuple(counts_c1.values()), tuple(counts_c2.values()))
     print("Exact doubled Walsh multipliers for (1/2)Unif + (1/2)delta_(0,1): (2, +1, -1, -1).")
 
     f_exact = balance.lower(17, 5000)
     f_bill = int(f_exact * 10**9)
-    print(f"Exact rational F >= {f_bill} * 10^-9 = {float(f_exact):.12f}")
+    print(f"Exact matching certificate F >= {f_bill} * 10^-9 (rounded down).")
     assert f_exact > Fraction(539, 1000), f"Expected F > 0.539, got {float(f_exact)}"
     assert f_bill == 539146282, f"Unexpected billionths total: {f_bill}"
 
@@ -98,10 +93,17 @@ def verify_dyadic_j0_and_matching():
     rank0_lower = Fraction(3, 8) * f_exact
     rank1_lower = Fraction(19, 40) * f_exact
 
-    print(f"Average rank upper bound : <= {float(avg_rank_upper):.9f} (< 0.89)")
-    print(f"Full BSD lower bound     : >= {float(bsd_lower):.9f} (> 5/6 = {5/6:.9f})")
-    print(f"Rank 0 lower bound       : >= {float(rank0_lower):.9f} (> 0.20)")
-    print(f"Rank 1 lower bound       : >= {float(rank1_lower):.9f} (> 0.25)")
+    # Round the printed upper bound up and every lower bound down.
+    def outward(x, upper=False):
+        scale = 10**9
+        number = math.ceil(x*scale) if upper else math.floor(x*scale)
+        assert (Fraction(number, scale) >= x if upper else Fraction(number, scale) <= x)
+        return f"{number // scale}.{number % scale:09d}"
+
+    print(f"Average rank <= {outward(avg_rank_upper, upper=True)} (< 0.89)")
+    print(f"Full BSD proportion >= {outward(bsd_lower)} (> 5/6)")
+    print(f"Rank 0 proportion >= {outward(rank0_lower)} (> 0.20)")
+    print(f"Rank 1 proportion >= {outward(rank1_lower)} (> 0.25)")
     assert avg_rank_upper < Fraction(89, 100)
     assert bsd_lower > Fraction(5, 6)
     assert rank0_lower > Fraction(1, 5)
@@ -116,7 +118,7 @@ def verify_local_masses_and_beta_ratio():
         assert val == expected, f"I_{p}(1) mismatch: {val} != {expected}"
     print("Exact identity I_p(1) = 1 - p^-10 verified for p in {2, 3, 5, 7, 11, 13, 17, 19}.")
 
-    # Numerical high-precision check of B(1/2, 1/3)/B(1/2, 1/6) + B(1/3, 1/6)/B(1/2, 1/6) = sqrt(3)
+    # Floating-point check of B(1/2, 1/3)/B(1/2, 1/6) + B(1/3, 1/6)/B(1/2, 1/6) = sqrt(3)
     def beta(x, y):
         return math.gamma(x) * math.gamma(y) / math.gamma(x + y)
 
@@ -262,7 +264,7 @@ def verify_prime_twists_and_alternating_matrices():
                 assert val_pos == Fraction(3 + 9 * t - 22 * t**2 + 16 * t**3, 9) and val_pos >= Fraction(1, 3)
     print("Exact rational polynomial bounds for B_u (>= 1/3 and >= 5/6, hence 1/6 and 5/12) verified for r = 0..11.")
 
-    # (b) Exact S_3 recursion identities for A_u and numerical check of Euler's identity for c_infty:
+    # (b) Numerical check of Euler's identity for c_infty:
     c_prod1 = 1.0
     c_prod2 = 1.0
     for j in range(1, 100):
@@ -284,7 +286,7 @@ def verify_prime_twists_and_alternating_matrices():
     for a in range(3, 15):
         assert Fraction(1, 2) * (1 - Fraction(2, 2**a)) >= Fraction(3, 8) > Fraction(1, 3)
         assert (1 - Fraction(1, 2**a)) * (1 - Fraction(4, 2**a)) >= Fraction(7, 16) > Fraction(1, 3)
-    # Check monotonicity of f(x) = x^2/(8 + 3x) at x = 1/3 -> 1/81 and proportion chain:
+    # Evaluate f(x) = x^2/(8 + 3x) at x = 1/3 and check the proportion chain.
     assert Fraction(Fraction(1, 3) ** 2, 8 + 3 * Fraction(1, 3)) == Fraction(1, 81)
     assert Fraction(1, 81) / 3 == Fraction(1, 243) > Fraction(1, 300)
     assert Fraction(1, 300) / 2 > Fraction(1, 700)

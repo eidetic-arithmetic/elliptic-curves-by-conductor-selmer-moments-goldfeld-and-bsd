@@ -1,4 +1,7 @@
-import EllipticCurvesByConductor.Hypotheses
+module
+public import EllipticCurvesByConductor.Hypotheses
+
+@[expose] public section
 
 /-!
 # Headline Theorems A–F (`EllipticCurvesByConductor.Paper`)

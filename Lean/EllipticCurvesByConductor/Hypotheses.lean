@@ -1,7 +1,10 @@
-import EllipticCurvesByConductor.Parity
-import EllipticCurvesByConductor.SelmerAndGeometry
-import EllipticCurvesByConductor.GoldfeldAndPrimeTwists
-import EllipticCurvesByConductor.LocalDepth
+module
+public import EllipticCurvesByConductor.Parity
+public import EllipticCurvesByConductor.SelmerAndGeometry
+public import EllipticCurvesByConductor.GoldfeldAndPrimeTwists
+public import EllipticCurvesByConductor.LocalDepth
+
+@[expose] public section
 
 /-!
 # Typed External Hypotheses (`OpenAIInputs` and `EllipticConductorModel`)

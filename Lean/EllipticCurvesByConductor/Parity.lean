@@ -1,7 +1,10 @@
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Rat.Defs
-import Mathlib.Tactic
+module
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Rat.Defs
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Section 5: Dyadic Discriminant Congruence, Walsh Transform, Local Euler Masses, and Parity Balance

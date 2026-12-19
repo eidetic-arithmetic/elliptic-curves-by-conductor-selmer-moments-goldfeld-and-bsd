@@ -1,8 +1,11 @@
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import Mathlib.Tactic
+module
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Sections 3 & 4: 5-Selmer Rank/Corank Bounds and Geometry-of-Numbers Algebraic Core
