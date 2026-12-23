@@ -122,3 +122,4 @@ Part of the Eidetic Arithmetic release program.
 ## Research drafts
 
 - [Recovering a primary Tate–Shafarevich group](research-drafts/primary-sha-recovery/): conditional recovery from modular-symbol moments at one specified odd prime, with the valuation equality as a separate hypothesis. Source and finite example checks; not a Lean-verified extension.
+- [Uniform squarefree twist law for all elliptic curves](research-drafts/uniform-squarefree-twist-law/): conditional moving-conductor law for signed squarefree twists, with the cited proof manuscripts and external inputs. Not a Lean-verified extension.

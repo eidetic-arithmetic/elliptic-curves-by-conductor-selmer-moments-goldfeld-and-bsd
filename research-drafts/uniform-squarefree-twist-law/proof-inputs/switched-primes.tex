@@ -1,0 +1,974 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\sha}{\mathrm{Sha}}
+\newcommand{\urc}{\mathrm{ur}}
+\newcommand{\locp}{\operatorname{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imc}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Selmer obstructions at split moving primes\\
+\large Recovering all faces of a ramified cube from two lifts}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Status: research-draft proof input.}
+This manuscript is supplied as a cited proof input to the conditional all-curve uniform squarefree twist law. Its written arguments have not been independently refereed or formally verified in Lean.
+
+\begin{abstract}
+A prime dividing the twist both changes the global Galois
+module and contributes its own local constraint. We treat
+these operations together by retaining inertia witnesses
+and one more digit of a tame relation. We prove power
+cancellation for a successive Cassels--Tate entry weighted
+by its lift count, with rational two-torsion, varying conductor
+and unbounded initial rank. The hypothesis on the entry
+is a bilinear test on the two residual classes. Sign evaluation
+on a group ring usually sees just one coefficient after
+differencing. Walsh weights on the separate slots recover
+every coefficient of a constraint. This permits a second
+duality argument on the whole face before the last switch.
+\end{abstract}
+
+\section{Statement}
+
+Fix $j\ge1$, $C>0$, $0<\delta<1/4$. Let $E/\Q$
+have a rational point of order two. Put $M=E[2]$,
+$G=\Gal(\Q(M)/\Q)$, $e=2-\dim M^G\in\{0,1\}$.
+Assume conductor
+$N\le X^C$. Take a nonzero signed squarefree $d_*$
+of absolute value $\le X^C$. Use twists
+\[
+                    d=d_*p_1\cdots p_j
+\]
+with each prime uniform independently in a separate interval
+of relative width $X^{-\delta/20}$ in $[X^\delta,X]$.
+The intervals are disjoint. Exclude primes dividing $2Nd_*$,
+require every candidate prime to split $M$, and
+fix the square class of each prime at $2$ and at
+every odd prime dividing $Nd_*$. Require nonempty choices.
+One may prescribe an additional $o(\log X)$ quadratic
+characters on each slot, of conductors individually
+polynomially bounded in $X$, avoiding primes in the
+slots as conductors.
+
+Let $S$ be the space of classes in $H^1(\Q,M)$
+unramified off $2Nd_*$ and satisfying the residual
+Kummer condition for $E^d$ at infinity and $2Nd_*$.
+These conditions are fixed. For $x\in S$ write $L_d(x)$
+for all elements of $\Sel_{2^j}(E^d)$ reducing to $x$
+under multiplication by $2^{j-1}$, subject to
+\emph{zero localization in cohomology}
+at every $p_i$. Denote by $\beta_{j,d}$ the alternating
+successive Cassels--Tate pairing on the image of
+$\Sel_{2^j}(E^d)$ in $\Sel_2(E^d)$ with radical
+the image at the next precision. This includes the
+residual classes coming from rational torsion. Write
+$\langle\ ,\ \rangle$ for the additive Weil pairing.
+
+\begin{theorem}\label{cancel}
+Let $x,y\in S$. Assume there exist $g,h\in G_{\Q(M)}$ with
+\begin{equation}\label{polar}
+ \langle x(g),y(h)\rangle+\langle x(h),y(g)\rangle=1.
+\end{equation}
+For any fixed pattern $\mathcal L$ of Legendre symbols
+between the slots,
+\[
+ \left|\EE_d\,\one_{\mathcal L}\,
+        |L_d(x)|\,|L_d(y)|\,(-1)^{\beta_{j,d}(x,y)}\right|
+                         \ll X^{-\nu}
+\]
+for some $\nu>0$ depending only on $j,\delta$.
+The summand is defined to vanish when either lift
+set is empty. The estimate is uniform as $X\to\infty$
+under the indicated growth conditions.
+\end{theorem}
+
+We use OpenAI's extended Riemann hypothesis \cite{erh}
+via effective Chebotarev. Local duality, Poitou--Tate
+and the localization theorem in higher degrees are
+used in the form of \cite[Chapters VII--VIII]{nsw}.
+The successive pairings and the cochain form of their
+local obstruction are as in \cite[Section 4]{smith1}
+and \cite[Section 2]{tower}. The unramified moving-prime
+case in \cite{un} motivates the presentation in
+Section~\ref{graph}, but here both the residual local
+spaces and the inertia terms at the moving places
+are essential.
+
+\section{A presentation retaining the tame relation}\label{graph}
+
+Put $r=\dim S$. We have
+$r\le2(\omega(2Nd_*)+1)=o_C(\log X)$ by a filtration
+of $M$ with two trivial factors and ordinary quadratic
+characters. Choose good auxiliary primes
+$q\nmid 2Nd_*$ splitting $M$, of size between $X^{\delta/4}$ and
+$2X^{\delta/4}$, with $r$ selected coordinates on
+the values of cocycles at Frobenius at these primes,
+inducing an isomorphism $S\simeq\F_2^r$.
+Indeed $H^1(G,M)=0$ since for $|G|=2$ this is
+the regular representation. Thus restriction to
+the kernel of the action is injective. Frobenius
+evaluations there separate the classes by Chebotarev
+in the joint cocycle field of degree $X^{o(1)}$,
+choosing a place as needed.
+Take enough to separate $S$, then select a basis.
+In particular there is no congruence modulo four
+imposed on these probes. Fix at each such prime
+a Frobenius lift trivial on the square root of the
+uniformizer $q$. Local $H^1$ is the sum of unramified
+and uniformizer parts, with perfect cross pairing.
+Use the dual ramified coordinates for the selected
+unramified ones. The relaxed space adds these ramified
+coordinates to the unramified space. Its orthogonal
+is the unramified space with selected coordinates zero.
+
+Here and below a Chebotarev count over a Galois field
+of degree $X^{o(1)}$ with sum of log ramified primes
+$X^{o(1)}$ has absolute error $U^{1/2}X^{o(1)}$
+in such an interval starting at $U$, even summed
+over all classes, by \cite{lo,erh} and the local
+different bound. Thus on conditioning a slot by
+any nonempty conjugacy conditions in such a field
+the conditional distribution differs from uniform
+group measure by $O(X^{-\delta/3})$ in total
+variation, and the slot still contains at least
+$X^{\delta/2}$ primes. For actual elements rather
+than classes take a uniform conjugate. Refine the
+given product by fixing square classes of the free
+primes at all the probes, still satisfying these
+bounds. Work on any one nonempty product.
+
+Let $\Sigma_0$ consist of infinity, $2$, the primes
+of $Nd_*$ and the probes. Write $\cP$ for the
+set of all candidate primes in all slots, and
+$\Sigma=\Sigma_0\sqcup\cP$. Choose a reference curve
+$A$ from the product. Let $\Delta$ be the Galois
+group obtained by adjoining square roots of all
+products of two primes in a single slot, for all
+slots. This possibly very large group is used only
+for algebra. All places of $\Sigma_0$ split in it.
+Put
+\[
+ n=j+1,\qquad \Lambda=(\Z/2^n)[\Delta],\qquad
+ T=A[2^n]\otimes_{\Z/2^n}\Lambda
+\]
+with diagonal action of $G_\Sigma$ unramified
+outside $\Sigma$. At $p\in\cP$ choose a decomposition
+map and a lift $F_p$ of arithmetic Frobenius. Choose
+a pro-$2$ tame inertia generator $s_p$ satisfying
+$F_ps_pF_p^{-1}=s_p^p$. One can first choose
+a complement to wild inertia in inertia by profinite
+Schur--Zassenhaus, then adjust the lift by wild
+inertia to normalize it. Write $s_p,F_p$ also for
+their operators on $T$. In particular $s_p$ acts
+by an involutive scalar in $\Lambda$, since the
+reference curve is an unramified curve twisted
+possibly by a ramified quadratic at $p$.
+
+For normalized continuous cochains there is a linear
+functional $D_p:C^2(G_\Sigma,T)\to T$ such that
+\begin{equation}\label{rel}
+ D_p(dc)=(1-s_p^p)c(F_p)+
+       (F_p-\textstyle\sum_{a=0}^{p-1}s_p^a)c(s_p).
+\end{equation}
+Indeed expand $c(F_ps_p)=c(s_p^p F_p)$ using
+$c(uv)=c(u)+u c(v)-dc(u,v)$, also expanding
+$c(s_p^p)$. Use the resulting linear combination
+of values of $dc$ to define $D_p$.
+Over the residue field it reads the local degree-two
+invariant in $M$: it kills local boundaries by
+\eqref{rel} and takes the cup of an unramified unit
+character and a character nonzero on $s_p$ to one
+in the scalar case, by this expansion. These cups
+generate by local duality. The essential identity,
+whenever $c(s_p)=(s_p-1)z_p$, is
+\begin{equation}\label{depth}
+ D_p(dc)=(1-s_p)\big(c(F_p)-(F_p-1)z_p\big).
+\end{equation}
+In a sign evaluation corresponding to the twist
+$d$, the factor $1-s_p$ is two at the chosen primes
+and zero at all the other candidates.
+
+
+\subsection{The linear system}
+
+Use the cochains and the local Kummer presentations
+of \cite[Section 2]{un} at $\Sigma_0$. We specify
+the changes and justify the resulting system.
+For each $v\in\Sigma_0$ take a free integral
+presentation $0\to P_0\to P_1\to A(\Q_v)\to0$,
+put $U_v=[P_0\to P_1]\otimes\Lambda$ in degrees
+zero and one, and map it by $\alpha_v$ to the
+local cochains of $T$. To do so lift $P_1$ to
+division points by $2^n$ and use the restriction
+of the lift on $P_0$ in degree zero, its Galois
+coboundary on $P_1$ in degree one. These maps
+induce the invariant isomorphism and the Kummer
+inclusion in degrees zero and one respectively,
+also at each lower precision. The action on
+$\Delta$ at these places is trivial.
+
+Take the complex with terms
+\[
+ C^i(G_\Sigma,T)\oplus
+ \bigoplus_{v\in\Sigma_0}\big(U_v^i\oplus C^{i-1}(G_v,T)\big)
+\]
+and differential $(c,u,z)\mapsto(dc,du,\loc c-\alpha u-dz)$.
+Delete the global degree-zero term, so we retain actual
+global cocycles. Add a summand $T^\cP$ to degree two,
+with zero outgoing differential and incoming row
+$(c(s_p))_p$. Call the complex $C^\bullet$.
+All modules are free over $\Lambda$ and commute with
+the base changes here. For continuous functions one
+can use refining finite partitions with free split
+increments, choosing a subcell in each cell at each
+refinement.
+
+Let $\widetilde S$ be the space of actual residual
+cocycles representing $S$, of dimension $r+e$, and
+write $M_G$ for the coinvariants, dual to $M^G$.
+The cohomology over the residue field in degrees
+zero through three is
+\begin{equation}\label{res}
+    0,\qquad\widetilde S,\qquad H,\qquad 0,\qquad
+ 0\longrightarrow S^*\longrightarrow H
+   \xrightarrow{(D_p)_p}\ker(M^\cP\xrightarrow{\sum}M_G)
+   \longrightarrow0 ,
+\end{equation}
+where the final sequence describes $H$ in degree two.
+Indeed the local degree-zero isomorphisms give the
+first two assertions since global cochains are retained.
+In degree two the cokernel of localization on
+$H^1(G_\Sigma,M)$ into the local quotients at
+$\Sigma_0$ and the inertia coordinates at $\cP$
+is $S^*$ by Poitou--Tate, since the ordinary local
+spaces and the unramified spaces are self-annihilating.
+The dual ramified coordinates at the probes give a
+basis, placed in the local cochain part of degree two.
+The degree-two global restriction is injective since
+a locally trivial residual class in degree one is
+in $S$ with zero probes. Its image is cut out by
+the sum of invariants against $M^G$.
+Projection to the places of $\Sigma_0$ is surjective
+since $\cP$ is nonempty. Thus the remaining kernel
+in degree two is exactly the indicated sum-zero
+space at $\cP$. These assertions follow directly
+from the cone sequence, viewing the added rows
+as local complexes concentrated in degree one
+before the shift. Degree three vanishes by this
+surjectivity and high-degree localization, whose only
+possible degree-three term is at infinity.
+
+Let $\pi$ on degree one read the selected coordinates
+of the global cochain at the probe Frobenius lifts,
+in a chosen lifted basis. If $e=1$ append one extra
+coordinate detecting the residual coboundary:
+evaluate at a fixed element of $G_\Q$ acting
+nontrivially on $M$, and take a linear coordinate
+nonzero on the fixed line. This identifies $\widetilde S$
+with $\F_2^{r+e}$. The map kills the remaining
+degree-zero boundaries. Choose $o\in\cP$. Lift a
+basis as in \eqref{res} to cycles $\iota_b,\iota_h$
+over $\Lambda$ with the following normalizations:
+\begin{itemize}
+\item All inertia rows vanish. The $D_p$ on their
+global components for $p\ne o$, together with $e$
+coordinates at $o$ detecting $\ker(M\to M_G)$,
+are zero on $\iota_b$ and the identity on $\iota_h$.
+These coordinates identify the indicated sum-zero
+space.
+\item Over $\Lambda/2$, the columns $\iota_b$ are
+the actual dual ramified cocycles at the probes and
+zero in every other component.
+\end{itemize}
+For the latter columns start with those very cycles
+over $\Lambda/2$, possible since the action at probes
+is trivial there. Lift cycles successively modulo
+powers of two, using vanishing in degree three
+over $\Lambda/2$, which follows by the augmentation
+filtration from \eqref{res}. For $\iota_h$ first
+use the analogous lifting through the augmentation
+ideal. Subtract boundaries to clear inertia rows,
+with corrections zero modulo two for $\iota_b$.
+One may prescribe the cochain values at all $s_p$
+independently since they are distinct nonidentity
+elements, already by the quadratic characters of
+the primes. The resulting selected $D_p$ coordinates
+on $\iota_h$ are invertible by their residual values.
+Normalize by this matrix, then subtract combinations
+of $\iota_h$ to kill those coordinates on $\iota_b$.
+The latter adjustment again vanishes modulo two.
+
+For arbitrary inputs $u\in\Lambda^{r+e}$ and
+$z=(z_p)\in T^\cP$ solve
+\begin{equation}\label{eq}
+ \pi a=u,\qquad d^1a=\iota_b b+\iota_h h+
+                    (0,\dots,0,((s_p-1)z_p)_p).
+\end{equation}
+Here $a$ is a degree-one tuple with global component
+$c$. There is a unique solution for $a$ modulo
+degree-zero boundaries and for $b,h$, compatible
+with base change. Indeed the last term is a cycle.
+Take lifted bases of complements $D,P$ to the
+residual kernels in degrees one and two respectively.
+Degree two is the direct sum of $d^1D$, the lifted
+cycle basis columns, and $P$, and $d^2$ is split
+injective on $P$. Projection of $d^1$ to $d^1D$,
+together with $\pi$, gives an isomorphism from
+degree one modulo degree-zero boundaries onto
+$d^1D\oplus\Lambda^{r+e}$. These statements hold over
+the residue field by \eqref{res} and lift by
+nilpotence of the maximal ideal, even for free modules
+of infinite rank. This proves the claim. Use as output
+the linear map
+\[
+      B(u,z)=\big(b,\ H_p=D_p(dc)\ (p\in\cP)\big),
+\]
+including $o$. Thus the selected coordinates of $H$ are $h$ by
+normalization, and \eqref{depth} holds for every $p$.
+
+\subsection{Sign evaluation}
+
+Set $z_p=0$ on the entire last slot. At the sign
+evaluation for $d$, require
+\begin{equation}\label{mask}
+                 b=0\bmod 2^j,\qquad H=0\bmod 2^{j+1}.
+\end{equation}
+Then $c$ modulo $2^j$ is a global cocycle with
+the required ordinary local conditions at $\Sigma_0$.
+The inertia rows and \eqref{depth} imply actual
+coboundary with witness $z_p$ at each chosen prime,
+hence literal zero at the last one. Indeed the action
+is tamely ramified there and the omitted inertia
+factors have no homomorphisms to this $2$-group.
+At unused candidates $c$ is unramified. Conversely
+any such cocycle with these witnesses satisfies
+\eqref{eq} at precision $j$ with zero output, hence
+is the reduction of the indicated solution for any
+lift of its inputs by uniqueness. The extra digit
+of $H$ vanishes by \eqref{depth}.
+
+For two sets of inputs $(u,z),(v,w)$ reducing under
+the augmentation modulo two to $x,y$ in their first
+$r$ coordinates, both satisfying \eqref{mask}, one has
+(with the extra coordinate omitted from contractions
+against $b$ throughout)
+\begin{equation}\label{ct}
+           \beta_{j,d}(x,y)=v^{\mathsf t} b(u,z)/2^j\bmod2 .
+\end{equation}
+Indeed \eqref{eq} at precision $j+1$ now has only
+the residual probe deviations times $2^j$ in its
+global and fixed local equations, so $c$ is a global
+cocycle lifting the previous one. Its deviations
+from local Kummer lifts are measured at the probes
+by the displayed coordinates. At the chosen primes
+possible remaining deviations pair trivially with
+$y$, whose localization is zero. This gives \eqref{ct}
+by the local obstruction formula. Explicitly one
+pairs the first lift in $\Sel_{2^j}$ against the
+residual second class using the extension by $M$
+one level higher. By compatibility this is the
+Cassels--Tate pairing of the two lifts multiplied
+by $2^{j-1}$, as in \cite[Section 2]{un}.
+
+Choose $u,v$ independently uniformly in $\Lambda^{r+e}$
+subject to the indicated residual augmentations,
+leaving any extra coordinate unrestricted, and $z,w$
+independently uniformly in all candidate coordinates
+outside the last slot, zero on that slot. Their
+evaluations at any fixed sign are uniform with those
+constraints. Each class in $L_d(x)$ has exactly $2^e$
+cocycle representatives zero at the last prime:
+the ambiguity is the quotient of level-$j$ local
+invariants $M$ by global invariants $M^G$, by
+ramified scalar $-1$ at a split prime.
+Each of the other chosen primes gives four choices
+of witness. Unused witnesses are unrestricted.
+Consequently the probability of \eqref{mask} for
+the first input is
+\[
+      |L_d(x)|\,2^{-(j-1)(r+e)}\,
+                    (4/2^{2j})^{j-1}.
+\]
+The analogous formula holds for the second.
+All inverse factors cost $X^{o(1)}$ and are independent
+of the prime tuple.
+
+
+\section{Recovering all coefficients of a face}\label{walsh}
+
+Write $e(t)=\exp(2\pi\sqrt{-1}\,t)$. It suffices
+to show power cancellation for
+\[
+ \EE\,\one_{\mathcal L}\,
+       \one_{\eqref{mask}\ \mathrm{both}}\,
+       e\big(v^{\mathsf t} b(u,z)/2^{j+1}\big)
+\]
+over the independent primes and inputs, with sign
+evaluation understood. We can independently randomize
+the decomposition maps at every candidate by uniform
+Galois conjugation: the expression after averaging
+inputs is unchanged, by the preceding count.
+
+For a cube of two choices per slot, the switches
+are the quadratic characters of their products.
+Unless a pair repeats, these are independent by
+ramification. For a subcube of $k$ directions write
+$\Delta_k$ for the quotient they cut out, with
+dual generators $\sigma_1,\dots,\sigma_k$ and
+$\tau_k=\prod_{i=1}^k\sigma_i$. For any $f\in\Lambda$
+evaluated at the corresponding vertices,
+\begin{equation}\label{alt}
+  \sum_{\epsilon\in\{0,1\}^k}(-1)^{|\epsilon|}
+          f_\epsilon =2^k [\tau_k] f'
+\end{equation}
+where $f'$ is obtained by sending $a\in\Delta$ to
+$\chi_0(a)[\bar a]$ for the base vertex character
+$\chi_0$ and projection $\bar a\in\Delta_k$.
+Brackets outside a group-ring element extract an
+ordinary group coefficient. This follows term by
+term. Modulo two the substitution is independent
+of $\chi_0$.
+
+We detail how \eqref{alt} tests a whole vector of
+group-ring coefficients. Expand each indicator
+$b=0\bmod 2^j$ by the product of Fourier tests
+\[
+       \EE_{\lambda_\eta}
+              e\big(\eta(p_1,\ldots,p_{j-1})
+                     \lambda_\eta^{\mathsf t} b/2^j\big),
+\]
+over \emph{all} sign functions $\eta$ which are products
+of one-variable signs on the first $j-1$ slots, with
+independent uniform Fourier vectors modulo $2^j$.
+This redundant expansion is exact, as every test
+separately is the same indicator. Expand each $H$
+indicator likewise using all $j$ slots and denominator
+$2^{j+1}$. Keep every Fourier vector, all inputs
+and the conjugations as outer variables.
+
+Apply Cauchy--Schwarz to double the first $j-1$
+slots successively, bounding the $2^{j-1}$-th power
+of the absolute average by the corresponding cube
+average in absolute value. Each step retains all
+other variables and takes the squared modulus of
+the inner average over the doubled slot. Repeated
+pairs cost $O_j(X^{-\delta/2})$. On the first
+subcube average out the Fourier vectors for $b$.
+Each sign product shifts the coefficient in
+\eqref{alt} by the group element indexed by the
+slots in which the two signs differ, up to an
+overall sign. Thus every group coefficient is
+tested, since the pairs are distinct. With
+\[
+       R=\F_2[\Delta_{j-1}],\qquad \tau=\tau_{j-1},
+\]
+the resulting indicators say precisely that both
+$b$ outputs vanish over $R$. They are independent
+of the last prime since the base character disappears.
+This applies also to $j=1$ with $R=\F_2$.
+
+Retain these indicators outside the inner average
+in the last Cauchy--Schwarz step, using their square
+equal to themselves. Double the last slot, discard
+repeats as above and average out the remaining Fourier
+vectors. The $H$ outputs must now vanish over
+\[
+    R'=\F_2[\Delta_j]=R[t]/(t^2),\qquad t=\sigma_j-1 .
+\]
+The phase becomes
+\begin{equation}\label{top}
+          (-1)^{[\tau]\ V^{\mathsf t}\dot b_X},
+\end{equation}
+where $V$ is the image of $v$ in $R$ and
+$\dot b_X$ is the coefficient of $t$ in the first
+$b$ over $R'$. This uses \eqref{alt} and the vanishing
+of the constant term of that $b$. The Legendre pattern
+is required at every vertex. In particular by quadratic
+reciprocity and the fixed classes modulo eight every
+switch is locally trivial at the other switched primes.
+All input images over $R'$ are independent uniform
+subject to the original augmentation constraints
+and the zero last witnesses, by surjectivity of
+the group-ring projection. Their constant terms
+over $R$ and their $t$ coefficients can thus be
+drawn successively, with unrestricted derivatives
+outside the zero witnesses.
+
+\section{Duality on the first face}\label{dual}
+
+Fix the first $j-1$ pairs, write $P_0$ for those
+$2(j-1)$ primes, and fix all the input constant
+terms over $R$ relevant to those pairs and the
+probe and possible extra coordinates. Let
+\[
+  W=M\otimes R,\qquad
+  (m\otimes a,n\otimes b)=\langle m,n\rangle[1](ab).
+\]
+This is a perfect invariant pairing. The action on
+the $R$ factor is via the switches, trivial at $\Sigma_0$.
+Vanishing
+of $b,H$ over $R$ is necessary. By \eqref{eq} it
+gives two actual global cocycles $X,Y$ of $W$.
+They have augmentations representing $x,y$, ordinary Kummer
+conditions tensored with $R$ at $\Sigma_0$, and
+are unramified in cohomology elsewhere. In particular
+at a prime of the $i$-th pair their inertia values
+are $(\sigma_i-1)$ times the prescribed witnesses.
+The input coordinates are the given constant terms,
+including $V$ for $Y$. Conversely the existence of
+cocycles with these specifications gives exactly
+these zero outputs. Uniqueness follows from \eqref{eq}.
+Consequently this test and these cocycles are fixed
+independently of the last choices and all conjugations
+there: at all candidates outside $P_0$ the condition
+is simply zero inertia, and the cocycles inflate
+from $\Sigma_0\cup P_0$. This observation removes
+any dependence on choices in lifting the cycle bases.
+In particular no assertion of independence for
+nonzero outputs of \eqref{eq} is needed.
+
+Write the last pair as $p,p'$ and its switch
+additively as $\chi$. It is locally trivial on
+$\Sigma_0\cup P_0$, and $p,p'$ split the first
+switches. The derivative problem for $X$ is
+\begin{equation}\label{dX}
+ dX'=\chi\cup X,\qquad
+ X' \text{ ordinary at }\Sigma_0\text{ with relaxation
+ at probes},\quad
+ X' \text{ unramified elsewhere}.
+\end{equation}
+Here $X'$ is a cochain with coefficients in $W$;
+at a place where $\chi$ is trivial these conditions
+are on its cohomology class. Elsewhere the unramified
+condition means zero inertia when $W$ and $X$
+are unramified. At $p,p'$ one must have
+\begin{equation}\label{split}
+      X(F_p)=X(F_{p'})=Y(F_p)=Y(F_{p'})=0 .
+\end{equation}
+Indeed \eqref{depth} for the last slot has factor
+$t$ and witness zero over $R'$. We impose \eqref{split}
+first, so $X,Y$ are identically zero there locally
+and the derivative condition there is ordinary
+unramified as well.
+
+To justify \eqref{dX}, the global equation for
+$X+tX'$ to be a cocycle is exactly the displayed
+differential. Over $R'$ the columns $\iota_b$
+are pure local ramified probe deviations, so
+the derivative at the probes allows exactly the
+selected ramified coordinates, and $\dot b_X$
+gives them. At the first pairs the inertia rows
+of the derivative prescribe $(\sigma_i-1)$ times
+a \emph{free} derivative witness, since $\chi$
+is locally trivial. This is precisely cohomological
+unramifiedness with the choice of a witness. At
+the last pair the derivative witness is zero,
+hence inertia zero, and unused rows require
+unramifiedness. Conversely every solution of
+\eqref{dX} gives the graph solution for its input
+coordinates and any compatible derivative witnesses,
+with $H=0$ since the global component is a cocycle.
+The same assertions hold for $Y$.
+
+It follows that the conditional fraction of derivatives
+giving $H=0$ is constant, independent of the last pair,
+whenever both problems are solvable. Indeed the
+differences of solutions are the homogeneous spaces
+of actual $W$-cocycles with the indicated local
+conditions, inflated from $\Sigma_0\cup P_0$.
+At first primes the witness multiplicities are the
+sizes of the kernels of $\sigma_i-1$, fixed, and
+unused witnesses are free. The graph gives a bijection
+with the admissible inputs, retaining these witnesses.
+We next describe both feasibility and the sign, including
+its independence of the particular derivative.
+
+Let $\cD$ be the subspace of $H^1(\Q,W)$ with the
+orthogonal conditions to those in \eqref{dX}.
+Thus at fixed places use the ordinary condition
+with the stricter unramified condition at probes
+(selected coordinates zero), and elsewhere use
+unramified. Indeed the unramified space at each
+odd prime is self-annihilating, including at the
+first pairs: cups of inflated classes vanish by
+cohomological dimension one, and its dimension
+equals $\dim W^{G_v}$ by the Frobenius description,
+half the dimension of local $H^1$ by the local
+Euler characteristic. All fixed conditions are
+self-dual or dual as asserted by the pairing on
+$W$ and the splitting there.
+Every $A\in\cD$ can be represented with zero
+augmentation as a cocycle: its augmentation belongs
+to $S$ with zero probes, so subtract the coboundary
+of a lift of the corresponding point of $M$. Moreover
+\[
+                      \dim\cD=o(\log X).
+\]
+Indeed filter $M$ and the regular representation
+by trivial successive quotients
+and total dimension bounded in terms of $j$, and
+bound degree-one cohomology of $G_{\Sigma_0\cup P_0}$
+by quadratic characters.
+
+For $U=X$ or $Y$ and $A$ in a chosen basis of
+$\cD$ fix representatives and scalar cochains
+\[
+           d\gamma_{U,A}=U\cup A
+\]
+using the pairing on $W$. Also take
+$d\gamma_{X,\tau Y}=X\cup\tau Y$. These exist:
+every cup vanishes locally in cohomology by the
+ordinary conditions and duality, hence globally.
+We can take the cochains unramified outside
+$\Sigma_0\cup P_0$. Indeed any extra odd inertia
+values are scalar characters as the two factors
+are unramified, and may be removed by adding
+quadratic characters of the corresponding primes,
+allowing ramification at two.
+
+\begin{lemma}\label{feas}
+Under \eqref{split}, the two problems are solvable
+if and only if for all the indicated basis tests
+\[
+       \gamma_{U,A}(F_p)+\gamma_{U,A}(F_{p'})=0 .
+\]
+On this event the exponent in \eqref{top} equals
+\[
+       \gamma_{X,\tau Y}(F_p)+\gamma_{X,\tau Y}(F_{p'}).
+\]
+All Frobenius lifts use the chosen decomposition maps.
+\end{lemma}
+\begin{proof}
+First $\chi\cup U$ is locally zero in cohomology
+everywhere by splitting, \eqref{split}, or
+unramifiedness. Thus it has a global primitive $Z$
+by duality, since the locally trivial degree-one
+group of $W$ is zero: by Shapiro one reduces to
+$M$ over the first switch field, where it is either
+trivial or induced from a trivial line, hence again
+to locally trivial quadratic characters. One may work with global cochains
+allowing all ramification and finitely many nonzero
+local deviations. At the fixed places, first pairs
+and last pair take zero as local primitive.
+Elsewhere take unramified primitives, possible by
+cohomological dimension one. The differences from
+$Z$ give local classes, almost all unramified.
+By the Poitou--Tate exact sequence a global cocycle
+corrects them modulo the required local conditions
+exactly when the local pairings sum to zero for
+every class in $\cD$.
+
+For such a class use the scalar two-cocycle
+\[
+                       Z\cup A+\chi\cup\gamma_{U,A}.
+\]
+The local invariants of its first term after
+subtracting local primitives are just the pairings
+in that criterion. At the fixed places and first
+pairs the second term is zero, and away from all
+listed places the remaining local primitive cup
+plus second term inflates from the unramified
+quotient. At $p,p'$ the second term has local
+invariant $\gamma_{U,A}(F_p),\gamma_{U,A}(F_{p'})$
+respectively by \eqref{split} and ramification
+of the quadratic switch. Reciprocity proves the
+first assertion. For the second use $X'$ itself
+in place of $Z$ and $\tau Y$ in place of $A$.
+The first local deviations pair to zero except
+at probes, where the sum is exactly
+$[\tau]V^{\mathsf t}\dot b_X$. This proves both
+the formula and its independence of the derivative.
+\end{proof}
+
+
+\section{A commutator seen only by the requested entry}
+
+Combine the action on $M$, the first switches, $X,Y$, the chosen representatives
+of the basis of $\cD$ and all the cochains of
+Lemma~\ref{feas} into a finite Galois field.
+The degree is $X^{o(1)}$: each cocycle has values in
+a fixed-dimensional space, and the multiplication
+laws for the cochains use only those values and
+the switch action. Thus the joint data have at most
+$2^{O_j(1+\dim\cD)}$ possibilities and their common
+identity kernel is normal. Include also the quadratic
+characters restricting a last prime, including all
+Legendre conditions against the first pairs. The
+degree and logarithmic discriminant remain $X^{o(1)}$.
+
+Choose $g,h$ as in \eqref{polar} with first switches
+trivial. This is possible since those switches
+ramify independently at the first pairs while
+the field of $M,x,y$ is unramified there. On the
+common kernel of the two actions all
+cocycle evaluations are additive. Replace $h$
+by a product $h_0$ of its conjugates by one lift
+of each element of $\Delta_{j-1}$ acting trivially
+on $M$, possible by the same disjointness. For every cocycle
+$U$ under consideration,
+\[
+     U(h_0)=\mathcal N U(h),\qquad
+     \mathcal N=\sum_{\sigma\in\Delta_{j-1}}\sigma .
+\]
+Multiplication by $\mathcal N$ retains just the
+augmentation, repeated in every group coordinate.
+Take the commutator $c=[g,h_0]$. All quadratic
+characters and all cocycles under consideration
+vanish on it. Each cochain for a pair $U,B$ takes
+the value
+\[
+   \gamma_{U,B}(c)=
+      (U(g),\mathcal N B(h))+
+      (\mathcal N U(h),B(g)),
+\]
+by the cochain identity on the switch kernel.
+This is zero for each feasibility test since the
+augmentation of its second class vanishes. For the
+sign it equals one by \eqref{polar}, as $\tau$
+does not affect augmentation.
+
+Hence multiplying an element by $c$ preserves every
+condition on its use as the last Frobenius, including
+the feasibility tests with any other fixed last
+Frobenius, and changes just the required sign.
+This statement uses elements, with no assertion
+of conjugacy invariance for an individual feasibility
+cochain. The independent uniform conjugations in
+Section~\ref{walsh} give precisely the element
+distribution in the prime estimate. The data from
+the first face were fixed independently of these
+conjugations. Therefore the remaining signed average
+is $O_j(X^{-\delta/3})$, allowing also the excluded
+diagonal $p=p'$. The conditional fraction of successful
+derivatives from Section~\ref{dual} is at most one
+and constant on the feasible set, so does not affect
+the bound. Taking the successive square roots and
+absorbing the $X^{o(1)}$ cost of lift normalization
+proves Theorem~\ref{cancel}, for example with
+$\nu=\delta/(4\cdot 2^j)$.
+
+
+\section{Measuring lower ranks at the same time}\label{dense}
+
+Here is the variant for many free slots. Allow a second
+parameter $Z\to\infty$ in place of $X^\delta$, with
+$\log X=Z^{o(1)}$, and take slot relative widths
+$Z^{-1/20}$. Assume $\omega(2Nd_*)=o(\log Z)$ and
+at most $o(\log Z)$ additional quadratic characters.
+Theorem~\ref{cancel} then holds with error
+$O_j(Z^{-1/(4\cdot 2^j)})$: throughout the proof use
+$Z^{o(1)}$ in place of $X^{o(1)}$, take probes at
+$Z^{1/4}$, and use Chebotarev with total variation
+error $O(Z^{-1/3})$. The logarithmic discriminants
+still have the required bound.
+
+Write $K_a=|\Sel_{2^a}(E^d)|$, and let $K_a^0$
+be the size of its subgroup with zero localization
+at all $j$ selected primes. Put $m=\dim M^G=2-e$.
+Any selected prime shows that the rational
+$2$-primary torsion consists exactly of $M^G$,
+and the local $2$-primary torsion there is $M$.
+Indeed inertia acts by $-1$ and the prime splits $M$.
+The local quotient of points by $2^a$ consists of
+the images of the four two-torsion points, by the
+local structure theorem at an odd prime. In particular
+on local Kummer classes reduction to level one is
+injective.
+
+\begin{lemma}\label{finite}
+For $j\ge2$ one can compute
+\[
+                 K_1,\ldots,K_{j-2},\ K_{j-1}^0
+\]
+from a single matrix of size at most $r+e+2j$ in
+each direction, obtained by sign evaluation of a
+matrix over $\Lambda$ and reduction modulo $2^j$.
+The matrix works on each product after the probe
+refinement. The computation is independent of the
+choice of the prime tuple.
+\end{lemma}
+\begin{proof}
+In $B$ allow the same witness variable $z_i$ at
+all candidates of slot $i$, including the last,
+with two scalar coordinates per slot. For each
+slot sum all its output $H_p$ into one two-coordinate
+output. At evaluation only one candidate contributes
+by \eqref{depth}. For $a=j-1$, count inputs $u,z$
+modulo $2^a$ giving $b=0\bmod2^a$, $H=0\bmod2^{a+1}$.
+By the proof of \eqref{mask} this counts the strict
+classes with actual representatives and witnesses.
+Divide by $2^{2a-m}$ for the cocycle representatives
+and $4^j$ for the witnesses, giving $K_a^0$.
+
+For $a\le j-2$ use inputs
+\[
+     2u,\quad w_i,\qquad
+     u\bmod 2^a,\qquad w_i\bmod2^{a+1},
+\]
+and test
+\[
+           b=0\bmod 2^{a+1},\qquad H=0\bmod2^{a+2}.
+\]
+The global cochain in \eqref{eq} at sign evaluation
+is even, since modulo two both the given input
+coordinates and the prescribed inertia rows are
+zero. In fact the entire tuple can be chosen even
+since the solution is zero modulo boundaries there.
+Divide by two to obtain a level-$a$ global cocycle
+with the ordinary conditions at $\Sigma_0$. At each
+used prime the local formula for this cocycle is
+\[
+              c(g)=(g-1)w_i/2\pmod {2^a}
+\]
+on inertia by the witness equation, and on Frobenius
+by \eqref{depth} and the additional digit of $H$.
+Here division means identifying the even subgroup at
+level $a+1$ with level $a$ in the chosen compatible
+torsion coordinates. These formulas are precisely
+Kummer for the two-torsion point $w_i\bmod2$:
+$w_i$ in level $a+1$ is a $2^a$-division point
+of it. Every cocycle in such a Kummer class is
+obtained in this way by modifying $w_i$ by an even
+vector, with exactly four choices by local invariants.
+Conversely doubling the cochain and local data for
+any such representative solves \eqref{eq} at precision
+$a+1$, with the extra digit of $H$ automatic as before.
+Thus the count divided by the same $2^{2a-m}4^j$
+gives $K_a$. This proves the lemma.
+\end{proof}
+
+For $a\ge1$ put
+\[
+ S_a(d)=\im(\Sel_{2^a}(E^d)\to\Sel_2(E^d)),\qquad
+ H_a=\dim (2^{a-1}\Sel_{2^\infty}(E^d))[2].
+\]
+By Kummer comparison
+$\dim S_a(d)=H_a+m$ and $K_a=2^{m+H_1+\cdots+H_a}$.
+In fact the finite-level group surjects onto the
+$2^a$-torsion of the infinite one, with kernel
+from the rational two-primary torsion, and the
+reduction induces multiplication by $2^{a-1}$
+there. Put
+\[
+                   R_d=K_{j-1}/K_{j-1}^0 .
+\]
+By local injectivity this is the size of the
+localization image of $S_{j-1}(d)$ at the selected
+primes, so
+\begin{equation}\label{smallratio}
+                  1\le R_d\le 2^{H_{j-1}+m}.
+\end{equation}
+
+\begin{corollary}\label{normalized}
+Assume $r^2=o(\log Z)$ and $j\ge2$. Under the
+polarization hypothesis of Theorem~\ref{cancel},
+for any function $f$ of $K_1,\ldots,K_{j-2}$
+bounded in absolute value by one,
+\[
+ \left|\EE_d\,\one_{\mathcal L} f\, R_d^2\,
+   \one_{x,y\in S_j(d)}(-1)^{\beta_{j,d}(x,y)}\right|
+                        \ll_j Z^{-1/(5\cdot 2^j)} .
+\]
+\end{corollary}
+\begin{proof}
+For $x\in S$ belonging to $S_j(d)$, the residual
+localization at every selected prime is unramified
+and Kummer for the ramified twist. These two spaces
+intersect trivially: the two-torsion labels of local
+Kummer classes are exactly their values at inertia.
+Hence every lift is strict by local injectivity, and
+$|L_d(x)|=K_{j-1}/2^m$. We therefore multiply the
+signed count by $f\,2^{2m}/(K_{j-1}^0)^2$.
+By Lemma~\ref{finite} this bounded function is a
+function of $O_j((r+1)^2)$ entries modulo $2^j$.
+Expand it into additive characters of the entries,
+at total absolute cost $2^{O_j((r+1)^2)}=Z^{o(1)}$.
+Every such character disappears in \eqref{alt}
+after $j$ differences, and it is independent of
+the auxiliary Fourier vectors in Section~\ref{walsh}.
+Thus it does not interfere with the earlier averaging
+of the $b$ tests. Apply the same estimate to conclude.
+\end{proof}
+
+The ratio in \eqref{smallratio} avoids any need
+to recover the entire preceding rank. At a step
+with $H_{j-1}$ bounded one can charge the signed
+error of a surviving pair to a strict drop in rank,
+with uniformly bounded weights.
+
+\begin{thebibliography}{99}
+\bibitem{smith1} A. Smith,
+\href{https://arxiv.org/abs/2207.05674}{The distribution
+of $\ell^\infty$-Selmer groups in degree $\ell$ twist
+families I}.
+\bibitem{nsw} J. Neukirch, A. Schmidt and K. Wingberg,
+\emph{Cohomology of Number Fields}, second edition,
+Springer, 2008.
+\bibitem{lo} J. Lagarias and A. Odlyzko,
+\emph{Effective versions of the Chebotarev density
+theorem}, Algebraic Number Fields (1977), 409--464.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{tower} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/tower.tex}
+{One matrix for a cube of twists}.
+\bibitem{un} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/unrestricted.tex}
+{Uniform Goldfeld without restrictions on the initial Selmer rank}.
+\end{thebibliography}
+\end{document}
+

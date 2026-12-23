@@ -1,0 +1,488 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\1}{\mathbf 1}
+\title{Counting number fields by discriminant\\
+\large Pairwise lattice estimates and simultaneous approximation to diagonals}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\paragraph{Status: research-draft proof input.}
+This manuscript is supplied as a cited proof input to the conditional all-curve uniform squarefree twist law. Its written arguments have not been independently refereed or formally verified in Lean.
+
+
+\begin{abstract}
+Using OpenAI's bounded-degree truncated Vojta theorem we obtain
+$O_{n,\epsilon}(X^{1+\epsilon})$ number fields of any fixed
+degree $n$ and absolute discriminant at most $X$. The argument
+works over a varying base. Too many extensions would place
+algebraic integers from their trace-zero lattices together in a
+small cube, in sufficiently general position to avoid any fixed
+exceptional set in a high Cartesian power. Only pairwise
+equidistribution is necessary, so the search region can be fixed
+before the number of points in the approximation problem. Under
+every embedding the resulting tuple approaches one of a fixed
+list of diagonals. The gain from these simultaneous approximations
+is compared with the root discriminant of the compositum by
+resolving the diagonals.
+\end{abstract}
+
+\section{Results}
+
+Write $D_K=|\disc K|$ for the absolute discriminant of a number
+field and $\rd(K)=D_K^{1/[K:\Q]}$. An extension $K/L$ of degree
+$m>1$ is called primitive if it has no proper intermediate field
+other than $L$. We count $L$-isomorphism classes when $L$ is
+specified. All numerical estimates are for $X\ge2$.
+
+\begin{theorem}\label{main}
+For every positive integer $n$ and every $\epsilon>0$,
+\[
+     \#\{K/\Q:[K:\Q]=n,\ D_K\le X\}
+                        \ll_{n,\epsilon} X^{1+\epsilon}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{relative}
+Let $[L:\Q]=b$ and $m\ge2$, $bm=n$. Uniformly in the base field,
+\[
+ \#\{K/L\ \text{primitive}:[K:L]=m,\ D_K\le X\}
+           \ll_{n,\epsilon}
+                 \frac{X^{1+\epsilon}}{D_L^{(m+1)/2}} .
+\]
+\end{theorem}
+
+The arithmetic geometry input throughout is the bounded-degree
+inequality of OpenAI \cite[Theorem A]{vojta}. In particular the
+degree bound used there is allowed to be arbitrarily large but
+fixed before $X$ grows. We treat this theorem as an input and
+give the new deductions in detail. For background on the counting
+problem see e.g.\ \cite{ev,lt,lemke}. The result is an upper
+bound. We do not obtain an asymptotic formula.
+
+\begin{proof}[Deduction of Theorem \ref{main}]
+Induct on $n$, starting with $\Q$. For each field being counted
+choose a maximal proper subfield $L$, allowing $\Q$. Then
+$m=[K:L]\ge2$ and $K/L$ is primitive. Theorem \ref{relative}
+bounds the contribution for each $L$, with overcounting allowed.
+For every $b<n$ the induction hypothesis with exponent $1+1/4$
+gives
+$\sum_{[L:\Q]=b}D_L^{-3/2}<\infty$ by dyadic summation.
+Sum over the divisors $b$ of $n$ with $b<n$.
+\end{proof}
+
+Here is the interaction between the two estimates which will
+prove Theorem \ref{relative}. Put
+\[
+   d=b(m-1),\qquad
+   V=(X/D_L)^{1/2},\qquad W=(X/D_L^m)^{1/2}.
+\]
+We can suppose $W\ge1$ by the discriminant formula in a tower.
+The covolumes of the relative trace-zero lattices are $O_n(V)$.
+The root discriminant of the compositum of the normal closures
+of $k$ of the fields is $O_{n,k}(D_L W^k)$. We show that more
+than $VW X^{2\eta}$ fields for fixed small $\eta>0$ produce
+$k$ ordered lists of conjugates in a common cube of volume
+$W^{-1}X^{-\eta}$, without any prescribed proper algebraic
+relation. Vojta's inequality makes this impossible for sufficiently
+large fixed $k$. The two factors $V$ and $W$ thus come from
+different uses of the discriminant.
+
+\section{A bound for several moving diagonals}
+
+We use the following form of the input. For a smooth projective
+integral variety $Z/\Q$, a reduced normal crossings divisor $D$,
+a big line bundle $A$ and fixed degree bound $r_0$, off a proper
+closed subset containing $D$ one has
+\begin{equation}\label{input}
+ h_{K_Z+D}(P)\le \log\rd(\Q(P))+N^{(1)}(D,P)+h_A(P)+O(1)
+                         \qquad ([\Q(P):\Q]\le r_0).
+\end{equation}
+This is \cite[Theorem A]{vojta} with tolerance one. Heights are
+absolute logarithmic heights. The truncated count uses finite
+places, summing once at each prime of contact with the boundary,
+normalized by the field degree. Changes of model and exclusions
+of finitely many primes contribute $O(1)$.
+
+\begin{lemma}\label{diag}
+Let $\mathcal L$ be a fixed finite family of rational linear
+subspaces of $\A^N$, all through zero, of codimension $r\ge2$.
+Fix a degree bound $r_0$. There is a proper closed subset of
+$\A^N$ outside which the following holds. Suppose $x$ has
+algebraic integer coordinates in a number field $F$ of degree at
+most $r_0$. For every embedding $\sigma:F\hookrightarrow\C$
+suppose $\sigma x$ is within Euclidean distance $C\delta$ of
+some member of $\mathcal L(\C)$, which may depend on $\sigma$,
+where $C$ is fixed and $0<\delta\le1$. Then
+\begin{equation}\label{diagonal}
+ (r-1)\log(1/\delta)
+   \le \log\rd(F)+(N-r+2)h([1:x])+O(1).
+\end{equation}
+The constants and exceptional set are independent of $F,x,\delta$.
+\end{lemma}
+\begin{proof}
+Let $H$ be the hyperplane at infinity in $\PP^N$.
+Take a simultaneous log resolution $\pi:Z\to\PP^N$ making the
+ideals of all projective closures of the subspaces invertible,
+with reduced preimage $D=(\pi^*H)_{\rm red}$ having normal
+crossings. It is an isomorphism off the subspaces and infinity.
+Use the pullback of $\cO(1)$ as $A$. Write
+\[
+   E=K_{Z/\PP^N}+D-\pi^*H,\qquad
+   K_Z+D\ \sim\ -N\pi^*H+E.
+\]
+For each individual subspace $L$ let $E_L$ be the effective
+divisor of its pulled back ideal. Then
+\begin{equation}\label{dom}
+                         E\ge(r-1)E_L .
+\end{equation}
+Indeed $\pi$ factors through the blowup at $\overline L$.
+The blowup has relative canonical divisor $(r-1)$ times the
+exceptional divisor. The center is transverse to $H$ and is
+not contained in it, so the pullback of $H$ is smooth and
+reduced. On the remaining birational morphism the relative
+log canonical divisor for that smooth boundary is effective,
+as seen by pulling back a local volume form with a simple
+logarithmic pole along it. Its pullback has at most simple
+poles along the reduced preimage, since the pullback of a
+local defining function is a monomial times a unit. This proves
+\eqref{dom}, also at intersections of several of the centers.
+
+Let $P$ be the lift of $[1:x]$ off the centers. At each complex
+embedding the local height of $E_L$ is, up to a bounded term,
+\[
+          \log\max(1,\|\sigma x\|)
+                       -\log\operatorname{dist}(\sigma x,L(\C)).
+\]
+Use linear equations for $L$, normalized by the projective
+coordinate norm. Their pullbacks generate the ideal of $E_L$,
+giving this formula by compactness. By \eqref{dom} we may
+take the largest of these lower bounds times $r-1$ for the
+local height of $E$. At finite places use effectivity of $E$,
+with bounded total model error. Since $x$ is integral, the
+average of the archimedean log coordinate norms is
+$h([1:x])+O(1)$. Thus
+\[
+       h_E(P)\ge (r-1)\big(h([1:x])+\log(1/\delta)\big)-O(1).
+\]
+The truncated count of $D$ is $O(1)$ since its support lies
+above infinity, which none of the given integral points meet
+at finite primes of good models. Apply \eqref{input} and use
+$\rd(\Q(P))\le\rd(F)$ by the tower formula. Combining the bounds
+gives \eqref{diagonal}. The centers and the image of the
+exceptional set in \eqref{input} lie in a proper closed subset
+since $\pi$ is proper birational.
+\end{proof}
+
+
+\section{The two uses of discriminants}
+
+\begin{lemma}\label{rd}
+For any $k$ extensions $K_i/L$ of degree $m$ and $D_{K_i}\le X$,
+the compositum $F$ of their normal closures over $\Q$ satisfies
+\[
+ [F:\Q]\le(n!)^k,\qquad
+          \log\rd(F)\le \log D_L+k\log W+O_{n,k}(1).
+\]
+\end{lemma}
+\begin{proof}
+The degree estimate follows from the actions on the embeddings.
+The root discriminant contribution from primes $p\le n$ is
+bounded in terms of this degree bound, for example by the local
+different bound $v_{\mathfrak P}(\mathfrak D)\le
+e_{\mathfrak P}-1+e_{\mathfrak P}v_p(e_{\mathfrak P})$.
+Every $p>n$ is tame in $F$ since the Galois group embeds in
+$S_n^k$. If $p\mid D_L$ charge at most $\log p$ once for all
+fields to $\log D_L$.
+
+At any remaining prime let $\tau$ generate inertia and let
+$\tau_i$ be its permutation on the embeddings of $K_i$, of
+order $e_i$. The order of $\tau$ is $\lcm_i e_i$ by faithfulness
+on the combined lists. The tame root discriminant exponent is
+\[
+        1-\frac{1}{\lcm_i e_i}
+            \le \sum_i(1-1/e_i)
+            \le \tfrac12\sum_i\operatorname{ind}(\tau_i),
+\]
+where the index is $n$ minus the number of cycles, including
+fixed points. The first inequality follows from
+$\lcm_i e_i\le\prod_i e_i$ and the union bound for products.
+For index one the permutation is a transposition, and for index
+at least two the second inequality is immediate. In the tame
+case $\operatorname{ind}(\tau_i)=v_p D_{K_i}$, since the
+cycles above a prime of ramification $e$ and residue degree $f$
+have length $e$ with multiplicity $f$. At the primes now under
+consideration these valuations are those of $D_{K_i}/D_L^m$.
+Summation proves the claim.
+\end{proof}
+
+Fix once and for all an ordering of the embeddings of $L$.
+For each $K/L$ take the $n$ embeddings in $b$ blocks of $m$ above
+these embeddings, ordered compatibly with complex conjugation.
+Split the fields into $O_n(1)$ families so conjugation in the
+lists is given by the same involution $\iota$ in each family.
+We work in one family. Write
+\[
+ \cV=\{z\in\C^n:\sum_{j\text{ in block }i}z_j=0,\ 1\le i\le b\},
+ \qquad V_\R=\{z\in\cV:z_{\iota j}=\overline{z_j}\}.
+\]
+This $V_\R$ is a real form of the complex vector space $\cV$
+and has real dimension $d$. Give it the Euclidean inner product
+$\sum_j z_j\overline{w_j}$, real on the indicated form.
+Write $j_K(u)$ for the ordered vector of embeddings of $u\in K$.
+In $V_\R$ put
+\[
+              \Lambda_K=j_K(\{u\in\cO_K:\Tr_{K/L}u=0\}).
+\]
+
+\begin{lemma}\label{lattices}
+Uniformly for the fields in this family,
+\[
+ \covol(\Lambda_K)\asymp_n \sqrt{D_K/D_L},\qquad
+               \|\lambda\|\ge1\quad(0\ne\lambda\in\Lambda_K).
+\]
+Every $\nu\in\Lambda_K^*$, the Euclidean dual lattice, is the
+coordinatewise complex conjugate of $j_K(y)$ with
+$\Tr_{K/L}y=0$ and $mD_K y\in\cO_K$. For distinct $L$-isomorphism
+classes of primitive extensions, $\Lambda_K^*\cap\Lambda_{K'}^*=\{0\}$.
+\end{lemma}
+\begin{proof}
+In the full real embedding space the integer lattice has covolume
+$\sqrt{D_K}$ with the indicated metric, by the embedding determinant.
+Orthogonal projection onto the block-constant subspace is given by
+$\Tr_{K/L}/m$ repeated in each block. Its image lies between the
+repeated copies of $\cO_L$ and $m^{-1}\cO_L$ and hence has covolume
+comparable to $\sqrt{D_L}$. Divide the two covolumes to get the
+first assertion by the exact sequence of lattices. The lower
+bound on nonzero lengths follows from the absolute norm being
+at least one.
+
+The rational trace pairing on the trace-zero subspace of $K$ is
+nondegenerate, since that subspace is the orthogonal complement
+of $L$ under the absolute trace pairing and the restriction to
+$L$ is nondegenerate. A dual lattice functional therefore has
+the form $x\mapsto\Tr_{K/\Q}(xy)$ for a unique such $y$.
+In Euclidean coordinates its representing vector is
+$\overline{j_K(y)}$. For every $x\in\cO_K$ the element
+$mx-\Tr_{K/L}x$ belongs to the trace-zero lattice. Hence
+$\Tr_{K/\Q}(mxy)\in\Z$ for all $x\in\cO_K$. Inverting the
+trace matrix of an integral basis gives the asserted denominator.
+Finally equality of two dual vectors gives equality of the
+corresponding $y$ at the first coordinate. These two embeddings
+of $K,K'$ in $\C$ agree on $L$. Their images intersect in the
+common image of $L$, since otherwise primitivity and equal degrees
+give equality, contradicting nonisomorphism over $L$. A trace-zero
+element of this common image is zero.
+\end{proof}
+
+\begin{lemma}\label{sep}
+There is $A=A(n)$ such that all nonzero dual vectors have
+norm at least $X^{-A}$, and for any two distinct fields as in
+Lemma \ref{lattices},
+\[
+  \|\nu+\nu'\|\ge X^{-A}
+ \quad\text{if}\quad \nu\in\Lambda_K^*,\
+   \nu'\in\Lambda_{K'}^*,\
+   \max(\|\nu\|,\|\nu'\|)\le X^3,\quad (\nu,\nu')\ne(0,0).
+\]
+\end{lemma}
+\begin{proof}
+For one vector apply the norm bound after multiplying by
+$mD_K$. In the second assertion the sum is nonzero by
+Lemma \ref{lattices}. A nonzero coordinate after multiplication
+by $mD_KD_{K'}$ is a nonzero algebraic integer of degree at
+most $(n!)^2$ whose conjugates all have absolute value at most
+$2m X^5$, by the complete embedding lists. The product of these
+conjugates has modulus at least one. This gives the desired
+polynomial lower bound.
+\end{proof}
+
+
+\section{Escaping the exceptional set}
+
+We record the analytic argument in a form also useful with
+anisotropic test regions. The point of the polynomial range is
+that its exponent does not have to depend on how complicated a
+fixed set we wish to avoid.
+
+\begin{lemma}\label{fourier}
+In the common real form use orthonormal coordinates to identify
+$V_\R$ with $\R^d$. Let $P_0\ge1$ be fixed. Let $U$ be an
+invertible real matrix with $\|U\|,\|U^{-1}\|\le X^{P_0}$.
+For a fixed nonnegative smooth compactly supported test $f$ put
+\[
+   A_K(z)=\sum_{\lambda\in\Lambda_K} f(U^{-1}(\lambda-z)),
+      \qquad q_K=\frac{|\det U|}{\covol(\Lambda_K)}.
+\]
+There is $C_2=C_2(n,P_0)$ such that, with $z$ drawn from a
+fixed smooth probability density of compact support dilated
+by $X^{C_2}$, one has
+\[
+ \begin{split}
+    \E A_K(z)&=q_K\big(\textstyle\int f+O_M(X^{-M})\big),\\
+    \E A_K(z) A_{K'}(z)&=q_K q_{K'}\big(
+                  (\textstyle\int f)^2+O_M(X^{-M})\big)
+                           \qquad (K\ne K')
+ \end{split}
+\]
+for every fixed $M>0$. The constants may depend on the test.
+\end{lemma}
+\begin{proof}
+Use the Fourier transform with kernel $\exp(-2\pi i x\cdot \nu)$.
+Poisson summation expands $A_K/q_K$ with frequencies
+$\nu\in\Lambda_K^*$ and coefficients $\widehat f(U^\top\nu)$,
+up to the sign convention for frequencies. By the proof of
+Lemma \ref{sep}, each dual lattice has spacing at least $X^{-A}$,
+so the number of its vectors of norm at most $R\ge1$ is
+$O_n((RX^A)^d)$. The absolute coefficient sum has at most
+polynomial growth, uniformly in $U$, and the tail beyond
+$X^{P_0+2}$ is $O_M(X^{-M})$ for every $M$, by rapid decay and
+$\|U^\top\nu\|\ge X^{-P_0}\|\nu\|$.
+
+The separation estimate of Lemma \ref{sep} with cutoff
+$X^{P_0+2}$ in place of $X^3$ holds with some exponent
+$A'=A'(n,P_0)$ by exactly its norm argument, now with conjugate
+bound $2m X^{P_0+4}$. Thus for the retained frequencies, in
+the single sum or in a product for distinct fields, every term
+outside the constant pair has frequency of norm at least
+$X^{-A'}$. Take $C_2>A'+1$. Integration against the dilated
+density gives arbitrary power decay on these frequencies by its
+rapid Fourier decay, paying also for the polynomial absolute sums.
+The constant terms give the formulas.
+\end{proof}
+
+\begin{lemma}\label{avoid}
+For fixed $\eta>0$, suppose at least $N_0$ primitive fields of
+one family are given and $U$ satisfies the hypotheses of
+Lemma \ref{fourier}. Suppose further that
+\[
+          N_0|\det U|/V\ge X^\eta,
+ \qquad \Lambda_K\cap U[-2,2]^d=\{0\}
+                             \quad\text{for each field used}.
+\]
+For every fixed $k,D_0$, for sufficiently large $X$ there is a
+translate $z+U[-1,1]^d$, $\|z\|\ll X^{C_2}$, such that the
+$k$-fold Cartesian power of the union of its lattice hits escapes
+the zero locus of every nonzero polynomial on $\cV^k$ of degree
+at most $D_0$. This means that for each such polynomial there is
+a tuple on which it is nonzero.
+\end{lemma}
+\begin{proof}
+Fix a finite mesh of distinct points in $(-1,1)^d$ formed by
+using $D_0+1$ distinct values per coordinate. Its $k$-fold product
+determines polynomials of degree at most $D_0$ by repeated
+univariate interpolation. The property is invariant under any
+invertible affine map on each copy and persists if the original
+points are perturbed slightly. Indeed a maximal minor of the
+evaluation matrix on monomials is nonzero and varies continuously.
+The complexification of $V_\R$ is $\cV$, so this test applies to
+complex polynomials on $\cV^k$.
+
+Choose a smooth function $0\le f\le1$ of positive integral
+supported in a sufficiently small neighborhood of a given mesh
+point within the open cube. Put $A=\sum_K A_K$, $q=\sum_K q_K$.
+By Lemma \ref{fourier}, $\E A\gg_f q\gg_n X^\eta$ for large $X$,
+where the first comparison also uses positivity of $\int f$.
+Every $A_K$ is between zero and one by the exclusion of nonzero
+lattice differences. Thus
+\[
+                 \operatorname{Var} A\le \E A+O_f(X^{-1}q^2)
+\]
+by the distinct-field formula. Chebyshev's inequality gives
+probability tending to one of a hit in this neighborhood.
+A finite union bound suffices for the entire mesh. Choose one
+hit in each neighborhood in normalized coordinates, then reverse
+the affine normalization. The interpolation assertion holds for
+these hits and hence also for all of them.
+\end{proof}
+
+\section{The count}
+
+\begin{proof}[Proof of Theorem \ref{relative}]
+Take $0<\eta<1/4$ with $2\eta<\epsilon$. For a contradiction at
+arbitrarily large $X$ suppose there are at least $VW X^{2\eta}$
+fields in a single family. Set
+\[
+              \delta^d=W^{-1} X^{-\eta},\qquad U=\delta I_d.
+\]
+Then $X^{-1}\le\delta\le X^{-\eta/d}$, so
+Lemma \ref{avoid} applies with $P_0=1$ and a translation
+exponent independent of $k$. The exclusion of nonzero differences
+holds by Lemma \ref{lattices} for sufficiently large $X$.
+
+Use coordinates on $\cV$ over $\Q$ obtained by dropping the last
+coordinate of each block. Take $k\ge3$. On $\cV^k$ use the list of
+diagonals where the rows coincide after independent permutations
+preserving the block system, allowing permutations of the blocks.
+These are rational linear subspaces of codimension $d(k-1)$.
+Apply Lemma \ref{diag} with $N=dk$, $r=d(k-1)$ and
+$r_0=(n!)^k$. Choose a nonzero polynomial vanishing on its
+exceptional subset. By Lemma \ref{avoid} we may choose $k$ hits
+avoiding this equation with translation norm $O(X^{C_2})$, once
+$X$ is sufficiently large depending on $k$. Let $x$ be the
+resulting $k$-tuple in the indicated rational coordinates. All
+its coordinates are integral over $\Z$ in the compositum $F$
+of the corresponding normal closures.
+
+Every embedding of $F$ permutes the entries of each row, preserving
+the system of blocks since these record restriction to $L$.
+The omitted coordinates are recovered by the vanishing block
+sums. Thus in every embedding the point is within $O_{n,k}(\delta)$
+of one of the indicated diagonals. Moreover
+$h([1:x])\le C_2\log X+O_{n,k}(1)$ by the same complete lists.
+Lemmas \ref{diag} and \ref{rd} now give
+\[
+ \left(k-1-\frac1d\right)(\log W+\eta\log X)
+       \le k\log W+\log D_L+(d+2)C_2\log X+O_{n,k}(1).
+\]
+Since $\log W\le\frac12\log X$ and $\log D_L\le\log X$,
+choose a fixed $k$ large in terms of $n,\eta$ to contradict
+this inequality as $X$ grows. This choice is made after fixing
+$C_2$. The exceptional polynomial and the mesh can now depend on
+$k$. Finally absorb bounded $X$ by Hermite finiteness and sum
+over the bounded number of families. Since
+$VW=X/D_L^{(m+1)/2}$, this proves the result.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{vojta} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang},
+Theorem A, 11 December 2026.
+\bibitem{ev} J. S. Ellenberg and A. Venkatesh,
+\emph{The number of extensions of a number field with fixed
+degree and bounded discriminant},
+Ann. of Math. (2) 163 (2006), 723--741.
+\bibitem{lt} R. J. Lemke Oliver and F. Thorne,
+\href{https://arxiv.org/abs/2005.14110}{Upper bounds on number
+fields of given degree and bounded discriminant}.
+\bibitem{lemke} R. J. Lemke Oliver,
+\href{https://arxiv.org/abs/2310.00601}{Upper bounds for the
+number of number fields with prescribed Galois group}.
+\end{thebibliography}
+\end{document}
+

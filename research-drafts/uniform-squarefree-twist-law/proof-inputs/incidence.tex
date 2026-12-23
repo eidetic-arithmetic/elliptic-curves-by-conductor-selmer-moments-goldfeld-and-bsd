@@ -1,0 +1,813 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\sha}{\mathrm{Sha}}
+\newcommand{\urc}{\mathrm{ur}}
+\newcommand{\locp}{\operatorname{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imc}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cod}{\operatorname{codim}}
+\title{Three rational directions and one quadratic direction\\
+\large A rank transfer theorem for a common symmetric variation}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Status: research-draft proof input.}
+This manuscript is supplied as a cited proof input to the conditional all-curve uniform squarefree twist law. Its written arguments have not been independently refereed or formally verified in Lean.
+
+\begin{abstract}
+Let $L$ be a binary symmetric matrix. On a subspace
+of pairs of vectors consider the alternating form
+$F_0+P^{\mathsf t}LQ+Q^{\mathsf t}LP$ defined by the
+two projections. Assume the three fixed pure subspaces
+force at most bounded nullity. Then the law of the
+nullity under uniform $L$ is fooled, in total variation and
+with every fixed exponential weight, by distributions
+of bias $2^{-\omega(n)}$ in dimension $n$. A stronger
+version transfers signed estimates, permitting additional
+observations and arbitrarily correlated matrices. The
+proof replaces the form by a self-adjoint linear relation
+in a symplectic space, cut by two copies of one Lagrangian.
+Outside three rational directions and one quadratic
+direction, kernel tuples have the sharp moment exponent
+of alternating matrices after bounding the three pure
+intersections. Those intersections and the quadratic
+exception are resolved by signed Gauss sums. We also
+treat the related rectangular model in two-isogeny
+descent.
+\end{abstract}
+
+\section{Statement}
+
+All vector spaces are binary unless specified. Dimensions
+are $O(n)$ along a sequence with $n\to\infty$. We allow
+either of the following models.
+
+\begin{enumerate}
+\item \emph{Common symmetric variation.} Let $S\subset V^2$
+have projections $P,Q$ and let $F_0$ be an alternating
+form on $S$. Set
+\begin{equation}\label{variation}
+       F_L(x,y)=F_0(x,y)+L(Px,Qy)+L(Qx,Py)
+\end{equation}
+for a symmetric bilinear form $L$ on $V$. Assume that
+for $U=\ker P,\ker Q,\ker(P+Q)$
+\begin{equation}\label{balance}
+      \dim U+\dim\rad(F_0|_U)\le \dim S+O(1).
+\end{equation}
+
+\item \emph{Rectangular variation.} On $S=U\oplus Z$
+take
+\begin{equation}\label{rect}
+ F_{L,Y}=F_0+
+         \begin{pmatrix}
+               0 & (L(iu,jz))\\
+               (L(iu,jz))^{\mathsf t} & Y
+         \end{pmatrix}
+\end{equation}
+in block notation, where $F_0$ is alternating,
+$i:U\to V$, $j:Z\to V$ linear maps with kernels
+of bounded dimension, $L$ symmetric on $V$ and
+$Y$ alternating on $Z$. Assume \eqref{balance}
+for $U$ only.
+\end{enumerate}
+Write $\nu$ for the nullity of the resulting form.
+The parameters are $L$, or $(L,Y)$ respectively.
+All bases and fixed forms and maps can depend on
+the sequence index.
+
+For the arithmetic application one has $n=o(\log X)$
+and a power saving $X^{-\eta}$ on each linear character
+of the parameters. There are in general $2^{\Theta(n^2)}$
+such characters. A direct approximation of the entire
+matrix law by uniform measure would waste much of the
+range.
+
+\begin{theorem}\label{main}
+Suppose the expectation of each nontrivial additive
+character of the parameters is $o(2^{-Cn})$ for every
+fixed $C$, uniformly in the character. For every
+fixed $l\ge0$,
+\[
+        \sum_{h\ge0} 2^{lh}
+             |\Prob(\nu=h)-\Prob_{\rm unif}(\nu=h)|=o(1).
+\]
+All these exponential moments are bounded uniformly
+for sufficiently large $n$, with bounds depending on $l$ and the constants
+in the balance and bounded-kernel assumptions.
+\end{theorem}
+
+Here is the signed version. Call a function on the
+sample \emph{admissible} when it is a linear combination
+of additive characters of the parameters with sum of
+absolute coefficients $2^{O(n)}$. Allow any fixed
+number of the two models on the same sample, requiring
+the bias bound of Theorem~\ref{main} for each parameter
+marginal. Use joint characters for admissibility.
+One may also use characters of any additional coordinates
+in finite abelian groups. Impose no joint distribution
+hypothesis.
+
+\begin{theorem}\label{signed}
+Let $w$ be a real or complex weight of bounded absolute
+moments of every fixed order. Assume
+\[
+                    \EE(w f)=o(1)
+                 \qquad\text{for every admissible } f .
+\]
+Write $\boldsymbol\nu$ for the list of nullities. Also
+allow any fixed number of nonnegative integer variables
+$T_i$ with $2^{T_i}$ admissible and
+$T_i\le O(1+\sum\nu)$. Then
+\[
+ \sum_{\mathbf h,\mathbf t}
+       2^{l\sum h_j}
+       \left|\EE\left(w\,\one_{\boldsymbol\nu=\mathbf h,\,
+                                         \mathbf T=\mathbf t}\right)\right|
+                                      =o(1)
+\]
+for each fixed $l\ge0$.
+\end{theorem}
+
+The same proof applies when admissibility is defined by
+an algebra of tests closed under bounded products and
+including the above characters and all their linear
+combinations of the specified cost. In particular one
+can work with the matrix $F$ itself as parameter in its
+affine variation space. Its bias is tested on the
+translation space after subtracting a base point. Lift
+it uniformly along the fibers of the displayed affine map
+from $L$ or $(L,Y)$. Nontrivial characters on the kernel
+of that map then have conditional mean zero, and the
+others descend to characters. For joint tests lift each
+model independently, without changing any other data.
+
+We prove both theorems together. Estimates will be
+along arbitrary subsequences, passing to further
+subsequences so that each of finitely many auxiliary
+dimensions or ranks is bounded or tends to infinity,
+and parities are fixed.
+
+\section{A determinacy principle}
+
+We use tests on kernels and signed kernel sizes.
+If the entries of a matrix are affine in the parameters,
+its binary kernel size is admissible by summing the
+indicators of its $2^{O(n)}$ possible vectors. Each
+affine-system indicator is a character average.
+Every fixed product of admissible tests is admissible.
+Thus the expectation of a test on an individual model
+agrees with its uniform expectation up to $o(1)$.
+We give the two signed constructions needed below.
+
+\begin{lemma}\label{gauss}
+For a binary symmetric matrix of nullity $q$, both
+$2^q$ and $(-2)^q$ are admissible. For a Hermitian
+matrix over $\F_4$ of nullity $t$ over that field,
+$(-2)^t$ is admissible. In both cases entries are
+assumed affine over $\F_2$ in the parameters.
+\end{lemma}
+\begin{proof}
+For the symmetric matrix $B$ of size $b$, put
+\[
+ G(z)=\sum_{x\in\F_2^b}
+ \sqrt{-1}^{\,\sum_i B_{ii}x_i+2\sum_{i<j}B_{ij}x_ix_j+2z^{\mathsf t}x}
+\]
+with binary representatives in the exponent.
+This sum has admissible cost since the off-diagonal
+part is a sign character and there are at most $b$
+further factors of Fourier cost at most two each.
+The exponent is a quadratic refinement modulo four
+with bilinear term $2B$. Under a change of basis
+it has this same form for the new matrix up to twice
+a linear functional, so averaging over $z$ is
+unchanged. Decompose by congruence into one-dimensional
+unit blocks, alternating planes and the radical,
+by splitting off units and then hyperbolic planes.
+The fourth power of the sum on a unit block is
+$-4$, on a plane $16$ and on a zero line has
+mean $8$. Consequently
+\[
+                       (-2)^q=(-1)^b2^{-2b}\EE_z G(z)^4.
+\]
+For a Hermitian matrix $H$ of size $b$ use
+\[
+      \sum_{x\in\F_4^b}(-1)^{\bar x^{\mathsf t}Hx}
+                            =(-2)^{b-t}4^t
+                            =(-2)^b(-2)^t
+\]
+by Hermitian diagonalization. Each summand is an
+affine sign.
+\end{proof}
+
+For each model we will construct a bounded ordered
+list of nonnegative integer observations ending in $\nu$.
+The following two properties refer to the uniform law.
+\begin{enumerate}
+\item Every observation has bounded moments of $2$
+to that power of all fixed orders, and $2$ to twice
+the observation is admissible.
+\item On fixing all preceding observations to any
+particular values, the next observation $t$ satisfies
+\begin{equation}\label{tail}
+    \limsup \Prob(\text{preceding values},\ t\ge h)
+                   \le 2^{-c h^2+O(h+1)}
+                         \qquad(h\ge0)
+\end{equation}
+with constants allowed to depend on the fixed values.
+It has one of the following types:
+\begin{itemize}
+\item $c>1/2$ and $2^t$ or $(-2)^t$ admissible,
+\item $c>1/4$, $2^t$ admissible, and $t$ of fixed
+parity,
+\item $c>1/4$, both $2^t$ and $(-2)^t$ admissible.
+\end{itemize}
+A bounded observation after fixing preceding values
+can use the first type.
+\end{enumerate}
+
+\begin{lemma}\label{transfer}
+Such lists suffice to prove both theorems.
+\end{lemma}
+\begin{proof}
+First recall a uniqueness fact. Suppose masses
+$a_t$ satisfy $|a_t|\ll 2^{-c't^2}$ for $c'>1/2$,
+and $\sum_t a_t (\lambda^t)^d=0$ for every $d\ge0$
+with $\lambda=2$ or $-2$. Then each $a_t=0$.
+Use the polynomial equal to one at $\lambda^s$
+and zero at the other $\lambda^i$ for $0\le i\le D$,
+where $s$ is fixed. At $t>D$ its absolute value
+at $\lambda^t$ is at most
+$O_s(2^{Dt-D(D+1)/2})$, by the product formula
+for interpolation. Summing the tail tends to zero.
+If $t$ has a fixed parity, one can instead use
+$\lambda=2$ and the nodes of that parity only.
+For $D$ factors the bound at omitted $t>2D$
+is $O_s(2^{Dt-D^2})$, so $c'>1/4$ suffices.
+If both $2^t$ and $(-2)^t$ are available as tests,
+using their products gives the moments of $2^t a_t$
+on each parity separately. Thus $c'>1/4$ suffices
+again, decreasing $c'$ slightly to include this
+extra factor.
+
+By the first property and admissibility, all required
+exponential moments are bounded under the given
+marginal laws too. Pass to weak limits on the
+nonnegative integer lattices for the given and
+uniform lists. Exponential bounds of all fixed
+orders give tightness and convergence against any
+fixed exponential growth, also after multiplying by
+$w$ in the joint setting, by H\"older. First compare
+the two limits for a single model. Their moments
+on every monomial in the admissible tests of the
+list agree. Inductively suppose equality against
+future monomials after fixing the preceding values.
+For each fixed monomial $g$ in future tests we may
+bound the masses at a given next observation $t=h$,
+weighted by $g$, by $O(2^{-c' h^2})$ for $c'$ strictly
+between the threshold for $t$ and $c$. For the
+uniform limit this follows from \eqref{tail} and
+H\"older. For the given limit, use first the equality
+of moments on $2^{2dt}$ after fixing the preceding
+values. The uniform bound \eqref{tail} gives
+$2^{d^2/c+O(d+1)}$ for these moments by completing
+the square. Taking $d$ nearest to $ch$ gives
+\eqref{tail} for the given limit, and then the
+same H\"older estimate. Applying uniqueness to
+the difference now fixes the next value, still with
+every future monomial. This completes the induction.
+It proves Theorem~\ref{main}, including weighted total
+variation by uniform integrability on the discrete space.
+
+For Theorem~\ref{signed} concatenate the lists.
+The marginal limit of each now has the uniform
+tail bounds with preceding values in that list
+fixed. Further restrictions only decrease the
+unweighted masses. The signed limit and its
+future-monomial weights satisfy the required
+$O(2^{-c'h^2})$ bounds directly by H\"older,
+using the moments of $w$ and all observations.
+Start with zero monomial integrals, including
+arbitrary powers of the $2^{T_i}$ among future
+tests. The same induction fixes each value, still
+with zero integrals. Once all nullities are fixed,
+the $T_i$ have finite ranges, and ordinary
+polynomial interpolation fixes their values as
+well. This gives the assertion on every converging
+subsequence and hence along the original sequence.
+\end{proof}
+
+\section{Cutting a symplectic space}
+
+Write $v=\dim V$, $W=V\oplus V^*$ with
+$\omega((a,\alpha),(b,\beta))=\alpha(b)+\beta(a)$.
+The graph $\Gamma=\{(a,L(a,-)):a\in V\}$
+is Lagrangian. We always use uniform $L$ in proving
+the two properties for the lists. For a fixed
+ordered set of $s$ independent vectors of $W$,
+\begin{equation}\label{hit}
+       \Prob(\text{all in }\Gamma)\le
+                   2^{-vs+\binom s2}.
+\end{equation}
+The probability is zero unless the vectors are
+mutually orthogonal and their projections to $V$
+independent. In that case prescribing the first
+$s$ columns of a symmetric matrix in a suitable
+basis gives equality.
+
+We will also use the following count. Suppose
+$B_1,\ldots,B_d$ are alternating forms on a binary
+space, with every nonzero combination of rank
+tending to infinity. For each fixed $l$ the
+proportion of ordered $l$-tuples isotropic for
+all $d$ forms tends to $2^{-d\binom l2}$. Expand
+the conditions in signs. Each nonconstant term
+involves a pair of distinct slots with a nonzero
+combination as coefficient. Fix all other slots.
+The two remaining variables enter bilinearly up
+to linear and constant terms. Orthogonality
+bounds this average by two to the negative
+rank of the combination.
+
+\begin{lemma}\label{space}
+For any prescribed subspace $D\subset W$ of dimension
+$\le v+O(1)$, we can add a single observation
+$q$ preceding all others, with the two properties,
+such that
+\[
+                         \dim(D\cap\Gamma)\le q+O(1).
+\]
+Finitely many such observations can be placed
+in any order.
+\end{lemma}
+\begin{proof}
+Write $t=\dim(D\cap\Gamma)$. Always $2^t$ is
+admissible by the linear test, and
+\[
+      \EE\prod_{i=0}^{l-1}(2^t-2^i)
+               \le 2^{l(\dim D-v)+\binom l2}
+\]
+by \eqref{hit}. When $t\ge l$, the product
+is $\gg 2^{lt}$ with absolute constant by
+$\prod_{i\ge1}(1-2^{-i})>0$. This gives the
+first property and a tail exponent $1/2$
+on taking $l=h$ for the event $t\ge h$.
+If $v-\dim D\to\infty$, take $q=t$,
+which tends to zero in probability. If
+$\rk(\omega|_D)\to\infty$, the isotropic count
+improves the limiting moment bound by
+$2^{-\binom l2}$ for every fixed $l$, so
+$q=t$ has tail exponent one.
+
+Otherwise $D$ is within bounded dimension of a
+Lagrangian $D_0$: extend the radical of $\omega|_D$
+to a Lagrangian. Use $q=\dim(D_0\cap\Gamma)$,
+which differs from $t$ by $O(1)$. For the projection
+$V_0$ of $D_0$ to $V$, its vertical kernel is
+the annihilator of $V_0$. Thus $q$ is the
+nullity of $L|_{V_0}$ plus a fixed symmetric
+form, defined by lifting a vector in $V_0$
+to $D_0$ and evaluating its second component
+on $V_0$. The earlier exponent $1/2$ now suffices
+by Lemma~\ref{gauss}. All these tail bounds
+persist on intersecting with any earlier events.
+\end{proof}
+
+\subsection{The rectangular model}
+
+Removing the bounded kernels of $i,j$ by restriction
+changes the nullity by at most their total dimension.
+We may therefore assume these maps injective for
+the purpose of bounding tails. The balance inequality
+persists since the dimension plus the nullity of a
+restriction cannot increase. Eliminate a nonsingular
+complement to the radical $U_0$ of $F_0|_U$.
+The remaining alternating form on $U_0\oplus Z$
+has blocks
+\[
+                    \begin{pmatrix} 0&X\\ X^{\mathsf t}&Y'
+                          \end{pmatrix}
+\]
+where $X$ is a fixed matrix plus the restriction
+of $L$ to $i(U_0)\times j(Z)$. Conditional on $L$,
+$Y'$ is still uniform alternating.
+The left nullity $a$ of $X$ is the intersection
+dimension in Lemma~\ref{space} for the space
+\[
+  D=\{(iu,\alpha):u\in U_0,\
+             \alpha(jz)=F_0(u,z)\text{ for all } z\in Z\}.
+\]
+Indeed $\dim D=v+\dim U_0-\dim Z\le v+O(1)$.
+Take the observation of that lemma. The nullity
+of the remaining block matrix is $a+b$, where $b$
+is the nullity of $Y'$ restricted to $\ker X$:
+solve the first equation for the allowed $Z$
+coordinates, then the second modulo the image of
+$X^{\mathsf t}$. For a uniform alternating form
+on any space the nullity tail obeys
+\[
+                           \Prob(b\ge h)\ll 2^{-h(h-1)/2}.
+\]
+Indeed the cost to kill $h$ specified independent
+vectors in dimension $e$ is $he-h(h+1)/2$ bits,
+and one counts ordered independent tuples as above.
+This conditional estimate proves both properties
+for the final observation $\nu$, with exponent
+$1/2$ once the preceding value is fixed. Its parity
+is fixed by the dimension of the original space
+and $2^\nu$ is admissible.
+
+\section{A self-adjoint relation}
+
+For \eqref{variation} define
+\begin{equation}\label{rel}
+ \cR=\{((Px,\xi),(Qx,\eta)): x\in S,\
+               Q^{\mathsf t}\xi+P^{\mathsf t}\eta=F_0(x,-)\}
+                  \subset W\oplus W .
+\end{equation}
+This subspace has dimension $2v$ since $P,Q$
+are jointly injective. It is totally singular
+for the quadratic form $(a,b)\mapsto\omega(a,b)$,
+by alternation of $F_0$. In particular it is its
+own orthogonal complement for the polar pairing
+\[
+                  [(a,b),(c,d)]=\omega(a,d)+\omega(b,c).
+\]
+The identity motivating the construction is
+\begin{equation}\label{intersection}
+                     \nu=\dim(\cR\cap\Gamma^2).
+\end{equation}
+Indeed the two graph conditions in \eqref{rel}
+give precisely the radical equation.
+
+Define the three subspaces of $W$
+\[
+       D_0=\{a:(a,0)\in\cR\},\qquad
+       D_\infty=\{b:(0,b)\in\cR\},\qquad
+       D_1=\{a:(a,a)\in\cR\}.
+\]
+For each $\lambda=0,\infty,1$ the corresponding
+$U=\ker Q,\ker P,\ker(P+Q)$ gives
+\begin{equation}\label{pure}
+   \dim D_\lambda=v+\dim U+\dim\rad(F_0|_U)-\dim S
+                                     \le v+O(1).
+\end{equation}
+For example for $\lambda=0$ the equation is
+$Q^{\mathsf t}\xi=F_0(x,-)$ with $Qx=0$.
+Solvability means $x\in\rad(F_0|_U)$, with
+$v-\dim S+\dim U$ degrees of freedom in $\xi$.
+The other cases follow by the same substitution.
+Use Lemma~\ref{space} on these three subspaces
+at the outset. In what follows write $K$ for
+an upper bound on all three intersection dimensions
+after fixing the observations.
+
+On $\cR$ consider the three alternating forms
+\begin{equation}\label{abc}
+ A=\omega(a,c),\qquad B=\omega(b,d),\qquad
+ C=\omega(a,d)=\omega(b,c),
+              \qquad (a,b),(c,d)\in\cR .
+\end{equation}
+The seven nonzero binary combinations play different
+roles. The group $\GL_2(\F_2)$ acts by changing
+the two coordinates throughout. This preserves
+the quadratic form defining total singularity,
+the graph square, and the three pure conditions
+up to permutation. It permutes $A,B,A+B$,
+also $C,A+C,B+C$, and fixes $A+B+C$.
+We begin with the case in which all seven ranks
+tend to infinity.
+
+\subsection{The independent case}
+
+Let $l$ be fixed. Count ordered independent
+$l$-tuples $z_i=(a_i,b_i)$ in $\cR\cap\Gamma^2$
+whose span has no nonzero element of the three
+pure types. Denote this count by $N_l$. We claim
+\begin{equation}\label{generic}
+                  \limsup\EE N_l\le 2^{l(l+1)/2}.
+\end{equation}
+For tuples in $\cR$ with all $2l$ vectors
+$a_i,b_i$ independent, membership in $\Gamma^2$
+requires simultaneous isotropy for $A,B,C$,
+and we can apply \eqref{hit}. The limiting
+upper bound on this part is therefore
+\[
+    2^{2vl}\cdot 2^{-3\binom l2}
+           \cdot 2^{-2vl+\binom{2l}2}=2^{l(l+1)/2}.
+\]
+
+Here is why all other tuples contribute $o(1)$.
+Let $s=\dim\langle a_i,b_i\rangle$. In a basis
+of this span, let $T_1,T_2:\F_2^l\to\F_2^s$
+be the two lists of columns. For each of the
+finitely many possibilities at fixed $l$ it
+suffices to show that when $s<2l$,
+\begin{equation}\label{deficiency}
+ \dim\{U:\F_2^s\to W:
+               (U T_1 z,U T_2 z)\in\cR\ \forall z\}
+                 \le vs-\Delta_n,\qquad \Delta_n\to\infty .
+\end{equation}
+Indeed we can count all linear $U$ instead of
+only injections, then apply \eqref{hit} to each
+actual tuple with independent basis of size $s$.
+
+The target is spanned by both images together,
+and $T_1,T_2,T_1+T_2$ are injective by the
+restriction on pure types. Extend scalars to
+an algebraic closure and put the two maps into
+Kronecker form \cite{gant}. The dimension on
+the left is unchanged and adds over blocks.
+The injectivity and spanning conditions exclude
+the transposed singular blocks, zero source or
+target blocks and rational eigenvalues including
+infinity. We give the two remaining counts.
+
+A singular block of source size $b$ and target
+size $b+1$ gives chains
+\[
+            (w_0,w_1),\ldots,(w_{b-1},w_b)\in\cR .
+\]
+For $b=1$ the dimension is $2v$. For $b=2$
+it is
+\[
+             2v+\dim(D_0\cap D_\infty).
+\]
+In fact the possible first and second coordinates
+of the relation are $D_\infty^\perp,D_0^\perp$
+by self-duality. Equating the two middle coordinates
+on two copies of $\cR$ thus has rank
+$2v-\dim(D_0\cap D_\infty)$. If the intersection
+has dimension $v-O(1)$, it is isotropic for
+$\omega$ and both projections lie in its orthogonal
+complement, on which $\omega$ has bounded rank.
+This contradicts the growth of $\rk A$.
+Each further edge gives at most
+$\dim D_\infty\le v+O(1)$ free parameters.
+This proves the required growing loss when $b\ge2$.
+
+For a regular block of size $b$ with nonrational
+root $\lambda$, the count in dimension is at
+most $b\dim D_\lambda$ over the algebraic closure,
+where
+\[
+                 D_\lambda=\{a:(a,\lambda a)\in\cR\}.
+\]
+Indeed take one map to be the identity and
+the other a Jordan block and solve successively.
+Two distinct conjugate graphs in $\cR$ have
+equal dimensions and intersect trivially, so
+$\dim D_\lambda\le v$. Suppose it is $v-O(1)$
+on a subsequence. If $\lambda$ has degree at least
+three, a third conjugate graph intersects the sum
+of the first two in dimension $v-O(1)$. In each
+expression
+\[
+        (a,\lambda_3 a)=(b,\lambda_1 b)+(c,\lambda_2 c)
+\]
+with the three roots distinct, both $b,c$ are
+nonzero scalar multiples of $a$ for $a\ne0$.
+Thus $(a,0),(0,a)\in\cR$, giving the same
+contradiction from $D_0\cap D_\infty$.
+If $\lambda$ has degree two, the sum of the
+two graphs is invariant under
+\[
+                           J(a,b)=(b,a+b),
+\]
+since each root satisfies $\lambda^2=\lambda+1$.
+But $A+B+C$ is the pairing $[J(-),-]$ on $\cR$.
+It then has bounded rank by self-duality,
+a contradiction. This proves the growing loss
+for every regular block. Since the blocks with
+$b=1$ singular only would give $s=2l$, the claim
+\eqref{deficiency} follows. This proves
+\eqref{generic}.
+
+When all pure intersections have dimension
+at most $K$ and $\nu\ge l+3K$, one has
+$N_l\gg 2^{l\nu}$: take the tuples independent
+modulo the sum of the three pure subspaces in
+the intersection. Taking $l=h-3K$ for $h>3K$
+now proves \eqref{tail} with exponent $1/2$
+for the observation $\nu$. Its parity is fixed
+and $2^\nu$ is admissible. The first property
+for the list follows either by
+\cite[Theorem 2.1]{kron}, with the obstruction
+bounded by \eqref{balance}, or directly from
+\eqref{generic}: for fixed $l$ outside the
+range $\nu\ge l+3K$ take the actual maximum
+pure intersection for $K$ and use its bounded
+exponential moments.
+
+\subsection{The rational alternatives}
+
+Suppose one of the first six combinations has
+bounded rank. By changing coordinates we may take
+it to be $A$ or $C$. Write $W_1=D_\infty^\perp$
+for the first projection.
+In the first case the rank of $\omega$ on $W_1$
+is bounded, so $\dim W_1\le v+O(1)$ by the
+isotropic dimension bound. In the second case
+$\rk C=\dim W_1-\dim D_0$ since the second
+projection is $D_0^\perp$. Thus again
+$\dim W_1\le v+O(1)$.
+Add the observation from Lemma~\ref{space}
+for $W_1$. Now
+\[
+                 \nu\le\dim(W_1\cap\Gamma)
+                               +\dim(D_\infty\cap\Gamma)
+\]
+by projection, giving both properties immediately.
+
+\subsection{The quadratic alternative}
+
+It remains to suppose $A+B+C$ has bounded rank
+and all six other ranks grow. The intersection
+$\cR\cap J^{-1}\cR$ then has bounded codimension
+in $\cR$, by self-duality as above. It is
+$J$-invariant since $J^2=J+1$. Identify $W^2$
+with $W_{\F_4}$ by $(a,b)\mapsto a+\theta b$,
+where $\theta^2=\theta+1$. Under this identification
+$J$ is multiplication by $\theta$. The form
+\[
+                 H(x,y)=\omega(x,\bar y)
+\]
+on $W_{\F_4}$ is nondegenerate Hermitian,
+with bar the conjugation over $\F_2$.
+On $\cR$ its values are $A+B+C$ since the
+two cross terms use the same $C$.
+Consequently $\cR\cap J^{-1}\cR$ is totally
+isotropic for $H$. Extend it to a maximal
+Hermitian isotropic subspace $\cR_+$, of
+dimension $v$ over $\F_4$. This extension
+follows by removing hyperbolic pairs or by
+diagonalizing the residual Hermitian form
+and pairing unit lines. The binary spaces
+$\cR,\cR_+$ thus have a common subspace
+of bounded codimension in each. Put
+\[
+                t=\dim_{\F_4}
+                        (\cR_+\cap\Gamma_{\F_4}).
+\]
+Then $|\nu-2t|=O(1)$. The binary relation
+$\cR_+$ is again totally singular, since the
+Hermitian self-value of $a+\theta b$ is
+$\omega(a,b)$. The corresponding $A,B,A+B$
+still have growing ranks by the common
+bounded-codimension subspace.
+
+The signed power $(-2)^t$ is admissible. In
+fact the intersection is a Hermitian kernel:
+project $\cR_+$ to $V_{\F_4}$, with image
+$V_0$. The vertical kernel is the Hermitian
+annihilator of $V_0$ by isotropy and dimension.
+For $x\in V_0$ lift to $(x,\xi_x)\in\cR_+$.
+The form $(x,y)\mapsto \xi_x(\bar y)$ is
+well-defined Hermitian by isotropy. Adding
+$L(x,\bar y)$ gives the required kernel,
+so apply Lemma~\ref{gauss}.
+
+For fixed $l$ count the ordered $\F_4$-independent
+$l$-tuples in the intersection whose $2l$ binary
+coordinates $a_i,b_i$ are independent in $W$.
+Call this count $N'_l$. Simultaneous isotropy
+for the two forms $A,B$ on the binary relation
+$\cR_+$ is necessary. By \eqref{hit},
+\[
+      \limsup \EE N'_l\le
+        2^{-2\binom l2+\binom{2l}2}=2^{l^2}.
+\]
+The binary dimension of the pure subspace
+$(0,b)$ of the intersection is at most $K+O(1)$
+by comparison with $\cR$. If $t\ge l+K+O(1)$
+with a sufficiently large constant, take tuples
+independent modulo the $\F_4$-span of this
+pure subspace. Such tuples have the required
+binary independence, since the first coordinates
+of a vector and its $\theta$ multiple are
+$a,b$. Thus $N'_l\gg 2^{2lt}$ in this range.
+With $l=h-K-O(1)$ this gives \eqref{tail} with
+exponent one for $t$. As before the complementary
+range is bounded by the exponential moments of the
+pure intersections, giving the first property.
+Use $t$ as the next observation. The final $\nu$
+is now bounded on fixing $t$. This finishes all
+cases and proves both theorems by Lemma~\ref{transfer}.
+\qed
+
+\section{Fixing the diagonal}
+
+\begin{corollary}\label{alternating}
+In either model, replace symmetric $L$ by symmetric
+$L$ with any prescribed diagonal, that is, an affine
+translate of an alternating matrix. The two theorems
+still hold, measuring bias on the translation space.
+This modification can be made separately on any
+members of the list.
+\end{corollary}
+\begin{proof}
+Absorb the fixed part in $F_0$ and take $L$ alternating.
+The pure restrictions do not change. The only
+change in the counting proof is that the upper
+bound in \eqref{hit} becomes
+$2^{-vs+\binom s2+s}$, since in prescribing the
+first $s$ columns of an alternating matrix one
+has at most $s$ extra dependencies. This adds at
+most $2l$ to the exponents of the base-two tuple
+bounds, harmless in all the stated tail estimates
+and in \eqref{deficiency}. The graph remains
+Lagrangian, and all signed tests remain admissible.
+\end{proof}
+
+\section{Why distinguish the exceptions?}
+
+Take $S=V^2$, $F_0=0$. Then $\nu=2\dim\ker L$.
+The tail exponent for $\nu$ itself is $1/8$.
+Indeed for $s$ fixed a specified $s$-space lies
+in the kernel with probability $2^{-sv+\binom s2}$.
+Conditional on this the symmetric form on the
+quotient is uniform. In dimension $m\ge2$ a
+uniform binary symmetric matrix has expected
+number of nonzero kernel vectors $1-2^{-m}$ and
+expected number of ordered independent pairs
+$(1-2^{-m})(1-2^{1-m})\,2$. The latter is
+bounded below, and its second moment bounded
+above by the tuple calculation of Lemma~\ref{space}.
+Thus nullity at least two has probability bounded
+below, by Cauchy--Schwarz, forcing the probability
+of zero nullity also to be bounded below by the
+first moment. In dimensions zero and one the latter
+claim is immediate. Summing the disjoint exact-kernel
+probabilities over the $\asymp 2^{s(v-s)}$ spaces
+now gives probability $\asymp 2^{-s(s+1)/2}$
+for $\nu=2s$. Hence an alternating-matrix
+interpolation based on parity and a tail exponent
+strictly above $1/4$ cannot apply directly.
+The geometric reduction separates a different
+observable, the signed kernel size of a symmetric
+form. Its two choices of sign supply the extra
+information at precisely this obstruction.
+
+\begin{thebibliography}{99}
+\bibitem{gant} F. R. Gantmacher, \emph{The Theory of Matrices},
+vol. II, Chelsea, 1959, Chapter XII.
+\bibitem{kron} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/kronecker-pairings.tex}
+{Three lines and a Kronecker pencil}.
+\end{thebibliography}
+\end{document}

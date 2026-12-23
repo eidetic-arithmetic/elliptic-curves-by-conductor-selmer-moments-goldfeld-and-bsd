@@ -1,0 +1,1188 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\sha}{\mathrm{Sha}}
+\newcommand{\urc}{\mathrm{ur}}
+\newcommand{\locp}{\operatorname{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\F_2}
+\title{One matrix for a cube of twists\\
+\large Uniform Goldfeld, higher Selmer groups and the joint
+law of the $2$-primary Tate--Shafarevich groups}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Status: research-draft proof input.}
+This manuscript is supplied as a cited proof input to the conditional all-curve uniform squarefree twist law. Its written arguments have not been independently refereed or formally verified in Lean.
+
+\begin{abstract}
+We give a quantitative joint law for the full $2$-primary
+Selmer towers in quadratic twist families of elliptic
+curves over $\Q$. The curves may move with the twist
+cutoff. For surjective mod-$2$ action we obtain uniform
+Goldfeld with log-power saving and the exact
+Birch--Swinnerton-Dyer formula with the same exceptional
+proportion. For a list with distinct level-four
+representations and a common inert class, the towers
+evolve independently given the residual data, even if
+all the mod-$2$ representations coincide. The proof uses a
+matrix of local conditions over a multiquadratic group ring.
+Its character values give all the twists in a prime cube.
+The top finite difference is visible in characteristic
+two, where reciprocity reduces its distribution to a
+single central extension.
+\end{abstract}
+
+\section{Results}
+
+All twists are by signed squarefree integers $0<|d|\le X$,
+with the uniform measure. Write $L=\log\log X$. Let
+$E_1,\ldots,E_a/\Q$ be elliptic curves with surjective
+mod-$2$ Galois action and put $N=\prod_i N_{E_i}$.
+Write $\Sigma$ for $\{\infty,2\}$ together with all odd
+primes where at least one curve has neither good reduction
+nor multiplicative reduction with odd minimal discriminant
+valuation. We impose the size conditions
+\begin{equation}\label{size}
+       N\le X^C,\qquad
+       |\Sigma|+\max_i\dim\Sel_2(E_i)\le\eta L .
+\end{equation}
+Dimensions on $2$-torsion and on its cohomology are over
+$\F_2$. Every fixed list satisfies \eqref{size} eventually
+for any $C,\eta>0$.
+
+\begin{theorem}\label{gold}
+For every fixed $C>0$ there are $c,\eta>0$ for which
+the following holds uniformly for one curve $E$ under
+\eqref{size}. With exception of proportion
+$O((\log X)^{-c})$, the analytic rank and the
+Mordell--Weil rank of $E^d$ are both zero or both one,
+the Tate--Shafarevich group is finite, and the full
+Birch--Swinnerton-Dyer leading-term formula holds.
+The proportions for ranks zero and one are each
+$1/2+O((\log X)^{-c})$. For each fixed $J>0$,
+permitting $c,\eta$ to depend also on $J$,
+\[
+             \EE_d \big(\operatorname{rank} E^d(\Q)\big)^J
+                       =\tfrac12+O((\log X)^{-c}).
+\]
+\end{theorem}
+
+Here and below the arithmetic inputs from OpenAI are
+the extended Riemann hypothesis for Dedekind zeta
+functions \cite{erh}, used for effective Chebotarev,
+and the exact BSD theorem from low Selmer corank
+\cite{bsd}, applied at the prime two. The latter is
+needed only in passing from the Selmer law to arithmetic
+and analytic conclusions.
+
+To give the joint statement, use $M_i=E_i[2]$ and write
+\[
+ S_{i,j}(d)=\im\left(\Sel_{2^j}(E_i^d)
+                        \longrightarrow\Sel_2(E_i^d)\right)
+      \subset H^1(\Q,M_i),\qquad j\ge1 ,
+\]
+using multiplication by $2^{j-1}$ on the torsion modules.
+These form a decreasing sequence. There is a canonical
+alternating obstruction form $\beta_{i,j}$ on $S_{i,j}$
+with radical $S_{i,j+1}$. We recall the construction by
+local lifts in Section~\ref{sec:probe}. The spaces
+determine the isomorphism type of the full
+$2^\infty$-Selmer group. In particular let
+$s_i=\lim_j\dim S_{i,j}$. The group is a sum of
+$s_i$ copies of $\Q_2/\Z_2$ and, for each $j\ge1$,
+$\dim S_{i,j}-\dim S_{i,j+1}$ copies of $\Z/2^j$.
+Indeed there is no rational $2$-torsion, so the
+$2^j$-torsion in the direct limit is the finite
+$2^j$-Selmer group by the Kummer sequences. Use
+the structure theorem, or dualize to a finitely
+generated $\Z_2$-module. When BSD holds with
+finite Tate--Shafarevich group, the finite summand
+is isomorphic to $\sha(E_i^d)[2^\infty]$.
+
+Say the list has a \emph{common inert class} if some
+element of its joint mod-$2$ Galois group acts as a
+$3$-cycle on each $M_i$. This always holds when the
+modules are isomorphic. It holds for lists of at most
+three curves: on the kernel of the joint sign map,
+an elementary abelian $3$-group surjecting onto each
+order-three subgroup, at most three proper hyperplanes
+cannot cover the group.
+
+\begin{theorem}\label{tower}
+Suppose $E_i[4]$ are pairwise nonisomorphic as Galois
+modules and the list has a common inert class. For
+fixed $a,C,J$ there are $c,\eta>0$ such that, uniformly
+under \eqref{size}, the following comparison has error
+$O((\log X)^{-c})$. Keep the actual first groups
+$S_{i,1}$, and starting there run independent processes
+for the curves:
+\begin{quote}
+At step $j$ choose a uniform alternating form on the
+current space, independently of earlier choices given
+that space. Keep its radical for the next step.
+\end{quote}
+Compare the actual and simulated laws of the whole
+flags and forms, with the same initial data. The
+error bound holds for expectations of every test
+bounded in absolute value by
+$2^{J\sum_i\dim S_{i,1}}$. Tests can also use the
+arithmetic boxes of \cite{stars} described in
+Section~\ref{sec:sample}, and the actual initial
+subspaces of global cohomology.
+
+Consequently, with at most the same exceptional
+proportion, for all curves in the list the analytic
+and algebraic ranks equal $\dim S_{i,1}\bmod 2$ in
+$\{0,1\}$, BSD holds and $\sha$ is finite. In total
+variation, the joint distribution of their ranks and
+$2$-primary groups is given to this precision by the
+parities, independent Poonen--Rains initial ranks
+conditioned on those parities, and the independent
+processes above. Here the initial rank probabilities
+before conditioning are proportional to
+$\prod_{h=1}^r 2/(2^h-1)$.
+\end{theorem}
+
+The comparison is for the joint laws, equivalently
+for the conditional laws averaged over the retained
+data. There is no pointwise assertion about a rare
+specified initial group. The ranks and BSD conclusion
+alone hold for any fixed number of curves satisfying
+the size and surjectivity assumptions, by a union
+bound. No moment estimate for the order of the
+untruncated Tate--Shafarevich group is asserted.
+
+Smith \cite{smith1,smith2,smith3} established the
+fundamental distribution results for higher Selmer
+groups and Goldfeld at Selmer level in fixed quadratic
+twist families. Our approach to uniformity and joint
+laws uses only twists for which the residual group
+stays fixed while higher obstructions change. Related
+central extensions for the first obstruction appear in
+Morgan \cite[Sections 3--5]{morgan}. The key to higher
+levels here is to choose auxiliary split places in
+\emph{pairs of coordinates} adapted to a Fourier test.
+This puts the two possible local obstructions in a
+single Brauer group, where reciprocity cancels them.
+The lower levels are removed by finite differencing
+before the central extension is used.
+
+
+\section{Auxiliary local coordinates}\label{sec:probe}
+
+We first work with a single curve $A/\Q$ as above
+and put $S=\Sel_2(A)$, $r=\dim S$, $M=A[2]$.
+Use $T_n=A[2^n]$, with transition maps multiplication
+by two. The following construction also works over
+a number field $F$ with $M(F)=0$. At each place
+the ordinary condition on $H^1(F_v,T_n)$ is the
+Kummer image of $A(F_v)/2^n$. It is its own annihilator
+under local Tate duality. The condition pulls back
+under inclusion of a smaller torsion module to the
+ordinary condition, and maps onto the ordinary
+condition under multiplication to that module, by
+the Kummer sequences. At good odd places it is the
+unramified subgroup. This is also true at multiplicative
+odd places with odd minimal discriminant valuation:
+over the maximal unramified extension the component
+group is of odd order and the identity component is
+$2$-divisible. The injection into unramified cohomology
+is an equality by cardinality, since both groups have
+size $|T_n(F_v)|$. These facts persist after unramified
+extension and unramified quadratic twist.
+
+Fix a precision $n_0$. Use a finite set $\cQ$ of
+good odd primes $q$ splitting $T_{n_0}$, with
+$q\equiv1\bmod 2^{n_0+1}$. At a place over $q$
+equal to $\Q_q$, the local module for $n\le n_0$
+has a decomposition into the unramified coordinates
+and their dual ramified coordinates. Indeed
+$H^1(\Q_q,T_n)$ is given by two copies of
+$(\Z/2^n)^2$, using an unramified generator and a
+Kummer character of the uniformizer $q$. Each
+summand is isotropic, the latter by
+$\{q,q\}=\{q,-1\}$ and the congruence on $q$.
+The cross pairing is perfect. Use compatible bases
+so the Tate pairing in these coordinates is
+\[
+         \frac{u^{\mathsf t}v'+{u'}^{\mathsf t}v}{2^n}
+                            \quad\bmod\Z
+\]
+for pairs $(u,v),(u',v')$. The plus sign follows
+from antisymmetry of both the Weil pairing and the
+degree-one cup product. Compatibility uses the
+ordinary identifications from a basis of the Tate
+module and compatible roots of unity, with the
+local unramified character and uniformizer having
+unit cross pairing at all precisions.
+
+At each $q$ select either one or both of the two
+unramified coordinates as probes, also taking the
+corresponding dual coordinates. In the \emph{relaxed}
+condition allow those dual coordinates, retaining
+all unramified ones. In the \emph{strict} condition
+kill the selected unramified coordinates and all
+dual coordinates. They are orthogonal complements.
+The quotient of relaxed by strict is a hyperbolic
+space on the probe coordinates. Call the condition
+allowing only dual entries in this quotient the
+opposite condition. We use $r$ probes in total,
+chosen so that their unramified evaluations on
+$S$ give an isomorphism to $\F_2^r$.
+
+\begin{lemma}\label{matrix}
+At all precisions $1\le n\le n_0$, the relaxed
+Selmer group maps isomorphically onto the unramified
+probe coordinates. Its image in the probe quotient
+is the graph
+\[
+                      v=A_n u,\qquad
+              A_n\in\operatorname{Mat}_r(\Z/2^n).
+\]
+The matrices are compatible under reduction, have
+$A_1=0$ and $A_n^{\mathsf t}=-A_n$. Thus they are
+alternating for $n<n_0$. The ordinary Selmer group
+at precision $n$ is represented by $\ker A_n$.
+\end{lemma}
+\begin{proof}
+In precision one the strict group is zero. The image
+of the relaxed group in the probe quotient is its
+own annihilator by Poitou--Tate duality. Indeed with
+no conditions at the chosen primes the image is
+self-annihilating under localization, and intersecting
+with the relaxed conditions and projecting modulo
+the strict ones preserves this property by perfect
+duality. In particular the image has half the total
+log cardinality. Since it contains every unramified
+probe vector with dual coordinate zero, the graph
+is zero and the opposite group vanishes as well.
+
+At every precision the strict and opposite groups
+vanish. Otherwise take a nonzero element of order two
+in one of them. Since $M(F)=0$, it comes from an
+injectively mapped class of $H^1(F,M)$ by the
+cohomology sequences. Indeed the maps from smaller
+precision by inclusion are injective, and the kernel
+of multiplication down one precision is the image of
+$H^1(F,M)$. Ordinary conditions pull back as stated,
+and in the probe coordinates the inclusion from
+precision one multiplies by $2^{n-1}$. Thus the
+residual class satisfies the same strict or opposite
+conditions, a contradiction. Now projection to the
+unramified coordinates is injective on the relaxed
+group, and the cardinality calculation above gives
+surjectivity. The graph is skew by isotropy. Its
+diagonal vanishes after reducing one precision.
+Reduction of the graph gives the graph below
+by uniqueness. The kernel assertion follows from
+the local conditions.
+\end{proof}
+
+We will use the following intrinsic forms. Write
+$S_j$ for the image of the ordinary $2^j$-Selmer
+group in $S$. For $a,b\in S_j$ choose a global
+Selmer lift of $a$ at precision $j$, and any
+global cohomological lift of that class at precision
+$j+1$. The latter exists by the relaxed graph, lifting
+the unramified coordinates arbitrarily. At each place
+subtract a Kummer lift to the same precision, mapping
+to the given local class at precision $j$. This
+difference comes from a class in $H^1(F_v,M)$,
+well defined modulo the ordinary condition. Pair
+with $b$ locally and add the invariants, identifying
+$\frac12\Z/\Z$ with $\F_2$. Call the result
+$\beta_j(a,b)$.
+
+\begin{lemma}\label{obstruction}
+For $j\le n_0-2$ this is a well-defined alternating
+form on $S_j$ with radical $S_{j+1}$. Write $A$ for
+the matrix at precision $n_0-1$. In the coordinates
+of Lemma~\ref{matrix},
+\begin{equation}\label{form}
+ \beta_j(a,b)= y^{\mathsf t}A x/2^j\bmod 2,\qquad
+ x\bmod 2=a,\quad y\bmod 2=b,\quad
+                    Ax,Ay\equiv0\bmod 2^j.
+\end{equation}
+Consequently the flag through $S_j$ and all earlier
+forms are determined by $A\bmod 2^j$. Holding
+$A\bmod 2^j$ fixed, adding $2^j B$ to $A$ adds the
+restriction of $B\bmod 2$ to $\beta_j$.
+\end{lemma}
+\begin{proof}
+The sum for a fixed Selmer lift is independent of
+the next global lift by reciprocity, since their
+difference comes from $H^1(F,M)$. Independence of
+local Kummer lifts and of the preimage in $H^1(F_v,M)$
+follows from pullback and isotropy of the local
+conditions. There are only finitely many nonzero
+terms. Using the relaxed graph for the global lift
+therefore gives \eqref{form} by pairing the extra
+ramified coordinates with the unramified probes
+of $b$. Changing $x$ by an even vector leaves this
+value unchanged because $Ay\equiv0\bmod2^j$ and
+$A$ is skew. Thus the first Selmer lift does not
+matter either.
+
+For the radical assertion put $A$ into alternating
+block form over $\Z/2^{n_0-1}$ by simultaneous row
+and column operations. One can choose an entry
+of smallest valuation, pair its two basis vectors
+and eliminate both corresponding rows and columns
+using divisibility by this entry, then repeat.
+The nonzero blocks are
+$2^h\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$.
+Precisely those with $h\ge j$, together with the
+zero part, survive in $S_j$, and precisely the blocks
+with $h=j$ give a nonsingular contribution to
+\eqref{form}. The other assertions follow directly.
+\end{proof}
+
+In particular the obstruction does not depend on
+the auxiliary probes. This is also the local
+lifting description of the successive Cassels--Tate
+pairings \cite[Section 4]{smith1}. For the levels
+used below our probes will always be supplied by
+a prime selection argument. The intrinsic description
+via Cassels--Tate with its usual cochain correction
+applies without auxiliary probes.
+
+
+\section{Specialization on a cube}
+
+Consider a base curve $A/\Q$ and linearly independent
+quadratic characters $\chi_1,\dots,\chi_k$. Suppose
+each is trivial at $2,\infty$, at the probes $\cQ$,
+and at all bad places of $A$ except possibly odd
+multiplicative places of odd discriminant valuation
+and places with $H^1(\Q_p,M)=0$. At the multiplicative
+exceptions require unramified characters. Require also
+that at every finite prime where some $\chi_i$ ramifies,
+$M$ is unramified with order-three Frobenius. Then
+$H^1(\Q_p,M)=0$ there. In fact the local cohomology
+also vanishes after any multiquadratic local extension
+at such a prime, since the residue degree is a power
+of two and the local Euler characteristic gives
+dimension twice that of the invariants.
+
+Write $K_I$ for the multiquadratic field of a sublist
+$I\subseteq\{1,\ldots,k\}$ and $\Delta_I$ for its
+Galois group. In particular all twists by products
+of these characters have the same residual Selmer
+group, since at every place their mod-$2$ Kummer
+conditions agree. All the probes are simultaneously
+split at every vertex. Use the same underlying modules
+with Galois action multiplied by the twist character,
+and the same probe coordinates at each vertex.
+
+\begin{lemma}\label{ring}
+Over $K_I$ the relaxed graph with the probes at
+all the places over $\cQ$ exists as in
+Lemma~\ref{matrix}, except that its reduction modulo
+two need not be zero. It is a matrix $\mathcal A_I$
+of size $r$ over $(\Z/2^{n_0})[\Delta_I]$, commuting
+with reduction of precision. Evaluation at a sign
+character of $\Delta_I$ gives the matrix on the
+corresponding rational twist. Projection onto the
+group ring of a sublist gives its graph matrix.
+\end{lemma}
+\begin{proof}
+The order-three subgroup of the mod-$2$ image
+survives restriction to $K_I$, so $M(K_I)=0$.
+We claim the strict and opposite groups in
+precision one still vanish. A nonzero such group
+would have a nonzero invariant under the $2$-group
+$\Delta_I$. By inflation--restriction the invariant
+descends uniquely to a global class over $\Q$.
+At the probes and the fixed places where the characters
+are trivial this class satisfies the required condition.
+At ordinary unramified extensions of good or specified
+multiplicative places the condition descends because
+inertia is unchanged and the conditions are unramified.
+At the other places under consideration local
+cohomology vanishes. Thus the class is strict or
+opposite over $\Q$, a contradiction. The proof of
+Lemma~\ref{matrix} from these two vanishings gives
+the graph at every precision.
+
+At each probe choose one place in the full compositum
+and label all its conjugates compatibly down the
+tower. Use the same bases transported to these copies
+of $\Q_q$. The localization maps are equivariant
+for the regular permutation action on the copies,
+so the graph is linear over the group ring.
+For a rational twist by a sign character $\psi$
+its relaxed classes restrict to relaxed classes over
+$K_I$ with probe coordinates multiplied in the
+different copies by the values of $\psi$. At ordinary
+places this follows from restriction of local points
+and the twisting isomorphism. At the probes it follows
+from the fixed coordinates, since the character is
+locally trivial. More explicitly, restriction at the
+chosen place gives the original vector, and conjugation
+to another place multiplies that vector by the
+character of the conjugating element. Applying the
+graph and reading the identity component therefore
+gives its evaluation at $\psi$. The same restriction
+argument for $K_J\subset K_I$ with untwisted classes
+uses constant vectors on the cosets of
+$\Gal(K_I/K_J)$, proving the projection assertion.
+\end{proof}
+
+For $\Delta=\Delta_{\{1,\dots,k\}}$ write $\sigma_i$
+for the generator dual to $\chi_i$ and $t_i=\sigma_i-1$.
+Products of distinct $t_i$ are a basis of the group
+ring and $t_i^2=-2t_i$. Write $A_\epsilon$ for the
+rational graph at signs $\epsilon\in\{0,1\}^k$, with
+$1$ indicating a change of sign. Direct evaluation
+gives
+\begin{equation}\label{top}
+  \sum_\epsilon(-1)^{|\epsilon|} A_\epsilon
+     =2^k [t_1\cdots t_k]\mathcal A_{\{1,\dots,k\}}
+                                 \quad\bmod 2^{n_0}.
+\end{equation}
+In the full monomial the coefficient is also the
+coefficient of $\sigma_1\cdots\sigma_k$ in the
+ordinary group basis. In particular every lower
+Fourier mode will disappear when we divide this
+identity by $2^k$ and reduce modulo two.
+
+\section{The last direction and the central extension}
+\label{sec:central}
+
+In the notation of Section 3 fix the first $k-1$
+switches. Let $K$ denote their field and
+$\Delta_0=\Gal(K/\Q)$. Put
+\[
+ R=\F_2[\Delta_0],\qquad W=M\otimes R,\qquad
+  \tau=\sigma_1\cdots\sigma_{k-1}\in\Delta_0 .
+\]
+For $k=1$ take $K=\Q,\tau=1$. Use the diagonal action
+of the absolute Galois group on $W$ and the invariant
+pairing
+\[
+     (m\otimes x,n\otimes y)=e_2(m,n)[1](xy)
+\]
+with $e_2$ the Weil pairing valued in additive $\F_2$
+and $[1]$ the coefficient of the identity. This is
+the sum of the pairings in the regular coordinates,
+since $\Delta_0$ has exponent two.
+
+Choose two different probe coordinates $i,j$ at the
+\emph{same} place $q\in\cQ$. Let $a,b\in H^1(\Q,W)$
+be the classes corresponding by Shapiro to the relaxed
+mod-$2$ classes over $K$ with unramified vectors
+$e_i$ and $\tau e_j$ respectively. Under Shapiro the
+local pairing is the sum of the local pairings over
+the places of $K$. This follows from compatibility
+with corestriction of the cup pairing on induced
+modules, or by summing the pairings on the individual
+cosets and applying local invariants. At a place
+outside $\cQ$ both classes are locally Kummer.
+At a probe other than $q$ both have zero selected
+unramified coordinates. In the quotient their values
+are therefore in the isotropic dual part. It follows
+that $a\cup b$ vanishes locally away from $q$.
+By reciprocity and the injection of the Brauer group
+into its localizations it vanishes globally. The
+argument would not follow in this form if the two
+probes were placed at different rational primes.
+
+Use cocycle representatives and choose a continuous
+$\F_2$-valued cochain $\gamma$ with
+\begin{equation}\label{cochain}
+                           d\gamma=a\cup b .
+\end{equation}
+Here are the precise conventions when the last direction
+varies. Start with a curve fixed up to twists at the
+moving primes, and use as the base $A$ of the cube
+its twist by the reference choice of the last prime.
+All moving primes are odd primes of good reduction of
+the fixed curve, away from the probes and the
+ramification of $K$, with order-three Frobenius on
+$M$. At such primes the residual local cohomology is
+zero also over $K$. At other primes suppose the
+conditions over $K$ in precision one are fixed. This
+holds when the changing twist is locally trivial at
+$2,\infty$, the probes, and all fixed bad places
+except odd multiplicative primes of odd discriminant
+valuation, where it is unramified. We impose the
+same triviality at the primes of ramification of $K$.
+Thus the classes $a,b$ over $K$ are fixed. The final
+switch $\chi$ is the quadratic character of $pp'$ for
+two different allowed choices $p,p'$, including the
+reference choice $p$. It satisfies Section 3, even
+though $A$ can have bad reduction at $p$.
+
+Take $\gamma$ unramified outside $2$, the fixed bad
+places, the probes and the ramification of $K$.
+Indeed outside this set the module and both cocycles
+are unramified, including at moving primes by the
+vanishing just noted. Thus $\gamma$ restricts on
+inertia to a character which is zero at all but
+finitely many primes. Twist by the quadratic
+character of the product of the extra odd primes
+where the restriction is nonzero, using uniqueness
+of the nonzero quadratic inertia character there.
+The cochain then descends locally to the unramified
+quotient outside the fixed set by \eqref{cochain}.
+
+For $g$ acting on $W$ with $g-1$ invertible define
+\begin{equation}\label{psi}
+            \psi(g)= \big((g-1)^{-1}a(g),\,b(g)\big)
+                                      +\gamma(g).
+\end{equation}
+Order-three Frobenius on $M$ suffices for this
+invertibility on $W$: the action on $R$ has
+$2$-power order and is unipotent. The function
+is invariant under conjugation: for
+$P_g=(g-1)^{-1}a(g)$ the cocycle identity gives
+$P_{hgh^{-1}}=hP_g+a(h)$, and substitution into
+\eqref{psi} cancels the extra terms by \eqref{cochain}.
+
+\begin{proposition}\label{last}
+For the $ji$ entry of the graph, the top coefficient
+in \eqref{top} modulo two is
+\begin{equation}\label{switch}
+           \psi(\mathrm{Frob}_p)+\psi(\mathrm{Frob}_{p'})
+                      +\sum_{v\in\mathcal U}
+                             c_v\chi(\mathrm{Frob}_v),
+\end{equation}
+where $\mathcal U$ consists of the fixed odd
+multiplicative bad primes of odd discriminant
+valuation at which the switches are unramified.
+The bits $c_v$ depend on the fixed data, not on
+the moving switch. In this statement $a,b,\gamma$
+and the original mod-$2$ graph over $K$ can be
+held fixed as $p,p'$ vary, provided the mod-$2$
+local conditions of the base are fixed.
+\end{proposition}
+\begin{proof}
+Let $t=\sigma_k-1$ over $\F_2$. Induction for
+the last switch identifies the module over $\Q$
+with $W\otimes\F_2[t]/(t^2)$, the action having
+extra factor $1+t\chi$. Take the global relaxed
+lift with unramified probe vector $e_i$ over
+this larger ring. It has a representative
+$a+t a'$ with
+\[
+                         da'=\chi\cup a .
+\]
+Indeed augmentation to $W$ has class $a$: at the
+probes it adds the two coordinates and at ordinary
+places it is corestriction on Kummer classes. One
+can adjust by a coboundary to give exactly the
+chosen representative $a$. At the split probes such
+adjustments have no effect on local classes.
+
+The cochain
+\begin{equation}\label{br}
+                    a'\cup b+\chi\cup\gamma
+\end{equation}
+is a global Brauer cocycle by \eqref{cochain}.
+Use reciprocity. At the probes $\chi=0$. The
+$t$-coordinate $a'$ has zero unramified probe
+entries, and its ramified entries are exactly
+the coefficient of $t$ in the graph applied
+to $e_i$. Pairing against $\tau e_j$ extracts
+the $\tau$-coordinate in row $j$, hence the
+top coefficient asserted.
+
+At the other places where $\chi$ is trivial the
+$t$-coordinate is locally Kummer over $K$, being
+a sum of such classes by the split local description.
+Its pairing with $b$ is zero. At good unramified
+places away from the fixed exceptions and the
+switches, all terms are unramified, so the invariant
+vanishes. At $v\in\mathcal U$, all the multiquadratic
+extensions are unramified locally. If the local
+switch is trivial there is no contribution. For the
+one nontrivial unramified switch, any two choices
+of $a'$ with the prescribed local lifting property
+differ by an unramified class. Indeed inertia acts
+without mixing the last two coordinates, and the
+lifted classes restrict trivially in inertia
+cohomology by the unramified Kummer condition and
+Shapiro. Thus the difference pairs trivially with
+the unramified class $b$. This gives a fixed bit
+times $\chi(\mathrm{Frob}_v)$.
+
+Finally at a moving prime set
+$P=(g-1)^{-1}a(g)$ for $g=\mathrm{Frob}_p$.
+Then locally $a=dP$ and the difference between
+$a'$ and $\chi\cup P$ is a cocycle. Since $b$
+has zero local class, the invariant in \eqref{br}
+is that of
+\[
+                      \chi\cup(P\cup b+\gamma).
+\]
+The parenthesis is an unramified character
+taking value \eqref{psi} at Frobenius. Pairing
+with the ramified quadratic character evaluates
+it at Frobenius. This holds also at $p'$, giving
+\eqref{switch}.
+\end{proof}
+
+
+\begin{lemma}\label{center}
+Take a nonempty list of pairs $(a_l,b_l)$ constructed
+as above, allowing several curves, all with the same
+switch fields. For each simple mod-$2$ module $M$,
+assume the augmentations of the classes over $R$,
+taken in $H^1(\Q,M)$, are linearly independent.
+Then the sign
+\[
+                     (-1)^{\sum_l\psi_l(g)}
+\]
+has mean zero in a finite Galois group, conditional on
+the action on all residual modules, on $\Delta_0$ and
+on any compatible quadratic characters, whenever the
+specified actions are inert on all residual modules.
+The log of the degree of the required field, before
+adjoining auxiliary quadratic characters, is
+$O_a(k+1+2^k n)$ for $n$ pairs.
+\end{lemma}
+\begin{proof}
+Use the joint image on the mod-$2$ modules and the
+field $K$. On the kernel of this representation,
+all the cocycle coordinates in the various $M\otimes R$
+are additive. They have full simultaneous image.
+First, the augmentation coordinates have full image:
+the residual Galois group together with $K$ has a normal
+$3$-subgroup with no invariants on any of the $M$, as
+in \cite[Section 3]{stars}. Thus inflation--restriction
+gives independence on the kernel. Use simplicity and
+$\operatorname{End}(M)=\F_2$ for the joint assertion
+as in \cite[Lemma 2.2]{stars}. Second, $K$ is disjoint
+from the residual fields since each quadratic switch
+has its own ramified primes where all the residual
+modules are unramified. Thus conjugation gives the
+full regular action of $\Delta_0$ on the image, which
+is an $R$-submodule. The augmentation ideal of $R$
+is nilpotent. Surjectivity modulo that ideal proves
+surjectivity on the whole module.
+
+Adjoin the single extra coordinate $\sum_l\gamma_l$.
+The cocycle and cochain identities give a finite
+group homomorphism, with the extra term in multiplication
+of the central coordinate given by
+\[
+                     \sum_l(a_l(g),g b_l(h)).
+\]
+The full module image just proved supplies two elements
+over the identity on every underlying module and on
+$K$, with only one $a_l$ and respectively the
+corresponding $b_l$ nonzero, pairing to one. Their
+commutator is the pure central involution. Thus
+that involution survives every quadratic character
+constraint and interchanges the two signs, proving
+the lemma. Counting coordinates gives the degree bound.
+\end{proof}
+
+\section{Prime boxes, inert factors and choice of probes}
+\label{sec:sample}
+
+Use the boxes and the terminology of \cite[Section 3]{stars}
+with the cutoff $Z=(\log X)^K$ there. In this section $K$
+in that cutoff denotes a fixed exponent. The number
+of prime factors is at most $A_0 L$, the relative interval
+width is $(\log X)^{-B}$ with $B$ sufficiently large,
+the upper endpoints satisfy the product condition, and
+the box fixes all Legendre symbols between the large
+prime factors. It also fixes the residues modulo eight,
+the symbols at odd primes of $\Sigma$ and at the initial
+prime factors, and the joint conjugacy classes on the
+mod-$2$ fields. The initial signed factor is fixed.
+The omitted twists have probability $O((\log X)^{-c})$
+by the estimates there. We may also discard repeated
+large intervals. Indeed by counting divisors their
+probability is at most a constant times
+\[
+     \sum_{Z<p\le X}\frac1p
+             \sum_{p<q\le p(1+(\log X)^{-B})}\frac1q
+                  \ll L(\log X)^{-B}+1/Z .
+\]
+Assign labels by interval order for the remaining
+twists.
+
+Set $Y=\log X$ and let
+\[
+              k_*=\lfloor c_0 L\rfloor ,
+           \qquad 2^{k_*}\le Y^{1/10}
+\]
+for a sufficiently small positive constant $c_0$.
+Except with probability $O(\exp(-c_1 L))$ the twist
+has at least $k_*$ large primes in common inert slots
+with interval lower endpoints at least $\exp(Y^{1/2})$.
+Indeed the harmonic sum for primes in one common
+inert class between $2\exp(Y^{1/2})$ and $X$, avoiding
+$2N$, is bounded below by a fixed positive multiple
+of $L$ by effective Chebotarev. Use the elementary
+lower-tail estimate of \cite[Section 5]{defect}.
+The group orders here are bounded in terms of $a$.
+
+The other high-probability condition we need is the
+injectivity of the ramification coordinates of
+\cite[Lemma 4.1]{stars}. In each group of curves
+having the same module $M$ the direct sum of the
+$S_{i,1}$ embeds by its \emph{sum} of inertia
+restrictions at the large twist primes of nonzero
+local dimension. This holds with exception
+$O(\exp(-c_2 L))$ by the pairwise level-four
+hypothesis. In particular these spaces have
+independent sum inside $H^1(\Q,M)$.
+
+Fix $1\le k\le k_*$. Choose $k$ of the specified
+deep inert slots by box data and freeze all the other
+actual primes. All $S_{i,1}$ are now fixed:
+the conditions at the varying primes have zero
+local space, and those elsewhere are unchanged by
+the box data, including at the odd multiplicative
+places as in Section~\ref{sec:probe}. The required
+injectivity above concerns only the frozen primes.
+Thus failure of either high-probability requirement
+can be excluded without conditioning any further
+on the $k$ free choices. Each residual dimension is
+$O_a((A_0+1)L)$, by relaxation at $\Sigma$ and all
+twist primes from \eqref{size}.
+
+\begin{lemma}\label{probes}
+After prescribing any basis of each $S_{i,1}$ and
+partitioning its coordinates into pairs and singletons,
+one can partition the free choices by additional
+quadratic character data so that the following holds
+outside relative mass $O(\exp(-L^4))$. For every
+curve there are probes with these coordinate readings,
+each prescribed pair at one prime, at precision
+$n_0=k+2$. All probe primes split each relevant torsion
+module for every twist in the part, and every switch
+between choices in a slot is trivial there. The number
+of additional prescribed characters per free slot is
+$O_a((A_0+1)(L+2)^6)$.
+\end{lemma}
+\begin{proof}
+Work separately for a curve with the indicated module
+$M$. Let $A_*$ be its twist by the frozen signed product.
+The restriction of the residual Selmer classes to the
+kernel of the action on
+\[
+                  \Q(A_*[2^{n_0}],\mu_{2^{n_0+1}})
+\]
+is injective. Indeed a class restricting to zero
+factors up to coboundary through that finite group.
+At a large frozen twist prime inertia acts in the
+group through the central scalar $-1$ on the torsion
+module and trivially on the cyclotomic field.
+A cocycle at such a central element, acting trivially
+on $M$, has invariant value in $M$ and hence value
+zero. Coboundaries also vanish on that inertia.
+This contradicts the ramification injectivity above
+for any nonzero combination. The joint values of a
+basis therefore range over all of $M^r$ over the
+identity of the displayed field by simplicity, as in
+Lemma~\ref{center}.
+
+For each desired pair select $\lceil L^5\rceil$
+candidate primes in
+$[\exp(L^3),2\exp(L^3)]$ splitting the displayed
+field and giving the two prescribed coordinate
+readings on the residual group. For a singleton
+use only one coordinate. Use distinct candidates
+throughout and avoid $2N$ and all frozen primes.
+Such choices exist by effective Chebotarev: prescribe
+the two desired coordinate functionals for the list
+of classes in a basis of $M$, and choose the place
+in the splitting field correspondingly. The log
+degree of the required field is $O_a(k+r+1)$
+and its log discriminant is at most $\exp(O_a(k+r+L+1))$
+by the local different bound and ramification support.
+These quantities permit the stated interval even for
+one conjugacy class. Lift the residual bases to the
+higher probe precision.
+
+Partition by the Legendre symbols of the free primes
+at all these candidates. For each candidate the product
+of its $k$ symbols being $+1$ ensures splitting of
+the actual twist's torsion. The products are jointly
+uniform up to total variation $O(\exp(-Y^{1/3}))$.
+Indeed condition on all free primes but one. The
+new quadratic characters at the candidates are
+independent of the previous conditions by ramification.
+The degree factor from all these characters is
+$\exp(O_a((A_0+1)(L+2)^6))$, negligible compared
+to the square root of the shortest free prime scale.
+Apply the uniform interval estimate of
+\cite[Section 2]{stars}, or the explicit bounds
+below. The probability of missing every candidate
+for any pair or singleton is $O(\exp(-L^4))$.
+On the other parts use the first successful candidate
+for each. Since individual symbols are fixed, all
+switches split at all candidates. Use a single
+choice of coordinates for the underlying modules
+at each selected probe throughout the part.
+\end{proof}
+
+
+\section{Fourier cancellation on all successive obstructions}
+\label{sec:fourier}
+
+Fix the box, frozen data and $k$ as in Section~\ref{sec:sample}.
+For every specified history of the first $k-1$ obstruction
+forms and flags, prescribe a nonzero linear test of
+the alternating forms on the resulting $S_{i,k}$.
+The test is over all curves together. If no such
+nonzero test exists there is no step to check.
+We will prove
+\begin{equation}\label{maincancel}
+ \left|\EE\left[\one_{\rm history}
+            (-1)^{\text{test of }(\beta_{i,k})}\right]\right|
+                              \ll \exp(-L^4)
+\end{equation}
+with expectation over the $k$ remaining choices.
+Only attainable histories need be considered.
+
+A linear functional on alternating forms on a space
+$V$ is an element of $\bigwedge^2 V$. It can be
+written as a sum of wedges of disjoint pairs in
+some basis of $V$, by reduction of an alternating
+matrix on the dual. For each curve use such a
+basis of $S_{i,k}$ and extend to $S_{i,1}$.
+Place the indicated pairs together by
+Lemma~\ref{probes}. The exceptional mass is already
+within the required bound. On each remaining part
+fix those probes. Write $A_i$ for the graph of the
+$i$th curve modulo $2^{k+1}$, and let $P(A)$
+denote the sum of its entries in the selected ordered
+pairs, over all curves. Use the additive character
+$e(t)=\exp(2\pi\sqrt{-1}\,t)$. By
+Lemma~\ref{obstruction}, the function in the
+expectation is of the form
+\[
+          e(P(A)/2^{k+1})\, f(A\bmod 2^k),
+                         \qquad |f|\le1 .
+\]
+In fact on a fixed lower residue all the earlier
+forms are determined and the variation of the top
+test is exactly the indicated sign. Expand $f$ in
+additive characters of the full lower matrix space,
+extending it by zero if necessary. There are at most
+$\exp(O_{a,A_0}((L+2)^3))$ terms and the normalized
+coefficients have modulus at most one. Thus it
+suffices to bound a phase
+\begin{equation}\label{phase}
+               e\big(P(A)/2^{k+1}+P_0(A)/2^k\big)
+\end{equation}
+for arbitrary integral linear $P_0$.
+
+Temporarily sample the $k$ primes independently,
+with all the individual conditions imposed, and
+multiply the phase by the indicators of the prescribed
+Legendre symbols between these slots. Set the
+product equal to zero off the admissible set.
+The probability of the set is at least
+$\exp(-O(k^2))$, by the same uniform interval
+estimates or successive conditioning. Thus this
+loss in normalization is harmless. Apply
+Cauchy--Schwarz in the product space in each
+slot, giving the usual bound of the $2^k$-th
+power of the absolute expectation by the expectation
+of the alternating product on the cube of two
+independent choices per slot. This bound follows by
+first taking the square of the conditional mean in
+one variable and then repeating in each of the others.
+Every vertex must be admissible for a nonzero
+contribution.
+
+On a cube of distinct choices put
+$\chi_i$ equal to the quadratic character of
+$p_i^0p_i^1$ for each pair of choices. The hypotheses
+of Section 3 hold. Each switch is trivial at the
+other switched primes, at the frozen twist primes,
+at the probes and at $\Sigma$ by equality of the
+individual symbols and the box conditions at all
+vertices. The possible remaining odd multiplicative
+places have unramified switches. Each $\chi_i$
+ramifies at its two primes, so the characters are
+independent. In particular \eqref{top} kills the
+entire $P_0$ term. The top term is the sign of the
+sum of the coefficients in Proposition~\ref{last}.
+
+Now fix the two choices in each of the first $k-1$
+slots. If they are mutually incompatible the
+contribution is zero. Otherwise all remaining
+symbol constraints are individual tests on each
+of $p=p_k^0$ and $p'=p_k^1$. The residual graphs
+over $K$ from the first switches are fixed as
+these primes vary, by the local conditions described
+before Proposition~\ref{last}. To make this explicit,
+the base curve for the cube is twisted by $p$,
+while for construction of its residual classes one
+can use any one admissible reference $p$. At good
+unramified places the residual condition is always
+unramified, and at the moving primes the residual
+local cohomology vanishes. At all fixed places
+where ramification of $K$ or a change of condition
+could occur, the local twist comparison is trivial
+or of the unramified multiplicative kind above.
+Thus $a_l,b_l,\gamma_l$ can be chosen once, with
+ramification away from the moving primes, for all
+last choices.
+
+The augmentations in Lemma~\ref{center} are precisely
+the selected basis vectors in $S_{i,1}$. Indeed
+corestriction from $K$ preserves ordinary Kummer
+conditions by norms and adds the coordinates at
+the split probes. Hence these classes have the
+independence required there by Section~\ref{sec:sample}.
+By \eqref{switch} the remaining sign is a product
+of the signs at the two moving primes obtained from
+\[
+             (-1)^{\sum_l\psi_l(\mathrm{Frob}_p)}
+                              \,\xi_0(p),
+\]
+where $\xi_0$ is a single quadratic character of
+conductor supported at $2N$. In fact the correction
+at each unramified multiplicative prime $v$ contributes
+a power of $(p/v)(p'/v)$. The compatibility conditions
+on $p,p'$ are quadratic tests and the fixed residual
+Frobenius class. The central involution of
+Lemma~\ref{center} therefore gives mean zero in
+the group even with all these tests.
+
+Here are explicit scales for that last prime average.
+The logarithm of the Galois degree used is at most
+\[
+            O_{a,A_0}\big(2^k(L+2)+(L+2)^6\big)
+                                         \le Y^{1/5}
+\]
+for all sufficiently large $X$, including all
+character tests. Its ramification support divides
+$2N$, the fixed twist and earlier switched primes,
+and the probes. The sum of their logarithms is
+$O_{a,C,A_0}(Y)$, so the local different bound gives
+log discriminant at most $\exp(2Y^{1/5})$ for large
+$X$. The effective Chebotarev estimate under
+\cite{erh} on an interval of lower endpoint $U$
+therefore has absolute error
+\[
+                         U^{1/2}\exp(O(Y^{1/5}))
+\]
+even on summing over conjugacy classes. Since
+$U\ge\exp(Y^{1/2})$, the error after normalization
+by the individual slot cardinality is at most
+$\exp(-Y^{1/2}/4)$. Indeed that cardinality is at
+least $U\exp(-O_{a,A_0,B}((L+2)^6))$ by the same
+estimate applied to the imposed quadratic conditions
+and splitting type. These bounds also justify the
+uniform choices in Section~\ref{sec:sample}.
+
+The omitted repeated choice in any slot of the cube
+has probability $O(k\exp(-Y^{1/2}/2))$. Including
+these, the cube expectation in absolute value is
+$O(\exp(-Y^{1/2}/5))$. Taking its $2^k$-th root,
+restoring the normalization and summing the lower
+Fourier terms gives a bound smaller than
+$\exp(-Y^{1/3})$ for large $X$. This proves
+\eqref{maincancel} including the exceptional probe
+choices. In particular there was no need for all
+the lower obstructions to coincide throughout any
+individual cube.
+
+
+\section{Completion of the tower and ranks}
+
+\begin{proof}[Proof of Theorem~\ref{tower}]
+Use the same good event throughout, defined in
+Section~\ref{sec:sample} using the first $k_*$ free
+slots. For each $k$ freeze the other choices, including
+those free slots beyond $k$. Within each such sample
+the first groups are fixed, of dimension $O(L)$.
+All earlier histories together, and all linear tests
+at step $k$, have cardinalities at most
+$\exp(O_{a,A_0}((L+2)^3))$. Indeed at each step the
+current forms have $O(L^2)$ bits and determine the
+next spaces. Fourier inversion with \eqref{maincancel}
+therefore compares the joint law up to step $k$
+to the law with the same history followed by a
+uniform independent choice at step $k$, with error
+$O(\exp(-L^4/2))$ in total variation. The estimate
+is on joint probabilities, not divided by the mass
+of a particular history. Average over the frozen
+choices and sum these replacement errors, starting
+at the last step, to reach the independent processes
+through step $k_*$. In these comparisons one may
+retain the stated box data and the actual initial
+subspaces.
+
+A uniform alternating form in any dimension has
+probability bounded below by an absolute positive
+constant of having radical dimension zero or one.
+In even dimension $2s$ the probability of a zero
+radical is $\prod_{j=1}^s(1-2^{1-2j})$, by the
+order of the symplectic group or elimination of
+one pair at a time. In odd dimension use the event
+that a given even principal minor is nonsingular.
+Once the dimension is zero or one all remaining
+forms are zero. Thus with error $O(\exp(-c_3L))$
+the full process is determined in the first $k_*$
+steps. The same conclusion holds for the actual
+flags by comparison, since the obstruction forms
+are alternating at every level.
+
+Together with the exceptional events of
+Section~\ref{sec:sample} this proves the total
+variation comparison with log-power saving.
+For the weighted version use Cauchy--Schwarz on
+a failed coupling and the bounded exponential
+moments of the first ranks from
+\cite[Theorem 1.1]{stars}, decreasing $\eta$ for
+the desired moment. For ranks and abstract groups
+we can replace the initial ranks by the model of
+that theorem. This gives the independent
+parity-conditioned initial distributions. On reaching
+dimension zero or one the $2^\infty$-Selmer corank
+equals the initial parity in $\{0,1\}$. Apply
+\cite{bsd} to obtain the conclusions on ranks, BSD
+and $\sha$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gold}]
+We finish by checking parity in the moving family.
+Write $\Delta$ for a Weierstrass discriminant of
+$E$, and use $\chi_\Delta$ for the corresponding
+quadratic Dirichlet character. Its conductor is
+supported on $2N$ and its value at $-1$ is the
+sign of $\Delta$. For $p\nmid 2N$ the parity
+factor at a twist prime is
+$(-1)^{\dim M^{\mathrm{Frob}_p}}=\chi_\Delta(p)$.
+At an odd multiplicative prime of odd discriminant
+valuation not dividing the twist the local condition
+is unchanged. At the real place the parity factor
+for negative twists is $-1$ for $\Delta>0$ and
+$+1$ otherwise. Indeed the local codimension is the
+dimension of the quotient by complex norms
+\cite[Section 5]{kmr}; the norm image is the
+identity component, and the real group has two
+components exactly when $\Delta>0$.
+
+Retain the interval cutoffs of Section~\ref{sec:sample},
+including distinct intervals, but forget the sign
+and all splitting and symbol data. There is at least
+one interval with lower endpoint $\ge\exp(Y^{1/2})$
+outside the stated exceptional proportion. Fix the
+largest such interval and all other primes, writing
+$d=\epsilon u p$ with $\epsilon=\pm1$, $u>0$ fixed
+and $p$ in that interval, $p\nmid2N$. The sign and
+this prime are independent. By the local parity
+formula \cite[Section 2]{defect} the parity sign
+of the first rank equals
+\[
+            \epsilon\, F\big((\rho(\epsilon p))_{\rho}\big)
+\]
+for a fixed function bounded by one of $O_{a,A_0}(L)$
+quadratic characters. Indeed use the characters
+modulo eight and at the odd primes of $\Sigma$ and
+of $(u,N)$ for the changing finite local factors,
+as well as $\chi_\Delta$. Replacing
+$\chi_\Delta(p)$ by $\chi_\Delta(\epsilon p)$
+introduces a sign at $\epsilon=-1$ precisely for
+$\Delta<0$. Together with the real term this gives
+the displayed single sign. The vector of character
+values is uniform in its image up to an error
+$O(\exp(-Y^{1/3}))$ by the interval calculation of
+Section~\ref{sec:fourier}. Multiplication of the
+argument by $-1$ preserves that uniform law, by
+complex conjugation. Averaging over $\epsilon$
+gives balanced parity to the claimed precision.
+
+Theorem~\ref{tower} now gives both ranks and the
+exact formula with the asserted exceptional proportion.
+For moments of the algebraic rank use its bound by the
+first Selmer dimension and Cauchy--Schwarz with the
+first-group moments, as above.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{smith1} A. Smith,
+\href{https://arxiv.org/abs/2207.05674}{The distribution
+of $\ell^\infty$-Selmer groups in degree $\ell$ twist
+families I}.
+\bibitem{smith2} A. Smith,
+\href{https://arxiv.org/abs/2207.05143}{The distribution
+of $\ell^\infty$-Selmer groups in degree $\ell$ twist
+families II}.
+\bibitem{smith3} A. Smith,
+\href{https://arxiv.org/abs/2503.17619}{The Birch and
+Swinnerton-Dyer conjecture implies Goldfeld's conjecture}.
+\bibitem{kmr} Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}{Disparity in Selmer
+ranks of quadratic twists of elliptic curves}.
+\bibitem{morgan} A. Morgan,
+\href{https://arxiv.org/abs/2309.02374}{Hasse principle
+for Kummer varieties in the case of generic $2$-torsion}.
+\bibitem{lo} J. Lagarias and A. Odlyzko,
+\emph{Effective versions of the Chebotarev density
+theorem}, Algebraic Number Fields (1977), 409--464.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{bsd} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}
+{Exact Birch--Swinnerton-Dyer formula from low Selmer
+corank}, 7 October 2026.
+\bibitem{defect} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/defect.tex}
+{Relations among Selmer groups under a common twist}.
+\bibitem{stars} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/stars.tex}
+{Independent interactions under a common quadratic twist}.
+\end{thebibliography}
+\end{document}

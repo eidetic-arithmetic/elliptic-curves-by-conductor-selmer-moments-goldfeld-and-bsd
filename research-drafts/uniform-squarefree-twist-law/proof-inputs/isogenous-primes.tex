@@ -1,0 +1,1145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\sha}{\mathrm{Sha}}
+\newcommand{\urc}{\mathrm{ur}}
+\newcommand{\locp}{\operatorname{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imc}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Prime twists of every elliptic curve\\
+\large A pair of rectangular matrices over a two-isogeny}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Status: research-draft proof input.}
+This manuscript is supplied as a cited proof input to the conditional all-curve uniform squarefree twist law. Its written arguments have not been independently refereed or formally verified in Lean.
+
+\begin{abstract}
+Uniformly for every elliptic curve over $\Q$, a positive
+absolute proportion of signed prime twists have analytic
+and algebraic rank zero, and another positive proportion
+have both ranks one. In each case we obtain the exact
+Birch--Swinnerton-Dyer formula. We allow the conductor to
+be any fixed power of the size of the prime, with intervals
+down to the square-root scale with epsilon loss. Here we
+treat rational two-torsion. Across an isogeny one recovers
+a common rectangular block of two Cassels--Tate matrices,
+and its two dimensions measure which curve can absorb an
+excess of classes on the isogeny line. A commutator of
+length three recovers a second source of variation on
+a neighbor with nontrivial two-torsion character.
+An antisymmetric pair of integers selects the vertex
+even when the prime splits completely on both curves.
+This gives the prescribed low rank in every local profile.
+\end{abstract}
+
+\section{Statement}
+
+Let $E/\Q$ be any elliptic curve of conductor $N$.
+Fix $C>0$ and $0<\theta<1/2$, and suppose
+\[
+               N\le X^C,\qquad X^{1/2+\theta}\le Y\le X .
+\]
+Use all $d=\pm p$ for primes $p\nmid 2N$ with
+$X<p\le X+Y$, with equal weight on the two signs.
+
+\begin{theorem}\label{main}
+For all $X$ sufficiently large in terms of $C,\theta$
+and for each $j=0,1$, at least a proportion $1/1500$
+of these $d$ have the following properties.
+\begin{itemize}
+\item The analytic rank and the Mordell--Weil rank of $E^d$
+are both $j$.
+\item The Tate--Shafarevich group is finite and the exact
+Birch--Swinnerton-Dyer leading-term formula holds.
+\end{itemize}
+In particular, for each fixed $\eps>0$ and for each $j$
+one can take such a $|d|$ prime of size $O_\eps(N^\eps)$.
+\end{theorem}
+
+For $E(\Q)[2]=0$ our companion \cite{prime} gives stronger
+bounds for both ranks separately. Here we assume rational
+two-torsion. The two-isogeny methods of Smith \cite{smith}
+provide background for this problem. We use the first
+Cassels--Tate obstruction and concentrate on the common
+part of the two matrices along an edge. We use the results
+of OpenAI on the extended Riemann hypothesis \cite{erh}
+for effective Chebotarev and on exact BSD from low
+Selmer corank \cite{bsd} at two. All the varying
+dimensions below are $O(1+\omega(2N))$, so in the
+rational two-torsion case we need only elementary
+bounds for their size.
+
+A profile specifies the sign of $d$ and its square classes
+at the finite primes of $2N$, which must be unit classes.
+The following refinement is part of the theorem.
+In each profile the parity of
+$\dim\Sel_2(E^d)-\dim E(\Q)[2]$ is constant. For the
+rank in $\{0,1\}$ of that parity the conclusions hold
+on a proportion at least $1/700$ of primes in the
+profile, uniformly over all these choices.
+
+Each profile has relative asymptotic error
+$O(X^{-\theta/2})$ in its expected mass by effective
+Chebotarev in the multiquadratic field of these characters.
+More generally, in any Galois field unramified outside
+$2N$ and of degree $X^{o(1)}$, an average of a bounded
+class function in a profile has the conditional group
+average with error $X^{-\theta+o(1)}$ in absolute value.
+Adjoin all profile characters if needed. Indeed their
+joint degree is $X^{o(1)}$ since $\omega(2N)=o(\log X)$.
+The log discriminant is $X^{o(1)}$ by the local different
+bound, so summing \cite{lo} under \cite{erh} over all
+classes gives absolute counting error $X^{1/2+o(1)}$.
+Every profile has group mass $X^{-o(1)}$ by the Chinese
+remainder theorem. These estimates are uniform.
+
+\section{Fixed spaces on a two-isogeny}\label{fixed}
+
+Work with a rational two-isogeny $\phi:E_i\to E_j$
+and its dual, also denoted by $\phi'$ in this orientation.
+The curves are in the isogeny class of $E$, so have
+the same conductor $N$. Write $M_i=E_i[2]$ and similarly
+at $j$. Let $v_i$ be the generator of the kernel of
+$\phi$, and choose $w_i$ completing it to a basis.
+Write $v_j$ for the dual kernel generator, so
+$\phi(w_i)=v_j$. In this basis
+\[
+                \sigma w_i=w_i+\alpha_i(\sigma)v_i
+\]
+for a quadratic character $\alpha_i$, allowing zero,
+and similarly at $j$. Call a vertex full if it has all
+two-torsion rational, equivalently $\alpha_i=0$, and
+otherwise call it nonfull. At a nonfull vertex there
+is just one rational two-isogeny kernel. We work in
+profiles for which the vertices being considered satisfy
+\begin{equation}\label{admit}
+      M_i^{\mathrm{Frob}_p}=M_i(\Q),
+          \quad\text{or equivalently}\quad
+        \alpha_i=0\quad\text{or}\quad\alpha_i(p)=1
+\end{equation}
+in additive notation for characters. These conditions
+are constant on profiles since the characters are
+unramified outside $2N$.
+
+For a vertex satisfying \eqref{admit} put
+\[
+  S_i=\{a\in H^1(\Q,M_i):
+       a\text{ is Kummer for the twist
+             at }\infty,2N,\quad
+       a\text{ is unramified elsewhere}\}.
+\]
+This is a fixed binary space for the profile. Its
+dimension $r_i$ is $O(1+\omega(2N))$ by the filtration
+of $M_i$ by two trivial modules and the description of
+quadratic characters of $\Q$. Indeed use the unramified
+Galois group outside $2N$ and infinity throughout.
+
+\begin{lemma}\label{remove}
+Every class of $S_i$ localizes to zero at $p$ and
+\[
+      \Sel_2(E_i^d)=S_i\oplus T_i(d),
+\]
+where $T_i(d)$ is the Kummer image of the rational
+two-torsion and has dimension $\dim M_i(\Q)$. Under
+an edge with both endpoints satisfying \eqref{admit},
+the isogeny maps preserve these decompositions.
+\end{lemma}
+\begin{proof}
+At $p$ the ordinary unramified Kummer space and the
+ramified twist Kummer space are transverse Lagrangians
+of dimension $\dim M_i^{\mathrm{Frob}_p}$
+\cite[Sections 3 and 5]{kmr}. The rational torsion
+already supplies the latter space: lift each point
+to four-torsion on the untwisted curve and compute the
+twisted Kummer cocycle. Its inertia restriction sends a
+generator of quadratic inertia to the chosen point since
+the untwisted four-torsion is unramified. Now pair any
+class of $S_i$ with these global torsion classes.
+At all other places both classes satisfy common Kummer
+conditions. Thus reciprocity makes the unramified
+localization at $p$ orthogonal to the entire ramified
+space, hence zero. Conversely subtracting a torsion
+class from a Selmer class kills its localization at $p$.
+This proves the decomposition, and functoriality gives
+the last assertion.
+\end{proof}
+
+Write $\beta_i$ for the alternating Cassels--Tate pairing
+on $S_i$ for the twist, regarded as binary. The removed
+torsion lies in the radical of the pairing on the whole
+Selmer group. If $\dim\rad\beta_i\le1$, then the
+$2^\infty$-Selmer corank is at most one. Indeed
+$E_i^d(\Q)[2]$ injects into $E_i^d(\Q)/2$ by the
+inertia description, so the $2$-primary rational torsion
+has exponent two. The radical contains the rational
+Kummer group and maps onto the two-torsion of the
+divisible part of $\sha(E_i^d)$ there. The latter
+assertion follows since divisible classes are orthogonal
+to all finite-order classes. Removing the rational
+torsion still leaves at least the rank plus this
+divisible corank. The $2^\infty$-Selmer corank is
+unchanged under isogeny by the two maps with composite
+two, and \cite{bsd} then proves all conclusions for $E^d$.
+
+Consider the pure line
+\[
+              A_i=S_i\cap\im(H^1(\Q,\langle v_i\rangle)
+                                             \to H^1(\Q,M_i)).
+\]
+Its elements can be represented uniquely by characters
+$a$ with $a(p)=0$, as $a v_i$. Indeed the only possible
+ambiguity is $\alpha_i$ by the cohomology sequence.
+If nonzero it is one at $p$, and at a full vertex the
+character already vanishes at $p$ by Lemma~\ref{remove}.
+Representatives can be taken unramified outside $2N$
+because the module and classes are, and the normalization
+is fixed in the whole profile. The projection $\pi_i$
+onto the $w_i$ coefficient sends $S_i$ to quadratic
+characters vanishing at $p$ as well, with kernel $A_i$.
+
+\begin{lemma}\label{dual}
+On an edge satisfying \eqref{admit} at both ends,
+\[
+     \ker(\phi:S_i\to S_j)=A_i,\qquad
+       W_i:=\rad(\beta_i|_{A_i})=\phi' S_j
+\]
+and symmetrically at $j$. Thus the quantities
+\[
+       a_i=\dim A_i,\qquad b_i=\dim W_i,\qquad
+       m_i=a_i+b_i-r_i=b_i-b_j
+\]
+attached to this edge are fixed in the profile and
+$m_j=-m_i$.
+\end{lemma}
+\begin{proof}
+The image of $x\in S_i$ is the line class given by
+$\pi_i x$, already normalized to vanish at $p$, proving
+the kernel assertion. We give details for the radical
+identity. Throughout the proof the elliptic curves and
+isogenies are twisted by the fixed $d$.
+
+The classes of $A_i$ map onto $\sha(E_i^d)[\phi]$.
+Indeed this latter group is covered by the
+$\phi$-Selmer group from the isogeny sequence, whose
+image in the two-Selmer group has $\pi_i=0$. When
+subtracting a torsion class to land in $S_i$, its
+projection must be unramified at $p$, forcing it to
+come from $v_i$ or zero by Lemma~\ref{remove}. For
+$v_i$ this projection is the character $\alpha_j$:
+if $2P=v_i$ then $\phi P$ is two-torsion mapping
+to $v_i$ under the dual isogeny, so its coboundary
+gives precisely that character. As the resulting class
+in $S_i$ has projection vanishing at $p$, the character
+would have to vanish there, hence be zero by
+\eqref{admit}. Thus the resulting class belongs to $A_i$.
+
+On $\sha(E_i^d)$ the annihilator of $\sha(E_i^d)[\phi]$
+under Cassels--Tate is $\phi'\sha(E_j^d)$. To see this
+use perfect duality on the finite two-primary quotients
+by their divisible subgroups and adjointness of the
+dual isogenies \cite{cass}. Each isogeny surjects on
+divisible subgroups since the composites are multiplication
+by two. Consequently the kernel on the finite quotients
+is the image of the kernel before taking quotients,
+which gives the assertion; odd parts are immaterial.
+
+If $a\in A_i$ is in the restricted radical its image
+in $\sha$ is thus $\phi' z$ and $2z=\phi\phi'z=0$.
+Lift $z$ to the two-Selmer group of the other vertex
+and subtract its torsion component, getting $z'\in S_j$.
+Then $a-\phi'z'$ is the Kummer class of a rational
+point $P$ and has zero $\pi_i$. Its projection is
+the connecting class for the dual isogeny, hence
+$P=\phi' Q$ for a rational $Q$ on the other curve.
+Use Lemma~\ref{remove} on its Kummer class to obtain
+$a\in\phi' S_j$. The reverse inclusion follows by
+adjointness and the kernel assertion. This proves
+the identities and the dimension formulas.
+\end{proof}
+
+
+\section{Three sources of variation}
+
+Fix an admissible vertex and a profile. All signs of
+entries of $\beta_i$ are governed by a finite Galois
+group as follows. For $x,y\in S_i$ use linearly chosen
+cocycle representatives and write $\langle\ ,\ \rangle$
+for the additive Weil pairing. Take an $\F_2$-valued
+cochain $\gamma$ unramified outside $2N$ with
+$d\gamma=x\cup y$. Indeed every local cup vanishes by
+Kummer isotropy and one may kill extra odd inertia
+characters by adding a quadratic character. As proved
+in \cite[Section 3]{prime} using the comparison of
+Morgan \cite[Section 3]{morgan}, the entry is a constant
+plus the value at Frobenius of
+\begin{equation}\label{psi}
+         \psi(g)=\langle P,y(g)\rangle+\gamma(g),
+                  \qquad (g-1)P=x(g).
+\end{equation}
+This holds since both classes vanish locally at the
+moving primes by Lemma~\ref{remove}. The comparison
+does not require irreducibility. Recall that when
+$x(g),y(g)\in(g-1)M_i$ this expression is independent
+of $P$, and is invariant under conjugation. For
+$x=a v_i\in A_i$ take the normalized representative,
+so we may use $P=0$. In particular
+\begin{equation}\label{fixedline}
+       \beta_i|_{A_i}\quad\text{is constant in the profile}
+\end{equation}
+by taking $\gamma=0$ for a pair on the line.
+
+For clarity, one can first record the action on $M_i$,
+the values of a basis of cocycles and the quadratic
+characters of the profile. This gives a Galois field
+$L$ of degree $2^{O(1+\omega(2N))}=X^{o(1)}$ by the
+cocycle identity. Every element over the profile
+satisfies the required local vanishing on evaluation,
+by Chebotarev and Lemma~\ref{remove}. Adjoin governing
+cochains for all matrix entries, obtaining a possibly
+much larger finite group. Its conditional uniform law
+on the profile defines an exact comparison model for
+the matrix. For \emph{any} affine linear constraints
+on the entries, their probability in the actual prime
+sample differs from this model by
+\begin{equation}\label{error}
+                             X^{-\theta+o(1)}
+\end{equation}
+in absolute value at most. Indeed expand the indicator
+into additive characters of the matrix with sum of
+absolute coefficients one. For each character it suffices
+to adjoin to $L$ one sum of the cochains. By its
+coboundary identity this is at most a central extension
+of order two, unramified outside $2N$. Now use the
+conditional prime estimate of Section 1. The comparison
+remains valid on summing $X^{o(1)}$ such probabilities.
+Throughout we use effective Chebotarev only on these
+small projections of the model.
+
+\subsection{Variation from products of characters}
+
+For a binary space of quadratic characters $H$ write
+$\Sym^2 H$ for its symmetric square, including the
+squares. A nonzero $Q\in\Sym^2 H$ has nonzero evaluation
+at some $\lambda\in H^*$. Indeed test on the coordinate
+vectors to recover the square coefficients and on pairs
+to recover the rest. Such a $\lambda$ occurs on a
+Galois element by independence of the characters.
+
+Suppose the first field for a collection of entries is
+multiquadratic, the local $P$ term is zero and every
+cochain has coboundary a sum of elementary cups
+$a\cup b$ of quadratic characters. For an additive
+test of those entries, form the corresponding sum
+$Q$ of $ab$ in $\Sym^2 H$. If $Q\ne0$, the test
+is balanced in the comparison model. Indeed take
+an element giving nonzero evaluation and square
+a lift of it. This acts trivially on the first field
+and changes the tested cochain bit by one, by the
+coboundary identity. The square also preserves all
+profile characters. We can apply this argument to a
+marginal of the comparison model, using just the
+coordinates involved in that marginal.
+
+\begin{lemma}\label{fullrow}
+At a full vertex, if $0\ne x\in A_i$ then the
+variation of $\beta_i(x,\cdot)$ in the model is
+uniform on an affine space with direction the
+annihilator of $A_i$. If $x$ is outside all three
+pure lines then its row is uniform on the space of
+functionals killing $x$.
+\end{lemma}
+\begin{proof}
+Use coordinates on $M_i$ and write $x=(a,b)$,
+$y=(a',b')$ as pairs of quadratic characters.
+The preceding calculation uses $Q=ab'+ba'$,
+since all classes evaluate to zero on the profile.
+On a line take $b=0$. For $a\ne0$ the product
+vanishes exactly when $b'=0$, proving the first
+assertion by \eqref{fixedline}. Off all lines
+$a,b$ are independent linear polynomials. Thus
+$ab'=ba'$ in the polynomial ring only for $y=0,x$,
+by coprimality. Vanishing of every other Fourier
+coefficient proves the result.
+\end{proof}
+
+\subsection{A rectangular block and a third commutator}
+
+Along one admissible edge take a decomposition
+\[
+                    S_i=D_i\oplus W_i\oplus Z_i,\qquad
+                    A_i=D_i\oplus W_i
+\]
+where $D_i$ is a complement to the restricted radical.
+Identify $Z_i$ with $W_j$ by $\phi$. In particular
+$\pi_i$ on $Z_i$ gives the normalized characters of
+$W_j$. In these coordinates write
+\begin{equation}\label{blocks}
+         \beta_i=
+          \begin{pmatrix}
+                R&0&C_0\\
+                0&0&X_0\\
+                C_0^{\mathsf t}&X_0^{\mathsf t}&Y_0
+           \end{pmatrix}.
+\end{equation}
+Here $R$ is a fixed nonsingular alternating matrix.
+The rectangular block $X_0$ has size $b_i$ by $b_j$.
+Its counterpart on the other curve is its transpose
+in the corresponding bases: for lifts $u\in Z_j$
+and $z\in Z_i$ one has
+$\beta_i(\phi'u,z)=\beta_j(u,\phi z)$ by adjointness.
+Eliminating $R$ leaves a matrix on $W_i\oplus Z_i$
+with the same $X_0$ and with
+\[
+                  Y=Y_0+C_0^{\mathsf t}R^{-1}C_0
+\]
+as the remaining alternating block.
+
+\begin{lemma}\label{blocklaw}
+In the comparison model the law of $X_0$ is uniform
+on a translate of the space of bilinear forms on
+$W_i\times W_j$ whose restriction to
+$(W_i\cap W_j)^2$ is symmetric. Here the intersection
+is taken in the space of normalized quadratic characters.
+If $i$ is nonfull then $Y_0$ is uniform alternating
+independently of $C_0,X_0$, and the same holds for $Y$.
+\end{lemma}
+\begin{proof}
+For a row character $a\in W_i$ and a column class
+$z\in Z_i$ with $b=\pi_i z$, the cochain for their
+entry has coboundary $a\cup b$. Formula \eqref{psi}
+uses $P=0$. The square calculation therefore balances
+every test with nonzero image under
+$W_i\otimes W_j\to\Sym^2 H$, where $H$ contains
+all these characters. The kernel is spanned by
+$a\otimes b+b\otimes a$ with both in the intersection,
+by a basis adapted to the two spaces. The corresponding
+tests are constant: for the sum of the two cups one
+may use the cochain $g\mapsto a(g)b(g)$, zero in the
+profile. Other choices differ by a quadratic character
+unramified outside $2N$, fixed in the profile.
+Fourier inversion proves the first statement.
+
+For the second statement suppose $\alpha_i\ne0$ and
+let $z_l=(c_l,b_l)$ be the cocycles of a basis of
+$Z_i$ in the coordinates $v_i,w_i$. Then
+\[
+                 dc_l=\alpha_i\cup b_l .
+\]
+The $b_l$ are independent, also jointly with $\alpha_i$
+since $b_l(p)=0$ and $\alpha_i(p)=1$. Consider a test
+on the entries of \eqref{blocks} nonzero on the
+alternating block $Y_0$, with coefficient one at
+the pair $l,h$ of distinct indices. We show that a
+commutator of length three changes just the tested
+central bit above $L$.
+
+Choose $\sigma,\tau$ with
+\[
+      \alpha_i(\sigma)=1,\quad b_m(\sigma)=0,\qquad
+      \alpha_i(\tau)=0,\quad b_m(\tau)=\one_{m=l}
+                            \qquad(\text{all }m).
+\]
+On $u=[\sigma,\tau]$ the action on $M_i$ and all
+quadratic characters are trivial. The cocycle identity
+gives $z_m(u)=\one_{m=l}v_i$, and every line cocycle
+vanishes there. Choose $\rho$ with $\alpha_i(\rho)=0$
+and $b_m(\rho)=\one_{m=h}$. Both $u$ and $\rho$
+act trivially on $M_i$, so $[u,\rho]$ kills all the
+cocycle and character coordinates of $L$. On an
+entry $(x,y)$ it changes the cochain bit by
+\[
+              \langle x(u),y(\rho)\rangle+
+                         \langle x(\rho),y(u)\rangle
+\]
+by the extension law. This is zero on every entry
+involving a line class and one precisely at the
+selected pair of the alternating block, among the
+upper triangular entries. This proves vanishing of
+the tested Fourier coefficient. Conditioning on
+$C_0,X_0$ gives the last assertion also after the
+alternating translation in the definition of $Y$.
+\end{proof}
+
+
+\section{Testing maximal rank in small projections}
+
+We say a pairing succeeds if its radical has dimension at
+most one. We first give a direct criterion at a full vertex.
+
+\begin{lemma}\label{direct}
+At a full vertex suppose $a_i+b_i-r_i<0$ on each of
+the three lines, using $b_i=\dim\rad(\beta_i|_{A_i})$
+even without referring to the neighboring vertex.
+Then $\beta_i$ succeeds with probability at least
+$1/12-o(1)$ in the profile.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{fullrow} a vector off the three lines
+belongs to the radical with probability $2^{1-r_i}$
+in the model. On one line the nonzero candidates
+must first belong to the restricted radical and
+then have probability $2^{a_i-r_i}$ each.
+Thus the expected size of the radical is at most
+\[
+                3+\sum_{\text{three lines}}2^{a_i+b_i-r_i}.
+\]
+Use \eqref{error} for the individual row tests at
+cost $o(1)$ in total. For $r_i$ even each exponent
+is even by alternation, giving the bound $3+3/4$
+up to $o(1)$. For $r_i$ odd we have $3+3/2$.
+In even dimension failure requires radical size at
+least four while in odd dimension it requires at
+least eight. This proves the lemma.
+\end{proof}
+
+For the rectangular argument suppose $a=b_i\le b_j=a+t$
+and write $X_0$ in these dimensions. Denote its left
+nullity by $c$, so its right kernel $D$ has dimension
+$t+c$. Put $T_l(c)=\prod_{i=0}^{l-1}(2^c-2^i)$.
+
+\begin{lemma}\label{rectangle}
+In the comparison model of Lemma~\ref{blocklaw},
+\[
+          \EE T_l(c)\le2^{-lt+l(l-1)/2},
+              \qquad \Prob(c=0)\ge1/81 .
+\]
+\end{lemma}
+\begin{proof}
+For a fixed independent $l$-tuple in the row space
+$\F_2^a$, putting it in the left kernel imposes
+$l(a+t)-\binom h2$ independent linear conditions on the
+variation, where $h$ is the dimension of the intersection
+of the tuple span with $W_i\cap W_j$. Indeed symmetry is
+required just on that common subspace, so the images of
+the specified rows can be extended arbitrarily subject
+to their mutual symmetry there. The affine probability
+is zero or two to the negative of this codimension.
+Count at most $2^{al}$ tuples to obtain the estimate.
+
+In particular $\EE(2^c-1)=(1-2^{-a})2^{-t}$ since a
+single row is unrestricted. This suffices when $t>0$
+or $a\le2$. Take $t=0$, $a\ge3$. Then
+$\EE T_2(c)\ge1/3$. Indeed if the intersection is
+proper, at least $2^{a-1}$ first vectors are outside
+it, and all $2^a-2$ possible second vectors give
+probability $2^{-2a}$. If the intersection is the
+whole space, the affine constraint prescribes the
+alternating part $X_0+X_0^{\mathsf t}$. For each
+nonzero first vector at least $2^{a-1}-2$ independent
+second vectors are orthogonal to it under this part.
+Each such pair can be put in the left kernel with
+probability $2^{-2a+1}$. These estimates give the
+claimed lower bound in both cases.
+
+Now
+\[
+ \Prob(c=0)=2^{-a}+\EE(2^c-2)_+
+   \ \ge\ \frac{(\EE T_2(c))^2}
+                  {\EE T_3(c)+3\EE T_2(c)}
+   \ \ge\ \frac1{81}.
+\]
+Use Cauchy--Schwarz and the identity
+$T_3(c)+3T_2(c)=(2^c-1)^2(2^c-2)$, and then
+$\EE T_3(c)\le8$.
+\end{proof}
+
+\begin{proposition}\label{transfer}
+Suppose an edge satisfies \eqref{admit} and
+$b_i\le b_j$. If $i$ is nonfull or $b_i=b_j$,
+then for all sufficiently large $X$ the pairing
+$\beta_i$ succeeds with probability at least $1/300$
+in the profile.
+\end{proposition}
+\begin{proof}
+After eliminating $R$ in \eqref{blocks} the dimension
+of the radical is
+\begin{equation}\label{dim}
+                   u=c+\dim\rad(Y|_D).
+\end{equation}
+Indeed a radical vector has second component $z\in D$,
+and a first component solving $X_0^{\mathsf t}x=Yz$
+exists precisely if $Yz$ annihilates $D$, in which
+case the solution space has dimension $c$. When $c=0$,
+success therefore requires the smallest possible
+nullity on $D$. This occurs automatically if $t=0$.
+Otherwise the conditional model is uniform alternating
+by Lemma~\ref{blocklaw}; in dimension $2h$ the
+probability is $\prod_{i=1}^h(1-2^{1-2i})$ by
+eliminating one pair at a time, and in odd dimension
+use an even principal minor for a lower bound.
+In either case it is at least $1/3$ by summing the
+omitted probabilities. Thus the model probability of
+success with $c=0$ is at least $1/243$.
+
+The comparison \eqref{error} is for linear tests.
+We justify the transfer to the rank test since the
+matrix sizes need not be bounded. Work on any sequence
+of profiles and pass to a subsequence on which either
+$t$ is fixed or $t\to\infty$. For each fixed $l$
+the moments $\EE T_l(c)$ agree up to $o(1)$ in the
+two laws, by summing \eqref{error} over
+$2^{O(l r_i+l r_j)}=X^{o(1)}$ linear systems.
+The same holds for the moments $\EE T_l(u)$ by using
+the original matrix \eqref{blocks}. This implies the
+same comparison for every fixed polynomial in $2^c$
+or in $2^u$.
+
+First take $t$ fixed. Sum over all $t$-dimensional
+spaces $D'$ of columns the indicator that
+$D'\subseteq D$ and $Y|_{D'}$ has smallest nullity.
+If $t=0$ the second test is empty. Call this sum $Z$.
+For every fixed polynomial $P$ the expectations of
+$ZP(2^c)$ agree up to $o(1)$. Indeed for a given $D'$
+specify all values of $C_0$ there and of the restriction
+of $Y_0$ there by linear conditions. These determine
+the second test, since $R$ is fixed. There are
+$2^{O_t(1+r_i)}$ choices of $D'$ and of these entries,
+and the moment argument on the left kernel still uses
+only $X^{o(1)}$ systems. Thus the comparison holds.
+
+On $c=0$ the sum $Z$ is precisely the success indicator,
+and always $Z\ll 2^{tc}$ by the Gaussian binomial estimate.
+To restrict to $c=0$, use
+\[
+               P_K(z)=\prod_{l=1}^K\frac{2^l-z}{2^l-1}.
+\]
+At $2^c$ this is the desired indicator for $c\le K$,
+and has magnitude $O(2^{Kc-K(K+1)/2})$ thereafter.
+By the moment bounds above, in both laws
+\[
+          \limsup\Prob(c\ge l)\ll2^{-lt-l(l+1)/2},
+ \qquad \limsup\EE 2^{(K+t)c}\ll2^{K(K-1)/2}.
+\]
+For the first inequality use $T_l(c)\gg2^{lc}$ for
+$c\ge l$. The second follows by summation after passing
+to a limiting law and completing squares; uniform
+integrability follows from the moment of order
+$K+t+1$. Thus the polynomial cutoff costs $O(2^{-K})$
+in the limit. Sending $K$ to infinity proves agreement
+of the probabilities of success with $c=0$ up to $o(1)$.
+
+Finally take $t\to\infty$. In the model $c>0$ then
+has probability $o(1)$, also weighted by any fixed power
+of $2^c$ by Lemma~\ref{rectangle}. Conditional on
+$X_0,C_0$, the second term in \eqref{dim} is the
+nullity of a uniform alternating matrix, so its
+$T_l$ moment is at most $2^{l(l+1)/2}$ by fixing
+$l$ independent kernel vectors. All fixed exponential
+moments are thus bounded independently of the matrix
+size. It follows that in either law
+\[
+                  \limsup\EE T_l(u)\le 2^{l(l+1)/2}.
+\]
+In particular $\limsup\EE 2^u\le3$. Failure in even
+dimension costs at least four against minimum one,
+and in odd dimension costs at least eight against
+minimum two. Hence the limiting lower bound is at
+least $1/3$ in this case. This completes the transfer.
+\end{proof}
+
+
+
+
+\section{An opposite pair of integers in every profile}
+
+Fix an arbitrary profile and an arbitrary two-isogeny
+$\phi:E_i\to E_j$. No condition \eqref{admit} is
+assumed. At either vertex define $S_i$ as in
+Section~\ref{fixed}. Put $g=\mathrm{Frob}_p$ and
+\[
+ \begin{aligned}
+  t_i&=\dim M_i^g-\dim M_i(\Q)\in\{0,1\},\\
+  S_i^0&=\ker(\loc_p:S_i\to H^1(\Q_p,M_i)),\qquad
+        j_i=\dim S_i-\dim S_i^0 ,\\
+  \overline S_i&=\Sel_2(E_i^d)/T_i(d).
+ \end{aligned}
+\]
+Thus $t_i=1$ exactly at a nonfull vertex where the
+prime splits on the two-torsion. We call $S_i^0$ the
+strict space.
+
+\begin{lemma}\label{excess}
+The strict space injects into $\overline S_i$, and
+\[
+     j_i\le t_i,\qquad
+     e_i:=\dim\overline S_i-\dim S_i^0=t_i-j_i .
+\]
+For each $x\in S_i$ the character $\pi_i x$ vanishes
+at $p$. If $e_i=1$ then the inertia of every Selmer
+representative of a class outside $S_i^0$ takes a
+value outside $\langle v_i\rangle$.
+\end{lemma}
+\begin{proof}
+Rational two-torsion still injects by its inertia
+restriction at $p$. Its local Kummer image has dimension
+$\dim M_i(\Q)$ in the ramified twist Kummer space, and
+the unramified localization of $S_i$ annihilates this
+image by reciprocity. This gives $j_i\le t_i$
+and injectivity of the strict space into the quotient.
+It also gives the projection assertion: at $t_i=0$
+use Lemma~\ref{remove}, and at $t_i=1$ the module is
+locally trivial so pairing with the class of $v_i$
+tests exactly the $w_i$ coordinate of the unramified
+Frobenius value.
+
+The change from unramified to ramified Kummer at $p$
+gives
+\[
+   \dim\Sel_2(E_i^d)/S_i^0\le\dim M_i^g-j_i,\qquad
+   \dim\Sel_2(E_i^d)\equiv \dim S_i+\dim M_i^g\pmod2
+\]
+by the transverse three-Lagrangian argument of
+\cite[Lemma 2.1]{prime}. This uses the common quadratic
+refinement of \cite{kmr} and holds for arbitrary
+two-torsion. Since the quotient contains $T_i(d)$,
+the inequality has slack at most one, hence zero by
+parity. This proves the formula for $e_i$. For the
+last assertion a restriction to inertia with image
+in $\langle v_i\rangle$ could be killed by a torsion
+class, forcing zero localization by transversality.
+\end{proof}
+
+On $\overline S_i$ use the binary Cassels--Tate pairing
+$\beta_i$. The same criterion as in Section~\ref{fixed}
+applies, since the rational two-torsion still injects.
+Set
+\[
+ A_i^0=\ker(\pi_i|_{S_i^0}),\quad
+ W_i^0=\rad(\beta_i|_{A_i^0}),\quad
+ B_i=\pi_i S_i^0,\qquad n_i=\dim W_i^0,\quad q_i=\dim B_i .
+\]
+The space $A_i^0$ is fixed in the whole profile.
+At a split nonfull vertex it is the pure line space
+of $S_i$ restricted to characters vanishing at $p$,
+a fixed condition, with representatives determined
+modulo $\alpha_i$. At the other vertices use the
+previous normalization. In each case line cocycles
+can be chosen to vanish at $p$ throughout the profile.
+Thus the comparison formula \eqref{psi} still gives
+constancy of $\beta_i|_{A_i^0}$ and of $W_i^0$,
+since both classes are strict at all moving primes.
+Define the fixed integer
+\begin{equation}\label{mu}
+   \mu_i=n_i+\dim A_i^0-\dim S_i+t_i=n_i-q_i+e_i .
+\end{equation}
+This agrees with $m_i$ at admissible vertices.
+
+\begin{proposition}\label{opposite}
+In every profile $\mu_i=-\mu_j$.
+\end{proposition}
+\begin{proof}
+Write $\overline\phi,\overline\phi'$ for the induced
+maps on the quotients, and put
+$\A_i=\ker\overline\phi$,
+$\A_j=\ker\overline\phi'$. We claim
+\begin{equation}\label{enlarge}
+  \A_i=\{x\in S_i^0:\pi_i x\in\langle\alpha_j\rangle\},
+    \qquad
+  \rad(\beta_i|_{\A_i})=\overline\phi'\overline S_j
+\end{equation}
+and similarly with the vertices reversed.
+For $x\in S_i^0$, membership of $\phi x$ in $T_j(d)$
+forces $\phi x=0$ by inertia. This is exactly the
+displayed character condition by the cohomology
+sequence for $M_j$. No extra kernel vector can occur.
+Indeed if $e_i=1$ the image of a representative outside
+the strict space has nontrivial inertia along $v_j$.
+The only possible torsion class with this inertia is
+that of $v_j$, with projection $\alpha_i\ne0$ as in
+Lemma~\ref{dual}, whereas the projection of every image
+is zero. This proves the first identity.
+
+Consequently $\A_i$ consists precisely of the classes
+admitting a Selmer representative of projection zero.
+Indeed the Kummer class of $v_i$ kills a projection
+$\alpha_j$, and the reverse inclusion is immediate.
+Such representatives map onto the isogeny kernel on
+$\sha$. Repeat the annihilator argument of
+Lemma~\ref{dual}: a representative of zero projection
+in the restricted radical has image on $\sha$ coming
+under the opposite isogeny from a two-torsion class.
+Subtract the image of a Selmer lift of that class.
+The remaining rational Kummer class has projection
+zero and so itself comes from the other side.
+Adjointness gives the reverse inclusion. This proves
+\eqref{enlarge}.
+
+Set $s_i=\dim(B_i\cap\langle\alpha_j\rangle)$,
+and similarly at $j$. Then $\A_i$ enlarges $A_i^0$
+by $s_i\in\{0,1\}$ dimensions. The image
+$\overline\phi' S_j^0$ lies in $A_i^0$ and has
+dimension $q_j-s_j$. Moreover
+\[
+  \overline\phi'\overline S_j\cap A_i^0=
+          \overline\phi' S_j^0,\qquad
+  \dim\overline\phi'\overline S_j=q_j-s_j+e_j .
+\]
+Indeed if $e_j=1$, the extra image at $i$ has inertia
+along $v_i$. Subtracting the Kummer class of $v_i$ to
+make it strict gives projection $\alpha_j\ne0$,
+so it is outside $A_i^0$.
+
+When $s_i=0$ this forces $e_j=0$ and $n_i=q_j-s_j$.
+When $s_i=1$ the restricted radical on the enlarged
+space is either contained in the old line space and
+one dimension smaller than $W_i^0$, or contains
+$W_i^0$ with one extra dimension outside the old line
+space. Indeed these alternatives correspond to whether
+the extra vector pairs nontrivially with $W_i^0$.
+By \eqref{enlarge} they are distinguished by
+$e_j=0,1$ respectively. In all cases
+\[
+            n_i=q_j-s_j+s_i-e_j,
+      \qquad
+            \mu_i=(q_j-s_j)-(q_i-s_i)+e_i-e_j .
+\]
+The last expression is antisymmetric.
+\end{proof}
+
+\section{Selecting the strict space on a split vertex}
+
+\begin{proposition}\label{across}
+At any nonfull vertex $i$ with $\mu_i\le0$, the
+pairing on $\overline S_i$ has radical of dimension at
+most one with probability at least $1/700$ for all
+sufficiently large $X$ in the profile. The same holds
+at a full vertex for $\mu_i=0$.
+\end{proposition}
+
+For an admissible vertex this already follows from
+Proposition~\ref{transfer}. In fact Lemma~\ref{blocklaw}
+and its proof use only the normalized row characters,
+the column projection and the condition at $i$, so
+apply with $B_i$ replacing $W_j$ even for a split
+neighbor. We give the proof with $t_i=1$, writing
+$\alpha=\alpha_i\ne0$.
+
+\subsection{When can one force a strict representative?}
+
+Let $A=\ker(\pi_i|_{S_i})$ and $B=\pi_i S_i$.
+The unramified localization at $p$ takes values
+along $v_i$ by Lemma~\ref{excess}. If $A_i^0\ne A$,
+then $j_i=1$, $e_i=0$ and $B_i=B$ for every prime in
+the profile. Otherwise $\dim B\ge n_i+1$ by
+\eqref{mu}. Pick a nonzero $b\in B$, taking $b=\alpha$
+if available, and a class $z=(c,b)$ of $S_i$ projecting
+to $b$. Then $dc=\alpha\cup b$. In the latter case
+require $c(g)=1$, an event of probability $1/2+o(1)$.
+Indeed $b(g)=\alpha(g)=0$ so this is a conjugacy
+invariant test, and the square of a lift of an element
+where $\alpha$ and $b$ are both one changes the tested
+bit and preserves all quadratic characters. The
+effective comparison of Section 1 applies. Hence
+$j_i=1$ and $e_i=0$ here too. Moreover $\alpha\notin
+B_i$ in this case, since the localization on $A$ was
+zero.
+
+Thus with probability at least $1/2-o(1)$ we can
+work with $\overline S_i=S_i^0$ and
+\[
+                         q_i-n_i=-\mu_i\ge0 .
+\]
+There is one further selection to make if $q_i=n_i$
+and $\alpha\in B_i$, necessarily in the case
+$A_i^0\ne A$, where no previous selection was needed.
+In that case require that the column of the rectangular
+block with projection $\alpha$ be nonzero. This
+column means the functional on $W_i^0$ obtained by
+pairing with any strict lift of $\alpha$.
+We show that this event also has probability at least
+$1/2-o(1)$.
+
+Indeed $W_i^0$ is represented by $n_i$ independent
+characters modulo $\alpha$, whereas $B$ contains
+$\alpha$ and has dimension $q_i=n_i$. Choose a row
+character $a$ of $W_i^0$ outside $B$. First record
+all quadratic characters unramified outside $2N$ and
+infinity and all cocycles representing $S_i$. Their
+joint field has degree $X^{o(1)}$. Within a Frobenius
+conjugacy class therein the strict space is fixed,
+so we may choose a fixed strict lift of $\alpha$.
+In \eqref{psi} the row against this lift uses $P=0$
+and $d\gamma=a\cup\alpha$. Choose $\sigma,\tau$
+with $\alpha(\sigma)=1$, with all elements of $B$
+vanishing on $\tau$, and with $a(\tau)=1$. Then
+$[\sigma,\tau]$ kills all recorded coordinates:
+for a cocycle $(c',b')$ of $S_i$ the value of $c'$
+on this commutator is
+$\alpha(\sigma)b'(\tau)+\alpha(\tau)b'(\sigma)=0$.
+But it changes $\gamma$ by one. Thus the row entry
+is balanced in each such class up to \eqref{error},
+as required.
+
+
+\subsection{The missing column}
+
+Refine now to Frobenius conjugacy classes in the field
+recording all quadratic characters and \emph{all}
+$M_i$-valued cocycles unramified outside $2N$ and
+infinity. The latter form a space of dimension
+$O(1+\omega(2N))$ as in Section~\ref{fixed}, including
+coboundaries. Use basis evaluations, so this field
+has degree $X^{o(1)}$. All preceding selections are
+fixed in these cells. Indeed for $d\gamma=a\cup\alpha$
+the function
+\[
+       h\longmapsto
+       \big(\gamma(h)+a(h)\alpha(h),\,a(h)\big)
+\]
+is an $M_i$-valued cocycle. For every cell the
+comparison \eqref{error} still holds in absolute
+value since the conditioning costs only $X^{o(1)}$.
+
+In each cell use \eqref{blocks} on $S_i^0$, with pure
+line $A_i^0$, its radical $W_i^0$ and column projection
+$B_i$. This works in every cell, including those
+discarded by the preceding selections, as the strict
+space alone suffices for \eqref{psi}. If
+$\alpha\in B_i$, include it in a basis of columns
+and call its column exceptional. Let $D'$ be the span
+of the other column characters, or all of $B_i$ in
+the absence of this column. Write $t=q_i-n_i$.
+
+\begin{lemma}\label{missing}
+In each cell the exceptional column of $X_0$, if present,
+is fixed. On the remaining columns $X_0$ has the law
+of Lemma~\ref{blocklaw}, now taking the intersection of
+the row and column character spaces in the quotient by
+$\langle\alpha\rangle$. The block $Y_0$ is uniform
+alternating independently of $C_0,X_0$, including all
+pairs with the exceptional index.
+\end{lemma}
+\begin{proof}
+The first assertion is exactly the calculation with
+$d\gamma=a\cup\alpha$ above. For the other columns the
+row characters can be lifted so that their intersections
+with $D'$ modulo $\alpha$ agree literally: choose a
+basis of the intersection and use the representatives
+in $D'$. The symmetric square argument then applies in
+the quotient. Indeed one can now use squares of lifts
+of arbitrary $h$ with $\alpha(h)=0$, which kill every
+cocycle coordinate of the cell since $h$ acts trivially
+on $M_i$. These $h$ realize all evaluations on the
+quotient. The symmetry tests on the common space are
+constant by the product cochain as in
+Lemma~\ref{blocklaw}.
+
+For the last assertion use the third commutator of
+that lemma. If $\alpha$ occurs, denote its index by
+$0$, so $b_0=\alpha$ in the notation $z_m=(c_m,b_m)$
+for column cocycles. For any selected pair $l,h$ of
+distinct indices we may take $l\ne0$. Choose
+$\sigma$ with $\alpha(\sigma)=1$ and all other
+$b_m(\sigma)=0$, and $\tau$ with $\alpha(\tau)=0$
+and $b_m(\tau)=\one_{m=l}$. If $\alpha$ is absent
+use the independent choices of the earlier proof.
+Again $u=[\sigma,\tau]$ acts trivially and
+$z_m(u)=\one_{m=l}v_i$. Choose $\rho$ with
+$b_m(\rho)=\one_{m=h}$, allowing $\alpha(\rho)=1$
+if $h=0$. For \emph{every} $M_i$-valued cocycle
+$x$, the value $x(u)$ lies on $\langle v_i\rangle$
+as its projection is a character. Thus $\rho x(u)=x(u)$.
+In particular $[u,\rho]$ kills all coordinates of the
+cell. Since $u\rho$ and $\rho u$ have equal cocycle
+coordinates, their cochain values for a pair $x,y$
+differ by
+\[
+      \langle x(u),y(\rho)\rangle+
+          \langle x(\rho),\rho y(u)\rangle
+        =\langle x(u),y(\rho)\rangle+
+          \langle x(\rho),y(u)\rangle .
+\]
+Hence their quotient toggles precisely the selected
+upper entry of $Y_0$ and no entry involving a line
+class. This proves the claimed independence.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{across}]
+Return to the selected cells, so $t\ge0$, the strict
+space represents the entire quotient, and a zero
+exceptional column is possible only for $t>0$.
+We detail the effect of a fixed column on the transfer
+of the rank test. If there is none, the proof of
+Proposition~\ref{transfer} applies directly. If the
+column is nonzero, take it as a fixed pivot. Use a
+fixed row basis so it is the first coordinate vector
+and delete its row and column. The resulting matrix
+is the restriction of the varying rectangle to the
+row hyperplane annihilating the column. It still has
+the partially symmetric law with this smaller row
+space, since every such restriction extends to the
+larger space, by choosing a symmetric form on the
+ambient character space and restricting. Its left
+nullity $c$ equals that of the original rectangle and
+the excess of columns remains $t$. Thus the moment
+and full-rank estimates of Lemma~\ref{rectangle}
+apply to $c$, and the proof of
+Proposition~\ref{transfer} uses these estimates with
+the original $D=\ker X_0$ and $Y$ unchanged.
+
+If the exceptional column is zero, remove just that
+column. The left nullity is again $c$, now with estimates
+at excess $t'=t-1\ge0$. The right kernel of the full
+matrix is the direct sum of the exceptional direction
+and the new right kernel. In the fixed-$t$ argument
+sum over $t'$-spaces of the remaining columns in the
+new kernel, adjoining the exceptional direction to
+each to test $Y$. This keeps the same linear comparison,
+but the multiplicity bound on $Z$ becomes $O(2^{t'c})$,
+exactly matching the moment estimates at $t'$.
+Thus the polynomial cutoff still costs $O(2^{-K})$.
+For $t\to\infty$ also $t'\to\infty$, so the same
+large-excess proof applies. In each case the probability
+of success within the cell is at least $1/300$ for
+large $X$, uniformly by the subsequence argument
+of Proposition~\ref{transfer}. Accounting for
+the preceding selections proves the proposition.
+\end{proof}
+
+
+\section{Choosing a vertex}
+
+\begin{proof}[Proof of Theorem~\ref{main} and its profile refinement]
+Suppose there is rational two-torsion. Consider the
+connected graph of two-isogenies over $\Q$ containing
+$E$, identifying dual edges. If there is no full vertex,
+take the edge out of $E$ and use
+Proposition~\ref{opposite} to choose the endpoint with
+$\mu_i\le0$. Proposition~\ref{across} applies there.
+
+If some vertex is full, start there. A negative $\mu_i$
+on each of the three lines suffices by Lemma~\ref{direct}.
+An incident line with $\mu_i=0$ suffices by
+Proposition~\ref{across}. If $\mu_i>0$ toward a
+nonfull neighbor use Propositions~\ref{opposite} and
+\ref{across} at that neighbor. Otherwise continue to a
+full neighbor in a direction of strictly positive
+$\mu_i$. The corresponding number at that neighbor is
+strictly negative, so the path cannot backtrack.
+
+Such a path must stop. Indeed a nonbacktracking chain
+of two-isogenies composes to a cyclic isogeny: the
+image of the original two-torsion after each step is
+the dual kernel line, so maps nontrivially at the next
+step. The composite kernel never contains the full
+two-torsion, proving cyclicity. Here we may use actual
+isogenies throughout, identifying vertices by rational
+isomorphisms. The theorem on rational cyclic isogenies
+over $\Q$ \cite{kenku} excludes a chain of length five.
+This proves the profile bound $1/700$ on attaining
+corank at most one.
+
+In both cases the corank parity is fixed in a profile
+and reversed in the paired profile of the other sign
+with the same finite classes of $d$. Indeed the
+two-Selmer dimension has this property by the local
+parity calculation of \cite[Section 2]{prime}, whose
+three-Lagrangian proof applies to arbitrary $E[2]$.
+Explicitly at the moving prime the parity change from
+the unramified condition is $\dim E[2]^{\mathrm{Frob}_p}$
+modulo two, detected by the discriminant character.
+When switching the sign with finite classes fixed this
+contribution flips for negative discriminant. At the
+real place the codimension of the intersection of the
+two Kummer spaces is one for positive discriminant,
+zero otherwise, giving the other flip. Finally the
+corank is congruent to the two-Selmer dimension minus
+$\dim E(\Q)[2]$ by the Kummer sequence and the
+alternating perfect pairing on the finite two-primary
+quotient of $\sha$ modulo its divisible subgroup.
+
+The successful cases therefore give the specified rank
+and exact formula by \cite{bsd}. Each parity receives
+one half of the profiles to which the bound $1/700$
+applies. Their actual masses agree with
+the uniform weights up to relative $o(1)$, which gives
+more than $1/1500$ for each rank. In the absence of
+rational two-torsion apply \cite[Theorems 1.1 and 1.2]{prime}
+instead. Taking $X$ sufficiently large and comparable
+to $N^\eps$ gives the last assertion.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{smith} A. Smith,
+\href{https://arxiv.org/abs/2503.17619}{The Birch and
+Swinnerton-Dyer conjecture implies Goldfeld's conjecture}.
+\bibitem{kmr} Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}{Disparity in Selmer
+ranks of quadratic twists of elliptic curves}.
+\bibitem{morgan} A. Morgan,
+\href{https://arxiv.org/abs/2309.02374}{Hasse principle
+for Kummer varieties in the case of generic $2$-torsion}.
+\bibitem{cass} J. S. Milne, \emph{Arithmetic duality theorems},
+second edition, BookSurge, 2006, Chapter I, Section 6.
+\bibitem{kenku} M. A. Kenku, \emph{On the number of
+$\Q$-isomorphism classes of elliptic curves in each
+$\Q$-isogeny class}, J. Number Theory 15 (1982), 199--202.
+\bibitem{lo} J. Lagarias and A. Odlyzko,
+\emph{Effective versions of the Chebotarev density
+theorem}, Algebraic Number Fields (1977), 409--464.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{bsd} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}
+{Exact Birch--Swinnerton-Dyer formula from low Selmer
+corank}, 7 October 2026.
+\bibitem{prime} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/prime-twists.tex}
+{Small prime twists of every elliptic curve without rational two-torsion}.
+\end{thebibliography}
+\end{document}
+

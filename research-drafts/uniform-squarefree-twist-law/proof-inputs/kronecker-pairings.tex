@@ -1,0 +1,1125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\sha}{\mathrm{Sha}}
+\newcommand{\urc}{\mathrm{ur}}
+\newcommand{\locp}{\operatorname{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imc}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{Three lines and a Kronecker pencil\\
+\large Uniform rank moments in every quadratic twist family}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Status: research-draft proof input.}
+This manuscript is supplied as a cited proof input to the conditional all-curve uniform squarefree twist law. Its written arguments have not been independently refereed or formally verified in Lean.
+
+\begin{abstract}
+Over the quadratic twists of every elliptic curve over
+$\Q$, even in prescribed local square classes and with
+the conductor growing polynomially, we bound all fixed
+exponential moments of the rank. The upper bounds are
+Gaussian in the moment parameter. They hold for the
+number of cyclic summands of length at least six in the
+two-primary Selmer group, counting divisible factors
+as well. A random matrix result identifies exactly which
+three subspaces can produce an unbounded radical of a
+pairing under a common random variation. Its proof
+counts simultaneous kernel constraints by the Kronecker
+decomposition of the two projections. We use an
+antisymmetric integer along each two-isogeny to remove
+the three obstructions. For products of primes we retain
+the fixed part of the pairing by averaging only over
+the random variations.
+\end{abstract}
+
+\section{Statements}
+
+Let $E/\Q$ have conductor $N$. For a twist $E^d$ set
+\[
+  H_j(d)=\dim_{\F_2}
+             (2^{j-1}\Sel_{2^\infty}(E^d))[2].
+\]
+This is the corank plus the number of finite cyclic
+summands of order at least $2^j$. It bounds the
+Mordell--Weil rank from above. Fix $C>0$ and let
+$N\le X^C$. Consider either of the following samples.
+\begin{itemize}
+\item All signed squarefree integers $0<|d|\le X$.
+\item Fix an integer $H\le X^C$ divisible by all primes
+of $2N$. Prescribe the sign and the unit square classes
+of $d$ at every prime of $H$. Use the first sample
+restricted to this profile.
+\end{itemize}
+Use uniform probabilities. We also consider the
+corresponding two prime samples with $|d|$ prime in
+$(X,X+Y]$, $X^{1/2+\theta}\le Y\le X$ for fixed
+$0<\theta<1/2$, excluding the primes of $2N$.
+
+\begin{theorem}\label{mom}
+There is an absolute $K$ such that for every fixed
+positive integer $l$ in all four samples
+\[
+        \limsup_{X\to\infty}\ \sup\ \EE_d 2^{l H_6(d)}
+                                     \le 2^{K l^2} .
+\]
+The supremum includes the curve, the profile and the
+interval subject to the stated bounds. One can use
+$H_2$ in place of $H_6$ if $E(\Q)[2]=0$.
+\end{theorem}
+
+In particular the limiting upper tail for rank at
+least $h$ is $O(2^{-c h^2})$ for an absolute $c>0$.
+The order of limits allows the curve and all local
+choices to depend on $X$, with $h$ fixed first. We
+do not claim a Gaussian estimate to the extreme end
+of the finite sample.
+
+\begin{theorem}\label{low}
+In a profile the $2^\infty$-Selmer corank has a fixed
+parity. A proportion at least $1/700-o(1)$ of the twists
+have analytic and algebraic rank both equal to the
+integer in $\{0,1\}$ of that parity, finite
+Tate--Shafarevich group and the exact
+Birch--Swinnerton-Dyer leading-term formula. Without
+the profile each rank occurs with these properties on
+at least $1/1400-o(1)$ of the sample.
+\end{theorem}
+
+The assertion on prime twists in Theorem~\ref{low}
+comes from \cite{isog,prime}. We use the same inputs,
+in particular OpenAI's extended Riemann hypothesis
+\cite{erh} for Chebotarev, its exact BSD theorem
+\cite{bsd} for low Selmer corank and, for irreducible
+two-torsion only, the ramification estimate
+\cite[Section 5]{ram} from OpenAI's bounded-degree
+Vojta theorem \cite{vojta}. For irreducible two-torsion
+the companion \cite{un} already proves the unconditioned
+moment bound for each fixed $l$ and the stronger limiting
+rank proportions $1/2,1/2$. Here we give a common
+argument covering all profiles and actions, with
+particular attention to rational two-torsion.
+
+\section{A criterion for a bounded random radical}
+
+Throughout this section all spaces are finite over
+$\F_2$. Let $S\subset V\oplus V$, with coordinate
+projections $P,Q:S\to V$, and let $r=\dim S$. Given an
+alternating form $F_0$ on $S$, consider
+\begin{equation}\label{full}
+     F(x,y)=F_0(x,y)+L(Px\,Qy+Qx\,Py),
+             \qquad L\text{ uniform in }(\Sym^2 V)^* .
+\end{equation}
+For each of the three pure spaces
+\[
+                   A=\ker P,\quad \ker Q,\quad \ker(P+Q)
+\]
+write $W(A)=\rad(F_0|_A)$. Put
+\[
+                m=\max\big(\{0\}\cup
+           \{\dim A+\dim W(A)-r:A\text{ as above}\}\big).
+\]
+
+\begin{theorem}\label{pencil}
+Writing $\nu=\dim\rad F$, one has $\nu\ge m$ always
+and, for every integer $l\ge1$,
+\[
+                       \EE 2^{l(\nu-m)}\le 2^{O(l^2)}
+\]
+with absolute implied constant.
+\end{theorem}
+
+Thus three restrictions, each fixed under the whole
+variation, measure the obstruction to bounded kernel
+moments up to an absolute random error. The single
+functional $L$ is essential: in applications the
+same products of quadratic characters control all rows.
+
+\begin{proof}
+Any $W(A)$ maps by $F$ to $(S/A)^*$, giving the
+deterministic lower bound. We count independent
+ordered $l$-tuples $u_1,\ldots,u_l$ in the radical.
+Let $V_0$ be the span of their $2l$ projections,
+of dimension $h\le2l$. In a basis of $V_0$ let
+\[
+              A_1,A_2:\F_2^l\to\F_2^h
+\]
+give the columns $Pu_i,Qu_i$ respectively. We can
+sum over $2^{O(l^2)}$ possible pairs and dimensions.
+For any fixed pair we allow arbitrary independent
+basis vectors in $V$ and count all tuples so obtained.
+The images of the two maps span the target, and they
+have no common kernel.
+
+Here are two dimensions associated with this pair.
+First let $C_0$ be the dimension of the space of
+solutions $(x_i)\in S^l$ to
+\begin{equation}\label{fit}
+          Px_i=T A_1 e_i,\qquad Qx_i=T A_2 e_i
+                        \quad(1\le i\le l)
+\end{equation}
+for a linear $T:\F_2^h\to V$, with the following
+additional linear requirements. For each pure space
+$A$, whenever a combination of the columns gives a
+pair on the corresponding pure line, the same
+combination of the $x_i$ must lie in $W(A)$. For
+instance $A_1 z=0$ requires $\sum_i z_i x_i\in
+W(\ker P)$. These restrictions are necessary for
+kernel tuples. Since the images span, $T$ is unique
+when it exists. Dropping injectivity of $T$ gives
+the upper bound $2^{C_0}$ for the number of tuples.
+
+Next let $K_0$ denote the kernel dimension of
+\begin{equation}\label{ker}
+  S^l\longrightarrow \F_2^h\otimes V,\qquad
+  (y_i)\longmapsto\sum_i A_1 e_i\otimes Qy_i+
+                              A_2 e_i\otimes Py_i .
+\end{equation}
+For any actual tuple its annihilation by $F$ imposes
+at least $lr-K_0-\binom h2$ independent affine
+conditions on $L$. In fact apply the actual injective
+$T$ on the first factor and multiply into $\Sym^2 V$.
+The only loss is the alternating relations between
+two elements of $V_0$, of dimension $\binom h2$.
+The resulting image is the span of all the tests in
+\eqref{full}. Thus it suffices to prove
+\begin{equation}\label{balance}
+                        C_0+K_0\le lr+lm .
+\end{equation}
+
+
+Extend scalars to an algebraic closure and use
+Kronecker's canonical form for a pair of maps
+\cite{gant}. All dimensions are unchanged: in the
+pure requirements impose the conditions on a basis
+of each of the original three coefficient kernels,
+which remains a basis after extension. Both dimensions
+are invariant
+under source and target basis changes. The second is
+additive under direct sums, and in bounding the first
+we may impose just the requirements from each block,
+so it is at most the sum of the corresponding bounds.
+We verify \eqref{balance} on each block, now using $l$
+for its source dimension.
+
+\emph{Singular blocks.} For the block $h=l+1$ the
+maps send $e_i$ respectively to $f_i,f_{i+1}$ in the
+target basis. Then \eqref{fit} describes chains
+\[
+              (v_0,v_1),\ldots,(v_{l-1},v_l)\in S ,
+\]
+and \eqref{ker} describes such chains with both
+endpoints zero, in reverse order. For the transposed
+type $h=l-1$ the two descriptions interchange, up
+to reversal. Indeed the maps can be taken to send
+$e_i$ to $f_{i-1},f_i$, with $f_0=f_l=0$.
+The dimension of the unrestricted chain space is at
+most $r+(l-1)a$, and that with zero endpoints at
+most $(l-1)a$, where
+\[
+                    a=\min(\dim\ker P,\dim\ker Q).
+\]
+For the first bound start at either end with one
+arbitrary edge and then extend with a prescribed
+coordinate. For the second start at a prescribed
+endpoint and the final edge is determined by its
+two endpoints. As $2a\le r$, the sum is at most
+$lr$. Empty source or target blocks are excluded by
+spanning and injectivity.
+
+\emph{Regular blocks.} Write the pair as $I,J$,
+possibly interchanging the roles of $P,Q$. Here $J$
+is a single Jordan block, nilpotent after the interchange for the
+infinite eigenvalue. Ignoring the extra pure restrictions
+in \eqref{fit}, the two dimensions are those of
+solutions to $Qx=J^{\mathsf t}Px$ and $Qx=JPx$,
+respectively, with the maps on tuples understood
+componentwise.
+
+For a nonrational eigenvalue $\lambda$, each new coordinate
+in a Jordan chain, after fixing the preceding one,
+has at most $\dim\ker(Q-\lambda P)$ degrees of freedom.
+This is at most $r/2$, since two distinct conjugate
+roots have equal-dimensional disjoint kernels and
+$P,Q$ have no common kernel. Thus the two dimensions
+are each at most $lr/2$.
+
+For a rational root replace $Q$ by $Q+\lambda P$,
+reducing to a nilpotent block. This just chooses the
+corresponding one of the three pure spaces. Put
+$a=\dim\ker Q$ in these coordinates. If $l\ge2$ the
+chain equations are
+\[
+                Qx_1=0,\qquad Qx_{i+1}=Px_i .
+\]
+The last coordinate has at most $a$ free dimensions
+once the preceding ones are fixed. At every earlier
+step $Qx_i$ is prescribed and $Px_i$ must lie in
+$QS$, so there are at most $\min(a,r-a)$ free
+dimensions, by injectivity of the pair. Hence each
+dimension is at most
+\[
+              a+(l-1)\min(a,r-a)\le lr/2 .
+\]
+Finally if $l=1$, the dimension in \eqref{ker} is
+$a$ while \eqref{fit} with the pure restriction has
+dimension at most $\dim W(\ker Q)$. Their sum is at
+most $r+m$ by definition. This proves \eqref{balance}.
+
+We have bounded the expected number of independent
+kernel tuples by $2^{lm+O(l^2)}$. At $\nu\ge l$
+their count is at least a fixed positive multiple
+of $2^{l\nu}$, by the product formula
+$\prod_{i<l}(2^\nu-2^i)$ with $i$ starting at zero.
+At $\nu<l$ use $2^{l\nu}\le2^{l^2}$.
+This proves the theorem.
+\end{proof}
+
+
+\section{Which pairing to vary}
+
+We recall the arithmetic from \cite{isog,prime,un} and
+give the matrix estimates needed for moments. For a
+prime twist in a fixed profile, put $M=E[2]$. Use a
+finite set of places $\Sigma$ containing infinity, two,
+the bad primes and any additional primes in the profile.
+Let $S_{\rm fix}$ be the space of classes in
+$H^1(\Q,M)$ satisfying the Kummer conditions of the
+profile at $\Sigma$ and unramified elsewhere. At a
+moving prime $p$ let $S$ be its strict subspace, given
+by vanishing on $\Q_p$. By transversality at $p$ it
+has codimension at most two both in $S_{\rm fix}$ and
+in $\Sel_2(E^d)$. The same notation will be used on
+a two-isogenous curve chosen below. Write $\beta$ for
+the binary Cassels--Tate pairing.
+
+For later use we record how dimensions transfer. For
+any strict subspace $U$ of the two-Selmer group on
+a curve $D$,
+\begin{equation}\label{pass}
+ H_2(D)\le\dim\rad(\beta|_U)+
+                         \codim_{\Sel_2(D)}U ,
+\end{equation}
+writing $H_j(D)$ for the corresponding Selmer invariant.
+Indeed the radical on the whole group is the image of
+the four-Selmer group. Its image in
+$\Sel_{2^\infty}(D)[2]$ is $(2\Sel_{2^\infty}(D))[2]$,
+by the Kummer comparison: the $2^a$-Selmer group
+surjects onto the $2^a$-torsion of the infinite one,
+and the map from four to two induces multiplication
+by two. This proves the bound, allowing rational
+torsion. Moreover for a chain of $k$ rational
+two-isogenies between $E$ and $D$,
+\begin{equation}\label{move}
+                      H_{k+2}(E)\le H_2(D) .
+\end{equation}
+In fact the composites on the infinite Selmer groups
+are multiplication by $2^k$. Thus $2^{k+1}\Sel_{2^\infty}(E)$
+is contained in the image of $2\Sel_{2^\infty}(D)$,
+and the two-rank is nonincreasing on subquotients of
+these groups, by duality with finitely generated
+$\Z_2$-modules.
+
+\subsection{Rational two-torsion}
+
+Assume $E(\Q)[2]\ne0$. Use the choice of vertex
+from \cite[Sections 5--7]{isog}. For precision, at
+a vertex $i$ and each incident edge let $A\subset S$
+be the space of classes from the line of the isogeny
+kernel in $M$, and put
+\[
+  e=\dim\Sel_2(E_i^d)-\dim E_i(\Q)[2]-\dim S
+                  \in\{0,1\},\qquad
+     \mu=\dim A+\dim\rad(\beta|_A)-\dim S+e .
+\]
+The spaces $A$ and their restricted pairings are
+fixed throughout a profile. The integer $\mu$ is
+fixed and changes sign on reversing the edge. The
+torsion subtraction here is valid because the Kummer
+cocycle of a rational two-torsion point has that point
+as its inertia value at the twisting prime.
+
+If there is a vertex with all two-torsion rational,
+start there. Whenever a positive $\mu$ occurs, follow
+its edge. The sign change precludes backtracking,
+and a nonbacktracking path of length five would
+yield a rational cyclic isogeny of degree $32$,
+which is impossible. At a vertex with just one
+rational line one stops as soon as $\mu\le0$.
+Without any full vertex choose the endpoint of the
+single edge with $\mu\le0$. Thus one can choose a
+vertex with \emph{all} its integers nonpositive.
+It is at distance at most four from the starting
+curve $E$ by the same path bound. This choice
+depends only on the profile. We now use $S,M,A$
+at this vertex.
+
+At a full vertex the classes are pairs of quadratic
+characters, and the three $A$ are the pure spaces in
+Theorem~\ref{pencil}. Let $\mathcal V$ be the space
+of variations from \eqref{full}, with $V$ the space
+of quadratic characters unramified outside $\Sigma$.
+Here $m=0$. Hence for a uniform $T\in\mathcal V$
+and any alternating $F_0$ extending the prescribed
+restrictions on the three spaces,
+\begin{equation}\label{momfield}
+      \EE_T|\rad(F_0+T)|^l\le 2^{O(l^2)} .
+\end{equation}
+
+At a nonfull vertex choose a basis $v,w$ of $M$
+with $v$ rational, so $g w=w+\alpha(g)v$ for the
+nonzero quadratic character $\alpha$. Write
+\[
+       S=A\oplus Z,\qquad W=\rad(\beta|_A).
+\]
+Identify $A$ with a space of characters modulo
+$\alpha$ via $a v$, and choose linear representatives.
+For a class $z\in Z$ write a representative as
+$(c_z,b_z)$, where $b_z$ is a character and
+$\dd c_z=\alpha\cup b_z$. The map $z\mapsto b_z$
+is injective. Now let $\mathcal V$ consist of the
+alternating variations with zero restriction to $A$,
+arbitrary alternating restriction to $Z$ and mixed
+block
+\begin{equation}\label{mixed}
+            T(a v,z)=L(\bar a\,\bar b_z),
+              \qquad L\in(\Sym^2(V/\langle\alpha\rangle))^* ,
+\end{equation}
+with bars denoting classes modulo $\alpha$.
+Again \eqref{momfield} holds, even for any
+\emph{symmetric} $F_0$ giving the prescribed
+alternating restriction on $A$.
+
+Indeed eliminate a nonsingular complement of $W$
+in $A$. The remaining matrix has the form
+\[
+                  \begin{pmatrix}
+                         0 & X_0\\
+                         X_0^{\mathsf t} & Y_0
+                    \end{pmatrix}
+                     \quad\text{on } W\oplus Z ,
+\]
+and the symmetric $Y_0$, conditionally on the mixed
+block, is uniform with fixed diagonal. Put
+$a=\dim W$, $b=\dim Z$, so $a\le b$ by $\mu\le0$.
+Among the columns of $X_0$ there is at most one
+exceptional direction $b_z=\alpha$. On a complement
+the characters are independent modulo $\alpha$.
+For $h$ independent left vectors to be in the left
+kernel costs at least
+$h(b-1)-\binom h2$ independent conditions, since
+multiplication into the symmetric square on this
+complement loses only the alternating relations on
+the intersection of the two character spaces.
+Consequently for $c=\dim\ker X_0^{\mathsf t}$,
+\[
+               \EE\prod_{i=0}^{h-1}(2^c-2^i)
+                         \le 2^{h+\binom h2}.
+\]
+The remaining nullity equals $c$ plus the radical
+dimension of $Y_0$ restricted to $\ker X_0$. This
+follows by solving the second row equation after
+putting the second vector in $\ker X_0$. On this
+kernel the restriction is still a translate of a
+uniform alternating form. The corresponding expected
+number of independent kernel $h$-tuples is at most
+$2^{h(h+1)/2}$, since on a space of dimension $b'$
+there are at least $hb'-h(h+1)/2$ independent entry
+conditions for each tuple. The two tuple bounds
+give \eqref{momfield} by conditioning and using the
+last step of Theorem~\ref{pencil}.
+
+\subsection{Irreducible two-torsion}
+
+When $E(\Q)[2]=0$ use $E$ itself. For $S_3$ image
+the variation space $\mathcal V$ consists of all
+alternating forms. For $C_3$ image it consists of the
+restrictions of traces of Hermitian forms on the
+$\F_4$-span of $S$ in $H^1(\Q,M)$, as in
+\cite[Section 5]{un}. In both cases \eqref{momfield}
+holds for every alternating $F_0$. In the first case
+use the alternating tuple count above. In the second,
+for an ordered $l$-tuple of elements of $S$ let $a$
+be the dimension of their span over $\F_4$. Writing
+$r=\dim_{\F_2}S$, there are at most
+$2^{ar+O(l^2)}$ such tuples by choosing $a$ entries
+as basis and specifying all coefficients. To annihilate
+them requires at least $a(r-2a)$ independent binary
+conditions. Indeed on the quotient of the ambient
+$\F_4$-space by the span of these $a$ entries the
+image of $S$ has binary dimension at least $r-2a$.
+The mixed Hermitian entries between those basis
+vectors and a complement are free, and trace of a
+linear functional realizes every binary functional.
+This proves the bound on summing over $a$.
+
+
+\section{Cancellation and prime moments}\label{cancel}
+
+The fields for the comparison below record cocycle
+values of classes unramified outside $\Sigma$.
+When the product of the finite primes there is
+polynomial in $X$, the dimensions of the ambient
+unramified cohomology spaces are $o(\log X)$
+uniformly. For rational two-torsion this follows by
+filtering the module by two trivial modules and counting
+quadratic characters. For irreducible two-torsion use
+\cite[Section 5]{ram} on the fields of the affine
+cocycles, of bounded degree. Each such field accounts
+for only boundedly many cocycles. In particular the
+field recording a basis and the quadratic characters
+of the profile has degree $X^{o(1)}$.
+
+We state the cancellation principle for any of the
+spaces $S$ above. It also applies after choosing the
+strict condition using an auxiliary prime and then
+varying other primes. For lists of $l$ classes of $S$
+write
+\[
+       \lambda(F)=\sum_{a=1}^l F(x_a,y_a).
+\]
+Choose linear cocycle representatives. With cups formed
+via the binary Weil pairing choose a cochain $\gamma$
+unramified outside $\Sigma$ such that
+\[
+                     \dd\gamma=\sum_a x_a\cup y_a .
+\]
+Indeed local Kummer isotropy and unramifiedness outside
+$\Sigma$ kill the global class and extra odd inertia
+characters may be killed by adding a quadratic
+character. Whenever all $x_a(g),y_a(g)$ belong to
+$(g-1)M$, put
+\begin{equation}\label{psi}
+        \psi(g)=\gamma(g)+\sum_a\langle P_a,y_a(g)\rangle,
+                           \qquad (g-1)P_a=x_a(g).
+\end{equation}
+This bit is well defined and invariant by conjugation
+\cite[Section 3]{prime}.
+
+\begin{lemma}\label{flip}
+If $\lambda$ is nonzero on $\mathcal V$, the sign
+$(-1)^{\psi}$ extended by zero where the evaluations
+are inadmissible has mean zero even after fixing the
+action on $M$, all cocycle evaluations on $S$ and
+any quadratic characters, on the finite Galois group
+recording these data and $\gamma$.
+\end{lemma}
+\begin{proof}
+Adjoining the cochain adds at most a central bit by
+its coboundary law. It suffices to produce an element
+trivial on the other coordinates changing this bit.
+For irreducible $M$ this is the commutator calculation
+of \cite[Section 5]{un}. In detail, on the kernel of
+the action on $M$, cocycles range over all linear
+evaluations $S\to M$ in the $S_3$ case, or all
+$\F_4$-linear evaluations on the $\F_4$-span for
+$C_3$. This uses $H^1(G,M)=0$ for the image $G$,
+by the normal subgroup of order three, then simplicity
+of $M$ as in \cite[Section 3]{prime}. For evaluations
+$f,g$ the commutator bit is the test on the form
+\[
+              (x,y)\longmapsto
+          \langle f(x),g(y)\rangle+\langle g(x),f(y)\rangle.
+\]
+These span the asserted spaces by taking coordinate
+functionals and, for a Hermitian diagonal entry,
+$g=\omega f$ with $\omega\in\F_4\setminus\F_2$.
+
+At a full vertex square a lift of an element $h$.
+All character evaluations disappear and the bit is
+\[
+               \gamma(h^2)=\sum_a\langle x_a(h),y_a(h)\rangle .
+\]
+This is evaluation of a nonzero element of $\Sym^2 V$
+at $h$ by \eqref{full}. A nonzero quadratic has
+nonzero evaluation on some binary functional: test
+first single variables and then pairs. All functionals
+occur by independence of the quadratic characters.
+
+At a nonfull vertex consider first the component
+of $\lambda$ on the alternating variation on $Z$.
+If it is zero, square a lift with $\alpha(h)=0$.
+This kills all cocycle evaluations. In the displayed
+sum the terms pairing two $Z$ components vanish in
+total, since they test an alternating form on $Z$.
+The remaining terms evaluate the nonzero quadratic
+from \eqref{mixed} on the quotient by $\alpha$.
+Again some such square switches the bit.
+
+If the alternating test on $Z$ is nonzero, use the
+third commutator of \cite[Sections 3 and 6]{isog}.
+We recall why it works also when $\alpha$ occurs
+among the column projections. Write $z_m=(c_m,b_m)$
+for a basis of $Z$ and take $b_0=\alpha$ if in the
+span. Choose a tested pair $l',h'$ of distinct
+indices with $l'\ne0$, reserving index zero for
+$\alpha$ only. Choose $\sigma,\tau$ with
+$\alpha(\sigma)=1$, $\alpha(\tau)=0$, all other
+$b_m(\sigma)=0$ and $b_m(\tau)=\one_{m=l'}$.
+Then $u=[\sigma,\tau]$ has $z_m(u)=\one_{m=l'}v$
+by the cocycle law. Take $\rho$ with
+$b_m(\rho)=\one_{m=h'}$. It fixes every $x(u)$,
+$x\in S$, as these values are on the rational line.
+Hence $[u,\rho]$ kills all cocycle coordinates. Its
+cochain bit is the test on
+\[
+         (x,y)\longmapsto
+           \langle x(u),y(\rho)\rangle+
+                       \langle x(\rho),\rho y(u)\rangle ,
+\]
+which toggles just the selected alternating entry.
+All elements used above are either squares or
+commutators and kill any quadratic characters.
+\end{proof}
+
+\subsection{The comparison formula}
+
+For two twists with the same Kummer data at $\Sigma$
+and identical local twisting characters there, and with
+squarefree moving factors outside $\Sigma$, suppose
+the listed classes vanish locally at every prime in
+either moving product. Then the sum of the tested
+pairings is the sum of \eqref{psi} over primes in
+the symmetric difference of the two moving supports.
+This is the cochain formula of
+\cite[Section 3]{prime} based on Morgan
+\cite[Section 3]{morgan}, in the product form of
+\cite[Section 8]{un}. At a common moving prime the
+classes are coboundaries and the switching character
+is unramified, so the local cup of that character
+with the unramified correcting character has invariant
+zero. All primes occurring in just one support give
+the stated bits. This formula uses no irreducibility.
+
+For prime twists, subdivide each profile by the
+Frobenius conjugacy class on the field recording the
+action, all evaluations on $S_{\rm fix}$ and all
+profile characters. The strict space $S$ is fixed on
+each cell. At rational two-torsion the line restrictions
+are fixed as recalled above. By Lemma~\ref{flip} and
+the comparison formula, for $\lambda$ nonzero on
+$\mathcal V$,
+\begin{equation}\label{err}
+       \left|\EE_{\rm cell}(-1)^{\lambda(\beta|_S)}\right|
+                                       \le X^{-\theta+o(1)} .
+\end{equation}
+Indeed adding the tested cochain costs a factor at
+most two in the degree. The logarithm of the field
+discriminant is $X^{o(1)}$ by the local different
+bound. Effective Chebotarev \cite{lo} under \cite{erh}
+therefore has error $X^{1/2+o(1)}$ even summed over
+all conjugacy classes. Each cell has mass at least
+$X^{-o(1)}$. The same proof permits arbitrary extra
+unit square classes at the primes of $H$. Likewise
+the lower bound from \cite{isog,prime} persists with
+these extra classes. Their proofs of the profile
+bounds use only the same switches by squares and
+commutators, and in the irreducible case the Frobenius
+distribution on the two-torsion and its cocycles
+conditional on quadratic data. The latter remains
+unchanged since the sign field, when present, is
+already among the prescribed fields and the
+evaluation kernel is generated by commutators.
+
+\begin{proof}[Proof of Theorem~\ref{mom} for prime twists]
+For a bilinear form $F$ on $S$ use
+\begin{equation}\label{orth}
+             |\rad F|^l=|S|^{-l}
+                \sum_{\mathbf x,\mathbf y\in S^l}
+                          (-1)^{\lambda(F)}
+\end{equation}
+by orthogonality, using the left radical. Replace
+$F=\beta|_S$ by $F+T$ for an independent uniform
+$T\in\mathcal V$. The terms with $\lambda$ zero
+on $\mathcal V$ do not change. All others have zero
+new expectation and their original contribution in
+the cell is $O(|S|^l X^{-\theta+o(1)})=o(1)$ by
+\eqref{err}. Thus \eqref{momfield} bounds the original
+moment by $2^{O(l^2)}+o(1)$ without requiring a
+uniform matrix law. Use \eqref{pass} with codimension
+at most two and \eqref{move} with $k\le4$. This
+proves the prime assertion.
+\end{proof}
+
+
+\section{Several moving factors}
+
+We give the averaging argument that prevents large
+ranks from hiding among integers with only small prime
+factors. The product partition is that of
+\cite[Section 8]{un}. There is a new issue for rational
+two-torsion. Simply discarding the signs of the tests
+zero on $\mathcal V$ would discard the prescribed
+pairings on the pure spaces. Their ranks may be large
+and necessary for the bound.
+
+Put $L=\log X$, $Y_0=L^{200}$. If no profile is
+specified write $H=1$. Partition the primes above
+$Y_0$ up to the first bin endpoint at least $X$ into
+bins
+\[
+                        Z/(1+L^{-2})<p\le Z ,
+\]
+excluding divisors of $2NH$. For an integer in the
+sample take all its eligible factors from the largest
+occupied bins downwards, including whole bins, until
+the product of their upper endpoints with multiplicity
+first reaches $X^{1/2}$. Write
+\[
+                     d=d_* m,\qquad
+                     m=p_1\cdots p_\ell .
+\]
+We treat failure to reach the threshold separately.
+On success freeze the signed $d_*$ and the selected
+bins with their multiplicities. Use whole boxes with
+$|d_*|$ times the selected endpoint product at most
+$2X$. This includes every original success for large
+$X$, since $\ell\le\log(2X)/\log Y_0$ and the endpoint
+replacements cost $1+o(1)$. The selection rule is
+unchanged on each box, so the enlarged boxes are
+disjoint as sets of integers. At first we leave any
+prescribed unit classes untested, retaining coprimality
+to $H$ and the sign if prescribed. Within a box use
+the product of the uniform subset laws on the eligible
+primes in its bins.
+
+\begin{lemma}\label{bin}
+Let $f(p)$ be a class function of modulus at most one
+in a Galois field of bounded degree, unramified outside
+$2NHd_*$, with group mean zero. In a box,
+\[
+                     \big|\EE\prod_{i=1}^\ell f(p_i)\big|
+                                  \ll X^{-1/6}.
+\]
+Here the constant can depend on $C$ and the degree
+bound. In particular the joint square classes of
+$m$ at the finite primes of $2NHd_*$ have uniform
+mass up to relative $O(X^{-1/7})$ in every box.
+\end{lemma}
+\begin{proof}
+Under \cite{erh} the prime sum on one bin is
+$O(\sqrt Z\,L^3)$ by \cite{lo}, as the log discriminant
+is $O(L)$ and the excluded primes number $O_C(L)$.
+The number $Q$ of eligible primes there is
+$\gg Z/L^3$. For $a$ draws sum over ordered distinct
+primes. Expand distinctness as a sum over permutations
+with their signs, requiring all entries along each
+cycle to agree. The signed sum on a stabilizer vanishes
+except for the trivial stabilizer. For singletons use
+the prime sum estimate, and for cycles of length $j\ge2$
+use $Q\le Z^{j/2}$. This bounds the sum by
+$a!(C_1 L^3\sqrt Z)^a$. The product of the ordered
+sample sizes is at least half the product of $Q^a$
+for large $X$ since each $Q\gg L^{197}$. This gives
+\[
+        2\ell!\,(C_2 L^6)^\ell X^{-1/4}\ll X^{-1/6}
+\]
+using the endpoint threshold and the stated bound on
+$\ell$. For the final assertion expand the joint class
+indicator into quadratic characters; all nontrivial
+ones have mean zero, and there are $X^{o(1)}$ classes.
+\end{proof}
+
+\begin{proposition}\label{box}
+Uniformly on every such box, even conditional on
+any of the joint square classes in Lemma~\ref{bin},
+\[
+                          \EE 2^{lH_6(d)}
+                          \le 2^{O(l^2)+O(l\ell)}
+\]
+for all sufficiently large $X$ in terms of $C,l$.
+For irreducible two-torsion replace $H_6$ by $H_2$.
+\end{proposition}
+\begin{proof}
+Fix the joint classes of $m$ and use the curve $E^{d_*}$
+and the fixed places $\Sigma$ consisting of infinity
+and primes of $2NHd_*$. The conductor is polynomial
+in $X$ by the conductor bound for quadratic twists,
+and its primes belong to $\Sigma$. Choose a positive
+auxiliary prime $q>2X$ outside $\Sigma$ with the same
+unit classes as $m$ there, by Dirichlet's theorem.
+Use the vertex $D$ of Section 3 and the space $S$
+strict for this auxiliary prime. No bound on $q$
+is needed. In the irreducible case $D=E^{d_*}$.
+In particular all classes of $S$ are unramified
+outside $\Sigma$ and $\dim S=o(\log X)$.
+Write $F_q$ for the pairing on $S$ for $D^q$.
+
+For the actual product $m$ put
+\[
+       U=\{x\in S:\loc_p x=0\text{ for all }p\mid m\},
+           \qquad F_m=\beta(D^m)|_U .
+\]
+The codimension of $U$ is at most $2\ell$ in $S$
+and at most $2\ell+2$ in $\Sel_2(D^m)$, by imposing
+zero localizations at all the factors and at $q$.
+Hence $H_6(d)\le\dim\rad F_m+2\ell+2$ by
+\eqref{pass}--\eqref{move}, and likewise for $H_2$
+when applicable.
+
+\emph{A correction of small rank.} At a nonfull vertex
+with rational two-torsion fix the decomposition
+$S=A\oplus Z$ of Section 3. For each $x$ write $a_x$
+for the chosen character representing its component
+on $A$. On $U$ put
+\begin{equation}\label{mod}
+   \widetilde F_m(x,y)
+       =F_m(x,y)+\sum_{p\mid mq}
+                    \alpha(p)a_x(p)a_y(p)
+\end{equation}
+using additive Frobenius values. This is symmetric
+and differs from $F_m$ by a form of rank at most
+$\ell+1$. On $U\cap A$ it agrees with $F_q$.
+Indeed the cup cochain there can be zero. At a prime
+with $\alpha(p)=1$ the $P_a$ term of \eqref{psi}
+for line classes is $a_x(p)a_y(p)$, by taking the
+lift $a_x(p)w$. At a split prime both evaluations
+of line classes vanish. This proves the claim by
+the comparison formula. At a full vertex use
+$\widetilde F_m=F_m$: the same argument with all
+evaluations zero proves agreement with $F_q$ on
+each intersection with a pure space. In the
+irreducible case also leave $F_m$ unchanged.
+
+\emph{Invariant terms.} By \eqref{orth}, using the
+nonnegativity of the entire sum before replacing
+its prefactor, we have
+\[
+       2^{lH_6(d)}\le
+       2^{(5\ell+3)l}|S|^{-l}
+           \sum_{\mathbf x,\mathbf y\in U^l}
+                       (-1)^{\lambda(\widetilde F_m)} .
+\]
+Use $H_2$ if appropriate. Keep first just those
+terms with $\lambda$ zero on $\mathcal V$. Their
+sum, including $|S|^{-l}$ but omitting the power
+of two in front, is exactly
+\begin{equation}\label{aver}
+      (|U|/|S|)^l\,\EE_T
+                |\rad(\widetilde F_m+T|_U)|^l ,
+\end{equation}
+by averaging over uniform $T\in\mathcal V$. This
+identity is pointwise in the product $m$.
+
+We bound \eqref{aver} by $2^{O(l^2)}$. In the
+irreducible case extend the alternating form from
+$U$ to $S$ arbitrarily. At a nonfull vertex extend
+it as a symmetric form with the prescribed restriction
+$F_q|_A$. This is possible by the common restriction
+on $A\cap U$, using a basis adapted to the two
+spaces. In either case apply \eqref{momfield}, since
+the nullity of a restriction grows by at most the
+codimension and the prefactor exactly absorbs this.
+At a full vertex avoid any simultaneous extension
+problem by applying Theorem~\ref{pencil} directly
+to $U$. On each pure space $A$ of $S$, restricting
+to $A\cap U$ can only decrease the sum of dimension
+and restricted nullity. This uses the agreement
+with $F_q$ on the intersection. Thus the obstruction
+integer on $U$ is at most $\dim S-\dim U$. Again
+the prefactor absorbs the loss.
+
+\emph{Varying terms.} For any fixed two lists in
+$S^l$ with $\lambda$ nonzero on $\mathcal V$,
+multiply their sign by the indicator that every
+class belongs to $U$. By the comparison formula
+with the single auxiliary prime $q$, this is a
+constant sign times a product of prime functions.
+At any moving prime that function is the sign of
+\eqref{psi}, zero when inadmissible, times the sign
+of the local correction in \eqref{mod} if present.
+The latter sign depends only on quadratic characters.
+On expanding the indicator of the prescribed joint
+classes we gain at most one more quadratic character
+per term. All these prime functions have mean zero
+by Lemma~\ref{flip}, as the switching element
+preserves the quadratic coordinates and the local
+zero tests. Their fields need record only the
+action on $M$, the $2l$ listed cocycles, the one
+cochain and the indicated characters. Thus each
+has degree bounded solely in terms of $l$ and is
+unramified outside $\Sigma$, with no dependence
+on the size of $q$. Applying Lemma~\ref{bin} and
+then conditioning costs at most $X^{-1/6+o(1)}$
+in absolute value per test. There are
+$|S|^{2l}=X^{o(1)}$ tests. This proves the claim
+on combining the two types of terms.
+\end{proof}
+
+
+\section{Tails of the partition and local conditions}
+
+Put $w_H=\prod_{p\mid H}(1-p^{-1})$ and write $J_H$
+for the number of unit class profiles at the finite
+primes of $H$. Both $w_H^{-1}$ and $J_H$ are
+$X^{o(1)}$. In the following estimates one may always
+fix either sign. First impose only coprimality to $H$.
+
+The number of squarefree integers up to $X/2$ coprime
+to $H$ is $\gg w_H X$. Indeed inclusion-exclusion for
+coprimality gives $w_H y+O(2^{\omega(H)})$ up to $y$.
+Impose squarefreeness by the sum of $\mu(a)$ over
+square divisors $a^2$, where here $\mu$ is the M\"obius
+function. The error is $X^{1/2+o(1)}$ including the
+tail of the main term, and the extra Euler factor
+$\prod_{p\nmid H}(1-p^{-2})$ is bounded below.
+
+Failure of the selection rule has power-small
+proportion even without coprimality. Indeed put
+$\mathcal D=\{p\le Y_0\}\cup\{p:p\mid 2NH\}$ and
+$P_{\mathcal D}(n)=\prod_{p\mid n,\,p\in\mathcal D}p$.
+Unless $|d|\le X^{3/4}$, failure implies
+$P_\mathcal D(d)>X^{1/4}$. For $z=1/400$ expansion
+over divisors gives
+\[
+       \sum_{n\le2X}P_\mathcal D(n)^z
+          \le 2X\prod_{p\in\mathcal D}
+                  \big(1+(p^z-1)/p\big)
+          \le 2X\exp(O_C(\sqrt L)).
+\]
+Use summation over all integers up to $Y_0$ and at
+most $O_C(L)$ larger divisors of $2NH$. This proves
+the claim by Markov's inequality. All weights
+$2^{lH_6(d)}$ or $2^{lH_2(d)}$ are $X^{o(1)}$
+uniformly by the initial cohomology bound on the
+support of $2Nd$, so these exceptions are negligible
+even after the profiles are imposed.
+
+Every box containing an integer of size at most
+$X/2$ has all its elements of size at most $X$
+for large $X$. Lemma~\ref{bin} gives mass
+$(1+o(1))/J_H$ to each prescribed class at $H$
+on such a box, since $d_*$ is coprime to $H$.
+Consequently each profile has at least
+$\gg w_H X/J_H$ members in the original sample.
+Similarly any union of enlarged boxes contains at
+most $(1+o(1))/J_H$ times its size in each profile.
+
+\begin{lemma}\label{tail}
+Among the enlarged boxes with coprimality imposed,
+the number of integers with $\ell>t$ is
+$O_{A,C}(w_H X\exp(-At))$ for any fixed $A>0$.
+\end{lemma}
+\begin{proof}
+Take $16\le t\le\log(2X)/\log Y_0$, sufficient
+by the bound on $\ell$ and the coprime count.
+Put $Z=X^{2/t}$. The last selected endpoint is at
+most $Z$ if $\ell>t$, else the selected endpoint
+product exceeds $2X$. The product of earlier
+endpoints is less than $X^{1/2}$ by definition.
+Thus for $|d|>X^{3/4}$,
+\[
+     P_{\mathcal D'}(d)>X^{1/4},\qquad
+     \mathcal D'=\{p\le Z\}\cup\{p:p\mid 2NH\}.
+\]
+If $H=1$ there is no coprime density factor to
+retain. Use the unrestricted divisor expansion just
+given with $\mathcal D'$ and $z=4At/L$.
+Its Euler product is $O_{A,C}(1)$ because
+$p^z-1\ll_A z\log p$ for $p\le Z$,
+$\sum_{p\le Z}(\log p)/p\ll\log Z$, and the larger
+primes contribute $O_C(L Z^{-1/2})$. Markov gives
+the stated bound.
+
+In the prescribed profile case all primes of $2NH$
+divide $H$, so there are no such large divisors of
+$d$. Now $Z\le X^{1/8}$, and the product of the
+prime factors of $d$ up to $Z$ contains a divisor
+$h$ with $X^{1/4}<h\le X^{1/2}$, by taking factors
+until this threshold is reached. For $z=4At/L$ put
+$a(q)=\prod_{p\mid q}(p^z-1)$ on squarefree $q$.
+Then
+\[
+      \sum_{\substack{q\mid d,\ q\le X^{1/2}\\
+                       q\ {\rm squarefree},\ p\mid q\Rightarrow p\le Z}}
+                   a(q)
+               \ge\sum_{q\mid h}a(q)=h^z>\exp(At).
+\]
+For each $q$ coprime to $H$ in this sum the count
+of its multiples coprime to $H$ up to $2X$ is
+$O(w_H X/q)$, by the same inclusion-exclusion and
+$q\le X^{1/2}$. Thus summing the truncated expansion
+costs $O(w_H X)$ by the same Euler product. This
+proves the lemma, since $t=o(L)$ absorbs the smaller
+integers.
+\end{proof}
+
+Consequently the exponential moments of $\ell$ of
+every fixed order are bounded even after restriction
+to a profile, using the enlarged boxes and the lower
+bound on the original sample size. By positivity,
+Proposition~\ref{box} therefore gives
+\begin{equation}\label{weak}
+                 \EE_d 2^{lH_6(d)}\ll_{C,l}1
+\end{equation}
+in both squarefree samples, and the corresponding
+$H_2$ bound in the irreducible case. We next remove
+the dependence of these bounds on the partition and
+on $C$.
+
+\section{Returning to a single prime}
+
+Fix a small $\delta>0$. Except for a fraction tending
+to zero as $\delta\to0$ after $X\to\infty$, a sampled
+squarefree integer has an eligible prime factor
+$p>X^\delta$. Indeed apart from failures, if all
+eligible primes are smaller then $\ell>1/(3\delta)$
+for large $X$ by the endpoint product. Use
+Lemma~\ref{tail} and the profile count. The same
+exceptional set has negligible weight in
+Theorem~\ref{mom} in these successive limits, by
+Cauchy--Schwarz and \eqref{weak} with $2l$.
+
+Write $d=\epsilon u p$, with $u>0$, $\epsilon=\pm1$
+and $p$ the largest eligible prime factor. For fixed
+$u$ this gives a prime interval
+\[
+                 \max(X^\delta,P^+_{\rm elig}(u))<p
+                          \le X/u ,
+\]
+omitting divisors of $2NHu$, where the maximum eligible
+prime is taken as one if absent. Freeze the square
+classes of $\epsilon p$ at every prime of $2NHu$,
+using those compatible with the prescribed profile.
+Now apply the prime theorems to $E^u$ and the twist
+$\epsilon p$. Its conductor is at most a fixed power
+of $X$, hence also of the moving prime scale in terms
+of $C,\delta$. The same holds for the product of the
+primes whose unit classes were frozen.
+
+To justify the intervals, cut downwards from $X/u$
+by successive factors two until the last subinterval.
+Use the prime assertion with $\theta=1/4$ on all
+pieces of length at least the three-quarter power
+of their left endpoint. Only the last piece can be
+shorter. Before imposing any profile, all omitted
+pieces together cost
+\[
+          O\left(\sum_{u\le X^{1-\delta}}
+                         (X/u)^{3/4}\right)=O(X^{1-\delta/4}),
+\]
+negligible with the weights and after conditioning.
+On the other pieces the prime estimate of
+Theorem~\ref{mom} applies uniformly, with the same
+absolute $K$. Let $X$ tend to infinity and then
+$\delta$ to zero. This proves Theorem~\ref{mom}.
+
+Finally the parity assertion in Theorem~\ref{low}
+follows from the three-Lagrangian identity as in
+\cite[Section 2]{prime}. For two twists in the
+same profile, the only contributions outside the
+fixed places come at primes dividing just one of
+the two twists. Each contributes
+$\dim E[2]^{\mathrm{Frob}_p}$ modulo two by
+transversality; at a common ramified prime both
+ramified twist spaces are transverse to the same
+unramified space so the contribution between them
+is even. The first sum is zero modulo two since
+the permutation sign on $E[2]$ is the discriminant
+character and the products have equal square classes
+at infinity and $2N$. The corank is congruent to
+the two-Selmer dimension minus $\dim E(\Q)[2]$ by
+the alternating pairing on the finite quotient of
+the Tate--Shafarevich group by its divisible subgroup.
+
+Thus with a prescribed profile we get the asserted
+low rank on every retained prime piece by
+\cite{isog,prime}. Without a prescribed profile pair
+the two signs of $\epsilon p$ with the same finite
+unit classes in each piece. They have equal mass up
+to relative $o(1)$ by effective Chebotarev and opposite
+parities as in \cite[Section 7]{isog}. Hence each rank
+gets half the stated profile bound. Removing the
+exceptions as before proves Theorem~\ref{low}.
+\qed
+
+
+\begin{thebibliography}{99}
+\bibitem{gant} F. R. Gantmacher, \emph{The Theory of Matrices},
+vol. II, Chelsea, 1959, Chapter XII (Kronecker form of a
+matrix pencil).
+\bibitem{morgan} A. Morgan,
+\href{https://arxiv.org/abs/2309.02374}{Hasse principle
+for Kummer varieties in the case of generic $2$-torsion}.
+\bibitem{isog} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/isogenous-primes.tex}
+{Prime twists of every elliptic curve}.
+\bibitem{un} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/unrestricted.tex}
+{Uniform Goldfeld without restrictions on the initial Selmer rank}.
+
+\bibitem{lo} J. Lagarias and A. Odlyzko,
+\emph{Effective versions of the Chebotarev density
+theorem}, Algebraic Number Fields (1977), 409--464.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{bsd} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}
+{Exact Birch--Swinnerton-Dyer formula from low Selmer
+corank}, 7 October 2026.
+\bibitem{vojta} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026.
+\bibitem{ram} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/ramification.tex}
+{How many number fields can share a set of ramified primes?}
+\bibitem{prime} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/prime-twists.tex}
+{Small prime twists of every elliptic curve without rational two-torsion}.
+\end{thebibliography}
+\end{document}
+

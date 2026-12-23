@@ -1,0 +1,795 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\title{Independent interactions under a common quadratic twist\\
+\large The joint $2$-Selmer law with arbitrary splitting-field intersections}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Status: research-draft proof input.}
+This manuscript is supplied as a cited proof input to the conditional all-curve uniform squarefree twist law. Its written arguments have not been independently refereed or formally verified in Lean.
+
+\begin{abstract}
+For any finite list of elliptic curves over $\Q$ with
+surjective mod-$2$ Galois action, we obtain the joint law
+of the $2$-Selmer groups twisted by the same squarefree
+integer. The list can move with the cutoff. All fixed
+mixed moments have log-power savings, even with tests
+on the matrix of quadratic residue symbols of the twist
+primes. No disjointness of torsion fields is required.
+The remaining dependence, after specifying local data and
+parities, is determined by congruences at level four.
+We prove a general prime evaluation theorem. Cocycles
+ramified at one varying prime have independent evaluations
+at others, even after retaining arbitrary information of
+logarithmic bit length in each prime separately. This
+allows different residual representations to process the
+same primes in incompatible orders.
+\end{abstract}
+
+\section{Statement and the ordering problem}
+
+Let $E_1,\dots,E_a/\Q$ have surjective Galois
+representations on $E_i[2]$. Group them by the
+isomorphism type $M$ of that module and, inside each
+group, into blocks $b$ by isomorphism at level four.
+All isomorphisms here are of Galois modules. Within a
+group the identifications at level two are unique.
+
+We recall the model of \cite{defect} and use it with
+a common finite boundary. Put
+\[
+ N=\prod_i N_{E_i},\qquad L=\log\log X ,
+\]
+and let $\Sigma$ consist of $\infty,2$ and the odd
+primes where at least one curve has neither good
+reduction nor multiplicative reduction of odd minimal
+discriminant valuation. Take $d$ uniform among signed
+squarefree integers $0<|d|\le X$. Set
+\[
+  \Sigma_d=\Sigma\cup\{p:p\mid(N,d)\},\qquad
+  V_M=\bigoplus_{v\in\Sigma_d}H^1(\Q_v,M),\qquad
+  m_M=\tfrac12\dim V_M.
+\]
+All linear algebra is over $\F_2$. In what follows
+the terms $M$ in a block are those of its group.
+
+Use the actual spaces $S_i(d)=\Sel_2(E_i^d)$ in
+$H^1(\Q,M)$ for the twisted curves. For block $b$
+write $R_b$ for the Selmer group with conditions at
+$\Sigma_d$ relaxed and $B_b\subseteq V_M$ for the
+localization image. These are well defined since the
+exterior conditions are common by \cite[Lemma 2.1]{defect}.
+Write $q_b$ for the sum of the local Kummer obstruction
+forms at the boundary, common in the block. The spaces
+$B_b$ and $T_i(d)=\bigoplus_{v\in\Sigma_d}L_{i,v}(d)$
+for $i\in b$ are Lagrangians for $q_b$, where
+$L_{i,v}(d)$ is the local twist Kummer image. Retain
+the following data up to linear isomorphism fixing the
+targets:
+\begin{equation}\label{data}
+         R_M=\sum_{b\text{ in }M}R_b\ \longrightarrow V_M,
+            \qquad S_i(d)\subseteq R_b\subseteq R_M .
+\end{equation}
+The map is localization. Denote the whole list by
+$\cD(d)$.
+
+For comparison use independent draws for all the blocks,
+including across different groups. For each $b$ take a
+uniform Lagrangian $B_b$ of $(V_M,q_b)$ and an
+independent integer $r_b\ge0$ with probabilities
+proportional to
+\[
+               2^{-m_M r_b}\prod_{j=1}^{r_b}\frac{2}{2^j-1}.
+\]
+Condition this pair on
+$r_b+\dim(B_b\cap T_i(d))\equiv\dim S_i(d)\pmod2$
+for a fixed representative $i\in b$, the right side
+given by the local parity formula of \cite[Section 2]{defect}.
+Set $R_b=\F_2^{r_b}\oplus B_b$, with projection
+to $V_M$, take $S_i=\F_2^{r_b}\oplus(B_b\cap T_i(d))$
+inside that block and take direct sums of the blocks.
+Write $\mathcal P_d$ for this law.
+
+\begin{theorem}\label{joint}
+For fixed $a,C>0$ and $J\ge0$ there exist
+$c,\eta>0$ such that uniformly when
+\begin{equation}\label{size}
+ N\le X^C,\qquad
+ |\Sigma|+\max_i\dim\Sel_2(E_i)\le\eta L ,
+\end{equation}
+we have
+\[
+  \EE_d\left[F_d(\cD(d))-\EE_{\mathcal P_d}F_d\right]
+                          \ll_{a,C,J}(\log X)^{-c}.
+\]
+Here $|F_d|\le 2^{J\sum_M\dim R_M}$ and its dependence
+on $d$ may use the local squareclasses at $\Sigma_d$,
+the set $\Sigma_d$, the block parities and the entire
+prime box data in Section~\ref{sec:boxes}. In particular
+if the $E_i[4]$ are pairwise nonisomorphic, then for
+all fixed integers $j_i\ge0$,
+\[
+           \EE_d\prod_i|S_i(d)|^{j_i}
+                  =\prod_i\prod_{k=1}^{j_i}(1+2^k)
+                           +O((\log X)^{-c})
+\]
+under \eqref{size} with constants chosen for these
+moments. Every fixed collection satisfies the size
+conditions eventually.
+\end{theorem}
+
+For one common $M$ the result of \cite{defect} works
+by taking split primes first and transposition primes
+last. Split primes separate blocks and transpositions
+drive a universal rank process. With several modules
+there need not even be a prime acting by transpositions
+on all of them. For instance a product relation of odd
+length among the quadratic discriminant characters
+rules it out. A prime giving a transposition on one
+module can be split on another. At the latter prime
+one would have to control an additional local choice
+in a quadratic space of dimension four.
+
+Here we use each prime both as a source of classes
+and as a place to evaluate classes from other primes.
+The evaluations separate even when local choices at
+one prime across the different modules are arbitrarily
+dependent. We can then run the separate processes in
+different orders. Our arithmetic input for the separation
+is effective Chebotarev under OpenAI's extended Riemann
+hypothesis for Dedekind zeta functions \cite{erh}. We
+use the quadratic and Selmer structure facts of
+Poonen--Rains and Klagsbrun--Mazur--Rubin in the form
+given in \cite{defect}.
+
+\section{Independence of pair evaluations}\label{sec:boxes}
+
+We state the underlying estimate for more general
+Galois modules. Fix constants $a_0,A,B,C_0>0$.
+Let $G$ be a Galois group over $\Q$ of order at
+most $a_0$, and $M$ run through a list of pairwise
+nonisomorphic, nontrivial absolutely irreducible
+$\F_2[G]$-modules. Let $N_0\ge2$ be an integer
+divisible by $2$ and all ramified primes, with
+$N_0\le X^{C_0}$. The group, fields and modules
+may vary with $X$.
+
+Use at most $AL$ labeled prime slots, with the
+following data fixed. In each slot restrict $p$ to
+an interval $[Y,Y(1+(\log X)^{-B}))$ with
+\[
+            Z=(\log X)^K\le Y\le X,\qquad
+                 p>Z,\qquad p\nmid N_0 .
+\]
+Prescribe its Frobenius conjugacy class in $G$,
+its class modulo eight, and at most $AL$ quadratic
+character values of conductors supported on $N_0$.
+Between every two primes prescribe their mutual
+Legendre symbols, always nonzero. The box consists
+of uniformly sampled labeled primes under all these
+conditions and is assumed nonempty. Choose one
+representative $g_i$ of the prescribed conjugacy
+class in each slot $i$. Use independent uniform
+choices of places over $p_i$ giving $g_i$ in the
+field of $G$. Such choices give coordinates for
+unramified evaluation in
+\[
+                       U_{i,M}=M/(g_i-1)M.
+\]
+To see independence of the extension of the chosen
+place to the algebraic closure, a change by
+conjugation over the field of $G$ changes evaluation
+of a cocycle only by a coboundary.
+
+To each possible prime in slot $i$, with this choice
+of place, assign an arbitrary color $Y_i$ taking
+at most $\exp(AL)$ values, and for each $M$ a list
+of at most $a_0$ global classes
+$c_{i,M,j}\in H^1(\Q,M)$. Require that these classes
+are unramified outside $N_0 p_i$ and that their
+restrictions to inertia at $p_i$ are linearly
+independent for each $M$. Lists have fixed lengths
+in each slot. Colors and classes may depend on the
+fixed box data but only on the actual prime and
+place in that one slot.
+
+\begin{theorem}\label{stars}
+For every $D>0$, by taking $K$ sufficiently large
+in terms of the displayed bounds and $D$, the joint
+law of the colors and
+\[
+             \big(\loc_{p_l} c_{i,M,j}\in U_{l,M}
+                                 :i<l,\ M,j\big)
+\]
+is within $O((\log X)^{-D})$ in total variation of
+the law with the same joint colors and all displayed
+evaluations mutually independent uniform, independent
+also of the colors.
+\end{theorem}
+The order of the slots here is arbitrary but fixed
+by the box. We do not assert independence from the
+reverse evaluations.
+
+\begin{lemma}\label{group}
+Take for each $M$ finitely many cocycles whose
+restrictions to the kernel of the quotient onto
+$G$ are linearly independent within that module.
+Conditionally on any fixed group element $g$
+and compatible prescribed quadratic characters,
+the corresponding finite Galois group average gives
+independent uniform evaluations in $M/(g-1)M$.
+\end{lemma}
+\begin{proof}
+The joint cocycle image over the field of $G$ is a
+submodule of a direct sum of copies of the various
+$M$. This direct sum is semisimple. A proper submodule
+would be killed by some nonzero map to one simple module,
+and every such map is a scalar combination of the copies
+of that module, by absolute simplicity. Thus the joint
+image is full. In the resulting semidirect product
+every abelian quotient kills all these modules by
+the vanishing of their coinvariants. Quadratic
+characters therefore impose no further conditions
+on the module coordinates once $g$ is fixed. Reducing
+the uniform coordinates modulo $(g-1)M$ proves
+the lemma.
+\end{proof}
+
+
+\paragraph{Uniform prime estimates.}
+For clarity we record the consequences of effective
+Chebotarev used below. In a slot, imposing the base
+conditions and the prescribed symbols against any
+already fixed distinct admissible primes in other
+slots gives prime count equal to the interval
+logarithmic integral times the group density, with
+relative error $O((\log X)^{-D_1})$ for any fixed
+$D_1$ if $K$ is large enough. This density is
+independent of those primes. Each additional symbol
+against one of them costs a factor $1/2$, by
+ramification at that prime, which does not divide
+$N_0$. Use reciprocity and the classes modulo eight.
+Thus the base density is positive by nonemptiness
+and all densities used here are at least
+$\exp(-O_{a_0,A}(L))$. In particular for any fixed
+configuration of the other slots the candidate set
+in one slot has cardinality comparable to $2^{1-n}$
+times its size without the other slots, where $n$
+is the total number of slots.
+
+The estimate holds also in absolute conditional
+probability for bounded lists of cocycles as in
+Lemma~\ref{group}, allowing ramification over
+$N_0$ and at a bounded number of extra primes
+$\le2X$ excluded from the slot. Additional quadratic
+tests at those primes can be included. Indeed
+the degree is $(\log X)^{O(1)}$ by the bounded list
+length and the number of quadratic conditions.
+The log discriminant is $(\log X)^{O(1)}$ by the
+local different bound and the ramification support.
+These exponents are independent of $K$. Effective
+Chebotarev \cite{lo,erh} costs at most
+$O(Y^{1/2}(\log X)^{O(1)})$, allowing summation over
+the conjugacy classes and the omitted primes.
+The logarithmic integral is $\gg Y/(\log X)^{B+1}$,
+giving the assertions. Evaluation with the indicated
+choice of place uses a class function after averaging
+over conjugates above the prescribed $g_i$. The
+powers of $g_i$ act trivially on the coinvariants.
+These are the same estimates as in
+\cite[Lemma 5.1]{defect}.
+
+\begin{proof}[Proof of Theorem~\ref{stars}]
+Replace the outgoing evaluations from one slot at a
+time in increasing order. After the earlier replacements
+the still unreplaced evaluations other than the current
+outgoing ones are functions only of the other slots.
+It suffices to compare the current row to uniform
+independent of the \emph{entire other slots} and the
+current color. This gives a bound for the change
+in the desired law, by forgetting information.
+
+Write $p$ for the current vertex including its place,
+and $q$ for all the others together. Let $\mu$ be
+the uniform law of $p$ with base constraints only
+and $\nu$ the uniform box law on the remaining
+slots with their own mutual symbols. Include the
+place choices in each law. The original law is the
+product $\mu\nu$ restricted by the indicator $I(p,q)$
+of the prescribed symbols against $p$, then divided
+by $\EE_{\mu\nu}I\asymp 2^{1-n}$. For a possible
+color $y$ and a nontrivial sign character $\chi$
+of the outgoing row $Z(p,q)$, put
+\[
+       f(q)=\EE_{p\sim\mu}
+          \big[\one_{Y_i(p)=y}\, I(p,q)\,\chi(Z(p,q))\big].
+\]
+We claim $\EE_\nu |f|^2\ll(\log X)^{-D_1}$ for any
+fixed $D_1$ as above. Expand the square with two
+independent copies $p,p'$ and fix them first.
+The probability of equality of the underlying primes
+is $O((\log X)^{-D_1})$ by the interval count. For
+distinct primes choose one later slot $l$ where the
+character is nontrivial and fix the other slots of
+$q$. If one prescribed nonzero symbol already fails
+the contribution is zero. Otherwise sample $q_l$
+under its base and mutual constraints in $\nu$.
+The part of the character involving this slot
+evaluates the two lists of classes attached to
+$p,p'$ at $q_l$. Within each module the concatenated
+list restricts independently over the field of $G$.
+Indeed inertia at $p$ detects the first list and
+annihilates the second, and conversely at $p'$.
+Both inertia groups are in the kernel of the map
+to $G$. Hence even with the two extra Legendre
+constraints from $I(p,q)I(p',q)$, the uniform
+group mean of the nontrivial sign vanishes by
+Lemma~\ref{group}. The prime estimate gives the
+claimed bound.
+
+By Fourier inversion, the total variation error
+for this replacement is at most
+\[
+        O(2^{n})\sum_{y,\ \chi\ne1}\EE_\nu|f|.
+\]
+The number of summands is $\exp(O_{a_0,A}(L))$ since
+a single row has only $O(L)$ bits. Cauchy--Schwarz,
+a sufficiently large $D_1$, and summation over the
+slots prove the theorem. No estimate for the
+distribution of the colors themselves was used.
+\end{proof}
+
+
+\section{Coordinates from a vanishing Selmer group}
+\label{sec:matrix}
+
+Use the arithmetic boxes of \cite[Section 5]{defect}
+with $N$ as here, now prescribing the joint Frobenius
+conjugacy class on the compositum of all $2$-torsion
+fields in place of a single class. More explicitly,
+a prime of $d$ is large if $p>Z$ and $p\nmid 2N$.
+Retain the signed product $d_0$ of the initial prime
+factors, meaning all factors other than the large ones.
+Each large prime is placed in an interval with lower
+endpoint $Z(1+(\log X)^{-B})^j$ as in Section~\ref{sec:boxes},
+with uniform labels in repeated intervals. Prescribe
+its joint Frobenius class, its residue modulo eight
+and its symbols against the odd primes in $\Sigma$
+and in $d_0$. Prescribe also all the pairwise
+Legendre symbols between the large primes. These
+are the box data allowed in Theorem~\ref{joint}.
+Take $\omega(|d|)\le A_1 L$ for a sufficiently large
+fixed $A_1$ and keep boxes for which the upper endpoints
+and the initial factor satisfy the product constraint
+$|d|\le X$ throughout. The discarded sets have
+weighted error $O((\log X)^{-10})$ by exactly the
+divisor expansion and interval argument of
+\cite[Section 5]{defect}, taking $B$ sufficiently
+large. In fact relaxing at $\Sigma$ and the factors
+of $d$ shows
+\begin{equation}\label{crude}
+           \sum_M\dim R_M\ll_a
+        \max_i\dim\Sel_2(E_i)+|\Sigma|+\omega(|d|),
+\end{equation}
+and the model has exponential moments of order $J$
+bounded by $O_{a,J}(2^{O_{a,J}(\sum_M m_M)})$.
+On retained boxes take $N_0=2N|d_0|$ initially.
+It will be enlarged by a few auxiliary primes below.
+Use $G$ for the joint Galois group at level two.
+
+In particular the evaluation estimates of
+\cite[Section 5]{defect} still apply to each $M$
+when the other modules' Frobenius classes are
+prescribed. The group $G$ is a subgroup of a product
+of copies of $S_3$ projecting onto each. The kernel
+of all sign characters together is a normal
+$3$-group projecting onto the order-three subgroup
+in every factor. Indeed the quotient is elementary
+abelian of exponent two. Since this normal group
+has no invariants on $M$ and has odd order,
+$H^1(G,M)=0$. Thus independent global classes
+remain independent upon restriction to the kernel
+of the Galois quotient onto $G$, and
+Lemma~\ref{group} applies. For a prefix of actual
+prime choices the completion count is uniform up
+to any fixed log-power relative error by backward
+induction with the single-slot estimates of
+Section~\ref{sec:boxes}.
+
+\subsection{A reference structure}
+
+Fix one module $M$. At a large prime use the
+unramified condition $U_p$. Elsewhere impose the
+conditions for one representative curve with the
+prescribed twist. These conditions are already fixed:
+at primes outside $\Sigma_d$ and the initial primes
+they are unramified, including at the odd multiplicative
+primes of odd discriminant valuation. The rank $r$
+of this initial closed structure satisfies
+\[
+       r\ll_a \max_i\dim\Sel_2(E_i)+|\Sigma|+
+                                             \omega(|d_0|).
+\]
+We may change the conditions at $r$ auxiliary good
+transposition primes to get a self-dual structure with
+zero Selmer group. Indeed at each step with positive
+rank choose a nonzero class and a transposition
+prime where it localizes nontrivially. This reduces
+rank by one by \cite[Section 4]{defect}, on changing
+to the other singular line. We can choose these
+primes in an interval $[(\log X)^{K_0},2(\log X)^{K_0}]$
+below $Z$, avoiding $2Nd_0$ and all previous choices,
+for a fixed sufficiently large $K_0$. Use effective
+Chebotarev on a single class with the degree and
+discriminant estimates of Section~\ref{sec:boxes}.
+The choices can be made before any actual large prime
+is sampled. Do this for every $M$. Multiply $N_0$
+by the product of these auxiliary primes. It remains
+bounded by $X^{O_{a,C}(1)}$, and no prime in a
+large interval was removed.
+
+Let $\Theta$ consist of $\Sigma$, all the initial
+prime factors and all auxiliary primes for every
+module. For the present $M$ denote by $H^0_M$
+the global classes satisfying the reference conditions
+outside $\Theta$, with no restriction at $\Theta$.
+Here the superscript is just a label, not a
+cohomological degree. These classes are unramified
+at every large prime. We have
+$\dim H^0_M=O_a((A_1+1)L)$, by relaxation from
+the zero structure. Choose a basis.
+
+\subsection{Ramified coordinates}
+
+For each slot $p$ of a large prime write
+$H_p=H^1(\Q_p,M)$. Local duality identifies
+$H_p/U_p$ with $U_p^*$, since $U_p$ is a Lagrangian.
+Given $x\in U_p^*$ there is a unique class $c_p(x)$
+satisfying all the zero structure conditions away
+from $p$ with image $x$ in $H_p/U_p$. Indeed the
+kernel is zero, and complete relaxation at $p$
+gains $\dim U_p$ dimensions by global duality,
+since the dual strict kernel is zero. The class
+is linear in $x$ and depends only on the prime
+and its chosen place. Its restriction to inertia
+is injective as a function of $x$.
+
+For $p\ne q$ define
+\[
+       A_{qp}:U_p^*\longrightarrow U_q,\qquad
+                 A_{qp}x=\loc_q c_p(x).
+\]
+By reciprocity and the common self-dual conditions
+at all other places,
+\begin{equation}\label{transpose}
+                         A_{pq}=A_{qp}^{\mathsf t}.
+\end{equation}
+Thus one orientation in Theorem~\ref{stars} gives
+both. Use fixed bases in these spaces as in
+Section~\ref{sec:boxes}, and extend the local
+unramified basis to coordinates of $H_p$ compatible
+with the quotient $U_p^*$. All choices needed for
+these coordinates are made in the individual slot.
+For its color retain, for all modules and blocks,
+\begin{enumerate}
+\item the local maps $x\mapsto\loc_p c_p(x)$
+and $x\mapsto \loc_{\Theta}c_p(x)$,
+\item the evaluation $H^0_M\to U_p$,
+\item the ramified local Kummer conditions of
+all blocks at that prime.
+\end{enumerate}
+For the last item the squareclass of the unit part
+of $d$ at $p$ follows from the box data and $p$
+itself. There are $O_a((A_1+1)L)$ bits per color.
+In particular a local term computed using the
+prime itself can be retained even if its variation
+as a function of the prime is entirely unknown.
+All constants fit Theorem~\ref{stars} upon enlarging
+$a_0,A,C_0$ by fixed amounts independent of $K$.
+
+For any set $P$ of processed large primes impose the
+prescribed ramified conditions there and keep
+unramified conditions at the other large primes.
+The relaxed group for a block is now described by
+linear equations in the unique coordinates
+\begin{equation}\label{coords}
+           h+\sum_{p\in P}c_p(x_p),\qquad
+                 h\in H^0_M,\quad x_p\in U_p^* .
+\end{equation}
+Indeed subtracting the displayed classes using the
+local quotient values leaves a member of $H^0_M$.
+At $\Theta$ use the fixed exterior conditions off
+$\Sigma_d$, and retain localization at $\Sigma_d$.
+At $q\in P$ require that
+\[
+      \loc_q h+\loc_q c_q(x_q)
+              +\sum_{p\in P\setminus\{q\}} A_{qp}x_p
+\]
+belongs to the required Kummer space. The expressions
+are all available from the colors and matrices.
+At a new prime $q$ the localization of \eqref{coords}
+is simply
+\begin{equation}\label{fresh}
+                  \loc_q h+\sum_{p\in P} A_{qp}x_p .
+\end{equation}
+
+By Theorem~\ref{stars} we can work in an auxiliary
+probability space in which the colors have exactly
+their joint law and all the matrices above the
+diagonal for each module are independent uniform
+matrices, independent across modules and independent
+of the colors. Use transposes below the diagonal.
+The error in total variation in each box is
+$O((\log X)^{-D})$ for any prescribed $D$.
+We use only finite linear algebra in this probability
+space. We do not need an arithmetic realization of
+every individual matrix array.
+
+
+\section{Detecting relations after forgetting the old coordinates}
+
+The randomness in \eqref{fresh} sees only the coordinates
+$x_p$. Independence of the relaxed groups inside global
+cohomology alone would not suffice. For a fixed $M$ run
+all its large split primes first, and then its large
+transposition primes. Large primes with zero local
+space have no effect. For the moment work in the actual
+arithmetic distribution.
+
+\begin{lemma}\label{strong}
+For constants $\eta$ sufficiently small and $K$
+sufficiently large, with probability
+$1-O(\exp(-c_1L))$ the following holds simultaneously
+for each $M$. At every time in the last half of its
+transposition steps, including just before that half,
+the current relaxed groups $R_b(P)$ have the property
+that the map
+\begin{equation}\label{strongmap}
+           \bigoplus_{b\text{ in }M} R_b(P)
+             \ \longrightarrow\ \bigoplus_{p\in P} U_p^*,
+            \qquad ((h_b,(x_{bp})))_b
+                   \longmapsto (\sum_b x_{bp})_{p\in P}
+\end{equation}
+is injective. There are at least $hL$ steps in this
+last half for some $h>0$. The strict ranks at its
+start and the dimensions $m_M$ are at most $\kappa L$
+for any desired fixed $\kappa>0$, by choosing $\eta$
+sufficiently small.
+\end{lemma}
+\begin{proof}
+We recall the form of the concentration results in
+\cite[Section 3]{defect}. On a coefficient space $W$
+for $M$, with arbitrary local conditions $L_v$ in
+$H^1(\Q_v,M)\otimes W$, put
+\[
+ \delta(A)=\sum_v
+   \left[\dim\big(L_v\cap(H^1(\Q_v,M)\otimes A)\big)
+                        -m_v\dim A\right],\qquad
+     m_v=\tfrac12\dim H^1(\Q_v,M),\quad A\le W .
+\]
+The excess of Selmer dimension over $\max_A\delta(A)$
+remains small through these prime steps if it starts
+small on the finitely many subquotients and duals.
+More precisely it exceeds the maximum initial excess
+by a fixed positive multiple of $L$ with probability
+$O(\exp(-cL))$, and the exponential moments of the
+increase of any fixed order are polynomial in $L$.
+If each nonzero $A$ has $\delta(A)\le -c' L$
+through a stretch of length $\gg L$ with new conditions
+transverse to the unramified ones, the group vanishes
+throughout the last half of the stretch with probability
+$1-O(\exp(-c''L))$ when the initial excesses are
+sufficiently small compared to $L$. These assertions
+use only the conditional evaluation estimates verified
+in Section~\ref{sec:matrix}, and include the formulation
+as bounds for failure together with satisfaction of
+the defect hypotheses.
+
+Take $W=\F_2^{b_0}$ with $b_0$ the number of blocks
+in the current group. Use the product of the current
+relaxed local conditions, with one additional
+requirement at the processed primes:
+\begin{equation}\label{one}
+              \sum_b z_b\in U_p,\qquad
+                      z_b\in L_{b,p}(d)\quad(p\in P).
+\end{equation}
+These conditions give precisely the kernel of
+\eqref{strongmap}. The new subspace in \eqref{one}
+is transverse to $U_p\otimes W$. Every exterior
+local contribution to $\delta(A)$ is nonpositive,
+by using a set of pivot coordinates projecting $A$
+isomorphically to a coordinate space. Each pivot
+entry lies in a space of dimension $m_v$.
+
+Suppose $A\ne0$. If $A$ is contained in the kernel
+of the coordinate sum, choose one pivot and a
+nonpivot using it with coefficient one. Such a
+nonpivot exists by the sum condition. At a processed
+split prime distinguishing these two blocks, by
+\cite[Lemma 2.1]{defect}, the contribution is strictly
+negative. Indeed equality would allow arbitrary values
+at the first pivot and zero at the other pivots,
+forcing inclusion and hence equality of the two
+local Kummer spaces. If $A$ is not in the kernel of
+the sum, choose a pivot whose basis vector in $A$
+has coordinate sum one. Arbitrary values at that
+pivot and zero at all others would force its entire
+Kummer space into $U_p$ by \eqref{one}. This is
+impossible at \emph{every} processed prime with
+$m_p>0$. Thus in this case all the processed split
+primes already give strict decreases. The boundary
+contributes at most $m_M b_0$.
+
+By the harmonic prime and divisor estimates in
+\cite[Section 5]{defect}, outside an event of
+probability $O(\exp(-cL))$, there are at least
+$4hL$ large transposition primes, $4hL$ large split
+primes and $4hL$ large split primes distinguishing
+each required pair, with fixed sufficiently small
+$h>0$. Here and throughout a prime of a given
+type is counted only if it divides the twist. The
+estimates apply to each module separately and the
+number of modules is bounded. Also
+$\omega(|d_0|)$ is at most any fixed positive multiple
+of $L$ with at most an exponentially small exception.
+All initial ranks on the structures used, including
+their subquotients and duals, are
+$O_a(\eta L+\omega(|d_0|))$ by relaxation on copies
+of the base structures. We may take $m_M b_0\le hL$.
+Thus every nonzero $A$ has $\delta(A)\le-3hL$
+throughout the transposition steps. Apply the
+vanishing assertion, shortening the stretch by
+one step if needed for rounding. For the ordinary
+relaxed groups the maximum defect is $m_M$ so
+the same concentration estimates bound the strict
+ranks as claimed.
+\end{proof}
+
+\section{Independent orders of exposure}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+All the history tests of Lemma~\ref{strong} use only
+colors and matrices. The high probability conclusions
+are therefore valid also in the auxiliary probability
+space. We may include among the tested properties
+the elementary deterministic rules at every
+transposition. Namely the current relaxed localization
+image $B_b$ at the boundary is a Lagrangian, and the
+next strict rank and image are given by the rule of
+\cite[Lemma 4.1]{defect} from the current ones and
+the functional \eqref{fresh}. We can also include the
+correct parity of the closed rank at every step,
+determined by the box, and its final agreement with
+the model parity. These statements hold with probability
+one in the actual distribution, by quadratic reciprocity
+for the Tate forms and the three-Lagrangian identity.
+Thus even if an array without arithmetic realization
+violates them, the probability of such a failure is
+bounded by the total variation error. These tests
+concern only \emph{one module at a time} and the slots
+processed in that module, with no requirement of
+simultaneous arithmetic realizability of the different
+orders.
+
+Condition on all colors in the auxiliary space.
+For each $M$, use the order of Lemma~\ref{strong}
+and reveal the matrices between a new slot and its
+predecessors when that slot is processed. The processes
+for different modules use independent matrices. At a
+new transposition prime $q$ the space $U_q$ has
+dimension one. Hence \eqref{fresh} is a fixed
+functional in $h$ plus a uniform linear functional
+on $\bigoplus_{p\in P} U_p^*$ in the other coordinates.
+Whenever \eqref{strongmap} is injective, restriction
+to the relaxed groups therefore gives independent
+uniform functionals on \emph{all} of them. This
+statement holds before revealing the current matrices,
+without conditioning on later successes.
+
+As a result, starting at the respective midpoints
+we can couple the block states to independent copies
+of the process of \cite[Section 4]{defect}. Recall
+its transitions at strict rank $r$ and image $B$.
+With probability $1-2^{-r}$ the rank drops by one.
+Each of the possibilities of raising the rank by
+one or moving $B$ to any particular Lagrangian
+meeting it in a hyperplane has probability $2^{-r-m_M}$.
+Only the named coordinate changes. To implement the
+coupling, at a valid current state with the indicated
+injection use the functional just obtained to update
+the ideal chains, whether or not the updated data
+continue to be valid. Upon failure or absence of a
+required hypothesis one can continue the ideal chains
+with their original independent transition kernels.
+This preserves the product transition law conditional
+on the midpoint histories. The probability of a
+failure to couple is exponentially small in $L$ in
+aggregate, by Lemma~\ref{strong} and the total
+variation estimate.
+
+The mixing bound of \cite[Proposition 4.2]{defect}
+is $O(\exp(-c_2s+C_2(r+m_M)))$ after $s$ steps,
+uniformly in the boundary dimension, with limiting
+law exactly the specified law conditioned on final
+parity. Use $\kappa$ sufficiently small relative to
+$h$ in Lemma~\ref{strong}. The output therefore has
+the desired joint law with $O(\exp(-c_3L))$ total
+variation error on average over retained boxes.
+Indeed \eqref{strongmap} implies that the groups sum
+directly, so splitting the map on each block
+reconstructs the isomorphism type of \eqref{data}.
+
+Finally the arithmetic groups and the model, over
+retained boxes, satisfy for each fixed $J'>0$
+\[
+   \EE\,2^{J'\sum_M\dim R_M}
+             \ll  \exp(O_{a,J'}(\eta L))(L+2)^{O(1)} .
+\]
+This follows as in \cite[Section 6]{defect} by the
+exponential moment estimate for the excess and
+$\EE_d b^{\omega(|d_0|)}\ll_b (L+2)^{O(1)}$
+for every fixed $b>1$, using the same order separately
+in each module and H\"older's inequality. Cauchy--Schwarz
+on a failed coupling of the actual and model laws now
+handles the weights, decreasing $\eta$ if needed with
+the probability exponents fixed. The initial omissions
+were already handled with weights. For distinct blocks
+the formula for mixed moments follows since a closed
+rank on either parity has $j$th size moment
+$\prod_{k=1}^j(1+2^k)$ by \cite[Proposition 4.2]{defect}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{defect} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/defect.tex}
+{Relations among Selmer groups under a common twist}.
+\bibitem{lo} J. Lagarias and A. Odlyzko,
+\emph{Effective versions of the Chebotarev density
+theorem}, Algebraic Number Fields (1977), 409--464.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\end{thebibliography}
+\end{document}

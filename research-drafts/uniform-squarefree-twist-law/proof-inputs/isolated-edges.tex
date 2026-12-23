@@ -1,0 +1,1180 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\sha}{\mathrm{Sha}}
+\newcommand{\urc}{\mathrm{ur}}
+\newcommand{\locp}{\operatorname{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imc}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Uniform Goldfeld on the isolated two-isogeny edge\\
+\large Unipotent moving primes and the two local tests of one character}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Status: research-draft proof input.}
+This manuscript is supplied as a cited proof input to the conditional all-curve uniform squarefree twist law. Its written arguments have not been independently refereed or formally verified in Lean.
+
+\begin{abstract}
+We remove the isogeny restriction from the uniform
+Goldfeld theorem for conductors bounded by a power
+of $X$ with $o(\sqrt{\log X})$ bad primes. We first
+allow moving primes with unipotent action on
+two-torsion. Their labels are always rational points.
+An undetected plane must then yield one character
+on both sides of a degree-two isogeny. At the fixed
+primes there may be many such characters. At the
+moving primes each possible nonzero label vector
+must annihilate the corresponding space of fixed
+characters. This cancels the cost of their number.
+Finally a comparison over a quadratic field detects
+the remaining unramified plane. No distribution
+hypothesis on the initial Selmer group is used.
+\end{abstract}
+
+\section{Statement}
+
+Let $E/\Q$ be an elliptic curve of conductor $N$.
+Write $\mathcal A(d)=\Sel_{2^\infty}(E^d)$ for the
+infinite Selmer group of a quadratic twist and put
+\[
+       H_j(d)=\dim_{\F_2}(2^{j-1}\mathcal A(d))[2],
+                   \qquad h(d)=\lim_j H_j(d).
+\]
+Thus $h$ is its corank. All signed squarefree
+integers $d$ with $0<|d|\le X$ receive equal weight.
+
+\begin{theorem}\label{main}
+For fixed $C>0$, along every sequence of elliptic
+curves over $\Q$ with
+\[
+                N\le X^C,\qquad\omega(N)=o(\sqrt{\log X}),
+\]
+where $\omega$ counts distinct prime factors, one has
+\[
+          \Prob(h=0)=\tfrac12+o(1),\qquad
+          \Prob(h=1)=\tfrac12+o(1).
+\]
+In either event the analytic rank and Mordell--Weil
+rank equal $h$, the Tate--Shafarevich group is finite
+and the exact Birch--Swinnerton-Dyer formula holds.
+Every fixed positive integer moment of the algebraic
+rank tends to one half.
+\end{theorem}
+
+By \cite{un,qd} the remaining case is an isolated
+edge $\phi:E\to E'$ of rational two-isogenies:
+both $E,E'$ have exactly one nonzero rational
+two-torsion point. The other cases are covered by
+irreducible two-torsion or the existence of a full
+vertex in the two-isogeny graph. We prove the
+following profile statement for the isolated edge.
+
+\begin{theorem}\label{profile}
+Let $H\le X^C$ be divisible by all primes of $2N$
+and satisfy $\omega(H)=o(\sqrt{\log X})$. In any
+prescribed sign and unit square classes at the
+primes of $H$ one has $\Prob(h>1)=o(1)$, uniformly
+under these conditions.
+\end{theorem}
+
+This gives Theorem~\ref{main} exactly as in
+\cite[Section 6]{graph}. Remove the positive part
+of $d$ supported on $2N$, of size at most $X^{1/4}$
+with high probability, twist $E$ by it and apply
+the profile theorem at the remaining cutoff.
+The two opposite signs with the same finite classes
+have opposite parities and asymptotically equal
+masses. Use OpenAI's exact BSD theorem \cite{bsd}
+for the low coranks and the uniform moment estimate
+\cite[Theorem 1.1]{kron} for uniform integrability.
+The prime estimates use OpenAI's extended Riemann
+hypothesis \cite{erh} via effective Chebotarev
+\cite{lo}. In the irreducible case \cite{un} also
+uses its Vojta theorem through a ramification bound.
+Smith \cite{smith} established the fixed-curve
+Selmer corank result. The earlier support bound
+for an isolated edge in \cite{graph} was
+$c\log\log X$ for $c<1/2-(\log_2 3)/4$.
+
+\section{Moving primes with fixed vectors}\label{unip}
+
+Use the sampling procedure of \cite[Section 2]{qd}.
+For an arbitrarily large fixed $m_0$ and sufficiently
+small fixed $\delta>0$ chosen thereafter, we have,
+up to arbitrarily small limiting probability,
+products $d=d_0\prod p_i$ with $m_0$ independent
+prime slots in separate intervals of relative width
+$X^{-\delta/20}$ in $[X^\delta,X^{1/4}]$, subject
+to a product square-class condition at $H$. The
+factor $d_0$ freezes all other primes. We may
+assume $\omega(Hd_0)=o(\sqrt{\log X})$.
+We can select any fixed smaller number of slots
+and freeze the others. Fixing the product classes
+at the new fixed places still permits all individual
+classes to be drawn independently uniformly except
+for one final slot, up to total variation $o(1)$.
+This applies to characters at all fixed primes
+and the individual classes at two. After fixing
+these, the Legendre symbols between slots are
+independent fair bits, one per unordered pair,
+up to total variation $o(1)$.
+These assertions use Chebotarev only with fields
+of degree and log discriminant $X^{o(1)}$.
+On each interval the total variation error for
+Frobenius, even conditioned on a nonempty union
+of classes in such a field, is $O(X^{-\delta/3})$.
+Here and below all slot counts stay fixed while
+$X$ tends to infinity.
+
+Write $M=E[2]$ and choose a basis $v,w$ with
+$v$ rational. Thus
+\[
+     gw=w+\alpha(g)v,\qquad \pi(v)=0,\quad\pi(w)=1 ,
+\]
+defining a quadratic character $\alpha$ and a map
+$\pi:M\to\F_2$. Use primes on these symbols for
+the corresponding data on $E'$. The two characters
+$\alpha,\alpha'$ are nonzero. For the surface
+$D=\Res_{K/\Q}E_K$ associated to a quadratic
+field $K$ disjoint from $\Q(M)$ we use $M_D=D[2]$
+in place of $M$. In either case put
+\[
+ S_j=\im(\Sel_{2^j}\to\Sel_2),\qquad
+ S_\infty=\bigcap_j S_j ,
+\]
+on the given twist. Write $P(x,y)=0$ for the identity
+\[
+          \langle x(g),y(h)\rangle+
+          \langle x(h),y(g)\rangle=0
+                  \qquad(g,h\ \text{in the residual action kernel})
+\]
+using the additive Weil pairing. At a moving prime
+the \emph{label} of a residual class is its value
+on a tame inertia generator. This determines its
+local Kummer class. Indeed on higher torsion
+inertia acts as the scalar $-1$, so the local
+two-primary torsion is $M^{F_p}$, where $F_p$
+is arithmetic Frobenius on $M$. It maps bijectively
+to the local quotient by $2^j$ for each $j\ge1$
+by the structure of local points at odd primes.
+At level one its Kummer map gives exactly these
+labels in $M^{F_p}$. We call a label zero
+also a strict condition.
+
+\begin{lemma}\label{ram}
+Take any fixed number of the above slots with fixed
+individual square classes at the primes of $Hd_0$,
+and optionally fixed Legendre symbols among slots.
+In the surface case include the discriminant primes
+of $K$ in the fixed support with $|\disc K|\le X^{O(1)}$,
+and require the slots to split the residual action.
+For the curve allow either action on $M$, fixed
+in each slot. In both cases one may impose further
+Frobenius classes, individually in the slots, in
+a Galois field of degree $X^{o(1)}$ unramified
+outside the fixed support, containing and abelian
+over the residual field. Require nonempty choices.
+For $J\ge9$ the probability of
+\[
+     H_7\le B,\quad
+     \exists x,y\in S_\infty:\ P(x,y)\ne0
+      \ \text{and at least $J$ slot labels vanish on both}
+\]
+is at most $2^{O(B+1)}/(J-8)+o(1)$, with an
+absolute constant in the exponent.
+\end{lemma}
+
+\begin{proof}
+We give the extensions to \cite[Section 2]{qd}
+and \cite{sw}, in particular the changes at an
+unipotent moving prime. In each case the residual
+module is regular for the image of the action:
+the two-dimensional regular module for $C_2$ on
+the curve, and the product of two such modules
+for $C_2\times C_2$ on the surface by disjointness.
+Thus restriction to the kernel detects residual
+classes, and a further induction through the
+switch fields has zero locally trivial degree-one
+group by Shapiro. The dimension estimates follow
+by a filtration by trivial factors. For the surface
+the polarization, the local Kummer comparison and
+the successive Cassels--Tate pairing are the ones
+over $K$ by Shapiro, as in \cite[Section 2]{qd}.
+For the extra coboundary coordinates in the
+cochain presentation choose evaluations on lifts
+of generators of the residual action, selecting
+independent coordinates detecting the space of
+coboundaries.
+
+For a step $9\le j\le J$ use the free cochain
+complex of \cite[Section 2]{sw} over
+$(\Z/2^{j+1})[\Delta]$ where $\Delta$ is the
+multiquadratic group of the switches between
+possible choices in each of $j$ selected slots.
+The supplementary inertia row at each candidate
+prime $p$ reads the value of the global cochain
+at $s_p$, with $F_p s_p F_p^{-1}=s_p^p$.
+Recall the linear relator $D_p$ on degree-two
+cochains given by expanding this equality, so
+\[
+ D_p(dc)=(1-s_p^p)c(F_p)+
+          (F_p-\textstyle\sum_{i=0}^{p-1}s_p^i)c(s_p).
+\]
+At residual augmentation $s_p$ acts trivially.
+When $F_p$ is nontrivial the functional on the
+\emph{whole} degree-two tuple with global cochain
+$f$ and appended inertia row $\eta_p$ must now be
+\begin{equation}\label{correct}
+                        D_p(f)-(F_p-1)\eta_p .
+\end{equation}
+It kills boundaries. On local cohomology $D_p$
+modulo $(F_p-1)M$ gives the usual isomorphism
+$H^2(\Q_p,M)\simeq M/(F_p-1)M$. Indeed projection
+to the coinvariants reduces the verification to
+the scalar test on unramified times ramified
+characters, and induces an isomorphism on $H^2$
+by duality.
+
+Consequently the exact sequence for the residual
+degree-two group is unchanged with \eqref{correct}.
+Here is the verification. The localization of
+degree one to inertia has target $M^{F_p}$,
+with unramified kernel and full image there by
+the tame relation. The cokernel for this ordinary
+localization and the fixed Kummer conditions is
+the dual of the residual Selmer space by Poitou--Tate.
+Enlarging the inertia rows to $M$ therefore adds
+$M/M^{F_p}$ to this cokernel at each $p$, mapped
+isomorphically by \eqref{correct} to $(F_p-1)M$.
+The remaining global degree-two contribution is the
+kernel of the sum of local coinvariants at moving
+primes to the global coinvariants, as before.
+Each local coinvariant space maps onto the global
+one, and the global restriction is injective
+since a locally trivial class in degree one is
+detected by the residual probes. Thus the total
+image of \eqref{correct} over all candidates is the
+kernel of the sum from copies of $M$ to the global
+coinvariants, with kernel exactly the dual Selmer
+space, realized by the probe deviations. Degree
+three still vanishes by surjectivity to the fixed
+degree-two terms and high-degree localization.
+
+Clear the appended inertia rows of the lifted cycles
+by boundaries exactly as in \cite{sw}. On the lifted
+cycles with these rows zero the selected coordinates
+are again read by the raw $D_p$. On the right side
+of the graph equations the prescribed inertia
+input has global component zero. Thus we still
+use the raw output $H_p=D_p(dc)$ of the solution,
+and still have
+\[
+       H_p=(1-s_p)\big(c(F_p)-(F_p-1)z_p\big)
+                \quad\text{if }c(s_p)=(s_p-1)z_p .
+\]
+In particular at the chosen primes a single extra
+digit tests the actual coboundary condition.
+The literal zero representative at the last prime
+has multiplicity $|M^{F_p}|/|M^{G_\Q}|$ per strict
+class. Each other strict local witness has multiplicity
+$|M^{F_p}|$. The doubled equations measuring lower
+ranks with arbitrary labels now automatically
+require the doubled witness $w_p\bmod2$ to be
+Frobenius fixed, since the tested congruence
+$2c(F_p)=(F_p-1)w_p$ holds modulo $2^{a+1}$
+at level $a$. They then test exactly the local
+Kummer classes as before. These factors are fixed
+within each slot.
+
+The Walsh masks of \cite[Sections 3--4]{sw} use
+the graph with these same outputs. In particular
+the zero last witness forces the two first-face
+cocycles to be literally zero on the last Frobenius
+elements by the last tame row, even at nontrivial
+residual Frobenius. The derivative problem is
+therefore still unramified there. At the first
+pairs the cohomologically unramified space is
+self-dual by local Euler characteristic, also with
+nontrivial Frobenius. Thus the duality proof
+of the feasibility and sign formulas is unchanged.
+Finally the normed commutator of \cite[Section 5]{sw}
+is a commutator of elements in the kernel of the
+residual action. It preserves the extra Frobenius
+conditions by the stated abelian restriction.
+In particular conjugation randomization there
+still gives the conditional group distribution.
+This proves the normalized estimate of
+\cite[Section 6]{sw} in the indicated cases,
+since the square of the initial dimension is
+$o(\log X)$.
+
+For completeness the final sum uses
+$R^2(-1)^{\beta_j(x,y)}$ on all pairs in $S_j$
+failing the identity with at least $j$ common
+zero labels, where $R$ is the size of the
+localization image of $S_{j-1}$ at the first
+$j$ such slots and $\beta_j$ is the successive
+pairing. Freeze the other slots and apply the
+normalized estimate with the $H_7\le B$ cutoff
+computed from levels through $j-2$. The expectation
+is $o(1)$ for each step, since the number of
+candidates is $X^{o(1)}$. There are at most $B$
+steps of strict decrease and all other steps have
+only positive terms. The total negative magnitude
+is at most $B2^{4(B+\dim M)}$ using the dimension
+bound on $S_7$. A surviving pair contributes at
+least one at every step. Summation gives the lemma.
+\end{proof}
+
+
+\section{One character on both sides}\label{common}
+
+Let $L_\nu$ be the local isogeny Kummer space
+of characters $a$ for which $v a$ is an ordinary
+Kummer class on $E^d$. Define $L'_\nu$ similarly
+on $E'^d$. These are mutual annihilators for the
+Hilbert pairing by local Tate duality for the dual
+isogenies \cite{cass}. Indeed $L_\nu$ is the kernel
+of the map on $H^1$ from the isogeny kernel to
+$E^d$, hence the image of the boundary from
+$E'^d(\Q_\nu)$, and similarly on the other side.
+The character $\alpha$ belongs locally to $L_\nu$
+since $v\alpha$ is a coboundary. For every ordinary
+Selmer class $x$ on $E^d$, the projected character
+$\pi x$ belongs locally to $L'_\nu$ by applying
+the isogeny. A character in all the $L_\nu$
+or all the $L'_\nu$ will be called a pure character
+on the corresponding side.
+
+The rational torsion Kummer class $T_v$ of $v$
+has projection $\alpha'$. To see this take a half
+of $v$ and apply $\phi$. Its image and the image
+of $w$ give a basis of $E'[2]$, and the conjugation
+differences on the former are exactly the projection
+of the Kummer cocycle. In particular at every
+moving prime, if the label of an ordinary Kummer
+class is $\ell v$, its projection there is
+$\ell\alpha'$. This includes the nonsplit primes.
+
+As in \cite{qd}, we can discard an arbitrarily
+small limiting probability and require that
+the exceptional pair of Lemma~\ref{ram} does
+not exist on either curve, with a suitably large
+fixed $J$. Indeed first bound $H_6$ on both
+sides by $B$ by \cite[Theorem 1.1]{kron}, then
+take $J$ large. Use the lemma on the original
+$m_0$ slots with their individual unit classes
+fixed. By taking $m_0$ sufficiently large we may
+require arbitrarily many slots of each possible
+combination of values on $\alpha,\alpha'$ and
+$\epsilon=\chi_{-1}$, by the independent quadratic
+draws subject to the product. In the case
+$\alpha=\alpha'$ we have $\alpha\ne\epsilon$:
+in the model $y^2=x(x^2+Ax+B_0)$ the fields
+are given by $A^2-4B_0$ and $B_0$ respectively,
+and these cannot both be negative.
+
+Suppose $h\ge2$. Take a pair in $S_\infty$
+independent modulo rational torsion. Such pairs
+correspond to independent elements of
+$\mathcal A(d)_{\rm div}[2]$ by Kummer comparison.
+We seek to prove that both are killed there by
+$\phi$. There are many slots with $\alpha(p)=1$.
+Their labels lie in the rational line, so subtract
+rational torsion classes to make both labels zero
+on at least $J$ common slots. Call the resulting
+classes $x,y$. They satisfy $P(x,y)=0$.
+
+If $\pi x,\pi y$ are independent on $\ker\alpha$,
+choose $\tau$ there with projected values $(1,0)$
+and commute with $\sigma$ outside the kernel.
+The cocycle values at $[\sigma,\tau]$ are $v,0$,
+contradicting $P(x,y)=0$ on pairing with an element
+having projections $(0,1)$. If both restrictions
+vanish, the projections belong to $\langle\alpha\rangle$.
+For $\alpha=\alpha'$ these can be removed by
+subtracting rational torsion. Otherwise vanishing
+of both classes at a slot with $\alpha=1,\alpha'=0$
+is unnecessary: every projection is zero locally
+there since all labels are on $v$. Thus both projections
+are zero in this case. This proves the desired
+kernel assertion when both restrictions vanish.
+
+In the remaining case change basis to have
+$\pi x=a$ nonzero on $\ker\alpha$, and $\pi y$
+zero on that kernel. On the kernel $y$ is a
+character times $v$, and this character is nonzero
+by $H^1(\Gal(\Q(M)/\Q),M)=0$. By $P(x,y)=0$
+it must equal $a$ there. Also $\pi y=0$ globally:
+if $\pi y=\alpha$, then $y(\sigma^2)=v$ for
+$\alpha(\sigma)=1$, whereas $a(\sigma^2)=0$.
+After changing a representative by a coboundary
+we have
+\begin{equation}\label{shape}
+            x=(b,a),\qquad db=\alpha\cup a,\qquad y=v a .
+\end{equation}
+In particular $a$ is a pure character on \emph{both}
+sides, and is independent of $\alpha$. The first
+coordinate $b$ is a cochain, defined up to adding
+$\alpha$ for a fixed class and basis.
+
+\subsection{The cost of nonzero labels}
+
+The following estimate has no restriction comparing
+the number of fixed primes with the number of slots.
+
+\begin{lemma}\label{overlap}
+Except on a set of probability tending to zero
+as $m_0$ tends to infinity after $X$, every
+character pure on both sides is unramified at
+every slot.
+\end{lemma}
+\begin{proof}
+Let $I,I'$ denote the slots splitting $\alpha,\alpha'$
+respectively. Write $\lambda_p$ for the inertia
+bit of a common pure character $a$ at a slot.
+A nonzero bit requires $p\in I\cap I'$:
+for $va$ the label is $\lambda_p v$ and
+the projection zero, which requires
+$\lambda_p\alpha'(p)=0$, and likewise on
+the other side. At a common split slot write
+$\rho_{E,4}(F_p)=I_2+2A_p$, choosing $F_p$
+trivial on $\sqrt p$. Put
+\[
+        D_p=\chi_{d_0}(p)+\sum_{q\ne p}\chi_q(p)
+\]
+with $q$ running over the other slots.
+The Kummer equation for $va$ gives
+$a(F_p)=\lambda_p((A_p)_{11}+D_p)$.
+On the other curve the corresponding diagonal
+entry along its rational line is $(A_p)_{22}$
+modulo two. Indeed on the image of $w$ a half
+is given by the image of a half of $w$, so projection
+by $\phi$ keeps precisely that coordinate.
+Equating the two expressions gives
+$\lambda_p\Tr A_p=\lambda_p\epsilon(p)=0$ by the
+Weil determinant. Thus nonzero labels are confined
+to
+\[
+                        \mathcal J=I\cap I'\cap\{\epsilon=0\}.
+\]
+With high probability
+$|\mathcal J|\le(1/4+o(1))m_0$ and
+$|I\cup I'|\ge(1/2-o(1))m_0$ in the stated order
+of limits, since either $\alpha,\alpha'$ are
+independent or $\alpha,\epsilon$ are.
+
+Let $\Sigma$ consist of infinity and the primes
+of $Hd_0$. Fix the product classes at $\Sigma$,
+thus fixing all the local conditions there.
+Let $D$ be the space of characters supported
+on $\Sigma$ satisfying both sets of conditions
+there, and $r=\dim D$. Fix the vectors of values
+of $\alpha,\alpha',\epsilon$ on the slots.
+Consider a prescribed nonzero $\lambda$ supported
+on $\mathcal J$. Any common character with these
+labels must satisfy
+\begin{equation}\label{transpose}
+                      \sum_p\lambda_p u(p)=0
+                                  \qquad(u\in D).
+\end{equation}
+This is reciprocity for $a\cup u$, whose local
+invariants vanish at $\Sigma$ by mutual annihilation.
+In the independent quadratic model subject to the
+product, \eqref{transpose} has probability at most
+$2^{-r+3}$. Indeed choose a slot with label one
+and one with label zero. The freedom to change
+their two evaluation functionals by the same
+functional vanishing on $\alpha,\alpha',\epsilon$
+remains uniform. Its restriction to $D$ has
+codimension at most three.
+
+Now fix all individual quadratic data at $\Sigma$
+and the four-torsion Frobenius classes of both
+curves. The latter may be included after the
+quadratic sampling in the joint Chebotarev model.
+The choices of
+$a_0=a+\sum_q\lambda_q\chi_q$ form a subset of
+an affine space of size $2^r$ by the fixed local
+conditions. This exactly offsets the preceding
+$2^{-r}$ cost. For each choice the local equations
+on $I\cup I'$ give
+\begin{equation}\label{legrow}
+         \sum_{q\ne p}(\lambda_q+\lambda_p)\chi_q(p)
+             =a_0(p)+\lambda_p\big(\chi_{d_0}(p)+c_p\big).
+\end{equation}
+Here on a common split prime $c_p=(A_p)_{11}$
+and where just one side splits the label is zero
+and the class on the split side must be zero.
+All right sides are fixed. The Legendre bits are
+still independently uniform up to reciprocity.
+One pivot of each label supplies an independent
+bit to every equation except the pivots themselves,
+using its edge to an opposite label. The cost is
+therefore at least $|I\cup I'|-2$ bits.
+Summing the probabilities over $\lambda$ gives
+at most
+\[
+                   2^{|\mathcal J|-|I\cup I'|+5}.
+\]
+All these tests use just the finite random data.
+The transfer error is applied once to the union,
+so it is independent of $2^r$. This proves the lemma.
+\end{proof}
+
+Henceforth $a$ in \eqref{shape} is unramified at
+all the slots. At $\alpha(p)=0$ it has $a(p)=0$
+by the class $y$. Also $\pi x=a$ is unramified,
+so the labels of $x$ lie on $v$ everywhere.
+When $\alpha\ne\alpha'$, there are fewer than
+$J$ split slots with nonzero label of $x$.
+Indeed otherwise subtract $T_v$ from $x$.
+The two new classes have $J$ common zero labels,
+so their polarization vanishes, forcing
+$a$ and $\alpha'$ dependent on $\ker\alpha$.
+But $a$ is nonzero there, and vanishes at a
+split slot with $\alpha'(p)=1$. This is impossible.
+
+As in \cite[Section 3]{qd}, reduce to a randomly
+chosen smaller set of $m$ slots, relabeling the
+frozen factor $d_0$. For $\alpha\ne\alpha'$ we may
+require $x$ to have zero labels at all its split
+slots in this set. A chosen surviving pair has
+probability at most $mJ/m_0$ of encountering one
+of its exceptions. We will take $m_0$ sufficiently
+large after $J,m$.
+
+
+\section{The split labels on a balanced edge}\label{compression}
+
+Suppose $\alpha=\alpha'$. We bound the dimension
+of the possible labels of $x$ at the split slots
+by an argument with a random restriction of a
+bilinear form. We need the bound before imposing
+any higher Frobenius conditions.
+
+Use $\Sigma$ for the new fixed places including
+infinity, and $I$ for the new split positions.
+First fix the product unit classes and the splitting
+pattern on the slots. Let
+\[
+                  D=\{a\in H^1(G_\Sigma,\F_2):
+                                   a_\nu\in L'_\nu\ (\nu\in\Sigma)\}.
+\]
+This contains $\alpha$, since here $\alpha=\alpha'$.
+For $a\in D$ there is a scalar cochain $b_*(a)$
+unramified off $\Sigma$ with $db_*(a)=\alpha\cup a$.
+Indeed the cup vanishes locally everywhere by
+duality since $\alpha$ belongs to the opposite
+local spaces. Remove extra odd inertia by quadratic
+characters and choose these primitives linearly.
+
+At a fixed place $\nu$ the image of the Kummer
+space under $\pi$ is all of $L'_\nu$. This follows
+by applying the isogeny to Kummer classes: division
+of a point by two followed by $\phi$ gives a
+division by the reverse isogeny. Choose local
+Kummer representatives $(b_\nu(a),a_\nu)$ linearly.
+Write $(\, ,\,)_\nu$ for the binary Hilbert pairing.
+Then
+\[
+ C(a,u)=\sum_{\nu\in\Sigma}
+                (b_\nu(a)+b_*(a)|_\nu,u_\nu)_\nu
+\]
+is a well-defined bilinear form on $D$, since
+the first argument is a character and changing
+the local lifts changes it by a member of $L_\nu$.
+We fix the global primitives throughout.
+
+For a candidate of \eqref{shape} the character $a$
+belongs to $D$. Put $\ell_p v$ for its partner
+$x$'s labels. At nonsplit slots $\ell_p=a(p)$
+by $\pi x=a$ and $\alpha'(p)=1$. At split slots
+$a(p)=0$. Let $E_0:D\to\F_2^I$ be evaluation there
+and $D_0=\ker E_0$. Reciprocity for
+$(b+b_*(a))\cup u$ gives
+\begin{equation}\label{response}
+      a\in D_0,\qquad
+      E_0^{\mathsf t}\ell_I=C_1(a,\cdot),\qquad
+      C_1(a,u)=C(a,u)+\sum_{p\notin I}a(p)u(p)
+\end{equation}
+where the last sum is over nonsplit slots.
+The use of the scalar difference removes the
+dependence of the two noncharacter cochains
+on the choices of Frobenius lifts.
+
+\begin{lemma}\label{compress}
+Except on a set of probability $O(2^{-c_1 R})+o(1)$
+for an absolute $c_1>0$ and fixed $R\ge1$, either
+there are no candidates \eqref{shape}, or the
+possible $\ell_I$ in \eqref{response} all lie in
+a space of dimension at most $R$ determined by the
+individual unit classes at $\Sigma$.
+\end{lemma}
+\begin{proof}
+Expose the nonsplit unit data first. This fixes
+$C_1$. On a chosen complement $D^-$ to
+$\langle\alpha\rangle$ in $D$, the rows of $E_0$
+are then uniform independent linear functionals
+subject to their fixed sum $f$, by the quadratic
+sampling law. We can assume $|I|\ge2$ by the
+splitting frequencies, or the dimension assertion
+is immediate. Thus
+\[
+    D_0=\langle\alpha\rangle\oplus U,\qquad
+    U=\ker\big(\text{uniform map }
+                  \ker f\subset D^-\longrightarrow\F_2^{|I|-1}\big).
+\]
+Here $\ker f$ is the domain. As in
+\cite[Section 4]{qd}, except with the stated loss,
+either $U=0$ or $\dim\ker E_0^{\mathsf t}\le R/2$.
+Indeed if $\dim\ker f<|I|-1-R/4$ sum the probabilities
+of a nonzero kernel vector. Otherwise the transpose
+kernel of the uniform map has expected size
+$\le1+2^{R/4}$, and the transpose kernel for the
+full evaluation has dimension at most one larger.
+A candidate needs $U\ne0$ by independence from
+$\alpha$.
+
+For the rest, condition on $\dim U$, making $U$
+uniform in $T_0=\ker f$. Restrict $C_1$ to
+$T_0\times T_0$. We do not require symmetry.
+The expected number of $u\in U$ such that
+$C_1(u,U)=0$ but $C_1(u,T_0)\ne0$ is bounded
+absolutely. If $\dim U=t,\dim T_0=s$, each
+nonzero $u$ with nonzero functional is contained
+with probability at most $2^{t-s+1}$. Given
+containment, inclusion of $U$ in its functional's
+kernel costs at least $t-1$ bits by choosing the
+remaining independent vectors. Summing proves
+the assertion. Thus the dimension of the image
+of this restricted left radical in $T_0^*$ has
+an exponential tail by Markov's inequality.
+Passing to all of $D^*$ costs at most two dimensions
+since $T_0$ has codimension at most two. Allowing
+an additional component of $a$ along $\alpha$
+adds at most one further dimension of solutions
+modulo the restricted left radical. In fact
+\eqref{response} requires $C_1(a,U)=0$.
+This proves the bound on the image dimensions
+and then on the preimage under $E_0^{\mathsf t}$.
+\end{proof}
+
+\subsection{Selecting the two sets of slots}
+
+Fix large integers $k,n$. In both cases call a
+slot scalar if $\rho_{E,4}(F_p)$ is scalar, hence
+$\alpha(p)=\alpha'(p)=0$. Select $k$ horizontal
+and $n$ vertical scalar slots. When $\alpha=\alpha'$,
+require the same column functional in the space
+given by Lemma~\ref{compress}. In addition select
+a prime $q$ from a separate slot with
+\begin{equation}\label{anchor}
+ \begin{array}{ll}
+  \alpha(q)=0,\ \alpha'(q)=1,&\alpha\ne\alpha',\\
+  \alpha(q)=0,\ \epsilon(q)=1,&\alpha=\alpha'.
+ \end{array}
+\end{equation}
+These selections are possible with arbitrarily
+high probability on taking first $R$, then $m$
+large enough. Indeed the scalar slots have positive
+proportion bounded below absolutely by Chebotarev,
+already using the identity on four-torsion, and
+there are at most $2^R$ different columns. The
+frequency assertion uses the unconditional joint
+Frobenius law on the $m$ slots except one subject
+to the product restriction. Equivalently draw
+the elements in the compositum of the fixed
+quadratic fields and the four-torsion field,
+conditioning on the total quadratic data. The
+latter field has bounded degree and is unramified
+off $2N$. The selection uses only these individual
+data.
+
+The classes \eqref{shape} can now be taken strict
+at every selected horizontal and vertical slot.
+In the unbalanced case they already are. In the
+balanced case subtract $T_v$ from $x$ if the
+common label is nonzero. This changes $a$ by
+$\alpha$, and we adjust the representative of
+$y$ by the coboundary $v\alpha$. Thus the displayed
+shape and independence from $\alpha$ persist.
+At $q$ both labels vanish in the unbalanced case.
+In the balanced case $x$ has label on $v$ there
+and $y$ has label zero.
+
+Freeze all other choices including $q$, write
+$d=d_0 P V$ with the new fixed factor and the two
+slot products, and impose the individual unit
+classes at all fixed primes and the mutual Legendre
+symbols. Let $S_0$ consist of residual classes
+unramified off the new fixed support and ordinary
+at all those places, with the extra condition
+at $q$ of zero label in the unbalanced case and
+label on $v$ in the balanced case. Its dimension
+$r_0$ is $o(\sqrt{\log X})$. Form the Galois
+field $F_0$ recording the individual quadratic
+characters, the four-torsion and all cocycles
+for a basis of $S_0$. It has degree $2^{O(1+\omega(Hd_0))}$,
+is unramified outside the fixed support and is
+abelian over $\Q(M)$: both the four-torsion kernel
+of reduction and the cocycle values on that subgroup
+are additive. Refine by the conjugacy classes in
+$F_0$ of the selected primes. All previous selection
+data are preserved and impose no further restrictions.
+Now the subspace $S\subset S_0$ of classes vanishing
+at the selected primes is fixed. Indeed the action
+on $M$ there is trivial and vanishing is determined
+by the conjugacy class. We have $S\subset\Sel_2(E^d)$
+throughout, and our candidate pair belongs to $S$.
+
+
+\section{A common candidate list}
+
+For each pair of distinct basis elements of $S$
+take residual cocycle representatives and a scalar
+cochain $d\gamma_{s,t}=s\cup t$ using the Weil
+pairing, unramified off the fixed places. Local
+isotropy and the usual removal of extra odd inertia
+give these primitives. Write $\Gamma$ for this list.
+By the comparison formula of \cite[Section 5]{kron},
+changing the horizontal tuple changes $\beta_1|_S$
+by the difference of the two sums
+\begin{equation}\label{bucket}
+                         \sum_{p\mid P}\Gamma(F_p).
+\end{equation}
+Indeed all tested classes vanish at the changed
+primes, so the local primitive terms are zero.
+The cochains are conjugacy invariant on these
+classes of Frobenius. Their joint field with $F_0$
+has degree at most $2^{O(r_0^2+1+\omega(Hd_0))}=X^{o(1)}$
+by their multiplication laws. The distribution
+on a fixed product, with the vertical primes held
+fixed, therefore agrees up to power error in total
+variation with independent group draws in the
+allowed Frobenius classes over $F_0$. All additional
+Legendre constraints to the vertical primes and
+earlier horizontal primes use independent quadratic
+extensions by ramification, as in \cite[Section 5]{qd}.
+
+Let $\mathcal R$ be the set of pairs of classes
+in the radical of $\beta_1|_S$ having the shape
+\eqref{shape} with $a$ independent of $\alpha$.
+
+\begin{lemma}\label{list}
+The expected size of $\mathcal R$ is bounded by
+an absolute constant in the limit, uniformly in
+the fixed data.
+\end{lemma}
+\begin{proof}
+Work modulo $\langle\alpha\rangle$ in the character
+space. Write $A_0$ for the space of pure classes in
+$S$ identified with their scalar characters modulo
+$\alpha$, and $B_0$ for the image of $\pi S$ in
+this quotient. Put $t=\dim A_0$, $u=\dim B_0$,
+$i=\dim(A_0\cap B_0)$. A candidate uses a nonzero
+$a$ in this intersection modulo $\alpha$. Thus
+there are at most $2^{i+1}$ choices of the actual
+projection $a$, and at most $2^t$ lifts $x$ for
+each. The class $y$ is determined by $a$.
+
+The radical conditions on $y$ against $S$ and
+on $x$ against the pure classes together cost
+$t+u-i$ independent bits in the group model.
+Indeed square a lift of any $g\in\ker\alpha$.
+Its square is trivial on $F_0$. The change it
+induces in the cochain vector is on the indicated
+rows exactly evaluation of the products
+$a c$ for $c$ ranging through $A_0+B_0$, using
+values at $g$. This follows by the cochain law
+since $M$ is trivial on that subgroup. These
+values run through all the evaluation functionals,
+whose span gives the full dual on the product
+space: quadratic polynomials in independent
+characters, including their squares, are separated
+by testing coordinate vectors and pairwise sums.
+The changes may be applied to a single horizontal
+slot while preserving its restrictions. This
+argument is independent of the chosen cocycle lifts
+since coboundaries vanish on $\ker\alpha$.
+
+At least $u-1$ further bits are obtained as in
+\cite[Section 3]{isog}. Take $\tau\in\ker\alpha$
+with $a(\tau)=1$, take $\alpha(\sigma)=1$ and
+put $g=[\sigma,\tau]$. On $g$ every residual
+cocycle $z$ has value $v(\pi z)(\tau)$.
+Take $h\in\ker\alpha$ with $a(h)=0$.
+The commutator $[g,h]$ is trivial on $F_0$,
+since that field is abelian over $\Q(M)$.
+It changes the entry $(x,z)$ by
+\[
+          \langle x(g),z(h)\rangle+
+                  \langle x(h),z(g)\rangle=(\pi z)(h),
+\]
+and changes none of the preceding tests. Here
+the formula for a linear combination of entries
+uses the same cochain laws on the kernel, where
+the cocycles add, and the commutator effects
+are alternating in their two classes. These
+changes span $u-1$ dimensions by varying $h$.
+Thus the expected count is at most
+\[
+                 2^{i+1+t-(t+u-i)-(u-1)}
+                    =2^{2i-2u+2}\le4 .
+\]
+Transfer from the model costs $o(1)$ even after
+summing over all $X^{o(1)}$ candidate pairs.
+\end{proof}
+
+Given the vertical tuple $V$, condition on the sum
+\eqref{bucket} and draw two horizontal tuples
+$P,P'$ independently in that fiber, with the
+same slot conditions and Legendre patterns.
+The list $\mathcal R$ is common to the two twists
+$d=d_0 P V$ and $d'=d_0 P' V$. Except with
+probability $o(1)$ the tuples are disjoint.
+As in \cite[Section 6]{qd}, after fixing disjoint
+$P,P'$ the vertical law is uniform up to $o(1)$
+in total variation with its indicated restrictions
+and the Legendre tests against both horizontal
+tuples. Indeed for a fixed sum and vertical tuple
+the number of available horizontal tuples equals
+the product of the interval logarithmic integrals
+times the group probability with relative $o(1)$
+error. The latter probability is at least $X^{-o(1)}$
+when nonempty and is independent of the actual
+vertical primes. The same estimate gives the
+vanishing collision probability. Thus the additional
+cochains of \eqref{bucket} impose no extra vertical
+conditions.
+
+\section{A trace on the kernel of the residual action}
+
+Fix a common successful pair, meaning it belongs
+to $S_\infty$ on both twists. Choose compatible
+Tate-module cocycles $C_x,C_y$ on $d$ and primed
+ones on $d'$ reducing to the same literal
+representatives in \eqref{shape}. Compactness of
+the finite lift sets and adjustment by coboundaries
+give these lifts, as in \cite[Section 6]{qd}.
+Let $K=\Q(\sqrt{P P'})$, $\chi=\chi_{P P'}$.
+The field is disjoint from $\Q(M)$ by ramification.
+As in that reference
+\[
+           \mathcal X=\tfrac12(C_x+C'_x)
+                         +\sigma\tfrac12(C_x-C'_x),
+\]
+and similarly $\mathcal Y$, give integral cocycles
+on the induced Tate module of $D^d$ for
+$D=\Res_{K/\Q} E_K$, with $\sigma$ the group-ring
+generator. Indeed evaluation at the two signs
+recovers the given cocycles, and the local Kummer
+condition over $K$ is saturated since the quotient
+maps into the torsion-free Tate module of local
+$H^1$ of the curve. Thus the reductions are in
+$S_\infty$ on the surface.
+
+Put
+\[
+         c=(C_{x,2}-C_{y,1})/2\bmod2,\qquad
+         c'=(C'_{x,2}-C'_{y,1})/2\bmod2 ,
+\]
+using a compatible lift of the basis $v,w$.
+We only need their identities on $\ker\alpha$,
+where $\rho_{E,4}=I_2+2A$,
+$\Tr A=\epsilon$ and $A_{21}=\alpha'$.
+Here
+\begin{equation}\label{dc}
+                  dc=dc'=\epsilon\cup a+\alpha'\cup b .
+\end{equation}
+Indeed $C_{x,2}$ and $C_{y,1}$ have common
+residual value $a$. In the difference the scalar
+twist contributions cancel. The diagonal terms
+give $\Tr A$, and the only off-diagonal term
+uses the residual first coordinate $b$ of $x$.
+
+If the induced pair has zero polarization then
+on $G_{\Q(M)K}$,
+\begin{equation}\label{wedge}
+           a\wedge(c+c')+ b\wedge
+                  ((C_{y,2}-C'_{y,2})/2\bmod2)=0 .
+\end{equation}
+This follows by expanding the pairing in the
+binary group ring: the coefficient of the identity
+gives the sum of the two Weil pairings, the
+constant pair has zero polarization and
+$(1+\sigma)^2=0$. On this kernel the indicated
+cochains are characters. In particular $c+c'$
+belongs there to the span of $a,b$, since $a$
+remains nonzero by ramification of $K$ and one
+can test against their common kernel. Since
+\eqref{dc} makes $c+c'$ a character on all
+of $\ker\alpha$ we obtain
+\[
+                    c+c'\in\langle a,b,\chi\rangle
+                                   \quad\text{on }\ker\alpha .
+\]
+
+\begin{lemma}\label{bit}
+Fix $V$, the common sum, $P'$ and a successful
+pair on $d'$ with its primed lifts. The probability
+over $P$ that this pair survives with lifts
+satisfying \eqref{wedge} is at most $2^{1-k}+o(1)$.
+\end{lemma}
+\begin{proof}
+Write $\lambda$ for the coefficient of $\chi$ in
+the displayed span. At any $p\mid P$ the original
+classes are both strict. Their level-four lifts
+are therefore locally coboundaries, by injectivity
+of reduction on local Kummer classes. Write the
+local representatives as $(g-1)z_x,(g-1)z_y$
+there. Since $c'$ is unramified, the inertia
+bit of $c$ is $\lambda$, equal to
+$z_{x,2}-z_{y,1}\bmod2$. With $A(F_p)=\ell_p I_2$
+at a scalar prime this gives the necessary test
+\begin{equation}\label{fresh}
+                    c'(F_p)=\lambda(\ell_p+\chi_{d'}(p)).
+\end{equation}
+Indeed $c(F_p)=\lambda(\ell_p+\chi_d(F_p))$,
+$a,b$ vanish on the decomposition group and
+$\chi_d+\chi=\chi_{d'}$.
+
+We verify fairness of this bit even with all
+the previous restrictions. At the prime $q$ of
+\eqref{anchor} choose a Frobenius lift $g$
+annihilating the values of all classes in $S$.
+This is automatic in the unbalanced case.
+In the balanced case a nonzero allowed localization
+is the Kummer class of $v$, with both Frobenius
+and inertia values on $v$ since $\alpha'(q)=0$.
+Thus a single adjustment by inertia kills its
+Frobenius value too. We have $g\in\ker\alpha$.
+
+In the balanced case take $h\in\ker\alpha$
+with $a(h)=1$. Then $\epsilon(g)=1$ and
+$\alpha'(g)=0$. In the unbalanced case take
+$\tau\in\ker\alpha$ with $a(\tau)=1$ and
+$h=[\sigma_0,\tau]$ with $\alpha(\sigma_0)=1$.
+Then $a(h)=0$, $b(h)=1$ and $\alpha'(g)=1$.
+In both cases $[g,h]$ acts trivially on $F_0$,
+preserves all quadratic data and all $\Gamma$
+cochains since every tested residual class vanishes
+at $g$, and toggles $c'$ by \eqref{dc}.
+This last assertion applies to multiplication
+by the commutator on each allowed Frobenius
+element in $\ker\alpha$, since the characters
+in \eqref{dc} vanish on that commutator.
+
+For the Chebotarev estimate include the primed
+level-four cocycles, costing bounded additional
+degree and ramification only at the fixed support
+and $P',V$. At each fresh horizontal prime use
+an independent uniform conjugate for the Frobenius
+element. We need no assertion that $c'$ itself
+is a class function: the necessary identity
+\eqref{fresh} holds for every choice of decomposition
+maps if \eqref{wedge} holds. The earlier restrictions,
+including \eqref{bucket}, are conjugacy invariant.
+The commutator gives independent fair bits in
+all $k$ slots conditionally in the group model,
+even after adjoining the prime characters for
+the Legendre restrictions. There are two choices
+of the common $\lambda$. The relative sampling
+estimate used in Section 5 proves the lemma.
+\end{proof}
+
+
+\section{The vertical comparison and conclusion}
+
+Use the argument of \cite[Section 7]{qd}. We give
+the counts to specify the conditioning and the
+limits. Call a pair $z\in\mathcal R$ successful
+on $d$ when both classes are in $S_\infty$ and
+$H_6(d)\le B$. Fix Tate lifts for each such pair,
+using the same residual representatives across
+the products. Write $\rho$ for the expected number
+of successes. There are at most $D_B=2^{2(B+2)}$
+per tuple. At every vertical prime $p$, record
+the pair of second inertia labels
+\[
+                   (C_x(s_p)/2,C_y(s_p)/2)\bmod2
+                                  \quad\in M^2 .
+\]
+They are defined by the residual zero labels
+and have sixteen possibilities.
+
+For two horizontal tuples drawn as in Section 5
+count the common successful pairs marked at a
+vertical slot where these second labels agree.
+Let $W$ count all such marks. Conditioning on
+$V$ and the common sum makes the two draws
+independent with the same list $\mathcal R$.
+Each label then contributes the square of its
+success probability. By Cauchy--Schwarz over
+labels, then over the pairs and conditioning data,
+\[
+                  \EE W/n\ge \rho^2/(16\,\EE|\mathcal R|)
+\]
+when the denominator is nonzero. This denominator
+is bounded in the limit by Lemma~\ref{list}.
+
+Fix $J_1\ge9$. Pairs with fewer than $J_1$
+matches contribute at most $D_B J_1/n$ to
+$\EE W/n$. The exceptional overlap of the
+horizontal tuples contributes $o(1)$. If the
+induced pair has zero polarization, apply
+Lemma~\ref{bit} to each of at most $D_B$ primed
+pairs. Otherwise the reversed sampling law
+from Section 5 allows us to freeze $P,P'$
+and use Lemma~\ref{ram} on the surface and
+vertical primes. Indeed $K$ splits there since
+the prescribed symbols to both horizontal tuples
+are the same, and the vertical primes split $M$.
+Each match gives a zero label for both induced
+classes by the half-sum and half-difference
+formulas. The extra field $F_0 K$ is abelian
+over $\Q(M)K$, and after including $P P'$ in
+the fixed support all hypotheses of the lemma
+hold. Also $H_7(D^d)\le2B$: the isogenies
+between $D^d$ and $E^d\times E^{d'}$ with
+composites multiplication by two imply that
+$2^6$ times the infinite Selmer group on the
+first side is a subquotient of $2^5$ times
+the group on the second. Thus
+\[
+       \frac{\EE W}{n}
+        \le D_B\left(\frac{J_1}{n}
+                 +D_B 2^{1-k}+\frac{2^{O(B+1)}}{J_1-8}\right)
+                                                           +o(1).
+\]
+For fixed $B$ this makes $\rho$ arbitrarily
+small in the limit by taking $k,J_1$ large
+and then $n$ sufficiently large.
+
+\begin{proof}[Proof of Theorem~\ref{profile}]
+Choose $B$ and $J$ for the initial tests and
+moment cutoff. Choose $k,J_1,n$ for the final
+comparison, then $R$ in Lemma~\ref{compress}
+and $m$ large enough to make the slot selections
+with the desired high probability. Take $m_0$
+sufficiently large after $m,J$ also for
+Lemma~\ref{overlap}, then $\delta$ sufficiently
+small for the original sampling. Finally take
+$X$ large. The losses on both curves can thus
+be made arbitrarily small. The event that any
+pair of shape \eqref{shape} survives would give
+a successful pair on the common list, and has
+therefore been excluded up to these losses.
+
+If $h\ge2$, Section~\ref{common} now shows
+that every independent pair in the divisible
+two-torsion is killed by the outgoing isogeny,
+on both vertices. This is impossible. The maps
+on the divisible subgroups, of equal corank, have
+composites multiplication by two. If the first
+kills all two-torsion, division of its matrix
+by two gives an integral inverse to the reverse
+matrix. Thus the reverse map is an isomorphism on
+the divisible groups. This proves the theorem.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{smith} A. Smith,
+\href{https://arxiv.org/abs/2503.17619}{The Birch and
+Swinnerton-Dyer conjecture implies Goldfeld's conjecture}.
+\bibitem{kmr} Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}{Disparity in Selmer
+ranks of quadratic twists of elliptic curves}.
+\bibitem{morgan} A. Morgan,
+\href{https://arxiv.org/abs/2309.02374}{Hasse principle
+for Kummer varieties in the case of generic $2$-torsion}.
+\bibitem{cass} J. S. Milne, \emph{Arithmetic duality theorems},
+second edition, BookSurge, 2006, Chapter I, Section 6.
+\bibitem{kenku} M. A. Kenku, \emph{On the number of
+$\Q$-isomorphism classes of elliptic curves in each
+$\Q$-isogeny class}, J. Number Theory 15 (1982), 199--202.
+\bibitem{lo} J. Lagarias and A. Odlyzko,
+\emph{Effective versions of the Chebotarev density
+theorem}, Algebraic Number Fields (1977), 409--464.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{bsd} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}
+{Exact Birch--Swinnerton-Dyer formula from low Selmer
+corank}, 7 October 2026.
+\bibitem{kron} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/kronecker-pairings.tex}
+{Three lines and a Kronecker pencil}.
+\bibitem{sw} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/switched-primes.tex}
+{Selmer obstructions at split moving primes}.
+\bibitem{un} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/unrestricted.tex}
+{Uniform Goldfeld without restrictions on the initial Selmer rank}.
+\bibitem{graph} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/uniform-graph.tex}
+{Uniform Goldfeld on the rational two-isogeny graph}.
+\bibitem{prime} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/prime-twists.tex}
+{Small prime twists of every elliptic curve without rational two-torsion}.
+\bibitem{qd} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/quadratic-descent.tex}
+{Recovering a missing Selmer test over a quadratic field}.
+\bibitem{isog} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/isogenous-primes.tex}
+{Prime twists of every elliptic curve}.
+\end{thebibliography}
+\end{document}

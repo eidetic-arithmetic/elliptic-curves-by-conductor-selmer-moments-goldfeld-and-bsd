@@ -1,0 +1,894 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\sha}{\mathrm{Sha}}
+\newcommand{\urc}{\mathrm{ur}}
+\newcommand{\locp}{\operatorname{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imc}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Uniform Goldfeld on the rational two-isogeny graph\\
+\large Detecting divisible planes by their inertia labels}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Status: research-draft proof input.}
+This manuscript is supplied as a cited proof input to the conditional all-curve uniform squarefree twist law. Its written arguments have not been independently refereed or formally verified in Lean.
+
+\begin{abstract}
+We give a uniform form of Goldfeld's conjecture for
+all elliptic curves over the rationals with polynomially
+growing conductor and at most $c\log\log X$ bad primes.
+One may take $c=1/10$, and any fixed $c<1$ in an
+isogeny class containing full rational two-torsion.
+The same conclusion on low rank holds in arbitrary
+unit square-class profiles on such supports. The proof
+uses the positions of the inertia labels of two
+divisible classes. After subtracting rational torsion
+at each repeated pair of labels, their polarized
+Weil pairing must vanish. Comparing two such
+subtractions gives the cyclotomic character of order
+two. It forces every divisible plane into a single
+isogeny kernel. On an isolated edge the corresponding
+obstruction appears instead in the difference of two
+local Kummer equations. The isogeny graph then rules
+out rank greater than one.
+\end{abstract}
+
+\section{Results}
+
+Write $N=N_E$ for the conductor of $E/\Q$, $\omega$
+for the number of distinct prime divisors,
+$L=\log\log X$, and
+\[
+ c_0=\frac12-\frac{\log 3}{4\log 2}>0.1037 .
+\]
+Let $C>0$ and $0<c<c_0$ be fixed. If some curve
+two-isogenous to $E$ by a chain of rational
+isogenies, possibly empty, has full rational
+two-torsion, allow any fixed $0<c<1$.
+
+\begin{theorem}\label{main}
+Uniformly for all elliptic curves with
+\[
+                   N\le X^C,\qquad \omega(N)\le c L ,
+\]
+among signed squarefree $0<|d|\le X$, a proportion
+$1/2+o(1)$ have analytic rank and Mordell--Weil rank
+both zero for $E^d$, and a proportion $1/2+o(1)$
+have both ranks one. In these statements one can
+require equality with the $2^\infty$-Selmer corank,
+finiteness of the Tate--Shafarevich group and the
+exact Birch--Swinnerton-Dyer leading term formula.
+Every fixed positive integer moment of the algebraic
+rank tends to $1/2$.
+\end{theorem}
+
+For rational two-torsion we prove the following
+profile statement. Let $H\le X^C$ contain every
+prime of $2N$ and satisfy $\omega(H)\le cL$.
+Fix either sign and the unit square class of $d$
+at every prime of $H$. Thus the integer is required
+to be coprime to $H$. Put
+\[
+ \mathcal A(d)=\Sel_{2^\infty}(E^d),\qquad
+ H_j(d)=\dim_{\F_2}(2^{j-1}\mathcal A(d))[2],
+ \qquad h(d)=\lim_j H_j(d).
+\]
+In particular $h$ is the corank.
+
+\begin{theorem}\label{profile}
+If $E(\Q)[2]\ne0$, uniformly in the curve and
+the profile above,
+\[
+                          \Prob(h>1)=o(1).
+\]
+Thus almost all twists in the profile have both ranks
+equal to the integer in $\{0,1\}$ of the profile's
+Selmer parity, with the stated finiteness and exact
+formula.
+\end{theorem}
+
+Smith \cite{smith} proved the fixed-curve result
+for Selmer coranks, including the isogeny cases.
+We use the same general principle of comparing
+a sequence of pairings and then passing to an
+isogenous curve. The uniformity here comes from
+a different test. The test finds the same two classes
+at repeated inertia labels, without requiring
+a bounded initial Selmer group or a prescribed
+distribution of label vectors on the whole group.
+
+We use OpenAI's extended Riemann hypothesis \cite{erh}
+for effective Chebotarev \cite{lo}, and its exact
+BSD theorem \cite{bsd} for the consequences of low
+corank. The two inputs from our companion papers
+for rational two-torsion are the uniform moment
+bound for $H_6$ in \cite[Theorem 1.1]{kron} and the
+normalized signed estimate in \cite[Section 6]{sw}.
+These use the extended Riemann hypothesis.
+For the case $E(\Q)[2]=0$ in Theorem~\ref{main}
+we invoke \cite{un}, which also uses OpenAI's
+bounded-degree Vojta theorem through the fixed
+ramification bound.
+
+\section{The sample and its independent symbols}\label{sample}
+
+Work in the profile of Theorem~\ref{profile}. Take
+a sufficiently small fixed $\eta>0$ in terms of the
+strict margin in the hypothesis on $c$, and set
+\[
+              Z=\exp((\log X)^\eta).
+\]
+Call a prime active if it lies in $[Z,X^{1/4}]$ and
+does not divide $H$. Partition this range into
+intervals of relative width $Z^{-1/20}$, dropping
+one incomplete final interval. As usual we will
+ignore samples meeting the dropped interval.
+Write
+\[
+                      d=d_* p_1\cdots p_k
+\]
+where the $p_i$ are all active factors, in interval
+order. With probability tending to one the occupied
+intervals are distinct, and
+\begin{equation}\label{typ}
+ k=(1-\eta+o(1))L,\qquad
+ s:=1+\omega(Hd_*)\le(c+\eta+o(1))L .
+\end{equation}
+In particular, for any chain of two-isogenous curves
+the dimension of a residual cohomology group unramified
+outside $2Nd$ is $O(L)$, by filtering two-torsion
+by two trivial modules. Isogenous curves have the
+same conductor.
+
+Here are details of uniform counting. For each
+squarefree $a\le X^{1/2}$ coprime to $H$ with at most
+two prime factors, one has in this profile
+\begin{equation}\label{mult}
+       \Prob(a\mid d)=(1+o(1))\prod_{q\mid a}(q+1)^{-1}
+\end{equation}
+uniformly. To see this apply the elementary counting
+and bin estimate of \cite[Sections 5--6]{kron} at
+$Y=X/a$ with the primes of $Ha$ excluded. They give
+asymptotic uniformity of the classes at $H$.
+We recall the cutoff detail. For positive squarefree
+integers up to $Y$ coprime to $Ha$ the count is
+\[
+ Y\prod_{q\mid Ha}(1-q^{-1})\prod_{q\nmid Ha}(1-q^{-2})
+            +O(Y^{1/2+o(1)})
+\]
+by inclusion-exclusion. Select primes above
+$(\log Y)^{200}$ in descending whole bins of relative
+width $(\log Y)^{-2}$ until the product of the upper
+endpoints with multiplicity reaches $Y^{1/2}$. The
+failure count is power small even before imposing
+the profile, by the divisor estimate in \cite{kron}.
+On each resulting product of subset samples the
+profile has relative density $(1+o(1))/J_H$, where
+$J_H$ is the number of unit profiles, by the bin
+estimate there. All points of a product meeting
+the cutoff are within relative $O(1/\log Y)$ of
+each other since there are at most $\log(2Y)/\log 2$
+factors. Sandwich by the products entirely below
+and those meeting the cutoff, using the preceding
+unprofiled count also at $Y(1\pm O(1/\log Y))$.
+This gives the asymptotic with the sharp cutoff,
+including after multiplying the profile by $a^{-1}$.
+Taking the ratio of the two counts proves
+\eqref{mult}.
+
+Use \eqref{mult} on one and two primes and Mertens'
+estimate. The mean numbers of active factors and
+of factors below $Z$ are $(1-\eta+o(1))L$ and
+at most $(\eta+o(1))L$, with variance $o(L^2)$
+in either case. Omitting the primes of $H$ changes
+the means by $o(L)$ since $\omega(H)=O(L)$.
+There are at most four factors above $X^{1/4}$.
+The expected number of pairs in the same interval
+is $O(L(Z^{-1/20}+1/Z))$ by summing over the
+first prime then all integers in its interval.
+The incomplete interval is negligible by the same
+bound. This proves \eqref{typ}. The $o(1)$ tolerances
+can be taken deterministic, tending to zero uniformly
+sufficiently slowly.
+
+Freeze $d_*$ and the occupied intervals in the
+typical sample. Insist that $|d_*|$ times the product
+of their upper endpoints is at most $X$. The discarded
+region contains at most $O(X L Z^{-1/20}+1)$ integers,
+negligible since $J_H=2^{O(L)}$. This leaves uniform
+independent prime choices in the intervals, subject
+only to the prescribed product square classes at $H$.
+
+\subsection{The finite random data}
+
+We will use the following distribution, to total
+variation $o(1)$ uniformly on these boxes.
+\begin{itemize}
+\item Before the product condition, take independent
+uniform Frobenius elements on the compositum of
+the fields of four-torsion for a fixed bounded list
+of isogenous curves, $\Q(\mu_8)$ and all quadratic
+characters unramified off $Hd_*$ and infinity. Use
+an independent uniform conjugation at each prime
+to pass from classes to elements.
+\item Impose the product condition on the unit
+classes at $H$. It is an affine condition on the
+quadratic characters. In particular one can leave
+any one slot to the end, drawing all others independently
+without this condition, then drawing the final
+slot in the required class.
+\item Independently, for each unordered pair of
+slots use a fair bit for one of the two Legendre
+symbols, recovering the other by quadratic reciprocity.
+\end{itemize}
+Indeed the first field has degree $2^{O(s)}$ and
+is unramified off $Hd_*$. On exposing each new
+prime adjoin the quadratic characters of the earlier
+primes. These are independent over that field by
+ramification, and the total degree is at most
+$2^{O(s+k)}=Z^{o(1)}$. The logarithmic discriminant
+is $Z^{o(1)}$ by the local different bound. Effective
+Chebotarev on these intervals gives absolute
+total variation error $O(Z^{-1/3})$ per draw,
+as in \cite[Section 6]{sw}. Conditioning on the
+product costs at most $2^{O(s)}$ since the full
+group of unit square classes at $H$ occurs, by
+quadratic reciprocity and the Chinese remainder
+theorem. This proves the assertion. In particular
+each prescribed combination of a fixed number of
+independent quadratic characters occurs in its
+usual proportion up to $o(1)$ of the slots, by
+the independent draws before the final one.
+
+
+\section{A constraint on every divisible pair}\label{pair}
+
+Put $M=E[2]$. For a given twist write
+\[
+  S_j=\im(\Sel_{2^j}(E^d)\to\Sel_2(E^d)),\qquad
+  S_\infty=\bigcap_{j\ge1}S_j,\qquad
+  T=\im(E^d(\Q)[2]\to\Sel_2(E^d)).
+\]
+There are many active primes splitting $M$ on the
+typical sample, by Section~\ref{sample}. At any such
+prime an inertia generator acts as $-1$ on the higher
+torsion, so the rational two-primary torsion consists
+exactly of $E^d(\Q)[2]=M^{G_\Q}$. Write $m$ for its
+dimension. As in \cite[Section 6]{sw},
+$\dim S_j=H_j+m$, and $S_\infty/T$ identifies naturally
+with $\mathcal A(d)_{\rm div}[2]$, the two-torsion
+of the divisible subgroup. Indeed the infinite Selmer
+group is cofinitely generated, so its finite quotient
+by that subgroup is killed by a finite power of two.
+The successive alternating pairing $\beta_j$ on $S_j$
+has radical $S_{j+1}$.
+
+For an active prime $p$ splitting $M$ call the
+inertia value in $M$ of $x\in\Sel_2(E^d)$ its
+label at $p$, using a chosen decomposition map.
+The choice of tame generator makes no difference.
+The four local Kummer classes have distinct labels,
+as one sees by dividing the four two-torsion points
+by two and applying ramified scalar $-1$. Thus a
+zero label is equivalent to zero localization.
+
+Define $P(x,y)=0$ to mean
+\begin{equation}\label{polar}
+   \langle x(g),y(h)\rangle+\langle x(h),y(g)\rangle=0
+                 \qquad (g,h\in G_{\Q(M)}),
+\end{equation}
+where the brackets are the additive Weil pairing.
+This test does not depend on cocycle representatives.
+
+\begin{proposition}\label{planes}
+Let $\mathcal E_J$ be the event that there are
+$x,y\in S_\infty$ with $P(x,y)\ne0$ and at least
+$J$ active primes splitting $M$ where both labels
+are zero. Then
+\[
+          \lim_{J\to\infty}\limsup_{X\to\infty}
+                    \sup \Prob(\mathcal E_J)=0
+\]
+under the profile hypotheses, uniformly as before.
+\end{proposition}
+\begin{proof}
+First restrict to $H_6\le K$ with $K$ fixed. The
+complement has limiting upper probability $O(2^{-K})$
+by \cite[Theorem 1.1]{kron}. For $8\le j\le J$
+consider every ordered pair in $S_j$ failing
+\eqref{polar} with at least $j$ common zero labels
+at active split primes. Select the first $j$ such
+primes in interval order. For this pair let $R$
+be the size of the localization image of $S_{j-1}$
+at the selected primes. Then
+\[
+                      1\le R\le 2^{K+2}.
+\]
+We claim the expectation of
+\begin{equation}\label{signed}
+       \one_{H_6\le K}\sum_{\rm pairs}
+                   R^2(-1)^{\beta_j(x,y)}
+\end{equation}
+is $o(1)$ on the typical boxes of Section~\ref{sample}.
+
+Indeed sum over the at most $k^j$ choices of selected
+intervals. Freeze all other primes and call the
+remaining fixed factor $d_0$. Refine by the unit
+square classes of each selected prime at the primes
+of $Hd_0$. The product restriction is thereby
+decided. Require the selected primes to split $M$,
+also decided by this data. Each resulting nonempty
+product uses independent uniform choices. The
+candidates $x,y$ are now in the space $S$ of
+\cite[Section 1]{sw}, formed using $d_0$ in place
+of $d_*$. Indeed they have zero inertia at the
+selected primes, so are unramified there, and
+all fixed local conditions are prescribed.
+Conversely for a pair from that space in $S_j$
+the selected labels vanish by local transversality.
+Whether these are the \emph{first} such primes
+is decided on the other, frozen primes from $x,y$
+alone. This is true without prescribing any
+four-torsion Frobenius on a selected prime.
+
+There are $2^{O(s+k)}$ candidate pairs and their
+ambient dimension is $O(s+k)=o(\sqrt{\log Z})$.
+The condition on $H_6$ is computed by the sizes
+of Selmer groups up to level $6\le j-2$. The
+normalized estimate in \cite[Section 6]{sw} thus
+applies to each pair, summing over the boundedly many
+Legendre patterns between the selected primes.
+It gives $O_j(Z^{-1/(5\cdot2^j)})$ per pair before
+the sum over patterns. Additional prescribed classes
+at $H$ are covered by the extra quadratic characters
+there. All costs of summing pairs and selected interval
+sets are $Z^{o(1)}$. The other partitions used
+conditional probabilities and need no summation cost.
+This proves the claim.
+
+If $H_6\le K$, at a step with $H_j=H_{j+1}$ all
+summands in \eqref{signed} are positive. The negative
+contribution at any other step is bounded in magnitude
+by $2^{4(K+2)}$ from the bounds on dimension and on
+$R$. There are at most $K$ such steps. Moreover a
+pair witnessing $\mathcal E_J$ contributes at least
+one at every step since it lies in the radical.
+Summing \eqref{signed} in $j$ gives
+\[
+    (J-7)\Prob(\mathcal E_J,\ H_6\le K)
+          \le K\,2^{4(K+2)}+o_{J,K}(1).
+\]
+Take the limits in the order $X,J,K$ to conclude.
+\end{proof}
+
+This proof uses only boundedness in probability for
+one fixed higher rank. It pays the cost of a rare
+large rank once in discarding the exceptional set.
+In particular it does not need to find a pivot
+basis for the first pairing or to approximate the
+inverse of a large kernel size by moments.
+
+\section{A full vertex}\label{full}
+
+Suppose $M$ is trivial as a Galois module. The following
+simple consequence of Section~\ref{sample} uses just
+$c<1$. For every fixed $D$, with probability $1-o(1)$
+there is no nonzero class in $\Sel_2(E^d)$ with
+at most $D$ nonzero active labels. Indeed such a
+class would give a nonzero scalar character supported
+on the fixed primes and at most $D$ active primes,
+zero at the Frobenius of every remaining active prime.
+There are at most
+\[
+                 2^{s+D}\sum_{i\le D}\binom{k}{i}
+\]
+possibilities for the character, described formally
+by its support and sign. For a fixed one the probability
+is at most $2^{-k+D+1}$ in the finite random model.
+If any active prime occurs in its support use the
+independent Legendre symbols to that prime. Otherwise
+use the unconstrained quadratic draws except at the
+last slot. Since $s-k\le(c-1+2\eta+o(1))L$ the result
+follows, using the total variation comparison once
+for the union.
+
+For $u\in M$ write $K_d(u)$ for its rational Kummer
+class. At every active prime its label is $u$.
+Using a basis lifted to four-torsion one has
+\begin{equation}\label{tor}
+     K_d(u)(g)=(A(g)+\chi_d(g)I)u,\qquad
+     \rho_{E,4}(g)=I+2A(g).
+\end{equation}
+Here $\chi_d$ is the additive quadratic character
+and the matrix $A(g)$ is taken modulo two.
+The Weil determinant gives
+\begin{equation}\label{trace}
+                 \Tr A(g)=\chi_{-1}(g).
+\end{equation}
+
+Fix $J$ and exclude the event $\mathcal E_J$.
+Work also on the event just proved for $D=16J$.
+Take $x,y\in S_\infty$ independent modulo $T$.
+Call a pair of their labels \emph{frequent} if
+it occurs at least $J$ times. At most $16(J-1)$
+slots lie outside the frequent pairs. We view
+the frequent pairs
+as matrices with two columns in $M$. We first
+show that the difference of any two frequent
+matrices is singular.
+
+Indeed subtract from $x,y$ the torsion classes
+of the two labels in a first frequent pair,
+giving $X,Y$. These belong to $S_\infty$ and
+satisfy $P(X,Y)=0$. If the labels at the second
+frequent pair are now $u,v$, the classes
+$X+K_d(u), Y+K_d(v)$ also have zero polarization.
+Evaluate the first identity on inertia at the
+second pair against arbitrary $h$, and the second
+identity on inertia at the first pair against $h$.
+Adding gives
+\[
+   0=\langle u,K_d(v)(h)\rangle+
+             \langle K_d(u)(h),v\rangle
+      =\langle u,v\rangle\chi_{-1}(h)
+\]
+by \eqref{tor}--\eqref{trace}. Hence $u,v$
+are dependent, proving the singularity.
+
+After subtracting a first frequent pair, the
+remaining frequent matrices have rank at most
+one and pairwise differences of rank at most one.
+Consequently they have a common kernel line or a
+common image line. In fact write each nonzero matrix
+as a column times a row. Two such matrices share a
+column or a row, and if two distinct columns occur
+their common row must occur in every matrix.
+A common kernel is impossible since the corresponding
+nonzero combination of $X,Y$ has at most $16J$
+nonzero labels. Thus there are at least two distinct
+nonzero matrices with a common image line
+$\langle u\rangle$, whose rows are independent.
+
+Use $P(X,Y)=0$ on the two respective inertia
+elements against arbitrary $h$. The independent
+rows give
+\[
+                 X(h),Y(h)\in\langle u\rangle
+                         \quad\text{for every }h.
+\]
+The same conclusion holds after shifting by either
+of these nonzero matrices: the differences from
+that matrix to the others still have independent
+rows. Hence $K_d(u)$ itself takes values in
+$\langle u\rangle$. By \eqref{tor}, for a point
+$Q$ of order four with $2Q=u$, the Galois action
+sends $Q$ to $Q$ or $-Q$. Thus the isogeny
+$\phi:E\to E/\langle u\rangle$ leads to a full
+vertex: the images of $Q$ and of a two-torsion
+point off the kernel generate the target two-torsion.
+
+In particular the two classes modulo $T$ are
+killed by this isogeny. A nonzero class modulo $T$
+cannot be represented by classes valued in two
+different lines: its active labels would lie in
+the intersection of two affine lines of different
+directions, hence be constant, so subtraction of
+one torsion class would leave zero at every active
+prime. We have proved that if $h\ge2$, every pair
+independent in the divisible two-torsion is killed
+by the same edge towards another full vertex. Fixing
+one nonzero class and varying its partner shows that
+one such edge kills the \emph{entire} divisible
+two-torsion.
+
+
+\section{An edge with no full vertex}\label{edge}
+
+It remains to treat a rational isogeny
+$\phi:E\to E'$ of degree two when both curves
+have just one rational point of order two.
+Use a basis $v,w$ of $M$ with $v$ rational, so
+\[
+       g w=w+\alpha(g)v,\qquad
+       \pi:M\to\F_2,\qquad \pi(v)=0,\quad \pi(w)=1 .
+\]
+Write $\alpha'$ for the corresponding character of
+$E'[2]$. Both $\alpha,\alpha'$ are nonzero.
+For $x\in\Sel_2(E^d)$ write $b=\pi x$, an ordinary
+quadratic character. The Kummer class of $v$ has
+projection $\alpha'$: if $2Q=v$, the images under
+$\phi$ of $Q$ and $w$ give a basis of $E'[2]$.
+The conjugation differences of $\phi Q$ are obtained
+by projecting the conjugation differences of $Q$.
+This argument works also after twisting.
+
+\subsection{The local equation}
+
+Use additive bits for quadratic characters and
+Legendre symbols. For an active prime $p$ the
+two-primary torsion over $\Q_p$ is $M^{F_p}$
+by the ramified inertia action. Local Kummer
+classes are again specified by their inertia value
+\[
+                         t_p=\ell_p v+\lambda_p w
+                                   \in M^{F_p}.
+\]
+Thus $\lambda_p$ is the inertia bit of $b$ and
+is zero unless $\alpha(p)=0$. Write
+\[
+      I=\{p:\alpha(p)=0\},\qquad
+      I'=\{p:\alpha'(p)=0\}
+\]
+among the active factors of $d$. Both have
+$(1/2+o(1))k$ members with high probability.
+Choose $F_p$ trivial on $\sqrt p$ and put
+\[
+        D_p=\chi_{d_*}(p)+\sum_{\substack{q\ \rm active\\q\mid d,\ q\ne p}}
+                                                  \chi_q(p).
+\]
+This is the quadratic twist bit at $F_p$. For $p\in I$
+let $A_p$ be given by $\rho_{E,4}(F_p)=I_2+2A_p$,
+and let $\beta_p=\pi A_p w$. Take $\beta_p=0$
+outside $I$. The Kummer formula gives
+\begin{equation}\label{local}
+       b(F_p)=\ell_p\alpha'(p)+\lambda_p(\beta_p+D_p).
+\end{equation}
+At a split prime this follows by \eqref{tor} locally.
+At a nonsplit prime only $v$ can occur and its
+projection has just been computed. Projection kills
+every local coboundary, so the formula is unambiguous.
+
+Write $b=b_0+\sum_q\lambda_q\chi_q$, with $b_0$
+supported on the fixed primes and infinity. There
+are at most $2^s$ choices for $b_0$. For $p\in I'$,
+\eqref{local} reads
+\begin{equation}\label{row}
+    \sum_{q\ne p}(\lambda_q+\lambda_p)\chi_q(p)
+     = b_0(p)+\lambda_p(\beta_p+\chi_{d_*}(p)),
+\end{equation}
+the sums using the active factors. This equation
+applies simultaneously to any fixed list of
+characters, with vector labels $\lambda_p$.
+
+\begin{lemma}\label{count}
+Fix the Frobenius data of Section~\ref{sample}
+and the formal choices of $b_0$ and all label
+vectors for a list of one or two classes.
+If the affine span of the label vectors has
+dimension $l$, the probability of \eqref{row}
+in the independent Legendre model is at most
+\[
+                       2^{-l(|I'|-l-1)}.
+\]
+\end{lemma}
+\begin{proof}
+Keep $l+1$ slots whose labels affinely span all
+labels as pivots and ignore their equations.
+For each nonpivot $p\in I'$ the symbols to the
+pivots give $l$ independent bits of its left side,
+since the differences from $\lambda_p$ to the
+pivot labels span the direction space. These
+symbols are disjoint between nonpivot equations,
+even with reciprocity, after all other symbols
+have been fixed.
+\end{proof}
+
+Here are three consequences, all holding with
+probability $1-o(1)$ for any fixed $J$.
+\begin{enumerate}
+\item For every pair of Selmer classes there
+are at least $4J$ primes of $I$ with both projection
+labels zero.
+\item If $b$ has all projection labels zero then
+$b\in\langle\alpha'\rangle$.
+\item In case $\alpha\ne\alpha'$ put
+$B=\{p\in I:\alpha'(p)=1\}$. In case $\alpha=\alpha'$
+put $B=\{p\in I:\chi_{-1}(p)=1\}$. No projected
+character with a nonzero label vector over the
+slots has all its labels zero on $B$.
+\end{enumerate}
+
+For the first assertion the affine span contains
+zero since there are nonsplit active primes. If
+it has dimension two and the assertion fails, the
+number of possibilities for the vector of labels
+and the two fixed parts is at most
+\[
+               2^{2s}\, 3^{|I|}\, O_J(k^{4J}).
+\]
+Lemma~\ref{count} gives an exponent at most
+\[
+       2s+(\log_2 3)|I|-2|I'|+O_J(\log k).
+\]
+This is negative by a fixed multiple of $L$ for
+$c<c_0$ and $\eta$ sufficiently small. If the span
+has dimension one we need count only the single
+nontrivial scalar coordinate and its fixed part,
+on choosing the direction in three ways. There are
+at most $2^s O_J(k^{4J})$ possibilities per direction,
+at cost $2^{-|I'|+2}$. Dimension zero cannot give
+failure. For the second assertion, a fixed character
+independent of $\alpha'$ has probability at most
+$2^{-|I'|+1}$ of vanishing on $I'$ conditional on
+the $\alpha'$ data. Leave one slot to determine the
+product classes as in Section~\ref{sample}. Apply
+\eqref{row} for zero labels and sum over at most
+$2^s$ fixed characters.
+
+For the third assertion $|B|=(1/4+o(1))k$ with
+high probability. Indeed in the first case the two
+nonzero distinct characters are independent. In the
+second, $\alpha=\alpha'=\chi_{-1}$ is impossible:
+in a model $y^2=x(x^2+Ax+B_0)$ the two quadratic
+fields come from $A^2-4B_0$ and $B_0$, by the
+degree-two quotient with coefficients $-2A$ and
+$A^2-4B_0$. These numbers cannot both be negative.
+Now the number of possibilities is at most
+$2^{s+|I|-|B|}$, and each with a nonzero label
+costs at least $|I'|-2$ bits by Lemma~\ref{count}.
+This proves all three assertions in the random
+model. In transferring them use total variation
+once for the union of these possible violations
+of the necessary equations, which involve only
+the stated finite random data.
+
+\subsection{Comparing two local Kummer equations}
+
+Suppose $h\ge2$ and choose $x,y\in S_\infty$
+independent modulo $T$. By the first assertion
+and pigeonholing, at least $J$ primes of $I$
+have the same two labels, both on the line
+$\langle v\rangle$. Subtract the corresponding
+rational Kummer classes to make both labels zero
+on those primes. Denote the resulting pair by
+$X,Y$ and their projections by $b_X,b_Y$.
+Outside $\mathcal E_J$, we have $P(X,Y)=0$.
+
+On $G_{\Q(M)}$ the two characters $b_X,b_Y$
+are dependent. Indeed otherwise take $\tau$ in
+this kernel with values $(1,0)$ and $\sigma$
+outside it. At $[\sigma,\tau]$ the two cocycles
+have values $v,0$ since the effect of $\sigma-1$
+is $v\pi$. Pair against an element of the kernel
+with $b_Y=1$ to contradict \eqref{polar}.
+If both restrictions vanish, both projected
+characters are unramified at the active primes,
+so by the second assertion both belong to
+$\langle\alpha'\rangle$. Subtracting rational
+torsion therefore gives representatives in
+$\langle v\rangle$, as desired.
+
+Otherwise by a basis change suppose $b_X$ has
+nonzero restriction and $b_Y$ restricts to zero.
+On the kernel write $Y=v a$. The character $a$
+there is nonzero: a class restricting to zero
+would be inflated from $H^1(\Gal(\Q(M)/\Q),M)=0$.
+The polarization condition gives $a=b_X$ on the
+kernel, by pairing against one element with $b_X=1$.
+In fact $b_Y=0$ globally. If $b_Y=\alpha$ then
+$Y(\sigma^2)=v$ for $\sigma$ outside the kernel,
+whereas $b_X(\sigma^2)=0$. Thus $Y=v a$ for
+a global character $a$, with
+\[
+                     a=b_X\quad\text{or}\quad a=b_X+\alpha .
+\]
+At each split prime $p$ the two characters agree
+locally. Let $\lambda_p$ be their common inertia bit.
+
+If $\alpha\ne\alpha'$, at each $p\in B$ apply
+\eqref{local} to $Y$. Its projection is zero and
+its label is $\lambda_p v$, so $\lambda_p=0$.
+If $\alpha=\alpha'$, write $A_pv=\gamma_p v$
+at $p\in I$ using $\alpha'(p)=0$. Compare the
+two Kummer equations there:
+\[
+            a(F_p)=\lambda_p(\gamma_p+D_p),\qquad
+            b_X(F_p)=\lambda_p(\beta_p+D_p).
+\]
+The left sides are equal. The difference of the
+right sides is $\lambda_p\Tr A_p
+=\lambda_p\chi_{-1}(p)$ by the Weil determinant.
+Thus again $\lambda_p=0$ on $B$.
+By the third assertion every projection label
+of $X$ is zero. By the second, $b_X$ is then
+in $\langle\alpha'\rangle$. Hence $X$ modulo
+rational torsion also has a representative valued
+in $\langle v\rangle$.
+
+It follows in every case that both classes in
+the divisible two-torsion are killed by $\phi$.
+Applying the argument to every pair shows that
+the entire divisible two-torsion is killed by the
+only incident edge.
+
+
+\section{Eliminating the plane and passing to all twists}
+
+\begin{proof}[Proof of Theorem~\ref{profile}]
+At adjacent vertices the divisible Selmer groups
+map to one another under the two isogenies, with
+both composites equal to multiplication by two.
+Their common corank is $h$, and if one map kills
+the entire two-torsion of the divisible group then
+the reverse map is an isomorphism there. Indeed on
+the groups $(\Q_2/\Z_2)^h$ the first matrix is
+twice an integral matrix, which after division by
+two is inverse to the reverse matrix.
+
+A chain of rational two-isogenies that never uses
+the dual of its preceding step has length at most
+four. At each stage the original two-torsion has
+nonzero image equal to the dual kernel line, so
+the composite kernel cannot contain the full
+two-torsion and is cyclic. A rational cyclic isogeny
+of degree $32$ is impossible by the classification
+of rational cyclic isogenies \cite{kenku}. Thus the
+relevant graph has bounded size, since at most three
+edges issue from a vertex. We may work with actual
+isogenies, identifying curves by rational isomorphisms.
+
+Suppose $h\ge2$. If a full vertex exists, the
+conclusion of Section~\ref{full} leads from it to
+another full vertex by an isogeny killing the
+entire divisible two-torsion. Apply the same argument
+there, and continue. The preceding observation about
+the reverse map forbids any immediate reversal,
+a contradiction. If there is no full vertex,
+Section~\ref{edge} applied at both ends of the
+isolated edge gives the same contradiction. These
+arguments use the same sample on all vertices,
+since twisting commutes with the isogenies and the
+conductor is shared. For fixed $J$ all exclusions
+in Sections~\ref{full}--\ref{edge} other than
+$\mathcal E_J$ have probability $o(1)$. Take a
+union over the bounded list, then use
+Proposition~\ref{planes} and let $J$ grow. This
+proves the asserted low corank.
+
+For completeness the parity is fixed in a profile,
+and opposite for opposite signs with the same
+finite classes. Compare the two-Selmer dimension
+to that for the untwisted curve, by the parity
+formula for local Kummer spaces \cite{kmr}.
+At a good odd prime dividing $d$ the contribution
+is $\dim M^{F_p}\bmod2$ by transversality, equal
+to the bit of the discriminant character there.
+The sum of these bits is fixed by the finite classes
+and the sign, and reverses on changing sign precisely
+for negative discriminant. The real contribution
+reverses precisely for positive discriminant, since
+the complex norms form the identity component.
+All other contributions are fixed. The corank is
+congruent to the two-Selmer dimension minus $m$
+by Kummer theory and the alternating perfect pairing
+on the finite two-primary quotient modulo divisibles.
+Finally apply \cite{bsd} at corank zero or one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For no rational two-torsion apply \cite{un}. In
+the other cases write $H=\rad(2N)$ and separate
+the positive factor $b=\gcd(|d|,H)$.
+Apart from $o(1)$ of the sample, $b\le X^{1/4}$:
+the expectation of $\log b$ is
+$O(\sum_{p\mid H}\log(p)/p)=O(L)$ by crude counting.
+Apply Theorem~\ref{profile} with cutoff $X/b$
+to $E^b$ and each profile of $d/b$ at $H$.
+The conductor remains polynomially bounded and
+supported on $H$ by the conductor bound for a
+quadratic twist. The graph is preserved under
+twisting, and $\log\log(X/b)=L+O(1)$ on this range,
+so the strict margin in $c$ absorbs the bounded
+change of parameters. The profiles of opposite
+signs and identical finite classes have equal
+mass up to uniform relative $o(1)$ by the counting
+argument in Section~\ref{sample}. Their parities
+are opposite, proving both proportions after
+summing. The fixed exponential moment bound for
+the algebraic rank in \cite[Theorem 1.1]{kron}
+gives uniform integrability of every fixed polynomial
+moment, proving the final assertion.
+\end{proof}
+
+The present support thresholds come from two finite
+counts. At a full vertex the cost of a character
+supported away from almost all the active primes
+must be smaller than the number of independent
+vanishing tests. On an isolated edge the largest
+cost comes from the $3^{|I|}$ possible patterns of
+two labels with no common zero. The proof does
+not bound the population of these patterns when
+the fixed support is much larger. Even if the
+initial Selmer rank stays small, the fixed primes
+enter the count through possible characters before
+the local tests are imposed.
+
+\begin{thebibliography}{99}
+\bibitem{smith} A. Smith,
+\href{https://arxiv.org/abs/2503.17619}{The Birch and
+Swinnerton-Dyer conjecture implies Goldfeld's conjecture}.
+\bibitem{kmr} Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}{Disparity in Selmer
+ranks of quadratic twists of elliptic curves}.
+\bibitem{morgan} A. Morgan,
+\href{https://arxiv.org/abs/2309.02374}{Hasse principle
+for Kummer varieties in the case of generic $2$-torsion}.
+\bibitem{cass} J. S. Milne, \emph{Arithmetic duality theorems},
+second edition, BookSurge, 2006, Chapter I, Section 6.
+\bibitem{kenku} M. A. Kenku, \emph{On the number of
+$\Q$-isomorphism classes of elliptic curves in each
+$\Q$-isogeny class}, J. Number Theory 15 (1982), 199--202.
+\bibitem{lo} J. Lagarias and A. Odlyzko,
+\emph{Effective versions of the Chebotarev density
+theorem}, Algebraic Number Fields (1977), 409--464.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{bsd} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}
+{Exact Birch--Swinnerton-Dyer formula from low Selmer
+corank}, 7 October 2026.
+\bibitem{kron} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/kronecker-pairings.tex}
+{Three lines and a Kronecker pencil}.
+\bibitem{sw} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/switched-primes.tex}
+{Selmer obstructions at split moving primes}.
+\bibitem{un} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/research-drafts/uniform-squarefree-twist-law/proof-inputs/unrestricted.tex}
+{Uniform Goldfeld without restrictions on the initial Selmer rank}.
+\end{thebibliography}
+\end{document}

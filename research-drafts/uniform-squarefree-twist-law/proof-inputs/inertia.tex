@@ -1,0 +1,414 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Art}{\operatorname{Art}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\eps}{\varepsilon}
+\title{Tame inertia as a lower bound for the relative canonical height\\
+\large One simultaneous resolution for rational representations and relative trace zero}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\paragraph{Status: research-draft proof input.}
+This manuscript is supplied as a cited proof input to the conditional all-curve uniform squarefree twist law. Its written arguments have not been independently refereed or formally verified in Lean.
+
+
+\begin{abstract}
+For a faithful rational representation of a finite group,
+we realize half the tame conductor exponent, less the
+reciprocal ramification index, as a lower bound for the
+relative canonical contribution at an integral point.
+One and the same smooth modification works at every
+sufficiently large prime, for every possible inertia action.
+Combined with the root discriminant term in a height inequality
+this leaves the cost of a prime only once, even for a compositum.
+We give the explicit form on the relative trace-zero spaces
+used in counting number fields.
+\end{abstract}
+
+\section{A local inequality}
+
+Normalize $v_p(p)=1$, including on extensions.
+Let $V$ be a fixed rational vector space with
+fixed coordinates and let $\mathcal G$ be a finite
+subgroup of $\mathrm{GL}(V)$. One may equally use
+a fixed finite list of finite-order matrices on $V$.
+Let $T$ be any fixed smooth projective integral variety
+over $\Q$ for auxiliary parameters, possibly a point.
+Write
+\[
+                  Y=\PP(\Q\oplus V)\times T,\qquad
+                  Y^\circ=V\times T .
+\]
+For a smooth projective modification $\pi:X\to Y$
+write $R=K_{X/Y}$ for the effective Jacobian divisor.
+Use local Weil functions normalized by $\log p$, so
+for a model divisor at good reduction its local
+height is the valuation of a local equation times
+$\log p$.
+
+\begin{theorem}\label{tame}
+One can choose $\pi$ over $\Q$ and a nonempty
+Zariski open set $U\subseteq V$ over which
+$\pi$ is an isomorphism on $U\times T$, with
+the following property at every sufficiently
+large rational prime $p$.
+
+Let $F_p/\Q_p$ be a finite tamely ramified
+Galois extension, $\sigma$ an inertia generator
+of order $e>1$, and $x\in U(F_p)$ integral
+in the fixed coordinates. Suppose
+\[
+                   \sigma x=g x,\qquad
+          g\in\mathcal G,\qquad \operatorname{ord}(g)=e.
+\]
+Then for every auxiliary point $z\in T(F_p)$,
+at the lift $P$ of $(x,z)$,
+\[
+       \lambda_{R,p}(P)\ \ge\
+             \left(\frac{\rk(g-1)}2-\frac1e\right)\log p.          \tag{1}
+\]
+For trivial inertia use the bound zero.
+A further fixed smooth modification preserves
+the inequality wherever the lifts are defined
+off the exceptional sets, after excluding
+finitely many more primes.
+\end{theorem}
+
+The proof has two branches. At the smallest
+possible positive valuations, a monomial in the
+eigen-coordinates supplies a parameter of valuation
+exactly $1/e$, and the Jacobian can lose one
+such parameter. If any valuation is larger, it
+is larger by a whole unit. We use that extra
+unit to control the discrepancies of a different
+monomial ideal.
+
+\section{The weights and their resolutions}
+
+Fix $g$ of order $e>1$. Pass for the construction
+to a cyclotomic field containing the $e$th roots
+of unity. In coordinates dual to a diagonalization,
+take all independent eigenforms for nontrivial
+eigenvalues
+\[
+          u_j(gx)=\zeta^{w_j}u_j(x),\qquad
+           1\le j\le s,\qquad 1\le w_j<e ,
+\]
+where $\zeta$ is a primitive $e$th root and
+$s=\rk(g-1)$. Complete them to a coordinate
+system. The following two identities matter:
+\[
+                  W:=\sum_j w_j=se/2,\qquad
+                       \gcd(w_1,\ldots,w_s)=1 .                     \tag{2}
+\]
+Indeed the representation is rational, so the
+weights pair under $w\mapsto e-w$, with weight
+$e/2$ allowed to be self-paired. The order
+of $g$ gives $\gcd(e,w_1,\ldots,w_s)=1$.
+Any common divisor of the weights divides
+$e$ by the pairing. In the case $s=1$ this
+forces $e=2$ and the desired lower bound
+is just zero. We may assume $s\ge2$.
+
+Choose integers $a_j$ with $\sum_j a_jw_j=1$
+and set
+\[
+             b=\prod_j u_j^{a_j},\qquad
+                         c_j=u_j/b^{w_j}.
+\]
+Include in the modification a resolution of
+all the rational maps $b,c_j$ to $\PP^1$.
+For each index $i$ also set
+\[
+      w'_j=w_j+e\,\1_{j=i},\qquad
+      A_i=\lcm_j w'_j,\qquad
+      I_i=\left(u_j^{A_i/w'_j}:1\le j\le s\right)
+                           \quad\text{on }Y^\circ ,
+\]
+and principalize these ideals. Let $D_i$ be
+the effective divisor of the pulled back
+ideal on $\pi^{-1}(Y^\circ)$.
+
+All these operations may be arranged on one
+smooth projective modification over $\Q$.
+Use all choices of $g,\zeta$ and include
+all Galois conjugates. Extend ideals by
+homogenization, and use homogeneous numerator
+and denominator pairs for the rational maps.
+The product of the finitely many conjugate
+ideals descends to $\Q$. Principalize that
+product and desingularize in characteristic
+zero. Invertibility of the product implies
+invertibility of each factor, since in a local
+domain the complementary product divided by
+a generator is an inverse fractional ideal.
+The construction may leave unchanged the open
+where all the nontrivial eigen-coordinates
+in use are nonzero and the vector coordinates
+are affine. This gives the asserted common
+open $U$. All the stated charts, identities
+and divisor comparisons below hold on models
+away from finitely many rational primes, by
+spreading out the fixed finite data.
+
+\begin{lemma}\label{ideal}
+On $\pi^{-1}(Y^\circ)$ for each $i$ one has
+the divisor inequality
+\[
+                          R\ge\frac{W-1}{A_i}D_i .                   \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+It suffices to check any prime divisor at
+which $D_i$ is nonzero. Write $n_j$ for the
+orders of the pulled back $u_j$ there and
+$t=\min_j n_j/w'_j>0$. Thus the order of
+$D_i$ is $A_i t$.
+The Jacobian order is at least $\sum_j n_j-1$.
+Indeed in the wedge of the $\dd u_j$, writing
+$u_j$ as a local parameter to power $n_j$
+times a unit, at most one differential can
+use the differential of the parameter. The
+remaining coordinates, including those of
+$T$, may be taken regular locally on the target.
+Since all $n_j$ are positive integers,
+\[
+          \sum_j n_j-1\ \ge\ \max(s-1,(W+e)t-1)
+                                  \ \ge\ (W-1)t .
+\]
+For the last inequality use the second bound
+when $t\ge1/(e+1)$. Otherwise
+$(W-1)t\le (W-1)/(e+1)\le s/2\le s-1$
+by (2). This proves (3).
+\end{proof}
+
+\begin{lemma}\label{ray}
+On the part of $\pi^{-1}(Y^\circ)$ where $b$
+is finite and all $c_j$ are finite and nonzero,
+\[
+                        R\ge (W-1)\divi(b).                          \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+There the identities $u_j=b^{w_j}c_j$ are
+regular. In $\bigwedge_j\dd u_j$ at most
+one factor can use $\dd b$. Thus the wedge
+is divisible by $b^{W-1}$. Complete by the
+other target coordinates to get (4).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tame}]
+Adjoin the cyclotomic field locally if needed.
+At all sufficiently large $p$ this is an
+unramified change and the inertia generator
+acts trivially on these coefficients.
+Write $\varpi$ for a uniformizer of the resulting
+field. The tame character
+$\sigma\mapsto\overline{\sigma\varpi/\varpi}$
+has order $e$. Choose $\zeta$ reducing to its
+value at $\sigma$. The chosen eigenforms are
+integral at all the primes now in use. For each
+$j$, $u_j(x)\ne0$ and
+\[
+                  v_p(u_j(x))=w_j/e+q_j,
+                                  \qquad q_j\in\Z_{\ge0}.            \tag{5}
+\]
+In fact $\sigma u_j(x)=\zeta^{w_j}u_j(x)$.
+Dividing $u_j(x)$ by its uniformizer power
+leaves a unit, on whose residue inertia is
+trivial, proving the stated congruence on
+its order.
+
+If every $q_j=0$, then $v_p b(x)=1/e$
+and $v_p c_j(x)=0$ for every $j$. The lift
+is integral by properness, reducing over
+the affine coordinate chart. The resolved maps
+to $\PP^1$ ensure its reduction is in the open
+of (4). Thus (4) gives $(W-1)\log p/e$ as a
+lower bound. If $q_i\ge1$ for some $i$, then
+the valuation of $I_i$ at $x$ is
+\[
+              \min_j\frac{A_i}{w'_j} v_p(u_j(x))\ge A_i/e .
+\]
+The generators of the ideal on the affine
+chart pull back to generators of the ideal
+of $D_i$, so this minimum computes its local
+height divided by $\log p$. Apply (3) for
+the same lower bound. By (2) this is (1).
+The further modification statement follows
+from effectivity of the relative Jacobian
+of the additional morphism and the chain rule.
+\end{proof}
+
+\section{The arithmetic contribution}
+
+Let $F/\Q$ be a finite Galois extension
+with group acting faithfully through the fixed
+$\mathcal G$ on $V$. For an integral vector
+$x\in U(F)$ suppose for each Galois element
+$\sigma$ the coordinatewise conjugate $\sigma x$
+is given by the corresponding linear action,
+allowing the inverse action according to the
+coordinate convention. Write $e_p$ for the
+ramification index of $F$ at $p$. Write
+$\mathfrak f(V)$ for the Artin conductor of
+the representation, as a positive integer.
+All statements are uniform in extensions
+of the indicated fixed representation types.
+Write $h_R^{\rm fin}$ for the finite-place sum
+of local heights, with the usual absolute
+height weights $[F_v:\Q_p]/[F:\Q]$. Restrict
+to points with the indicated lift off the
+support of $R$.
+
+\begin{cor}\label{conductor}
+One has
+\[
+ \begin{split}
+   h_R^{\rm fin}(P)&\ge
+          \tfrac12\log\mathfrak f(V)
+                    -\sum_{p\mid D_F}\tfrac1{e_p}\log p-O(1),\\
+   \log\rd(F)-h_R^{\rm fin}(P)&\le
+                 \sum_{p\mid D_F}\log p
+                           -\tfrac12\log\mathfrak f(V)+O(1),
+ \end{split}                                                       \tag{6}
+\]
+where $D_F$ denotes the absolute discriminant
+and $\rd(F)=D_F^{1/[F:\Q]}$.
+\end{cor}
+\begin{proof}
+Outside finitely many primes inertia is tame
+and its generator has order $e_p$ also in the
+given representation. The tame Artin conductor
+exponent is the codimension of the fixed space.
+The tame root discriminant exponent is
+$1-1/e_p$. Apply (1) independently at every
+place of $F$ above such a prime. At unramified
+primes use effectivity. At the finitely many
+remaining primes the local heights are bounded
+below by fixed constants by effectivity, and
+the discriminant and conductor exponents are
+bounded in terms of the fixed degree and
+representation data. For example there are
+only finitely many local extensions of bounded
+degree at a fixed rational prime. This gives
+(6).
+\end{proof}
+
+\subsection*{Relative trace-zero rows}
+
+Fix $b,m,k\ge1$, $m\ge2$, and put $n=bm$.
+For fields $K_i/L$ with
+$[L:\Q]=b$, $[K_i:L]=m$, $1\le i\le k$,
+order the $n$ embeddings of each $K_i$ in
+$b$ blocks of $m$ over a common ordering of
+the embeddings of $L$. Let $F$ be the
+compositum of the normal closures over $\Q$.
+Use the rational space
+\[
+       V=\bigoplus_{i=1}^k
+             \{x\in\Q^n:\text{each block sum is zero}\}.
+\]
+For integral $\alpha_i\in K_i$ with
+$\Tr_{K_i/L}\alpha_i=0$ the lists of their
+conjugates form an integral point in this
+space over $F$, using for example the first
+$m-1$ coordinates of each block as coordinates.
+The permitted action consists of permutations
+within and among blocks, with one common
+permutation of the $b$ blocks across all rows.
+These finite possibilities depend only on
+$b,m,k$. On each row the action on its
+block-sum-zero space is faithful on the
+permutations of that row. Indeed a permutation
+fixing all the differences of two basis
+vectors in the same block fixes every member
+of that block. Thus the simultaneous action
+of $\Gal(F/\Q)$ is faithful.
+
+\begin{cor}\label{relative}
+In this setting, on the open set of
+Theorem~\ref{tame},
+\[
+ \begin{split}
+       h_R^{\rm fin}(P)
+          &\ge \frac12\sum_{i=1}^k\log(D_{K_i}/D_L)
+                         -\sum_{p\mid D_F}\frac{\log p}{e_p}-O(1),\\
+       \log\rd(F)-h_R^{\rm fin}(P)
+          &\le \log\rad\left(\prod_i D_{K_i}\right)
+                           -\frac12\sum_{i=1}^k\log(D_{K_i}/D_L)
+                           +O(1).
+ \end{split}                                                       \tag{7}
+\]
+In particular the number of rows at which a
+prime ramifies gives no multiplier on its
+radical contribution.
+\end{cor}
+\begin{proof}
+On each row the permutation space on $n$
+embeddings is the direct sum of the indicated
+trace-zero space and the permutation space
+on the $b$ base embeddings. At a tame prime
+the codimension of the inertia fixed space
+in the full permutation space is the number
+of letters minus the number of inertia cycles.
+This is $v_p(D_{K_i})$, since a prime of
+ramification index $e$ and residue degree $f$
+contributes $f$ cycles of length $e$. Subtract
+the same expression for $L$ and add across
+rows to obtain
+\[
+                    \rk(g-1)=\sum_i v_p(D_{K_i}/D_L).
+\]
+The ramified primes of the normal compositum
+are exactly the union of those of the fields,
+by faithfulness on the embedding lists.
+Now apply (6), again absorbing fixed small
+primes. Equivalently the conductor-discriminant
+formula gives $\mathfrak f(V)=(\prod_i D_{K_i})/D_L^k$,
+where the numerator is the product of all $k$
+discriminants.
+\end{proof}
+
+In using (7) with archimedean conditions one
+may first construct a modification for those
+conditions and take a common smooth resolution
+with the one here. The same Jacobian divisor
+can be bounded at infinite and finite places
+by different comparisons. If a reduced
+preimage of the hyperplane at infinity is used
+as a logarithmic boundary, the finite-place
+comparison for integral vectors is unchanged
+at every good prime, since its support and that
+of the full pullback of infinity are disjoint
+from the integral chart.
+\end{document}
