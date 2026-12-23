@@ -118,3 +118,7 @@ pdflatex -interaction=nonstopmode -halt-on-error Elliptic-Curves-by-Conductor-Se
 Code and Lean formalization are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Part of the Eidetic Arithmetic release program.
+
+## Research drafts
+
+- [Recovering a primary Tate–Shafarevich group](research-drafts/primary-sha-recovery/): conditional recovery from modular-symbol moments at one specified odd prime, with the valuation equality as a separate hypothesis. Source and finite example checks; not a Lean-verified extension.

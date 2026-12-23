@@ -1,0 +1,1535 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,booktabs,xcolor,geometry,enumitem}
+\geometry{margin=1in}
+\definecolor{ink}{HTML}{114F66}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Leading coefficients of elliptic curves}
+\fancyhead[R]{\small Companion for review}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}\newcommand{\C}{\mathbf C}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\LA}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Open problem}
+\newtheorem{criterion}[theorem]{Criterion}
+\setlist{nosep}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\G}{\mathcal G}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={The first nonzero coefficient of an elliptic curve}}
+\title{\bfseries Recovering a primary Tate--Shafarevich group\\[6pt]\large Modular-symbol moments and determinant polygons (conditional research draft)}
+\author{\small Companion to the conductor and Selmer paper\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a specified odd good prime, under the local hypotheses of Section 31 and the valuation identity of Section 31, the determinant polygon of squarefree modular-symbol moments determines the elementary divisors of the primary Tate--Shafarevich group. The first degree with a unit moment determines the residual Selmer dimension. This research draft includes the preceding integral deformation and character arguments on which the recovery theorem rests. It does not resolve the real leading-coefficient comparison in higher rank, and supplies no finite list of primes sufficient for recovery of the entire group. The written arithmetic proofs and imported inputs have not been independently refereed or formally verified in Lean.
+\end{abstract}
+
+\paragraph{Guide to the conditional recovery.}
+Begin at Sections 31--32. These use the preceding definitions, compact Selmer presentations, reciprocity, and finite-depth arguments in Sections 1--20 and 27--28. The intervening sections are omitted from this edition to retain the original numbering while focusing on the recovery result. In particular the equality \(v_p(\kappa_p)=\operatorname{length}_{\mathbf Z_p}\Sha(E/\mathbf Q)[p^\infty]\) is a separate input, not a general conclusion of the recovery theorem. The included finite scripts are examples and diagnostics, not verification of the whole arithmetic argument.
+\clearpage
+{\small\makeatletter\renewcommand{\l@section}{\@dottedtocline{1}{0em}{2.2em}}\makeatother\tableofcontents}
+\clearpage
+\section{The two quantities to compare}\label{sec:gap}
+
+Use the uncompleted $L$-function with every finite Euler factor. For $E/\Q$ of conductor $N$ and rank $r$, put
+\[
+ a(E)=L^{(r)}(E,1)/r!,\quad G=\Sha(E/\Q),\quad
+ t=\#E(\Q)_{\rm tors},\quad C=\prod_\ell [E(\Q_\ell):E^0(\Q_\ell)].
+\]
+Write $\omega$ for a global minimal differential and $\Omega=\int_{E(\R)}|\omega|$.
+Use $H(P)=\lim_n4^{-n}h_x(2^nP)$ with $h_x=\log\max(|a|,|b|)$ for reduced $x=a/b$, and $h_x(O)=0$.
+Write $B(P,Q)=(H(P+Q)-H(P)-H(Q))/2$.
+The regulator $R$ is the determinant on a basis of the full free quotient, with empty determinant one. Define
+\begin{equation}\label{eq:goal}
+ A(E)=\Omega R C\,\#G/t^2,\qquad Q_E=\frac{t^2 a(E)}{\Omega R C},\qquad
+ \delta(E)=a(E)/A(E)=Q_E/\#G .
+\end{equation}
+Our question is whether $\delta(E)=1$. The normalizations are those of \cite[(1.1)--(1.3)]{O}.
+By \cite[Theorem 1.1]{Rk} the coefficient is nonzero. By \cite[Theorem 1.1]{RH} there are no real zeros to the right of 1, so positivity in the Euler product region and continuity give $a(E)>0$. By \cite[Theorem 1.1 and \S30.2]{Fin}, $G$ is finite of square order, including at 2.
+
+\paragraph{What the December arguments give.}
+The point-to-vanishing proof in \cite[\S2, proof of Theorem 1.2]{Rk} compares a lower bound with an averaged score $r_{\rm an}+o(1)$. In the other direction Theorem 15.1 extracts independent points from a Gram inequality. Replacing a list by independent multiples preserves independence but can change its determinant by any square index. Corollary 16.9 separately computes a saturated basis. The finiteness proof \cite[\S30]{Fin} rules out unbounded orders by comparing the same pairing increment with bounds of sizes $P^{-1}$ and $P^{-4}$. This supplies no equation for its group's order in terms of $a(E)$.
+
+\paragraph{Where low corank enters.}
+At every prime $p$, full Kummer theory gives
+\[
+ 0\longrightarrow E(\Q)\otimes\Q_p/\Z_p\longrightarrow
+ \Sel_{p^\infty}(E/\Q)\longrightarrow G[p^\infty]\longrightarrow0 .
+\]
+Thus $s_p=r$ for every $p$. In particular \cite[Theorem 1.1]{O} gives $\delta(E)=1$ for every curve of rank zero or one, at all primes simultaneously. No higher-rank curve satisfies its premise. These are the applications of input (O3) in the staged edition of \cite{Cond}. The proof audit distinguishes them from the distribution estimates.
+\begin{center}\small
+\begin{tabular}{@{}p{.23\linewidth}p{.69\linewidth}@{}}
+\toprule
+Result & Last step before (O3)\\\midrule
+B, Corollary 3.2 & $\#\Sel_5<25$ bounds the full corank by one.\\
+D, Theorem 5.1(ii--iii)& The low $5$-Selmer event and parity select the two ranks.\\
+E, Theorems 6.14--15 & The alternating tower stabilizes in dimension at most one off an exceptional set. Use $q=2$.\\
+E, Theorems 6.21--22 & The unrestricted no-rational-two-torsion argument obtains $s_\infty=0,1$ on the relevant twists. The moment conclusion uses the rank identification.\\
+F, Theorems 7.1--2, 7.6 & A small pairing radical at the twist or at an isogenous vertex bounds $s_2$. The corank is isogeny invariant.\\\bottomrule
+\end{tabular}
+\end{center}
+Theorems A and C and the tower distribution itself do not use (O3). The stronger finite matching computation in \S5 changes the proportion only.
+
+In \cite{O}, Theorem 2.1 is the low-corank converse, now replaceable. The first remaining cited leading-term input, Theorem 2.2, already requires $s_2\le1$. It supplies both positive rationality of $Q_E$ and its 2-valuation. In the odd-prime proof, the first irreplaceable rank choice is Lemma 2.6(ii). It asks for twist rank $1-r$ so that
+$L(E/K,s)=L(E,s)L(E^D,s)$ has a simple zero. For $r\ge2$ its derivative is zero for every such $K$. Theorem 2.7 then cannot produce the nontorsion trace in Proposition 2.8, whose index includes torsion. Proposition 5.7 uses a rank-one logarithmic comparison. In Proposition 10.1 a single strict localization kills a line at a split $p$. Its target has dimension one over $\Q_p$, so on an $r$-dimensional space its kernel has dimension at least $r-1$. The unit comparison in Theorem 9.6 cannot by itself fix this specialization. Corollary 10.2 and Proposition 10.4 use the resulting pair equality and the single-curve inequality (with a separate CM argument).
+
+\paragraph{Where the function-field method changes.}
+In \cite[Theorem 1.2, \S13]{FF}, Proposition 13.2 proves finiteness. Lemma 13.7 computes the arithmetic side. The key additional operation in Definition 13.5 and Lemma 13.12 is to pass to the algebraic closure of the constant field and use \emph{one} Frobenius on curve cohomology. With the notation of that paper and $u=q^{-s}$,
+\[
+ L(A,s)=\frac{\det(1-qu\Phi\mid M_\Q)\,N(u)}{P_0(u)P_0(qu)},\qquad
+ N(z/q)=\det(1-z\Phi\mid V_\ell D)\quad(\ell\ne p).
+\]
+Equation (13.1) compares $N(1/q)$ to $q^{\chi+d-b}\#D^\gamma$. Section 13.5 uses the Tate lattice for valuations away from $p$, the slope-one part and the remaining crystalline slopes at $p$, and purity for the sign. The factor $\log q$ comes from changing variables at the zero. No common constant-field Frobenius and rational function of $q^{-s}$ realizing the number-field Euler product are supplied by the arithmetic intersections in \cite{RH,Rk}. The missing step is already the common determinant realization, before comparing its integral lattices.
+
+\section{A single period denominator in every rank}\label{sec:border}
+Let $\K$ be the ring of ordinary Kontsevich--Zagier periods, in the convention of \cite{Per}. It includes algebraic numbers, logarithms of positive rationals, and real and imaginary parts of integrals of algebraic differentials along compact semialgebraic paths over the real algebraic numbers avoiding the poles. For the latter assertion, subdivide into algebraic coordinate arcs and express the positive and negative parts of algebraic integrands by volumes under their graphs. Products use Cartesian products.
+
+\begin{theorem}[A bordered determinant]\label{thm:border}
+For any independent rational points $P_1,\ldots,P_r$, the product
+$\Omega\det B(P_i,P_j)$ has an explicit ordinary period presentation. In particular $\Omega R$, $A(E)$, and the same expression with $\#G$ replaced by any finite descent count are ordinary periods. For $A(E)$ the presentation uses the integer $\#G$ as input.
+\end{theorem}
+
+\begin{proof}
+Rank zero is immediate. Let $w>0$ be the period of the identity circle, $c_\infty=\#\pi_0 E(\R)$, so $\Omega=c_\infty w$. Choose $m$ divisible by $2$ and all finite component orders, and put $U_i=mP_i$. Their subgroup lies in the identity component at each place. Choose $T$ in this subgroup so that $T,T-U_i,T+U_j,T+U_j-U_i$ are all nonzero. Only finitely many choices are forbidden.
+
+We give the local height calculation to fix the factor of two. On $\C/\Lambda$ in coordinate $\dd z=\omega$ take the Green function $g$ with pole $-\log|z|+o(1)$ at zero and constant Laplacian away from zero. Such a function is obtained by solving the mean-zero Poisson equation on the flat torus and shifting the constant. It is even and conjugation invariant by uniqueness. For $\psi=2y+a_1x+a_3$ on the minimal model,
+\[
+ g(2Z)-4g(Z)=-\log|\psi(Z)|.
+\]
+Indeed the two sides have the same singularities by the divisor of $\psi$ and the difference is harmonic. The leading term $\psi\sim-2z^{-3}$ fixes the constant. For a nonzero rational point write $d(Z)=\frac12\log\operatorname{den}(x(Z))$ with positive reduced denominator. On our subgroup, for $Z\ne O$,
+\[
+ d(2Z)-4d(Z)=\log|\psi(Z)|,\qquad
+ H(Z)/2=g(Z)+d(Z).
+\]
+For the first identity use the duplication fraction with monic numerator $x^4-b_4x^2-2b_6x-b_8$ and denominator $\psi^2$. At nonintegral $x$ the leading numerator term dominates. At integral $x$ and $\psi$ nonunit the reduction is nonsingular, so the numerator is a unit. Indeed modulo $\psi$ it is the square of the other tangent coefficient $3x^2+2a_2x+a_4-a_1y$, by the tangent formula. This works also at 2. Thus at each prime the difference of denominator half-valuations is $v_\ell(\psi)$, giving the claimed real logarithm. The sum $g+d$ scales by four and differs from $h_x/2$ by a bounded function, which proves the second identity by iteration.
+
+Put
+\[
+ \Delta_{ij}f=f(T+U_j-U_i)-f(T+U_j)-f(T-U_i)+f(T).
+\]
+Polarization gives $\Delta_{ij}(g+d)=-B(U_i,U_j)$. Let
+\[
+ \eta_i(Z)=\frac{\psi(Z)+\psi(U_i)}{2(x(Z)-x(U_i))}\,\omega(Z).
+\]
+Its residues at $U_i,O$ are $+1,-1$, respectively, and it is regular elsewhere. Let $u_i$ be the real part of its integral on a representative of the positive real cycle avoiding its poles. Then
+\[
+ \dd\big(g(Z-U_i)-g(Z)\big)=-\Re\big(\eta_i-(u_i/w)\omega\big).
+\]
+Indeed the negative differential on the left is the real part of a meromorphic differential by harmonicity and the two logarithmic singularities. It has the stated residues and purely imaginary periods. It differs from $\eta_i$ by a holomorphic multiple of $\omega$. Conjugation invariance makes that scalar real, and the real cycle determines it. Detours around the poles do not affect real parts.
+
+Choose one path $\gamma_j$ from $T$ to $T+U_j$ avoiding \emph{all} poles, the same for every row. Cycles and paths can be taken semialgebraic over real algebraic numbers by triangulation, using detours in the complex curve. Set
+\[
+ v_j=\Re\int_{\gamma_j}\omega,\qquad
+ M_{ij}=\Re\int_{\gamma_j}\eta_i-\Delta_{ij}d.
+\]
+Consequently $m^2 B(P_i,P_j)=M_{ij}-u_iv_j/w$. Taking a Schur complement gives
+\begin{equation}\label{eq:border}
+ \boxed{\displaystyle \Omega\det B(P_i,P_j)=
+ \frac{c_\infty}{m^{2r}}\det\begin{pmatrix}w&v^{\mathsf t}\\u&M\end{pmatrix}.}
+\end{equation}
+Every entry belongs to $\K$. A change of path changes the corresponding column by a multiple of the first column. For a sublattice of index $I$ divide the result by $I^2$ to obtain $\Omega R$.
+\end{proof}
+
+In rank two the new information is the common denominator in
+$w\det M-v^{\mathsf t}\operatorname{adj}(M)u$. Separate period quotients for the four entries would not yield this cancellation. If $B$ is halved, the determinant changes by $2^{-r}$. Omitting a real component changes $\Omega$ by $1/2$ when $c_\infty=2$. Neither change is allowed.
+
+
+\section{An analytic comparison on simultaneous twists}\label{sec:mix}
+
+Write $A_p(j)=\alpha_p^j+\beta_p^j$ at good primes, using the two Frobenius roots, and $A_p(j)=a_p^j$ at bad primes. For a list of pairwise coprime negative fundamental discriminants $D_i$ prime to $2N$, split at every $\ell\mid 2N$ in the sense $\chi_i(\ell)=1$, set
+\[
+ D_J=\prod_{i\in J}D_i,\quad E_J=E^{D_J},\quad
+ \epsilon_J=(-1)^{|J|},\quad E_\varnothing=E.
+\]
+For $k$ such characters and $X>1$ define the finite real number
+\begin{equation}\label{eq:sum}
+ S_k(X)=\sum_{p^j<X}\frac{A_p(j)}{j p^j}
+ \left(1-\frac{\log(p^j)}{\log X}\right)^2
+ \prod_{i=1}^k(1-\chi_i(p)^j).
+\end{equation}
+The character is zero at ramified primes. Away from them only odd powers at primes inert in all $k$ fields occur, with multiplier $2^k$. All primes dividing $2N$ disappear from this sum because the local factors agree. This does not remove their arithmetic contributions in \eqref{eq:goal}.
+
+\begin{lemma}[Choice of twists]\label{lem:list}
+For every fixed $k$, the discriminants can be chosen so that every nonempty $J$ has rank at most one, with rank congruent to $r+|J|$ modulo two. Additional splitting at any fixed finite set of primes is allowed.
+\end{lemma}
+\begin{proof}
+Impose negative sign and congruence to 1 modulo 8 and the odd primes specified, including those of $N$ and previously chosen discriminants. These squarefree integers have positive density in the squarefree ordering. At each step apply \cite[Theorem 2.5]{O} to each of the finitely many previous products, including the empty one, as fixed curves. The union of the exceptional sets still has density zero. The root number multiplier is $\chi_{D_J}(-N)=(-1)^{|J|}$, giving the parity. This uses only the selection argument of \cite[Lemma 2.6]{O}. It does not require $1-r$ to be nonnegative.
+\end{proof}
+
+For the first choice with just the $2N$ conditions, \cite[Theorems 7.2 and 7.6]{Cond} also supplies negative prime twists in the specified profile, with the inputs of those theorems. The other choices require simultaneous control. Marginal positive proportions alone would not justify intersecting the events. The fixed-list density argument does. In particular it does not require applying the joint tower theorem to twists sharing residual data.
+
+\begin{theorem}[Rank two]\label{thm:mix}
+Suppose $r=2$ and use two discriminants as in Lemma~\ref{lem:list}. With subscripts $1,2,12$ denoting the corresponding twists,
+\begin{equation}\label{eq:mix}
+ S_2(X)=\log\frac{a(E)A(E_{12})}{A(E_1)A(E_2)}
+       +O_{E,D_1,D_2}((\log X)^{-2}).
+\end{equation}
+Thus $\log\delta(E)$ equals the limit minus $\log[A(E)A(E_{12})/(A(E_1)A(E_2))]$.
+\end{theorem}
+
+\begin{proof}
+For a curve $F$ let
+\[
+ U_F(y)=-\sum_{p^j<e^y} A_{F,p}(j)p^{-j}\log p\,(y-j\log p).
+\]
+By \cite[Corollary 1.4]{RH} and \cite[Corollary 16.1]{Rk},
+\[
+ U_F(y)=r_F y^2/2+(\log(2\pi/\sqrt{N_F})+\gamma)y+O_F(1)
+\]
+with Euler's constant $\gamma$. For the four curves form $U=\sum_J\epsilon_J U_{E_J}$. The ranks $2,1,1,0$ cancel. The conductors $N D_J^2$ cancel logarithmically, since the characters are unramified at $2N$ and ramified quadratic twisting at an odd good prime gives conductor exponent two. Hence $U$ is bounded and vanishes near zero.
+
+For real $s>1/2$, the Euler products give
+\[
+ \sum_J\epsilon_J \frac{L'}L(E_J,1+s)=
+ s^2\int_0^\infty U(y)e^{-sy}\,\dd y.
+\]
+Analytic continuation gives the equality for $s>0$ by \cite[Theorem 1.1]{RH}. Integrate from zero to infinity. The log ratio tends to zero at infinity and to $\sum_J\epsilon_J\log a(E_J)$ at zero. The interchange is absolutely convergent since $\int |U(y)|y^{-3}\dd y<\infty$. Hence
+\[
+ \sum_J\epsilon_J\log a(E_J)=-2\int_0^\infty U(y)y^{-3}\,\dd y.
+\]
+Truncating at $T=\log X$ costs at most $\sup|U|/T^2$. Now
+$2\int_b^T(y-b)y^{-3}\dd y=(1-b/T)^2/b$ for $0<b<T$.
+The local alternating sum is precisely the product in \eqref{eq:sum}, including ramification where the twisted good factor becomes 1. Finally $a(E_J)=A(E_J)$ for $J\ne\varnothing$ by \cite[Theorem 1.1]{O}.
+\end{proof}
+
+\begin{corollary}[All ranks and arbitrarily thin prime support]\label{cor:thin}
+For $k\ge2$ choose $k+1$ twists by Lemma~\ref{lem:list}. Put
+\[
+ h_i=\begin{cases}r-2^{i-1}&r\ {\rm even},\\
+                  r-1+2^{i-1}&r\ {\rm odd},\end{cases}
+ \quad
+ \lambda=\frac{h_{k+1}}{h_{k+1}-h_k},\qquad
+ V_i=\sum_{\varnothing\ne J\subseteq\{1,\ldots,i\}}\epsilon_J\log A(E_J).
+\]
+Then
+\[
+ \log a(E)=\lambda(S_k(X)-V_k)+(1-\lambda)(S_{k+1}(X)-V_{k+1})
+            +O((\log X)^{-2}).
+\]
+Outside the finite ramification set, the sum needs primes in a set of density $2^{-k}$ only. The error constant depends on the entire chosen list.
+\end{corollary}
+\begin{proof}
+The alternating rank sums are $h_i$ by counting odd and even subsets. Linear terms cancel separately for each list since $i\ge2$. Combine the two $U$ sums with the displayed weights before taking the integral. This cancels the quadratic term and gives coefficient one on $E$. The proof of Theorem~\ref{thm:mix} now applies by linearity. The characters are independent by coprime ramification, giving the density by the prime number theorem in progressions.
+\end{proof}
+
+\paragraph{What changing the auxiliary fields buys.}
+For any two rank-two choices the difference of limits is determined entirely by the three low-rank terms on each side. This gives exact relative identities, including all finite factors. It leaves one common additive constant. Indeed replacing just the unknown $\log a(E)$ in the equations for the limits by $\log a(E)+u$ translates every limit by $u$ and fixes every difference. This is a kernel calculation for difference data only. The full Euler product fixes the analytic constant. The missing theorem identifies it arithmetically.
+
+\section{Exact reconstruction and a limit obstruction}\label{sec:obstruction}
+
+Use the period results \cite[Theorems 1.1--1.2]{Per} with their respective hypotheses from \cite[Theorem 7.6]{ZP}. Write $\mathcal P$ for the algebraic closure in $\C$ of $\operatorname{Frac}(\K)$ and $\LA=\{z:e^z\in\overline{\Q}^{\,*}\}$. The next two statements have different inputs.
+
+\begin{criterion}[Finite period input]\label{crit:period}
+Given an independently proved presentation of $a(E)$ as a quotient of ordinary periods and a full basis, the period algorithm of \cite[Theorem 1.1 and Corollary 2.3]{Per} in setting R decides rationality of $Q_E$ and computes it if rational. Given also $\#G$, it decides the leading-term equality.
+\end{criterion}
+\begin{proof}
+Use \eqref{eq:border} and eliminate to a variable $Z$ for the ratio, adjoining an inverse for the nonzero denominator. In the full relation ideal over $\overline{\Q}$ the elimination ideal in $Z$ is either zero or $(Z-\alpha)$ for a specific algebraic number $\alpha$. The latter is rational precisely when its minimal polynomial over $\Q$ has degree one. Compare with the supplied integer. The relation ideal algorithm requires the actual integral presentations.
+\end{proof}
+
+The Mellin formula from \cite[Corollary 16.9]{Rk} computes the coefficient to arbitrary precision. With $f$ the normalized newform it gives
+\[
+ a(E)=\frac{4\pi}{r!\sqrt N}\int_1^\infty
+ f(it/\sqrt N)(\log t)^r\,\dd t .
+\]
+This follows by splitting at one and using the sign $(-1)^r$. In this form the integrand and domain do not furnish the rational semialgebraic input of Criterion~\ref{crit:period}. The determination of all polynomial relations of a supplied period tuple does not recognize arbitrary computable real numbers.
+
+\begin{theorem}[Finite cutoffs and periods]\label{thm:cut}
+Use \cite[Theorem 1.2]{Per} and complex Schanuel \cite[Theorem 1.1]{Sch}. Any nonzero rational linear combination $z$ of finitely many sums \eqref{eq:sum} at integer cutoffs (possibly different) has $e^z$ transcendental over $\mathcal P$. Moreover for any fixed list in Lemma~\ref{lem:list} the numbers
+$\exp S_k(2^n)$ for all sufficiently large $n$ are algebraically independent over $\mathcal P$.
+\end{theorem}
+\begin{proof}
+Each such $z$ is a degree-zero homogeneous rational function in finitely many real logarithms of primes, hence belongs to $\operatorname{Frac}(\K)$. These logarithms are algebraically independent by \cite{Sch}, since they are linearly independent over $\Q$ and their exponentials are algebraic. If $z$ is a logarithm of an algebraic number, either adjoining it preserves linear independence, contradicting the same theorem, or it is a rational linear combination of the logarithms. Scaling the indeterminates rules out equality of a nonzero homogeneous function of degree zero with a linear form. Thus $z\notin\LA$. Relative Schanuel gives the first claim.
+
+For each sufficiently large $n$ choose a prime $2^{n-1}<p<2^n$ inert in all the fields and splitting completely in $\Q(E[3])$. Indeed any nontrivial quadratic subproduct is ramified at some prime outside $3N$, since each $D_i$ is odd, $1\bmod 8$, negative, squarefree, and coprime to $N$ (in particular $D_i\ne-3$). The 3-division field is unramified at such primes. This proves disjointness, and Chebotarev gives the asserted primes in dyadic intervals. Then $a_p\equiv2\bmod 3$. Only $j=1$ can enter at this prime. In the rational function for $S_k(2^n)$ the coefficient of $(\log p)^2$ is
+$2^ka_p/(p(n\log 2)^2)\ne0$, and earlier sums omit $p$. Looking at the largest index in any relation gives rational linear independence. By the first argument every finite subtuple is independent modulo $\LA$. Its entries belong to $\mathcal P$, so the relative transcendence-degree bound of \cite[Theorem 1.2]{Per} gives the claim for their exponentials.
+\end{proof}
+
+In particular the rank-two target $A(E)A(E_{12})/(A(E_1)A(E_2))$ lies in $\mathcal P$. A nonzero finite sum exponentiated cannot equal this target under the stated inputs. This conclusion says nothing against convergence to the target. It identifies why exact finite evaluation followed by the period test is insufficient. It also rules out manufacturing a new period value by a nonconstant rational function over $\mathcal P$ of finitely many of the independent tail exponentials.
+
+
+\section{What an integral comparison must supply}\label{sec:local}
+
+For $n\ge 0$ put
+\[
+ b_p(n)=v_p(\#\Sel_{p^n}(E/\Q))-nr-v_p(\#E(\Q)[p^n]).
+\]
+Take $b_p(0)=0$. Kummer theory gives $b_p(n)=\log_p\#G[p^n]$. Thus if the elementary divisors at $p$ have exponents $e_j$, then
+\[
+ b_p(n)-b_p(n-1)=\#\{j:e_j\ge n\},\qquad
+ s_p^*:=v_p(\#G)=b_p(n)\quad\text{once }b_p(n+1)=b_p(n).
+\]
+This is a stopping rule for each given prime, consistent with \cite[Corollary 30.1]{Fin}. It includes rational $p$-torsion. In the torsion-free-at-2 case of the tower in \cite[Theorem 6.15]{Cond}, the dimension at level $j$ of the image in $\Sel_2$ is $r+\#\{i:e_i\ge j\}$. Indeed the divisible group contributes $r$ and multiplication by $2^{j-1}$ on each finite summand contributes precisely this indicator. Summing the excess dimensions gives $s_2^*$ for the \emph{actual} tower. A Markov law for varying curves gives no such sum for a specified curve.
+
+\paragraph{Rationality and integral indices.}
+Take any independent list $P$ of size $r$ with free index $I$, and put $B_P=(B(P_i,P_j))$. A rational comparison would give
+\[
+ q_P=\frac{a(E)}{\Omega\det B_P}\in\Q_{>0}.
+\]
+In rank two the numerator is $L''(E,1)/2$ and the determinant is $H(P_1)H(P_2)-B(P_1,P_2)^2$. For each rational prime $p$ the precise remaining identity is
+\begin{equation}\label{eq:p}
+ v_p(q_P)=s_p^*+\sum_{\ell\mid N}v_p(c_\ell)-2v_p(t)-2v_p(I).
+\end{equation}
+No valuation of an arbitrary real number is intended. Given rationality, \eqref{eq:p} for every $p$ is necessary and sufficient by positivity and unique factorization. In determinant language $q_P(P_1\wedge\cdots\wedge P_r)^{\otimes2}$ is independent of $P$, and its coefficient ideal in the square of the full determinant lattice must be $(C\#G/t^2)\Z_p$ for every $p$. Over $\Z_p$ one may equivalently use the zeroth Fitting ideal of $G[p^\infty]$ for $(p^{s_p^*})$, by elementary divisors.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.21\linewidth}p{.71\linewidth}@{}}
+\toprule
+Valuation & Required checks\\\midrule
+$p=2$ & Use the total real cycle, the full torsion subtraction, and the lattice index. Halving a height or passing to sign projectors with denominator two changes integral data. Theorem 2.2 of \cite{O} stops at $s_2=1$.\\
+$p\mid N$ & Keep the complete Euler factor and the component index separately. At a split multiplicative prime $L_p(1)^{-1}=1-1/p$, at nonsplit $1+1/p$, and at additive reduction $1$. Compute the component number separately. Include wild primes 2 and 3.\\
+Good $p$ & Include $v_p(c_\ell)$ at \emph{other} primes, rational torsion, and saturation. No ordinary, supersingular, irreducibility, or isogeny shortcut to \eqref{eq:p} is used.\\\bottomrule
+\end{tabular}
+\end{center}
+For a local measure check, \cite[Lemma 3.7]{O} gives the volume
+$c_\ell L_\ell(E,1)^{-1}$ with the minimal differential by counting nonsingular residue points. At $\ell=p$ its valuation is the length of the local $p$-power torsion minus the exponent of the formal logarithm image lattice. The local measure calculation does not compare the global analytic element. A real component factor that is a unit at odd primes need not be one at two.
+
+\subsection{Recovering the free determinant from auxiliary reductions}\label{sec:probes}
+The split tests of \cite[Lemma 6.20 and Proposition 6.23]{Cond} suggest a different question from their distribution problem. Which functionals on the \emph{fixed} curve can one actually obtain from good reductions? The following argument needs no distribution of Selmer ranks.
+
+\begin{theorem}[Reduction tests with bounded loss]\label{thm:probes}
+Write $M=E(\Q)/E(\Q)_{\rm tors}$ and fix any $p$, including 2 and primes dividing $N$. Exclude an arbitrary finite set of auxiliary primes containing those dividing $pN$. There exists $c=c(E,p)\ge0$ such that for every $n\ge1$ there are finitely many remaining primes $\ell$ with the following property. Each functional $M\to\Z/p^n$ can be evaluated by a sum of characters of
+$E(\mathbf F_\ell)/p^{n+c}$ with values in $\Z/p^{n+c}$ followed by division by $p^c$ on the image of rational points. The sum kills rational torsion. At level $n=1$ no loss is necessary.
+\end{theorem}
+\begin{proof}
+Let $m$ denote a depth. If $P$ reduces to a $p^m$ multiple at every allowed prime, its Kummer cocycle in $H^1(\Q,E[p^m])$ is trivial on every cyclic subgroup of the finite Galois group acting on $E[p^m]$ and the $p^m$-division points of $P$. Indeed the division fiber is finite étale at good primes away from $p$. A fixed point of Frobenius is exactly local solvability in the residue field. Every conjugacy class occurs by Chebotarev. In particular on the kernel acting trivially on $E[p^m]$ the cocycle is zero, and it descends to the image $H_m$ on $E[p^m]$.
+
+By Bogomolov's homothety theorem (as in \cite[\S6.5]{O}), the $p$-adic Galois image contains a scalar $a\ne1$. Take $c=v_p(a-1)$. For a cocycle $f$ on $H_m$, comparing the two orders of multiplication with that central scalar gives
+$(a-1)f(g)=(g-1)f(a)$. Thus $p^c$ kills the descended class. At $m=1$ a Sylow $p$-subgroup of $H_1\subseteq{\rm GL}_2(\mathbf F_p)$ is cyclic, so restriction and corestriction already kill the class without loss.
+
+The source $E(\Q)/p^m$ is finite, so finitely many reductions have the same joint kernel as all reductions. At $m=n+c$ this kernel is killed by $p^c$, by Kummer injectivity. Any functional on $M$ modulo $p^n$, multiplied by $p^c$ in $\Z/p^m$, kills this kernel (project first to the free quotient). It therefore factors through the image. Characters of a subgroup of a finite abelian group of exponent dividing $p^m$ extend to the group, by divisibility of $\Q/\Z$ and restriction to its $p^m$-torsion. Decompose the extension into its coordinate characters. This proves the assertion including the separate depth-one case.
+\end{proof}
+
+In particular choose $r$ tests giving a dual basis modulo $p^n$ after division. On a list of index $I$ their evaluation matrix has determinant of truncated valuation $\min(n,v_p(I))$ by change of basis. The same calculation for two columns is the test missing from a single localization. The theorem supplies the arithmetic functionals. It does not assert that analytic or cohomological classes can be contracted against them compatibly. The loss may depend on $p$, and there is no claim that arbitrary prime-power classes are detected without loss.
+
+
+\subsection{Three concrete intermediate tasks}
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+\item \emph{Analytic realization.} Construct an ordinary period quotient for the Mellin coefficient independently of the BSD prediction. To prove rationality one could show its ratio with \eqref{eq:border} is constant on the joint comparison locus, with rational descent of that constant. Constancy over $\overline{\Q}$ alone gives at most algebraicity. Criterion~\ref{crit:period} would test the result curve by curve.
+\item \emph{Integral comparison.} Construct a rational determinant tensor from that realization. Identify the lattice it generates, after removing $C/t^2$, with the Fitting ideal above times the full determinant square. One sufficient method is to compute its coordinates on enough integral tests to generate the dual lattice at $p$ and show the ideal of their values is exactly $(p^{s_p^*})$. For a rank-one lattice this follows immediately by taking the minimum valuation of the coordinates. Over $\Q_p$, nonzero tests alone lose that minimum. In rank two, two local functionals on the free group must have a unit determinant to form a dual basis on the integral lattice. A common factor of $p$ in their determinant shifts the squared volume by twice its valuation.
+\item \emph{Comparison of the limit.} Alternatively, for rank two, identify
+$-2\int_0^\infty U(y)y^{-3}\dd y$ directly with the logarithm of the quotient of the four arithmetic determinants including their finite factors. This would bypass rationality as a separate input. Equality of the leading quadratic asymptotics of the four $U_F$ cannot do this. Even a compactly supported perturbation of $U$ can change this integral. This observation concerns the asymptotic estimate, not a modification of an elliptic $L$-function.
+\end{enumerate}
+
+\begin{proposition}[Residual ambiguity and a one-sided test]\label{prop:res}
+Suppose $Q_E$ is rational. If \eqref{eq:p} holds outside a finite set $S$, then
+$\delta(E)=\prod_{p\in S}p^{d_p}$ with $d_p=v_p(Q_E)-s_p^*$. If $S$ contains two different primes, even arbitrarily small open real error bars around 1 cannot isolate 1 among these possibilities. If instead $Q_E/\#G$ is known to be an integer, it suffices to certify $Q_E<2\#G[m]$ for one $m\ge1$.
+\end{proposition}
+\begin{proof}
+Use unique factorization. The log ratio of distinct primes is irrational, so integer combinations of their logs are dense in $\R$, even after doubling all exponents. In the last case the positive integer is at most $Q_E/\#G[m]<2$.
+\end{proof}
+
+With a single missing prime $p$ the interval $(1/p,p)$ for the discrepancy suffices. If $Q_E$ is known to be an integer, the count needed to test equality has a finite version: require $\#G[Q_E]=Q_E$ and exclude all further primary growth. For primes dividing $Q_E$ use the stopping rule above, and for every prime outside its support one must still exclude nonzero $G[p]$. Finiteness alone does not specify a cutoff. In abstract finite alternating groups one can add a hyperbolic pair $(\Z/q)^2$ outside any tested list without altering the list. This is a statement about the information in those observations, not an assertion that such groups arise on the same curve.
+
+\section{A rank-two descent and numerical diagnostics}\label{sec:data}
+
+\begin{proposition}\label{prop:descent}
+For Cremona 1088j1 and 1088j2 the ranks are two, $G[2^\infty]=0$ on both, and the entire groups $G$ are isomorphic. The products $\Omega RC/t^2$ coincide. On a full basis the right sides of \eqref{eq:p} at 2 are respectively $0$ and $1$.
+\end{proposition}
+\begin{proof}
+Translate the two $x$ coordinates by $-3$ and $+7$, respectively, to obtain the dual pair
+\[
+ E:y^2=x(x^2+10x+8),\qquad E':y^2=x(x^2-20x+68).
+\]
+For $y^2=x(x^2+ax+b)$ use the standard 2-isogeny with new coefficients $-2a,a^2-4b$ and kernel generated by $(0,0)$. Recall why the descent test works. The map has first coordinate $x+a+b/x=y^2/x^2$ and second coordinate $y(1-b/x^2)$. The inverse quadratic for the first coordinate has discriminant $x'^2-2ax'+a^2-4b=y'^2/x'$. Thus the connecting class on the target is $x'$ modulo squares off the kernel, with class $a^2-4b$ at $(0,0)$ by the same quadratic, and 1 at infinity. The dual uses the analogous formula after scaling by squares. These are the Kummer maps into $H^1(\Q,\mu_2)=\Q^*/\Q^{*2}$.
+
+For a local point at a prime away from $b$, negative valuation of $x$ forces $3v(x)$ even, and positive valuation forces $v(x)$ even. On $E$ the possible global locally soluble classes are therefore generated by $-1,2$. Both generators are obtained from the classes of $(-2,4)$ and $(0,0)$. On $E'$ the quadratic factor has two positive roots and $x$ cannot be negative. Only $2,17$ are needed, realized by $(2,8)$ and $(0,0)$. Thus both isogeny Selmer groups equal their global point images of order four. By the isogeny Kummer sequences the corresponding kernels on $\Sha$ vanish. The composites are multiplication by two, giving the assertion on the primary parts and isomorphism on the odd parts.
+
+Each curve has exactly one nonzero rational point of order two, and counting modulo 3 and 5 gives orders 6 and 10, so $t=t'=2$ (use prime-to-residue-characteristic injection at each). Each isogeny has index four on points and kills the rational torsion, hence index two on free quotients. The composite has free index four, giving rank two. Pullback multiplies canonical heights by the degree two, so $4R'=2^2R$. The displayed isogeny preserves the differential and is onto on real points by the positive squareclass test on $E'$. Its real kernel has order two, so $\Omega'=\Omega/2$.
+
+For detail on the integral models, the discriminants are $2^{12}17$ and $2^{15}17^2$. A lowering at 2 by $x=4X+h$, $y=8Y+4sX+u$ requires $s$ even, $4\mid u$, and $4\mid 3h+a-s^2$. Thus $h$ is $2$ or $0$ modulo 4, respectively. But $3h^2+2ah+b-2su$ is respectively $12$ or $4$ modulo 16, precluding a lowering. The minimal models have multiplicative types $I_1,I_2$ at 17 since $c_4$ is a unit. Their component numbers are 1 and 2. Both have additive reduction at 2. The point $(0,0)$, the other point used above on each curve, and their sum (abscissa $-4$ or $34$) all reduce to the singular point. Their classes give at least four components: the two classes are nonzero, and the second cannot equal the first, which has order two. The additive component bound of four gives equality. Thus $C=4,C'=8$, proving all the claims.
+\end{proof}
+
+In particular the analytic coefficients are identical by isogeny and so are the discrepancies. This gives an exact relative check, yet the possible common absolute discrepancy remains. Even the proven vanishing of the two-primary groups gives no valuation of a real number before rationality or an equivalent comparison is established.
+
+\paragraph{Independent inputs.}
+The following are Cremona labels, minimal coefficients, and generators from \cite{Data}. We compare with the period, regulator, Tamagawa product, and leading coefficient in \texttt{allbsd}. Its analytic Sha column is never used as an arithmetic input.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Label & $[a_1,a_2,a_3,a_4,a_6]$ & $P_1,P_2$ & nontrivial $c_\ell$\\\midrule
+389a1 & $[0,1,1,-2,0]$ & $(0,0),(1,0)$ & none\\
+916c1 & $[0,0,0,-4,1]$ & $(0,1),(2,1)$ & $c_2=3$\\
+1088j1 & $[0,1,0,-25,39]$ & $(1,4),(5,8)$ & $c_2=4$\\
+1088j2 & $[0,1,0,-65,-161]$ & $(-5,8),(11,24)$ & $c_2=4,c_{17}=2$\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The PARI/GP computation in \texttt{check.gp} gives the following rounded values. $B_{12}$ records the off-diagonal contribution required in rank two.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Label &$\Omega$&$B_{12}$&$R$& bordered $\Omega R$&$L''(1)/2$&$Q_E$\\\midrule
+389a1 &4.980425& .058523& .152460& .759317& .759317&1.000000\\
+916c1 &3.902126&$-.075509$& .136468& .532516&1.597548&1.000000\\
+1088j1 &3.438877& .278449& .531666&1.828333&1.828333&1.000000\\
+1088j2 &1.719439& .201784& .531666& .914166&1.828333&1.000000\\\bottomrule
+\end{tabular}
+\end{center}
+
+For a second evaluation of \eqref{eq:border} take $m=\operatorname{lcm}(2,C)$, $T=3U_1$ and real elliptic logarithms $x_i,y_j,z$ of $U_i,U_j,T$ in their respective slots. With $\sigma,\zeta$ the Weierstrass functions and $\eta$ the quasi-period for $w$, the addition law gives
+\[
+ u_i=w\zeta(x_i)-\eta x_i,\quad v_j=y_j,\quad
+ M_{ij}=\log\left|\frac{\sigma(z+y_j-x_i)\sigma(z)}
+ {\sigma(z+y_j)\sigma(z-x_i)}\right|+\zeta(x_i)y_j-\Delta_{ij}d .
+\]
+Indeed the differential in the proof pulls back to
+$(\zeta(z-x_i)-\zeta(z)+\zeta(x_i))\,\dd z$.
+This tests the common normalization separately from \texttt{ellheightmatrix}. On 916c1 the prime 2 contributes to the valuation at 3. On 1088j2 the prime 17 contributes at 2. Doubling one generator would divide the computed $Q_E$ by four if the index correction were omitted.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Label & $(D_1,D_2)$ & $S_2(10^3)$ & $S_2(10^4)$ & $S_2(10^5)$ & log ratio\\\midrule
+389a1 &$(-7,-55)$&$-2.34442$&$-2.68399$&$-2.93400$&$-3.19476$\\
+916c1 &$(-15,-71)$&$-2.12726$&$-2.65627$&$-2.94920$&$-3.40926$\\
+1088j1, j2 &$(-15,-47)$&$-1.62235$&$-1.84044$&$-1.87636$&$-1.93057$\\\bottomrule
+\end{tabular}
+\end{center}
+The last column uses the four analytic coefficients, with first derivatives for the two negative twists and a central value for their product. It checks the scale of convergence in \eqref{eq:mix}. The finite sums are still appreciably different. These floating-point calculations certify neither nonvanishing nor a valuation. They use no interval bounds.
+
+\paragraph{Exact checks of the reduction tests.}
+The routine \texttt{detect} enumerates all points of the indicated finite groups and their $p$-multiples. For each nonzero coefficient vector modulo $p$ it tests whether the corresponding combination of the listed points belongs to those multiples. It appends a generator of rational torsion modulo $p$ when present. The intersection of surviving nonzero vectors is empty in every entry.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Label & $p=2$ & $p=3$ & $p=5$\\\midrule
+389a1 & $3,11$ & $5,17$ & $19,41$\\
+916c1 & $7,23$ & $5,7$ & $11,17$\\
+1088j1 & $3,5,13$ & $7,31$ & $37,61$\\
+1088j2 & $3,7$ & $7,31$ & $37,61$\\\bottomrule
+\end{tabular}
+\end{center}
+These are auxiliary primes $\ell$, not valuation claims for $L$-values. In the documented rank-two groups the lists are saturated at the three tested primes. This finite check is independent of the floating-point evaluations.
+
+\section{The mixed limit and the arithmetic target}\label{sec:end}
+The two constructions now meet at a single question. For a rank-two curve, is
+\[
+ \exp\left(-2\int_0^\infty U(y)y^{-3}\,\dd y\right)
+ =\frac{A(E)A(E_{12})}{A(E_1)A(E_2)}\ ?
+\]
+The right side has an explicit period determinant with a discrete arithmetic multiplier. The left side uses simultaneous Frobenius traces and the entire range of scales. A useful first advance would be an independent realization of this limit on the same comparison space as the height integrals. One would then still need to identify its rational structure and its integral lattice. For ranks above two Corollary~\ref{cor:thin} gives the corresponding analytic expression. The exact absolute formula cited here covers ranks zero and one at every prime. There is no general higher-rank analytic valuation conclusion, including at good primes. All proofs in this companion are written. No Lean declaration in the conductor or period libraries proves this comparison.
+
+\clearpage
+\section{Derivatives in auxiliary character variables}
+Let $E/\Q$ have conductor $N$, positive rank $r$, and primitive real period $w$ for a minimal differential $\omega$. For the integral modular construction use the optimal elliptic quotient of $J_1(N)$ followed by the quotient by cusp differences as in \cite[\S4]{two}. Work on this curve, or transport the rational identities by an isogeny with the corresponding differential and lattice changes. Write $V=T_pE\otimes\Q_p$ and use the Weil pairing $e$ with values in $\Q_p(1)$. By \cite[Theorem 1.1]{Fin}, the rational Selmer space is $E(\Q)\otimes\Q_p$. Choose a basis $P_1,\ldots,P_r$ of the free lattice and write $b_i=\log_\omega(P_i)$.
+
+A tame variable sends a chosen generator of a cyclic quotient of $(\Z/\ell)^\times$ to $1+X$ for an auxiliary good prime $\ell\ne p$. At depth $m$ take an even surjection $\lambda_\ell:(\Z/\ell)^\times\to\Z/p^m$ killing the finite primes in a fixed support $S$ containing $p$, infinity, and the bad primes. We can enlarge the killed list. Write $\lambda_\ell$ also for the associated global character. Its restriction at $p$ is zero. Different auxiliary primes carry independent variables.
+
+For a list of distinct moving primes put $B=\prod_j\ell_j$ and
+\[
+ e_B=\prod_{\ell\mid B}\frac{\#E(\F_\ell)}{\ell},\qquad
+ P_q^*=L_q(E,1)^{-1},\qquad
+ D=(c^2-c)(d^2-d)\prod_{q\in S_f}P_q^* .
+\]
+Use the smoothed square-order class $z_B$ with smoothing integers $c,d>1$ prime to $6NBp$ and the support, congruent to 1 modulo $N$. Its dual exponential at $p$, coefficient by coefficient in the finite group ring, is $Z_B\omega$. We need two features of the construction.
+\begin{enumerate}[label=(\roman*)]
+\item The class is integral and unramified outside $S$ and $B$. Forgetting a moving variable gives the good-prime norm operator
+$1-a_\ell[\ell]/\ell+[\ell]^2/\ell$ in rational cohomology. Its constant term is $e_\ell$.
+\item At every finite character $\nu$ of our quotient the coordinate is
+\begin{equation}\label{eq:kato}
+ Z_B(\nu)=\Delta_\nu L^{(S_f B)}(f,\nu,1)/w,\qquad
+ \Delta_\nu=(c^2-c\nu(c)^{-1})(d^2-d\nu(d)^{-1}).
+\end{equation}
+Orient the element by the common sign in the period law. Superscripts omit local factors. The algebraic coordinates are read in the fixed $p$-adic realization.
+\end{enumerate}
+
+\paragraph{Scope of the inputs.}
+These are the square construction and period calculation of \cite[\S4, Propositions 4.4--4.5]{two} at 2 and \cite[\S5.1, Propositions 5.2 and 5.4]{O} at odd primes. At odd $p$ the introduction to \S5 imposes low rank, so we specify why its initial construction applies here. Take $A=1$, a square level supported on $S_f B$ divisible by $N$ and $p^6$, and the integral combination of relative Manin edges of evaluation one from Lemma 5.1. Take the unnormalized trace of (5.2) and apply the edge map and relative elliptic push. The division traces and distribution relation for the units give the integral class. Excluding pairs in a common line at $\ell$ subtracts $a_\ell[\ell]/\ell$ and adding back the central intersection contributes $[\ell]^2/\ell$. The residue computation of Lemma 5.3 and the square trace unfolding of Proposition 5.4 evaluate each edge with factor $\delta_\xi(a)$, which sums to one. These operations on the marked modular curve and the elliptic quotient use neither the rank nor non-CM open image. We use only rational norm compatibility and integral classes individually. We do not invoke the determinant divisibility or central comparison in the subsequent sections.
+
+Take $m\to\infty$ with the Frobenius matrices converging to determinant-one matrices with no eigenvalue 1. Fix compatible root bases for the residue characters. Take simultaneous subsequential limits through degree $r$. The height matrices $H_j$ are specified in \S\ref{sec:height}. Subscripts in brackets denote homogeneous degree.
+\begin{theorem}\label{thm:shape}
+For each $p$ the limiting coordinate $F=\lim Z_B/(D e_B)$ satisfies
+\[
+ F_{[0]}=\cdots=F_{[r-1]}=0,\qquad
+ F_{[r]}=\kappa_p\,\det\left(\sum_j X_j H_j\right).
+\]
+Here $\kappa_p\in\Q_p$ is independent of the chosen auxiliary lists and limits for the fixed data, basis, and conventions. Lists with matrices spanning all symmetric matrices exist. The scalar may a priori be zero. Theorem~\ref{thm:bound} bounds its valuation from below at suitable ordinary or supersingular primes. The statement is rational at $p$, including $p=2$ and $p\mid N$.
+\end{theorem}
+In particular the degree-two expression on a single direction is $\kappa_p(h_{11}h_{22}-h_{12}^2)$. This is a constraint on actual central values in character families.
+
+\section{Simultaneous height directions}\label{sec:height}
+Choose cocycles $x_i$ representing the basis and write $x_i\cup x_j$ for the scalar cup using $e$. Choose cochains $k_{ij}$ with
+\[
+ \dd k_{ij}=-x_i\cup x_j,\qquad
+ k_{ij}(g)-k_{ji}(g)=e(x_i(g),x_j(g)).
+\]
+Here $\dd$ is the inhomogeneous cochain differential. The first equation is soluble because the local Kummer images are isotropic and $H^2(\G_{\Q,S},\Q_p(1))$ injects into local cohomology. This injection follows at finite levels from the Kummer sequence on $\Z[1/S_f]$ with trivial Picard group and the Brauer local-global injection, then by inverse limits and rationalization. For the second equation apply $\dd$ to $e(x_i,x_j)$ evaluated pointwise. Choose one order of each pair and define the reverse by the equation. All cochains have bounded denominators. The same choices work over $\F_5$ for a basis of the full residual Selmer group, with $\mu_5$ as scalar module.
+
+At Frobenius $g$ with Tate action $A$ put
+\begin{equation}\label{eq:h}
+ h_{ij}(g)=k_{ij}(g)-e(x_i(g),A(A-1)^{-1}x_j(g)).
+\end{equation}
+Evaluate in the root basis supplied by the local power-residue character, with consistent reciprocity sign. Take limits as above, or in the residual case require $\ell\equiv1\bmod 5$ and $5\nmid\#E(\F_\ell)$. The matrix $H=(h_{ij})$ is symmetric in the limit or in the residual field. Indeed, writing $w_i=(A-1)^{-1}x_i(g)$, the difference of transposed entries is $(1-\det A)e(w_i,w_j)$. The inverse matrices have bounded denominators in a limiting list. A change of primitive adds a scalar cocycle, whose evaluation vanishes at the required precision for characters killing $S_f$, by the $S$-unit Kummer sequence and evenness. Formula \eqref{eq:h} is the off-diagonal form of \cite[(5.8)]{O}. For rational points it computes the biextension pairing by correcting the division lift in the second slot by $w_j$, as in \cite[Lemma 6.6]{two}.
+
+\begin{lemma}\label{lem:span}
+The rational limiting matrices span $\Sym_r(\Q_p)$ for every $p$. In the residual setting with $p=5$ and full $\mathrm{GL}_2(\F_5)$ image, the matrices span $\Sym_s(\F_5)$, where $s=\dim\Sel_5(E/\Q)$.
+\end{lemma}
+\begin{proof}
+First take the rational case. Let $K=\Q(E[p^\infty])$ and $R$ be obtained by adjoining all $p$-power roots of unity and all $p$-power roots of the finitely many integers to be killed, including $-1$. On $\G_K$ the simultaneous values $x=(x_1,\ldots,x_r)$ are additive and span $V^r$. Indeed $H^1(\operatorname{Gal}(K/\Q),V)=0$ by the central homothety argument of Theorem~\ref{thm:probes}. The representation is semisimple with endomorphism ring $\Q_p$ by Faltings and $\operatorname{End}_{\Q} E=\Z$. A proper submodule would give a nonzero linear combination vanishing on $\G_K$, contradicting Kummer independence. This uses the full rational Galois group even in the CM case.
+
+Restriction to $\G_{KR}$ retains the span. Otherwise a nonzero quotient of $V^r$ would be spanned by a quotient of $\operatorname{Gal}(KR/K)$ on which conjugation acts cyclotomically. A nontrivial central scalar $a$ in the Tate image acts by $a$ on the former and $a^2$ on the latter. There are also elements of $\G_R$ with determinant one and no eigenvalue 1. Indeed the image of $\G_R$ in the determinant-one Tate group has finite index. The quotient is a quotient of the radical group over the cyclotomic field, with scalar conjugation by $a^2$ but trivial conjugation in the Tate group, hence finite (take $a^2\ne1$ and use finite generation over $\Z_p$). For non-CM curves use the open image theorem. For CM curves use the open subgroup of units of the CM algebra over its field of definition, whose norm-one subgroup contains elements arbitrarily close to 1 with neither eigenvalue 1.
+
+For the residual case take $K=\Q(E[5])$ and either the first radical level or all levels of $R$. The same argument uses the center and simplicity of the standard plane. Evaluation on $\G_K$ is now surjective onto the direct sum, since every proper submodule of a sum of copies of a simple module is killed by a nonzero linear combination. Restriction to $\G_{KR}$ retains surjectivity: the image of $\G_R$ contains $\mathrm{SL}_2(\F_5)$ because the radical extension is solvable and this subgroup is perfect. A possible lost quotient would be a quotient of the image of $\G_K$ in $\operatorname{Gal}(R/\Q)$, on which $\G_R$ acts trivially, impossible for the standard plane. Use $-1$ as Tate action.
+
+On the joint kernel take two elements with translation values $u,v$. Their commutator has zero translation and central entries
+\[
+ e(u_i,v_j)+e(u_j,v_i).
+\]
+This follows by multiplying cochains using $\dd k_{ij}=-x_i\cup x_j$. These matrices span all symmetric matrices, including the diagonal with its factor two. Multiplying a fixed admissible Frobenius target by such commutators translates \eqref{eq:h} by those matrices without changing its Tate action. Chebotarev at each finite precision gives distinct auxiliary primes with lifts realizing the targets, with compatible residue bases and splitting in the required radical levels. At 2 include the extra cyclotomic level for evenness. No integral division by 2 is made in the dyadic assertion.
+\end{proof}
+
+\section{From cup reciprocity to a determinant}\label{sec:cup}
+\begin{lemma}[Polynomial step]\label{lem:matrix}
+Let $H(X)=\sum_j X_jH_j$ with the $H_j$ spanning the symmetric $s$ by $s$ matrices over a field of characteristic different from two, and let $b\ne0$ be a fixed column. If $Hv=bW$ with polynomial entries, then $\det H$ divides $W$. For $W$ homogeneous of degree less than $s$ one has $W=v=0$, and in degree $s$ one has $W=c\det H$.
+\end{lemma}
+\begin{proof}
+Make a linear change of variables to generic symmetric entries plus unused variables. The symmetric determinant is irreducible. Over an algebraic closure singular symmetric matrices form the irreducible closure of $YY^{\mathsf t}$ for $Y$ of size $s$ by $s-1$, and the determinant is reduced since a cofactor is nonzero at a matrix of rank $s-1$. At least one entry of $\adj(H)b$ is a nonzero polynomial of degree $s-1$, by evaluating at the identity. Multiply by the adjugate and use coprimality. The case $s=1$ is immediate.
+\end{proof}
+The polynomial identities below hold in formal variables. At a finite stage the group ring has relations $(1+X_j)^{p^m}-1$. In any fixed total degree $a$ these disappear modulo $p^{m-\lfloor\log_p a\rfloor}$ for $a\ge1$, by the binomial formula. At residual level one they disappear through degree four for $p=5$.
+
+\begin{lemma}[Successive cup equation]\label{lem:cup}
+Suppose degrees below $a$ of the global cocycle have been removed by coboundaries at the working precision, and the dual exponential vanishes through degree $a$. In the rational limit the degree-$a$ class has the form $\sum_i v_i(X)x_i$ with $v_i$ homogeneous of degree $a$. In the chosen orientations,
+\begin{equation}\label{eq:cup}
+ H(X)v(X)=\pm b\, Z_{[a+1]}(X).
+\end{equation}
+The sign is common to all entries. At residual level use the Selmer basis and the singular local coordinate and its dual column as specified in \S\ref{sec:five}.
+\end{lemma}
+\begin{proof}
+The lowest surviving term is an ordinary cocycle. At a moving place its possible ramification is bounded. The inertia restriction is in the kernel of $A-\ell$ on the finite module, by tame conjugation, since the representation is unramified. The valuations of these determinants are bounded because $\ell\to1$ in $\Z_p$ and the limiting $A-1$ is invertible. Thus one fixed power of $p$ removes this ramification, independently of the stage. Over $\F_5$ the kernel is zero at the allowed primes.
+
+Here are details of passage to the rational limit. Work through degree $r$ and at precisions tending to infinity. After clearing the bounded ramification loss, the leading coefficient classes inflate from fixed support. At each fixed precision $H^1$ there is finite. A diagonal subsequence gives compatible classes, hence classes with Tate coefficients by the inverse limit sequence (finite $H^0$ gives zero derived limit). Undo the fixed multiplier rationally. The local classes at $p$ agree with the limits of the corresponding integral group coefficients since all characters are trivial there. The local dual exponential is continuous with bounded denominators on this fixed lattice. Its kernel is the Kummer space. At the other finite places rational $H^1$ is zero by local duality and Euler characteristic. Finiteness of Sha now places the limiting global coefficients in the indicated rational Selmer space.
+
+After clearing denominators, the limiting expression in the basis and the stage coefficient agree up to coboundary at precisions tending to infinity, by diagonal extraction. Kill any fixed-support integral torsion by a common power of $p$. Lift each correcting zero-cochain in degree $a$ to the truncated twisted module and subtract its twisted coboundary. This preserves lower degrees and the local class at $p$. When $v=0$ this removes the entire degree. There are only finitely many steps, so all fixed losses are harmless after passing to $\Q_p$. Equivalently, at each step keep a lower precision tending to infinity on which all the stated cochain equalities are exact.
+
+Write $\Lambda=\sum_j X_j\lambda_{\ell_j}$. The next coefficient satisfies $\dd z_{a+1}=-\Lambda\cup\sum_i v_i x_i$ up to the choice of inverse action. For each basis entry $x_l$, the scalar two-cochain
+\[
+ z_{a+1}\cup x_l+\Lambda\cup\sum_i v_i k_{il}
+\]
+is closed. Sum its local invariants. At $p$ the result is $Z_{[a+1]}b_l$ by local duality. At the other fixed places the character is zero and rational contributions vanish, including at infinity. At a moving prime the other characters are unramified. Use $x_l=\dd w_l$ there with $w_l=(A-1)^{-1}x_l(\Fr)$, after bounded clearing. The local class is represented by
+$\Lambda\cup\sum_i v_i(k_{il}-x_i\cup w_l)$.
+The second factor is unramified and closed. Only the ramified component of $\Lambda$ contributes, and evaluation is exactly \eqref{eq:h} up to one reciprocity sign. At all remaining primes the cup is unramified. This proves \eqref{eq:cup}.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:shape}]
+First take a spanning list. The constant term of $Z$ vanishes by positive rank, \cite[Theorem 1.1]{Rk}, and \eqref{eq:kato}. The column $b$ is nonzero because the kernel of the local elliptic logarithm is torsion. Apply Lemmas~\ref{lem:cup} and \ref{lem:matrix} successively for $a=0,\ldots,r-1$. All lower terms disappear, and the degree-$r$ term is proportional to the determinant. In particular for $r\ge2$ the untwisted global smoothed class itself vanishes rationally, by the nonzero scalar norm at augmentation.
+
+Adjoin any further list and set the new variables to zero. By the norm relation all nonconstant terms of the extra Euler operators multiply lower terms which vanish. The constant terms are precisely the extra factors of $e_B$. Thus the scalar after division by $D e_B$ agrees on restriction to a spanning list. To compare two lists pair their stages and choose one fresh spanning list avoiding both at each stage, then take common subsequences preserving the given limits. One can lower the character orders in comparing the two sequences to the lesser depth by projection, which preserves fixed-degree coefficients modulo powers tending to infinity. This proves uniqueness and gives the identity also on nonspanning lists.
+\end{proof}
+\section{A finite version and a descent}\label{sec:five}
+
+Here is an integral consequence that does not require a conjectural comparison of regulators. We give the criterion at 5 to keep its range and hypotheses explicit.
+
+\begin{proposition}\label{prop:bound}
+Use the integral curve and classes in \S8 at $p=5$. Suppose the residual image is full, reduction at 5 is good with $5\nmid\#E(\F_5)$, and $E(\Q_q)[5]=0$ for $q\in S_f$ away from 5. Suppose the localization of $\Sel_5$ at 5 is nonzero. Put $s=\dim_{\F_5}\Sel_5$. At depth one use only auxiliary primes with $5\nmid\#E(\F_\ell)$. Put $W_B=5Z_B\bmod5$ in the group ring and suppose its constant term is zero for every list. In total degrees $j\le4$ one has
+\[
+ W_{B,[j]}=0\quad(j<s),\qquad
+ W_{B,[s]}=u e_B\det\Big(\sum X_j H_j\Big)\quad(s\le4)
+\]
+for one $u\in\F_5$. In particular any nonzero coefficient through degree four bounds $s$ from above by its degree.
+\end{proposition}
+\begin{proof}
+The formal logarithm identifies the pro-5 completion of $E(\Q_5)$ with $5\Z_5$. The local group $H^1(\Q_5,T_5 E)$ maps onto $H^1(\Q_5,E[5])$ since local $H^2$ vanishes by duality and absence of local 5-power torsion. The local Kummer submodule is saturated by the Kummer sequence. The perfect local pairing induces duality between this submodule and the quotient, since the Kummer image is self-annihilating. By the defining adjunction of the dual exponential the singular coordinate is therefore $5\exp^*/\omega$ with image $\Z_5$. Modulo 5 its kernel is the local Kummer line and the dual column is $\log_\omega/5$ on local representatives of the Selmer basis, up to common sign. In particular $W_B$ is well defined and $b\ne0$. At $q\ne5$ in the fixed support, $H^1$ vanishes by self-duality and Euler characteristic, or by odd order at infinity.
+
+Now work in $\F_5[X_j]/(X_j^5)_j$. On a spanning list as in Lemma~\ref{lem:span}, if the earlier cochain terms have been removed and $W_{B,[a]}=0$, the degree-$a$ cocycle is Selmer. At moving primes this uses the invertibility of $A-\ell$. Apply the finite cup equation and polynomial lemma for $a+1\le\min(4,s)$. Below $s$ the vector as well as the scalar vanishes, so we can remove this degree by a twisted coboundary. In degree $s$ we obtain the claimed determinant. To compare lists use unions and restriction as in \S\ref{sec:cup}. The rational norm identity after local application of $5\exp^*/\omega$ is an identity of integral group ring elements before reduction. All $e_\ell$ are units. No rational norm relation on global classes is reduced through possible global torsion.
+\end{proof}
+
+\begin{theorem}\label{thm:389}
+For $E\colon y^2+y=x^3+x^2-2x$ (389a1) one has
+\[
+ \dim_{\F_5}\Sel_5(E/\Q)=2,\qquad \Sha(E/\Q)[5^\infty]=0.
+\]
+In the ordered directions $P=(0,0)$ and $Q=(1,0)$, the scalar of Theorem~\ref{thm:shape} at 5 is a unit congruent to $2\bmod5$ with the orientation of \eqref{eq:kato}. For each admissible single prime as below, the modular symbol of \eqref{eq:t} satisfies
+\[
+ \theta_{\ell,[2]}=3e_\ell\det H_\ell\ X^2\bmod5 .
+\]
+\end{theorem}
+\begin{proof}
+The displayed equation is minimal with discriminant 389 and split multiplicative reduction there. We use the singleton isogeny class in \cite{Data} to identify both modular quotients up to isomorphism. The counts at $2,3,5$ are $5,6,9$, respectively, so there is no rational torsion. At 19 the group has order 15 and $3P=3Q=(3,13)$, and at 41 it has order 45 and $9P=-9Q=(14,34)$. The two resulting linear forms modulo 5 are independent and annihilate global multiples of 5. Thus $s\ge2$ and $L(E,1)=0$ by \cite{Rk} (the classical analytic rank-zero implication also suffices).
+
+Frobenius at 3 has characteristic discriminant $-8$, a nonsquare modulo 5. Inertia at 389 supplies a transvection by the Tate description since the minimal discriminant valuation is one. Irreducibility supplies a conjugate with a different fixed line. In the basis of these lines their powers give both elementary subgroups, and the cyclotomic determinant is onto. At 389 the component order is one and the nonsingular group has order 388, so there is no local 5-torsion. At 5 the parameter of $9P$ has valuation one since $v_5(x(9P))=-2$. Thus the localization of $P$ is nonzero.
+
+Take $S_f=\{5,389\}$ and $c=d=779$. Then
+\[
+ D=(779^2-779)^2\frac95\frac{388}{389},\qquad 5D\in\Z_5^\times.
+\]
+Require $\ell\nmid 5\cdot389\cdot779$ good, $\ell\equiv1\bmod5$, $5\nmid\#E(\F_\ell)$, and $\lambda_\ell(5)=\lambda_\ell(389)=0$. The constant term of $Z_B$ is zero. For the normalized newform with coefficients $a_n$ put $F(z)=\sum_{n\ge1}a_n e^{2\pi inz}/n$ with cusp limits, and write
+\begin{equation}\label{eq:t}
+ \theta_\ell=\sum_{a=1}^{\ell-1}\frac{\Re F(a/\ell)}{w}(1+X)^{\lambda_\ell(a)},\qquad
+ \tau_\ell=\sum_{a=1}^{\ell-1}\zeta_\ell^a(1+X)^{\lambda_\ell(a)} .
+\end{equation}
+The first has half-integral coefficients as explained below. The second lies over $\Z_5$ since Frobenius at 5 fixes each coefficient. It is a unit with augmentation $-1$.
+
+For a nontrivial character $\nu$, Fourier summation gives
+$\theta_\ell(\nu^{-1})=\tau_\ell(\nu^{-1})L(f,\nu,1)/w$
+by evenness, first above the real axis and then by the cusp limit. At the trivial character both sides vanish, by the Hecke relation and $F(0)=0$. Thus by characteristic-zero Fourier inversion
+\[
+ 5 Z_\ell=5D\,U\,\theta_\ell^\iota/ \tau_\ell^\iota,
+\]
+where $\iota$ inverts group elements and $U$ is the smoothing operator divided by its augmentation, integral with constant term one. The fixed omitted Euler factors are constant since 5 and 389 are killed. There is no missing $\ell$-factor at nontrivial characters. By Proposition~\ref{prop:bound} the first two degrees (zero and one) of $W_\ell$ vanish, hence also those of $\theta_\ell\bmod5$. Inversion preserves the quadratic term after these vanishings, so $W_{\ell,[2]}=-5D\theta_{\ell,[2]}\bmod5$.
+
+At $\ell=4271$ use $a^{854}=3463^{\lambda_\ell(a)}$ in $\F_\ell$. The finite calculation in \S\ref{sec:cert} gives the five sums in increasing order of the exponent,
+\[
+ (-16,18,-10,-10,18),\quad [X^2]\theta_\ell=68\equiv3\bmod5.
+\]
+Hence $s\le2$ by Proposition~\ref{prop:bound}. The exact Kummer sequence gives rank two and $\Sha[5]=0$, which excludes every nonzero element of 5-power order. This descent does not use a numerical order of Sha or a computed height.
+
+For the same character the height computation below gives $\det H_\ell=2$ modulo 5 and $e_\ell\equiv4218\equiv3$. Thus $3/(3\cdot2)=3$ in $\F_5$, giving the stated universal quadratic congruence by Proposition~\ref{prop:bound}. To pass to the rational limit choose a single compatible Frobenius target fixing the entire radical field with action $-I$ modulo 5 and invertible residual height matrix. Such targets exist by the commutator construction in Lemma~\ref{lem:span}, which allows every symmetric translation modulo 5. Projecting a deeper character to depth one preserves the quadratic coefficient modulo 5. The height formula reduces directly since $A-1$ is invertible modulo 5, using integral Kummer lifts for $P,Q$ and integral primitives (the same local-global argument as in \S\ref{sec:height}). Divide by the units $5D,e_\ell$, and the height determinant. This gives $\kappa_5\equiv-3\equiv2\bmod5$ in these directions. They are a $\Z_5$-basis by the reduction tests and rank, and are listed as global generators in \cite{Data}.
+\end{proof}
+\section{Finite certificate and checks}\label{sec:cert}
+All calculations for the descent use exact arithmetic. The accompanying file \texttt{tame.gp} specifies the full operations and \texttt{tame.txt} records the results.
+
+\paragraph{Fixing the modular symbol.}
+The optimal $X_0(389)$ parametrization has Manin constant $\pm1$ by \cite[Theorem 2.11]{manin}. There are two cusps, and $F(0)=0$, so their images coincide. Each integral between cusps is a period, and adding its conjugate gives an integral multiple of $w$. Thus $\Re F(a/\ell)/w\in\frac12\Z$. On the 65-dimensional weight-two modular symbol space, the simultaneous kernel of $T_2+2,T_3+2$, and star minus one has dimension one by rational row reduction. The real integration symbol belongs to it, since $a_2=a_3=-2$. To fix the multiple we evaluate at $2/5$.
+
+The Fricke representative $\left(\begin{smallmatrix}2N&311\\5N&2N\end{smallmatrix}\right)$ of determinant $N=389$ acts with eigenvalue $-1$ and sends $-2/5+i/(5\sqrt N)$ to $2/5+i/(5\sqrt N)$. Integration from infinity gives
+\[
+ \Re F(2/5)=2\Re F(2/5+i/(5\sqrt N)).
+\]
+With $q_0=\exp(-2\pi/(5\sqrt N))$ use $0.93827327<q_0<0.93827330$ by the alternating exponential series. Sum through 200 with the exact cosines in $\Q(\sqrt5)$ and bound the remainder by $2\sum_{n>200}n q_0^n$ using $|a_n|\le n^2$. This gives $-5.1<\Re F(2/5)<-4.8$. If $e_1>e_2>e_3$ are roots of $4x^3+4x^2-8x+1$, they lie within $0.001$ of $0.905,0.135,-2.040$, respectively, by substitution. Two arithmetic-geometric mean steps in
+\[
+ w=\pi/\operatorname{AGM}(\sqrt{e_1-e_3},\sqrt{e_1-e_2})
+\]
+give $2.4<w<2.6$. The unique possible half-integer is $-2$. Scaling the eigenline by this value and summing its evaluations from infinity to $a/4271$ gives the five sums used in Theorem~\ref{thm:389}.
+
+\paragraph{Computing the heights.}
+For $A,B\in(P,Q)$ in row and column order take $D_A=[A]-[O]$, $Z_B'=[T+B]-[T]$ with
+\[
+ (T_{ij})=\begin{pmatrix} Q&-P\\(4,8)&P\end{pmatrix}.
+\]
+The four differences $T,T-A,T+B,T+B-A$ in each case are nonzero integral affine points by the addition law. The Deligne symbol for these divisors is thus an integral lift at every good prime. At $\ell$ let $n=\#E(\F_\ell)$ and $W=T+[5^{-1}\bmod n]B$. The divisor $[W]-[T]$ represents a fifth part of $B$ in reduction. Its fivefold multiple differs from $Z_B'$ by the divisor of a function $f$,
+\[
+ \operatorname{div}f=5[W]-4[T]-[B+T].
+\]
+The change of symbol rule in the Deligne pairing gives the scalar $f(D_A)$ up to inversion. Indeed division lifts uniquely in the local pro-$\ell$ kernel, and multiplication by five in the second slot tensors the divided symbol five times. Comparing with the original symbol reduces to evaluation of this principal divisor against $D_A$. This is precisely the corrected division in \eqref{eq:h}, with a possible common orientation sign. The killed primes contribute zero. A simultaneous sign does not change a two-row determinant.
+
+For explicit evaluation let $g_{U,V}$ be the chord or tangent divided by the vertical line at $U+V$. Put $f_{m,U}=\prod_{i=1}^{m-1}g_{iU,U}$. The choice
+\[
+ f=f_{5,W}/(f_{4,T}\,g_{4T,B+T})
+\]
+has the stated divisor by cancellation. Its value at $O$ is a sign with these line normalizations. Evaluating at $A$ and applying $\lambda_\ell$ gives, at 4271,
+$\left(\begin{smallmatrix}1&4\\4&3\end{smallmatrix}\right)$.
+For transparency, the independent evaluations below display residues modulo 5. Only the first row is used to determine the scalar.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\ell$&$e_\ell$&$\det H_\ell$&$[X^2]\theta_\ell$&quotient\\\midrule
+4271&3&2&3&3\\
+4421&1&1&3&3\\
+5711&3&2&3&3\\
+6271&1&4&2&3\\
+6421&3&2&3&3\\
+7691&2&3&3&3\\
+8731&2&4&4&3\\
+8951&2&2&2&3\\
+12911&4&0&0&undefined\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{All depths for 389a1}
+For $k=5^m$, take a character of exact order $k$ with the same restrictions on the moving prime, killing $5,389$ modulo $k$. Define $\theta_\ell$ by \eqref{eq:t} with exponents modulo $k$. For every such prime and character,
+\begin{equation}\label{eq:all}
+ [X^2]\theta_\ell\equiv-\kappa_5 e_\ell\det H_\ell\pmod{k}.
+\end{equation}
+Indeed $\Sel_k$ is freely generated by $P,Q$ over $\Z/k$ by Theorem~\ref{thm:389}. The local lines in Proposition~\ref{prop:bound} lift, with $b$ primitive. The group relations have no terms through degree two modulo $k$ since $k$ is odd. The cup equations therefore hold exactly through that degree. On a list spanning modulo 5 the polynomial lemma lifts by induction. Reduce the pair $(v,W)$ modulo 5, subtract a lift of the scalar solution $(\adj(H)b,\det H)$ times its coefficient in degree two, and divide the difference by 5 to work modulo $k/5$. In degree one the reduced pair is already zero. Absorb the common sign into $b$. This gives a unique scalar modulo $k$ after Euler normalization since the determinant has a unit coefficient. Restriction from unions makes it independent of the list. Projecting from higher order preserves these coefficients modulo $k$ and the compatible heights. Taking a limiting spanning list identifies the scalar with $\kappa_5$ after division by $5D$ and $e_B$.
+
+For a character of order a proper divisor of $k$ but greater than one, the Dirichlet conductor is still $\ell$. Thus the same Gauss sum argument works on the whole group and gives \eqref{eq:all}. At $\ell=226451$ take $g=89415$ and $a^{(\ell-1)/25}=g^{\lambda_\ell(a)}$. Replacing 5 by 25 in the divisor calculation gives
+\[
+ \#E(\F_\ell)=227094,\quad H_\ell=\begin{pmatrix}12&18\\18&14\end{pmatrix},
+ \quad [X^2]\theta_\ell\equiv3\pmod{25}.
+\]
+Hence $\kappa_5\equiv-3/(19\cdot19)\equiv2\bmod25$. Formula \eqref{eq:all} gives a finite way to compute the scalar to any prescribed precision by searching for a unit determinant, guaranteed by Lemma~\ref{lem:span}. Agreement at depth two does not imply equality in $\Z_5$.
+
+\begin{corollary}\label{cor:three}
+For 389a1 one also has $\Sha(E/\Q)[3^\infty]=0$ and $\kappa_3\equiv2\bmod9$ in the same directions. The congruence \eqref{eq:all} holds with 3 in place of 5, including in the killed list.
+\end{corollary}
+\begin{proof}
+The residual image is full since the discriminant $-4$ of Frobenius at 2 is nonsquare modulo 3 and inertia at 389 supplies a transvection. For residual spanning at 3 one only needs $-I$ in the image over the radical field. Its Galois group over $\Q$ is metabelian. The first derived subgroup of $\mathrm{GL}_2(\F_3)$ contains both elementary subgroups by conjugating by diagonal matrices, hence contains $\mathrm{SL}_2$. The latter contains the two anticommuting determinant-one matrices
+$\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Their commutator is $-I$. This suffices for both the target and the no-trivial-quotient argument of Lemma~\ref{lem:span}.
+
+Here $\#E(\F_3)=6$ but $x(6P)=89566/62001$ has valuation $-2$. Thus $\log_\omega(P)$ is a unit. The formal group maps isomorphically onto $3\Z_3$ and has pro-3 index 3, so the log image is exactly $\Z_3$ with no local 3-torsion. At 389 the order 388 is prime to 3. Use the unscaled dual exponential as singular coordinate and the unscaled log as its dual. With $c=d=779$ the new $D$ is a 3-adic unit since the factor at 3 is $6/3$.
+
+The proof of Proposition~\ref{prop:bound} now works through degree two since $X^3=0$ at residual depth. The lower bound $s\ge2$ follows from rank two. At $\ell=61$, $a^{20}=47^{\lambda_\ell(a)}$, the three symbol sums are $(-4,2,2)$. The quadratic coefficient is nonzero modulo 3, so $s=2$ and $\Sha[3^\infty]=0$. The height matrix has rows $(1,1),(1,0)$ modulo 3, showing also that $P,Q$ give a basis at 3 by bilinearity. The proof at all depths carries over since $k$ remains odd. At $\ell=6067$ the order-nine calculation gives $g=4403$, $\#E(\F_\ell)=6161$, matrix rows $(8,7),(7,3)$, and $[X^2]\theta_\ell=7\bmod9$. Thus $-\!7/(6161\cdot2)\equiv2\bmod9$.
+\end{proof}
+
+\subsection{A separate dyadic descent}
+\begin{proposition}\label{prop:two}
+For 389a1, $\Sha(E/\Q)[2^\infty]=0$. Consequently $\#\Sha(E/\Q)=n^2$ for some integer $n\ge1$ prime to 30.
+\end{proposition}
+\begin{proof}
+Let $\beta$ be a root of $f(X)=X^3+2X^2-8X+2$ and put $K=\Q(\beta)$. The polynomial is Eisenstein at 2 and has discriminant $1556=4\cdot389$. It gives the full ring of integers since at 2 the root is a uniformizer in a totally ramified cubic extension, and the odd discriminant valuations are at most one. The field is totally real. Minkowski's bound $(6/27)\sqrt{1556}<9$ reduces the class group calculation to prime ideals of norm at most eight. There is a unique prime above 2, generated by $\beta$, and just one prime of norm three, generated by $\beta-1$ since $f(1)=-3$ and $f\bmod3=(X-1)(X^2+1)$. Neither 5 nor 7 admits a root. Thus the class number is one.
+
+The usual cubic 2-descent embeds $\Sel_2$ in the norm-square kernel of $K^\times/K^{\times2}$ by the map $x-\beta/2$ on points. Indeed completing the square gives $(y+1/2)^2=\operatorname{Norm}(x-\beta/2)$. The three roots identify $E[2]$ by Weil pairing with the kernel of the product on the three copies of $\mu_2$, split by the diagonal. Kummer evaluation uses the functions $x-\beta_i/2$ of divisor twice a 2-torsion point minus twice the origin. Locally we may avoid their zeros and poles since each coset of twice the local group is open.
+
+At each odd prime, negative $x$-valuation is even and all roots are integral. For integral $x$ at a prime other than 389 all the roots are distinct modulo the prime, so only a linear factor can contribute a positive valuation and the square norm forces it even. At 389 there is one simple root and one ramified pair. The simple factor works as before. In the ramified quadratic factor the root differs from its trace half by a uniformizer times a unit, since the discriminant valuation is one. If $x$ reduces to that double root then $x-\beta/2$ has normalized valuation one there, giving odd norm valuation, impossible. At 2 there is just one prime of residue degree one, so the square norm again forces even valuation.
+
+Thus each class is represented by a unit since the class group vanishes. Units modulo squares have dimension three by Dirichlet, and the norm sign is onto by $-1$. Hence $\dim\Sel_2\le2$. Rank two supplies equality and trivial 2-primary Sha. Combine the two odd descents with finiteness and the square order in \cite[\S30.2]{Fin}.
+\end{proof}
+In particular the complex identity for this curve would read
+\[
+ \frac{L''(E,1)}{2!\,wR}=2n^2,\qquad (n,30)=1,\qquad n^2=\#\Sha(E/\Q).
+\]
+The descent restricts the right side. It gives no discreteness assertion for the left side.
+
+\section{An integral bound involving the whole group}\label{sec:bound}
+
+One can keep the elementary divisors of Sha in the argument. The key is to take a determinant \emph{before} setting the auxiliary variables to zero. We use the finite models and exact duality of \cite[Lemmas 3.1--3.2]{O}. We give the details of the application since mere residual vanishing would give only a single factor of $p$.
+
+\begin{theorem}\label{thm:bound}
+Use the curve, smoothing, and positive rank of \S8. Suppose
+\begin{enumerate}[label=(\roman*)]
+\item $p$ is odd, the residual image is $\mathrm{GL}_2(\F_p)$, and $E(\Q_p)[p]=0$,
+\item $E(\Q_q)[p]=0$ for every $q\in S_f$ away from $p$.
+\end{enumerate}
+Let $\rho_p$ generate the lattice $\log_\omega E(\Q_p)$, so $v_p(\rho_p)=1-v_p([E(\Q_p):E_1(\Q_p)])$ by the formal logarithm on the kernel of reduction. Let $a=\operatorname{length}_{\Z_p}\Sha(E/\Q)[p^\infty]$ and $s=\dim_{\F_p}\Sel_p(E/\Q)$. Then
+\[
+ \rho_p D\,\kappa_p\in p^a\Z_p .
+\]
+If $\rho_p D$ is a unit this gives $v_p(\kappa_p)\ge a$, allowing infinite valuation. On a limiting list as constructed below whose residual heights span $\Sym_s(\F_p)$, the bound on $\rho_p D\kappa_p$ is an equality of valuations precisely when the degree-$s$ part of $\lim \rho_p Z_B$ is nonzero modulo $p$.
+\end{theorem}
+
+\begin{proof}
+The residual proof of Lemma~\ref{lem:span} applies verbatim to $p\ge5$, since the standard plane is simple, the center acts nontrivially, and $\mathrm{SL}_2(\F_p)$ is perfect. At 3 use the commutator argument of Corollary~\ref{cor:three}. Use a fixed number of targets acting by $-I$ modulo $p$, fixing the whole radical field, and giving a spanning list for the full residual group. Lift the targets with their cochain evaluations by Chebotarev at increasing precision. The moving local complexes are acyclic at residual level since $A-1$ is invertible and $\ell\equiv1\bmod p$. The same holds at the other finite places away from $p$ in the support by (ii). Enlarging support at the moving primes in the untwisted global complex is harmless even integrally. The inertia contribution to the localization sequence has Frobenius operator $A/\ell-1$ invertible, and wild inertia contributes nothing.
+
+\paragraph{A square presentation.}
+Write $\mathcal R=\Z_p[[X_1,\ldots,X_h]]$. At each stage use the group-ring twist with the Kummer condition at $p$, where the character is trivial. There the local complex splits as two free lines in degree one by the argument of Proposition~\ref{prop:bound} with $p$ in place of 5. Use the local log lattice $\rho_p\Z_p$ in that argument. Projection to the singular line is $\rho_p\exp^*/\omega$. At the other finite places of the support the complexes remain acyclic by derived Nakayama, and use modified cochains at infinity. The global residual invariants vanish. At augmentation the Selmer complex in degrees one and two has cohomology
+\[
+ E(\Q)\otimes\Z_p,\qquad
+ \Sel_{p^\infty}(E/\Q)^\vee
+\]
+respectively, with $\vee$ denoting Pontryagin duality. Indeed Kummer gives the first using finiteness of Sha, and Poitou--Tate with the self-orthogonal local condition gives the second by finite-level duality and passage to the limit. At residual level both dimensions are $s$, with no other cohomology by duality and absence of invariants.
+
+Take minimal free models. At each fixed Artin precision the relations $(1+X_j)^{p^m}-1$ eventually vanish, and the residual dimensions are fixed. Thus \cite[Lemma 3.1]{O} gives, after simultaneous extraction, a two-term Selmer model
+\[
+ \mathcal R^s\xrightarrow{M(X)}\mathcal R^s
+\]
+in degrees one and two. Keep the connecting column $b(X)$ from the singular line into degree two and the class in the unrestricted complex. More explicitly, the latter complex is obtained by adding the singular line to degree one with differential column $-b(X)$, by the localization triangle. The integral class therefore supplies $v(X)$ with
+\begin{equation}\label{eq:relaxed}
+ M(X)v(X)=b(X)W(X),\qquad W(X)=\lim \rho_p Z_B .
+\end{equation}
+One can take subsequences of these vectors at every finite precision since there are finitely many possibilities. At augmentation choose Smith bases with
+\[
+ M(0)=\operatorname{diag}(0_r,p^{a_1},\ldots,p^{a_{s-r}}),
+ \qquad a_i>0,\quad \sum a_i=a.
+\]
+This follows from the two cohomology groups above and the dual Kummer sequence, whose free quotient splits over $\Z_p$. The identifications at augmentation may be marked before extraction since the untwisted support changes are equivalences. Choose the kernel basis from the free points and a dual free quotient basis by Poitou--Tate. The free projection of $b(0)$ pairs with a point as $\pm\log_\omega(P)/\rho_p$. It is nonzero over $\Q_p$.
+
+\paragraph{Linear part of the presentation.}
+Modulo $p$, in dual Selmer bases, $M_{[1]}$ is $\pm\sum_j X_jH_j$ on the full residual space. On the free kernel to free cokernel at augmentation the same statement holds integrally for the free-point heights. Here is a direct check of both identifications. Deform a Selmer cocycle $x_i$ in a direction $\lambda$ over the dual numbers. Its obstruction is represented in the Selmer cone by $\lambda\cup x_i$, with zero singular component at $p$ because $\lambda$ is zero there. Pair with $x_l$ by compact-support duality. The global three-cochain has primitive $\lambda\cup k_{il}$ since $\dd k_{il}=-x_i\cup x_l$. At a moving place the local trivialization $x_l=\dd w_l$ supplies primitive $(\lambda\cup x_i)\cup w_l$. The difference of the two primitives has invariant that of $\lambda\cup(k_{il}-x_i\cup w_l)$. The other fixed contributions vanish, as in Lemma~\ref{lem:cup}. This gives the stated matrix, up to a common sign and constant changes of bases. For the integral free assertion apply this calculation at each fixed $p$-power precision to the Kummer lifts. The free reductions inject into the residual basis by Kummer, and their primitives can be chosen integrally by the local-global injection in \S\ref{sec:height}. Thus the determinant of the free linear block has a unit coefficient. Indeed its reduction is, up to a unit, the determinant of the restriction of a generic symmetric matrix to an $r$-plane, and these restrictions span all symmetric forms on the plane.
+
+\paragraph{Dividing before specialization.}
+Set $J=\det M$. Its reduction modulo $p$ has lowest homogeneous term an irreducible polynomial of degree $s$ by Lemma~\ref{lem:matrix} and spanning. Hence the reduction is irreducible in the power series ring by taking initial forms. Any factorization over $\mathcal R$ would reduce to a factorization with one unit, already a unit over $\mathcal R$. Thus $J$ is prime since $\mathcal R$ is regular local and factorial. In the variables $X$ over $\Q_p$, $J$ has order $r$ and leading form
+\[
+ J_{[r]}=\epsilon\,p^a \det\Big(\sum_j X_j H_j^{\rm free}\Big),
+ \qquad \epsilon\in\Z_p^\times .
+\]
+Indeed the lowest term uses the entire invertible constant block over $\Q_p$ and the linear free block. Some entry of $\adj(M)b$ has order $r-1$ since the free projection of $b(0)$ is nonzero and the free linear block is generically invertible. This follows also by eliminating the constant invertible block over $\Q_p[[X]]$ and taking the adjugate on the remaining block. Consequently $J$ cannot divide every entry of $\adj(M)b$. Equation \eqref{eq:relaxed} implies $W=JG$ for $G\in\mathcal R$.
+
+Comparing degree $r$ with Theorem~\ref{thm:shape} gives
+\[
+ \rho_p D\,(\lim e_B)\,\kappa_p=\epsilon\,p^a G(0).
+\]
+Every moving Euler factor is a unit. Finally $G(0)$ is a unit exactly when $W\bmod p$ has nonzero term in degree $s$, by the initial form of $J\bmod p$. This proves both claims.
+\end{proof}
+
+At a good coefficient prime with minimal fixed support one can choose smoothing with $p\nmid(c^2-c)(d^2-d)$. Then $\rho_p D$ is a unit if the bad Euler factors at 1 are units, since the log lattice cancels the valuation of $\#E(\F_p)/p$. At an odd bad coefficient prime satisfying the hypotheses the displayed bound still applies with its full multiplier. Here $c,d\equiv1\bmod N$ can cost powers of $p$ and the bound may be weak. This determinant argument gives no integral dyadic bound.
+
+\section{Two comparisons for the scalar}
+In a full integral basis write $R$ for the real regulator, $t$ for the torsion order, and $c_\infty$ for the number of real components. A precise pair of further assertions would suffice:
+\begin{enumerate}
+\item The positive real number $\alpha=L^{(r)}(E,1)/(r!\,wR)$ is rational, and its image in each $\Q_p$ equals $\kappa_p$ up to a unit.
+\item For every prime, with all factors retained,
+\[
+ v_p(\kappa_p)=v_p(c_\infty)+\sum_{q\mid N}v_p(c_q)
+       +\operatorname{length}_{\Z_p}\Sha(E/\Q)[p^\infty]-2v_p(t).
+\]
+\end{enumerate}
+Positivity follows from the real Euler product to the right and the cited zero location in \cite{RH}, or it can be required explicitly in the first assertion. Together these statements would imply the exact formula by unique factorization. For 389a1 the second assertion holds at 3 and 5. The real component factor is two, all finite component orders and the torsion order are one, and Theorem~\ref{thm:389} and Corollary~\ref{cor:three} give unit scalars and trivial primary groups. Even here the first assertion is open in this argument.
+
+There is a concrete reason cup reciprocity alone stops. In degree $r$, each choice $c\in\Q_p$ gives a solution $Z_{[r]}=c\det H$ and $v=\pm c\adj(H)b$ of \eqref{eq:cup}. Scaling all classes scales the analytic coordinate while preserving the homogeneous cup equations and norm relations. The period law fixes a genuine normalization for central twists, but the cup equations contain no identity relating these values to the complex derivative. At 2 the rational proof also inverts the diagonal factor two, and at bad primes it discards finite local groups. Recovering those integral contributions requires a separate argument.
+
+\clearpage
+\section{The tame and complex coefficients}
+Use the modular quotient of \S8, with minimal differential $\omega$, conductor $N$, connected real period $w$, component count $c_\infty$, torsion order $t_E$, and a basis of the full free group $L=E(\Q)/E(\Q)_{\rm tors}$. Write $R_\infty$ for the real regulator with the height convention of \cite[(1.1)]{O}. Put
+\[
+ B_E=c_\infty\,\#\Sha(E/\Q)\prod_{q\mid N} c_q/t_E^2,\qquad
+ \alpha_E=\frac{L^{(r)}(E,1)}{r!\,w R_\infty},\qquad r=\operatorname{rank}L>0 .
+\]
+The rank and finiteness inputs are \cite{Rk,Fin}. The real number $\alpha_E$ is positive by \cite{RH}. The equality sought is $\alpha_E=B_E$.
+
+For clarity recall the other output. Let $S_f$ contain $p$ and all bad primes. Use even characters of order $p^m$ at moving good primes $\ell$, trivial at $S_f$, with $m\to\infty$. Put $P_q=L_q(E,1)^{-1}$, $e_\ell=\#E(\F_\ell)/\ell$, and $\Delta_0=(c^2-c)(d^2-d)$ for the smoothing integers of \S8. Write $Z$ for the limit of the dual-exponential coordinates in $\omega$, with group generators $1+X_j$. For lists with limiting Frobenius having no eigenvalue one, Theorem 8.1 gives
+\begin{equation}\label{eq:tame}
+ Z_{[r]}=\Delta_0\prod_{q\in S_f}P_q\ \lim\prod_{\ell}e_\ell\
+             \kappa_p(E)\det H(X),\qquad H(X)=\sum X_j H_j .
+\end{equation}
+Here $[r]$ denotes the homogeneous term of total degree $r$ and the $H_j$ are the tame heights in integral point directions, evaluated in compatible root bases. Lower degrees vanish. Extra fixed good primes or a change of smoothing do not change the normalized scalar. Indeed on a list killing the combined support the period law gives the same group-ring coordinates after division by the respective smoothing operators and extra Euler factors. These operators are invertible at the rational origin, and comparison of leading terms suffices. Equivalently cross-multiply at finite characters before taking limits.
+
+\begin{theorem}\label{thm:main}
+For the elliptic quotient above when it is non-CM, in every positive rank,
+\[
+ v_2(\kappa_2(E))=v_2(B_E).
+\]
+For $p\ge5$ of good reduction with absolutely irreducible residual representation, the analogous equality holds under the integral cyclotomic Kato main conjecture in the normalization of \cite[Conjecture 9.6]{bstw}. This includes ordinary primes with residual ramification at some $q\Vert N$ and supersingular primes for square-free $N$, by the cited Iwasawa results in \S\ref{sec:cyc}.
+\end{theorem}
+\begin{theorem}\label{thm:example}
+On $E\colon y^2+y=x^3+x^2-2x$ (389a1), with basis $(0,0),(1,0)$,
+\[
+ \Sha(E/\Q)[389^\infty]=0,\qquad \kappa_{389}(E)\equiv2\bmod389.
+\]
+At \emph{every} finite prime $p$,
+\[
+ \kappa_p(E)\Z_p=2\,\#\Sha(E/\Q)\Z_p.
+\]
+In particular the following intersection is an equality of subgroups of $\Q$:
+\[
+ \{x\in\Q:x\in\kappa_p(E)\Z_p\text{ for all }p\}=2n^2\Z,\qquad
+ n^2=\#\Sha(E/\Q),\quad (n,30\cdot389)=1 .
+\]
+\end{theorem}
+This determines a lattice, with its generator expressed in terms of the group. It neither computes $n$ nor places $\alpha_E$ in this lattice. The comparison in \S\ref{sec:real} concerns a different operation on the same central symbols.
+
+\section{The common origin}\label{sec:origin}
+Use the marked finite models of \cite[Lemmas 3.1--3.2]{O} and \cite[\S3]{two}. Keep a true cyclotomic variable $T$ and finitely many moving variables, with their finite-stage group rings and the integral smoothed class $z$. The fixed-order trace construction is the one specified in \S8. In this section a direction is called split if its character is trivial at all the fixed finite places. At 2 impose evenness. All cochain limits below can be taken simultaneously at finite Artin precisions, followed by rational completion at the variable origin. We use $D(C)=\bigotimes_i(\det C^i)^{(-1)^{i+1}}$.
+
+\begin{lemma}\label{lem:target}
+One split direction can be chosen with invertible limiting $H$, even imposing splitting in a prescribed finite normal extension and on $E[p]$. Alternatively one can prescribe finitely many split directions spanning $\Sym_r(\Q_p)$.
+\end{lemma}
+\begin{proof}
+In the construction of Lemma 9.1 a further finite field restriction retains rational span of translations by finite index. Choose a determinant-one target without eigenvalue one inside that restriction, using the open image theorem for the non-CM curve. Keeping the Tate action fixed, multiply the target by products of commutators on the joint kernel. Their translations of the symmetric matrix span $\Sym_r(\Q_p)$ and their integer multiples are obtained by powers. The resulting affine set is Zariski dense since a polynomial vanishing on an integer grid is zero. In particular it meets the invertible locus. Approximate by Chebotarev through increasing precisions, including the prescribed finite splitting.
+\end{proof}
+
+Write $G$ for unrestricted global cochains. At 2 use also the positive complex $G^+=\operatorname{fib}(G\to C(\R))$ with ordinary real cochains, and $a$ the connecting image of the integral generator of real invariants. Set $G^+=G$ for odd $p$, omitting $a$. The raw determinant tensor is $a\wedge z$ at 2 and $z$ at odd $p$. Write $U_{\rm raw}$ for its coordinate relative to an integral determinant basis wherever the generic cohomology is concentrated in degree one of the expected dimension. Normalize as in \cite[(L1)]{two} and \cite[(3), \S5.2]{O}:
+\[
+ U=\frac{U_{\rm raw}}{\Delta}\prod_{q\in S_f\setminus\{p\}}
+     \frac{D_q}{P_q(\chi)} .
+\]
+Here $D_q$ is the Frobenius determinant on inertia coinvariants with twist $(-1)$ and character $\chi$, $P_q(\chi)$ the period-law Euler omission. They agree and are nonzero at the origin. No moving factors occur in the correction.
+
+\begin{lemma}[Central volume]\label{lem:volume}
+Suppose the raw coordinate extends regularly to the rational formal origin and specializes to the determinant coordinate on a split one-variable germ with invertible height $H$. Then
+\begin{equation}\label{eq:volume}
+ v_p(\kappa_p(E))=v_p(B_E)+v_p(U(0)),
+\end{equation}
+using $v_p(0)=+\infty$. Other variables may be set to zero in taking this germ.
+\end{lemma}
+\begin{proof}
+At the central stage let $S'$ include all moving places. Write $O^i=H^i(\Q_{S'}/\Q,T_p E)$ for ordinary cohomology, $A_i=H^i(\R,T_pE)$ for $i=1,2$ at 2 and zero otherwise. Let $\tau_v$ and $\tau_g$ be the lengths of finite local and global primary point torsion respectively, $s_0=v_p(\#\Sha)$, and $\log_\omega E(\Q_p)=\rho\Z_p$, $b=v_p(\rho)$. The singular local line $J$ is dual to compact Kummer modulo torsion. A class with dual exponential $Z\omega$ has coordinate $\rho Z$ in the corresponding integral basis of $J$.
+
+The central Poitou--Tate sequence is \cite[(5.14)]{O} with the modified real term at 2 as in \cite[Lemma 5.7]{two}. The map $J\to D_s=\Sel_{p^\infty}(E/\Q)^\vee$ is injective, as its projection to $L_p^*=\operatorname{Hom}(L,\Z_p)$ is the nonzero column $\log_\omega(P_i)/\rho$. Consequently $O^1$ is the compact point group and
+\[
+ 0\to D_s/J\to O^2\to K\to0,\qquad
+ \len K=\sum_{v\in S'_f}\tau_v+\len A_2-\tau_g .
+\]
+The torsion of $D_s$ has length $s_0$ and its free quotient is $L_p^*$. Let $h$ be the minimum valuation of the column and $j$ the length of the cokernel on free quotients of $D_s/J\to O^2$. Then
+\[
+ \len O^2_{\rm tors}=s_0+h+\len K-j.
+\]
+These statements allow arbitrary $r$ and do not require a primitive localization.
+
+Over the split germ $\Q_p[[v]]$ take the fiber $C$ of $G\to J[-1]$, using the constant local singular projection. Other finite local complexes are rationally acyclic at the center. At moving primes this follows from invertibility of both $A-1$ and $A-\ell$ in the limit. The central rational cohomology of $C$ is $L\otimes\Q_p$ and $L_p^*\otimes\Q_p$ in degrees one and two by duality. A minimal differential in these bases is
+\[
+ M(v)=\pm v H+O(v^2).
+\]
+Indeed the obstruction to lifting $x_i$ is the cup of the character with $x_i$. Pair with $x_j$ using the primitive of $-x_i\cup x_j$. The two local trivializations differ by $\lambda\cup(k_{ij}-x_i\cup w_j)$ as in \S13. This calculation with rational coefficients needs no residual invertibility. At a moving prime both inverses have bounded denominators, so after fixed clearing it is the finite-stage invariant calculation of \cite[Lemma 7.5]{two} in each pair of directions. The other moving primes contribute zero since the retained character is unramified there. At fixed places the character is trivial. This also gives the multivariable linear part $H(X)$.
+
+We record the lattice conversion explicitly. Relative to free cohomology bases of $O^1,O^2$ an integral inverse determinant generator carries valuation $\len O^2_{\rm tors}-\tau_g$. In passing to $D(C)\otimes D(J[-1])$ its valuation changes by $-h+j$: the column and lifts of a free basis of $O^2$ have determinant of valuation $h-j$ in $L_p^*$, which occurs dually. At 2 there is a further change $\len A_1-\len A_2$ for the positive complex, measuring the boundary by $a$. This follows by taking alternating determinants of the long exact sequence through positive degree three as in \cite[(5.1)]{two}. Equivalently the indices of the image in $A_1$, the image in $A_2$, and their respective cokernels give these two lengths. Thus the resulting valuation is
+\[
+ m_0=s_0+\sum_{v\in S'_f}\tau_v-2\tau_g+\len A_1 .
+\]
+In taking limits there is no unbounded index loss. The moving torsion lengths stabilize after extraction by the trace conditions. The indices $j$ are bounded by $\len K$, and $h$ is fixed. Free bases for the central comparison can be marked using the fixed point lattice and the exact sequences above. The bounded Smith exponents and these indices preserve all ranks and valuations on passing to limits, by the pivot argument of \cite[Remark 3.12]{O} and \cite[\S5.5]{two}.
+
+The generic trivialization of the square complex sends its basis tensor to $\det M(v)$. Thus the raw tensor has coordinate $\rho Z(v)/\det M(v)$ relative to the indicated rational bases, up to a series with constant term a unit. Extra moving Euler operators multiply the leading coefficient by their augmentations by the norm relation, since lower terms vanish. Comparing with \eqref{eq:tame} and subtracting $m_0$ and $v_p(\Delta_0)$ gives
+\[
+ v_p U(0)=b+v_p(\kappa_p)+\sum_{v\in S'_f}v_p(P_v)-m_0 .
+\]
+Here $P_\ell=e_\ell$ at moving primes, interpreted at stabilized valuation. Finally
+$\tau_p-b=v_p(c_pP_p)$, $\tau_q=v_p(c_qP_q)$ for $q\ne p$, and $\len A_1=v_p(c_\infty)$ by local Haar measure and real Kummer theory \cite[Lemma 3.7]{O}, \cite[\S5.5]{two}. This gives \eqref{eq:volume}.
+\end{proof}
+\section{Dyadic and cyclotomic unit comparisons}\label{sec:cyc}
+
+\subsection{Positive twisting at 2}
+Choose a positive fundamental twist prime to $2N$ of analytic rank at most one, using \cite[Theorem 2.5]{O} with the rank and finiteness inputs. Its two-primary discrepancy is zero by \cite[Theorem 1.1]{two}. Alternatively use \cite[Propositions 1.3--1.4]{two}. Include its support and use the simultaneous smoothing of that paper. Lemma~\ref{lem:target} supplies one prescribed direction split on $E[2]$, in the twisting field, and at the fixed support. Complete the tuple by \cite[Proposition 5.1]{two}. By \cite[Corollary 7.2(ii)]{two} the integral normalized coordinate on the original branch is a unit. This part of that corollary has no corank bound on the original curve.
+
+On the prescribed germ the square differential of Lemma~\ref{lem:volume} is generically invertible. Hence the positive complex has generic dimension two in degree one alone, the same as over the full ring. A pivot witnessing these ranks on the germ also works before restriction. The determinant identity therefore restricts by that pivot, as in \cite[\S7.4]{two}. This proves the first assertion of Theorem~\ref{thm:main}. Inverting 2 to compute the first-order matrix is legitimate here because the integral basis and the unit were fixed before restriction.
+
+\subsection{Regularity at the rational origin for odd primes}
+For this argument we need only the square class and its trace relations, not a higher-rank extension of the integral divisibility theorem of \cite[\S5]{O}. Take split directions spanning $\Sym_r(\Q_p)$ and retain the cyclotomic variable. Work first over
+$\mathcal A=\Q_p[[T,X_1,\ldots,X_d]]$ after base change from the integral limiting ring. At the origin $G$ has dimensions $r,r-1$ in degrees one and two. Write a minimal model
+\[
+ \mathcal A^r\xrightarrow{D}\mathcal A^{r-1}.
+\]
+\begin{lemma}\label{lem:gcd}
+The signed maximal minors of $D$ have no common nonunit in $\mathcal A$. The raw determinant coordinate of the smoothed class extends over this ring.
+\end{lemma}
+\begin{proof}
+On $T=0$ the localization triangle presents $G$ by adjoining to the square differential the column from $J$. Its constant value is a nonzero vector $b_0$. Eliminating this column by a unit pivot gives linear part the composite of $H(X)$ with projection modulo $b_0$, up to constant basis changes. Consequently the degree-$(r-1)$ parts of the signed minors are, up to these changes, the entries of $\adj(H)b_0$. For $r=1$ the empty minor is one. Otherwise any common divisor of these entries divides $\det H$ by multiplication by $H$. The latter is irreducible by Lemma 10.1, and the nonzero entries have smaller degree. A common nonunit of the original minors would restrict either to zero, impossible since some restricted minor is nonzero, or to a nonunit whose initial form divides all these entries.
+
+The vector of signed minors generates the kernel over the fraction field. Its multiple representing the class has entries in $\mathcal A$. Factoriality and the preceding coprimality put the multiplier in $\mathcal A$. This multiplier is the determinant coordinate in the chosen complex bases by expansion along a row. Comparison with the initial determinant generator changes it by an invertible series. This proves regularity. On any slice retaining generic rank $r-1$, the same calculation by a surviving minor gives the specialized coordinate.
+\end{proof}
+In particular the lemma applies on a one-dimensional split slice with invertible height (take a linear combination if necessary, or include the direction of Lemma~\ref{lem:target} in the original list) and on the true cyclotomic slice once generic rank there is known. The constant term is independent of slice. We use integral information only on the true cyclotomic slice and in the central volume computation.
+
+\subsection{The cyclotomic slice}
+Use $\Lambda=\Z_p[[T]]$, $p\ge5$ good, and assume absolute residual irreducibility. Let $z_K$ denote the cyclotomic Kato element with primitive period, $X_{\rm st}$ the dual of the strict Selmer group, and $H^1_{\rm Iw}$ the fixed-support global Iwasawa module. The hypothesis used here is
+\begin{equation}\label{eq:imc}
+ \operatorname{char}_\Lambda(H^1_{\rm Iw}/\Lambda z_K)
+       =\operatorname{char}_\Lambda X_{\rm st}
+\end{equation}
+with both modules torsion. This is the integral equality of \cite[Conjecture 9.6]{bstw}, on the cyclotomic $\Z_p$-extension after the Tate twist of \cite[\S3.2.1]{bstw}. For a good ordinary prime with the asserted ramification use \cite[Theorem 9.21(c)]{bstw}. For a supersingular prime and square-free conductor use \cite[Theorem 10.1 and Lemma 9.16(ii)]{bstw}. Neither statement imposes analytic rank one.
+
+We detail the passage from \eqref{eq:imc} to the normalization of the square class, since a fixed nonunit in that passage would change the conclusion.
+\begin{enumerate}[label=(\roman*)]
+\item Use the convention for the cyclotomic action in which the period-law twists have the indicated argument. A simultaneous inversion of group elements preserves augmentation and all central valuations. At fixed support take unrestricted cohomology $G_0$ with coefficients in the cyclotomic deformation. Its degree one agrees with the cohomology unramified outside $p$ in the sheaf convention of \cite{bstw}. Indeed the extra local inertia cohomology at $q\ne p$ has no Frobenius invariants over $\Lambda$. Its operator is a constant matrix times the nonconstant cyclotomic Frobenius scalar minus the identity, injective on the free part and on each residual layer of the finite part. The latter assertion follows by filtering by powers of $p$ and using the nonconstant reduction of the group-like scalar. In particular $H^1(G_0)$ is the rank-one module of Kato's theorem. This rank and generic nonvanishing also follow from \cite[Theorems 12.4--12.5]{kato}.
+
+\item Poitou--Tate gives the strict dual as the kernel of localization on $H^2(G_0)$ up to the usual involution of the coefficient action. We use the paired actions as in \cite[(9.3)]{bstw} throughout. The cokernel is dual to global invariants, zero by residual irreducibility over the pro-$p$ tower. At $p$ the degree-two local module is finite by local duality and Imai's finiteness theorem for good reduction \cite{imai}. At $q\ne p$ the degree-two local module has characteristic ideal $(D_q)$. Indeed it is the Frobenius cokernel on the inertia coinvariants twisted by $(-1)$ as in \cite[\S5.3]{O}. Finite-coefficient torsion contributes only finite cokernels by the same residual-layer argument. Hence
+\[
+ \operatorname{char}_\Lambda H^2(G_0)
+     = \operatorname{char}_\Lambda X_{\rm st}\prod_{q\in S_f,\ q\ne p}(D_q).
+\]
+The equality of characteristic ideals is unaffected by finite modules. For clarity, $H^1(G_0)$ is torsion-free: for each irreducible element of $\Lambda$ the quotient coefficient has no global invariants by residual irreducibility and separation at the maximal ideal. This gives injectivity of multiplication by that element on degree one.
+
+\item In the fixed-support fraction line the smoothed class equals
+\[
+ u\,\Delta\prod_{q\in S_f,\ q\ne p}P_q(\chi)\ z_K,\qquad u\in\Z_p^\times ,
+\]
+in consistent character conventions. For the period normalization, \cite[Remark 2.3, Lemma 2.5, and \S3.2.1]{bstw} identify the primitive lattice periods with N\'eron periods up to $p$-units. The congruence multiplier occurs on both the differential and Betti generators. The cusp quotient changes the lattice only by a homothety and a prime-to-$p$ isogeny: if an isogeny kernel has order divisible by $p$, irreducibility forces it to contain all of $E[p]$, and one strips off $[p]$ successively. Use an isomorphism of the resulting Tate lattices. The connected and total period conventions differ by a $p$-unit. Kato's explicit reciprocity \cite[Theorem 12.5]{kato} in the elliptic normalization of \cite[\S2.3.1]{kim} uses the $p$-omitted value at cyclotomic characters. Compare with \cite[Proposition 5.4]{O} on the square construction. The extra omissions are exactly the displayed Euler factors. To check equality of classes, clear a denominator of their ratio in the generic line. Infinitely many ramified cyclotomic characters have nonzero central value by \cite[Theorem 13.5(2)]{kato}. At these characters the difference of the two scalar multipliers vanishes by the two period laws. A nonzero element of $\Lambda$ has only finitely many such zeros by Weierstrass preparation.
+\item Set all moving variables to zero. At each moving place the singular local quotient is a square complex in degrees one and two, with determinant tending to $2-\operatorname{tr}A_\ell\ne0$ because the cyclotomic exponents tend to zero. The good norm operator multiplying the class has the same nonzero limit. These two factors cancel in the determinant coordinate, even if their valuation is positive. More explicitly the inverse determinant of the local quotient contributes the reciprocal determinant to the coordinate of the inflated tensor. The marked localization triangles specialize integrally at $X=0$ by \cite[Lemma 3.1]{O}. Their fixed-support terms are constant, and the local matrices converge as above. The rational norm comparisons suffice after passing to the fixed-support fraction line. Thus generic ranks are preserved and the determinant basis differs from the fixed-support basis with its local factors by a $\Lambda$-unit.
+\end{enumerate}
+
+By the signed torsion formula \cite[(3.3)]{O}, the divisor of the raw coordinate on this slice is the divisor of the degree-one quotient by the class minus that of degree two. The factors in (iii) and (ii) cancel exactly against the normalization of $U$. By \eqref{eq:imc} the resulting fraction has divisor zero, so it is a unit of $\Lambda$. Lemma~\ref{lem:gcd} transfers its constant term to the split germ. Lemma~\ref{lem:volume} proves Theorem~\ref{thm:main}.
+
+\paragraph{Relation to earlier descent.}
+Burns, Kurihara, and Sano \cite[Theorems 7.3 and 7.8]{bks} descend a cyclotomic determinant to a Bockstein formula up to a unit. Their \cite[Theorem 7.6]{bks} also requires generalized Perrin--Riou and regulator nonvanishing to obtain the complex $p$-part. Their tame comparison \cite[(27), Lemma 5.5]{mt} uses a determinantal zeta element. The extra argument here uses many independent directions to remove a possible pole at the rational origin, then a single invertible tame height to read the lattice. It bypasses the need to divide by a cyclotomic regulator for the \emph{tame} assertion. No generalized Perrin--Riou comparison with a complex derivative is used or deduced.
+\begin{corollary}[Transport within an isogeny class]\label{cor:isog}
+The valuation equalities of Theorem~\ref{thm:main} hold throughout the isogeny class when the analytic tame coefficient is defined by the same central twists divided by the new connected period and evaluated in the new free basis.
+\end{corollary}
+\begin{proof}
+Let $\varphi:E\to E'$ have degree $d$ and index $i$ on the free lattices. Choose the same moving primes, avoiding both bad supports. The Kummer cocycles of the images are obtained by $\varphi$ on the Tate spaces and the Weil pairing multiplies by $d$. Hence the cup primitives can be multiplied by $d$ and the correction in \S9 scales by $d$ as well. On a basis of the new lattice the height determinant therefore scales by $d^r/i^2$. The real regulator has the same scaling by functoriality of canonical heights. All twisted $L$-functions agree. Thus $\kappa_p$ scales by $(w_E/w_{E'})i^2/d^r$. Cassels's isogeny formula in the normalization of \cite[Proposition 2.4]{O} gives precisely the same scaling of $B_E$, independently of the truth of the leading-term conjecture. Here the period ratio is rational by pullback of minimal differentials and the finite index on the real cycles.
+\end{proof}
+
+\section{Descent at the conductor prime 389}\label{sec:bad}
+
+Use 389a1 and put $p=389$. Then $P_p=(p-1)/p$. The curve has split multiplicative reduction with minimal discriminant valuation one. Thus $E(\Q_p)[p]=0$ and $\log_\omega E(\Q_p)=p\Z_p$ by the Tate sequence. The singular coordinate is $p\exp^*/\omega$, dual to $\log_\omega/p$ on compact points. In particular the dual column is primitive since $v_p(x(388P))=-2$ for $P=(0,0)$, by the addition law in \texttt{conductor.gp}. Use $Q=(1,0)$ for the other direction.
+
+We give the residual image check for all $p\ge5$ on this curve, temporarily allowing $p\ne389$. A reducible residual representation would have semisimplification $1\oplus\bar\chi_p$. Indeed both characters are unramified away from $p$ by semistability. At $p$ their inertia restrictions are $1$ and $\bar\chi_p$ by the ordinary or multiplicative filtration, with the good supersingular case irreducible on the local group by the fundamental characters of level two. These are the semistable inertia descriptions of \cite{serre}. Removing the indicated characters leaves characters unramified at all finite primes, hence trivial over $\Q$. This contradicts the counts 5 and 6 at 2 and 3. Inertia at 389 supplies a transvection for $p\ne389$ by the Tate parameter valuation one. For $p=389$ restrict locally to $\Q_p(\mu_p)$: the Tate parameter has valuation $p-1$ there, so adjoining its $p$-th root gives a nontrivial totally ramified Kummer extension. Thus inertia again supplies a transvection. Conjugation produces a second fixed line by irreducibility, giving both elementary subgroups. The determinant is onto. This proves full image.
+
+\subsection{The unsmoothed array is integral}
+Return to $p=389$ and $S_f=\{p\}$. Take $c=d=779$. At each moving prime use an order $p$ character killing $p$, with $p\nmid\#E(\F_\ell)$, avoiding $cd$. For a square-free product $B$ of these primes write $\Gamma_B$ for the product of the chosen cyclic quotients. There is an integral element $Y_B\in\Z_p[\Gamma_B]$ with
+\[
+ Y_B(\nu)=L^{(B)}(f,\nu,1)/w,\qquad pZ_B=(p-1)\Delta Y_B ,
+ \quad \Delta=(c^2-c[c]^{-1})^2 .
+\]
+In the first expression the Euler factor at $p$ is retained. We prove integrality since $\Delta(0)$ cannot be cancelled modulo $p$.
+
+Let $F(z)=\sum a_n e^{2\pi inz}/n$ as in \S12. Write
+\[
+ \theta_B=\sum_{a\bmod B}^{*}\Re F(a/B)[a]/w,\qquad
+ \tau_B=\sum_{a\bmod B}^{*}\zeta_B^a[a].
+\]
+The first has half-integral coefficients by the cusp and Manin computation there. The second is integral over $\Z_p$ since $[p]=1$, and is a unit since its augmentation is $\mu(B)$. Write $\iota$ for inversion. For $\nu$ with primitive conductor $A\mid B$, Fourier summation gives
+\[
+ (\theta_B^\iota/\tau_B^\iota)(\nu)=
+ \frac{L(f,\nu,1)}w\prod_{\ell\mid B/A}
+ \left(1-a_\ell\nu(\ell)+\nu(\ell)^2\right).
+\]
+Indeed the extra Ramanujan sum at $\ell$ divided by its value at one is $1-\ell{\bf1}_{\ell\mid n}$. The local series over multiples of $\ell$ is the full one times $1-P_\ell(\nu)$, where $P_\ell(\nu)=1-a_\ell\nu(\ell)/\ell+\nu(\ell)^2/\ell$. This calculation can first be made in absolute convergence and continued to the cusp by Abel limits.
+
+Induct on the size of $B$, starting with $Y_1=0$. For each nonempty subset $D$ of its primes, take $Y_{B/\prod D}$ and multiply it on that smaller group by
+\[
+ \prod_{\ell\in D}(1-\ell^{-1})\big(-a_\ell[\ell]+[\ell]^2\big).
+\]
+Extend to the full group by the trivial-character idempotents at the removed primes. This is integral since each denominator $p$ divides $\ell-1$. At $\nu$ these are exactly the nonempty terms in the expansion of the preceding product as $\prod(P_\ell+((1-a_\ell\nu(\ell)+\nu(\ell)^2)-P_\ell))$ times $L(f,\nu,1)/w$. Subtract them from $\theta_B^\iota/\tau_B^\iota$ to get $Y_B$. The second identity follows by the period law at all characters. In particular for one prime $Y_\ell=\theta_\ell^\iota/\tau_\ell^\iota$ at every depth, since the trivial character has zero central value.
+
+\subsection{Recovering two degrees}
+Put $s=\dim_{\F_p}\Sel_p(E/\Q)\ge2$. Use a list containing $\ell_0=2140279$ and enough additional primes so that the residual height matrices on the entire Selmer space span $\Sym_s$. This is possible by Lemma 9.1 and proof of Theorem 13.1. Write $\lambda_\ell$ for the chosen exponents and $\mathcal L(X)=\sum\lambda_\ell(c)X_\ell$. The calculation below gives $\lambda_{\ell_0}(c)=22$. Thus $\Delta\bmod p$ has initial form $\mathcal L^2$ since $c\equiv1\bmod p$.
+
+Let $W=pZ_B\bmod p$. The augmentation of $W$ vanishes because the untwisted central value is zero. If its first nonzero term through degree four has degree $j$, then
+\[
+ \det H_{\rm res}\mid W_{[j]},\qquad \mathcal L^2\mid W_{[j]} .
+\]
+For the first divisibility, use the successive cup equations of Lemmas 10.1--10.2. The hypotheses of the finite argument there hold with the split multiplicative local calculation above in place of good reduction. There are no other fixed finite primes. At each earlier step $H_{\rm res}v=0$ forces $v=0$, enabling the next step. All relations disappear through degree four. The second divisibility follows from the integral identity for $Y_B$. Since the generic symmetric determinant is irreducible of degree $s\ge2$, the factors are coprime. Therefore $j\ge s+2$.
+
+On restriction to $\ell_0$ alone, the omitted good factors are units at augmentation. There $Y_{\ell_0}$ begins in degree two modulo $p$ by the calculation below. Thus $W$ has a nonzero term through degree four, forcing $s=2$. The Kummer sequence gives $\Sha[p^\infty]=0$. Moreover, after cancelling the polynomial $\mathcal L^2$ the quadratic term of $Y_B$ is proportional to the height determinant. On any such spanning list $Y_B$ has no lower terms, because $W$ has order four. Restriction to a sublist multiplies its $Y$ by the omitted Euler operators with unit constant terms. Taking unions with the original list proves that
+\begin{equation}\label{eq:bad}
+ [X^2]Y_\ell=u\,e_\ell\det H_\ell\pmod p
+\end{equation}
+for every allowed single prime, with a common $u$, including when $\lambda_\ell(c)=0$.
+
+\paragraph{Finite calculation.}
+With $g=2065615$ and $a^{(\ell_0-1)/p}=g^{\lambda_{\ell_0}(a)}$, the exact procedure of \S12 gives
+\[
+ \#E(\F_{\ell_0})=2140657,\qquad
+ H_{\ell_0}=\begin{pmatrix}36&28\\28&331\end{pmatrix}\bmod389,\qquad
+ \det H_{\ell_0}\equiv240 .
+\]
+For the symbol we obtain
+\[
+ \big([1]\theta_{\ell_0},[X]\theta_{\ell_0},[X^2]\theta_{\ell_0}\big)
+   =(0,15560,2581536)\equiv(0,0,132)\pmod{389},
+\]
+where $[1]$ here means the constant coefficient in $X$. The program sums the even symbol over the first half of the residues and doubles. It uses the full point directions and the divided Deligne symbols of \S12 with multiplier 389. Inversion preserves the first nonzero quadratic coefficient, and $\tau_{\ell_0}(0)=-1$. Hence
+\[
+ u=-132/(2140657\cdot240)=2\quad\text{in }\F_{389}.
+\]
+
+Choose a sequence of single primes at increasing depth splitting at $p$ with residual Frobenius $-I$ and invertible residual height matrix, as in Theorem 11.2. For one prime the integral $Y_\ell$ projects to the order-$p$ element since every surviving nontrivial character still has conductor $\ell$. Projection preserves the quadratic coefficient modulo $p$. In the limit, $Y$ vanishes in degrees zero and one by \eqref{eq:tame} and the nonzero \emph{rational} constant of $\Delta$. Thus comparison in degree two over $\Q_p$ gives $[X^2]Y=\kappa_p(\lim e_\ell)\det H$. These last two factors are units, so \eqref{eq:bad} gives $\kappa_{389}\equiv2\bmod389$. We have never divided by $\Delta(0)$ in the residue field.
+
+\begin{proof}[Completion of Theorem~\ref{thm:example}]
+The singleton isogeny class, basis, and normalization are as in \S11. Apply Theorem~\ref{thm:main} at 2 and every $p\ge5$ except 389. The conductor is square-free and residual ramification at 389 was checked above. At 3 use Corollary 12.1. The present calculation covers 389. All finite component orders and the torsion order are one, and $c_\infty=2$. The cited square-order theorem \cite[\S30.2]{Fin} and the descents give the assertion on $n$. The intersection follows from rational prime factorization.
+\end{proof}
+\section{Recovering the real coefficient from the same symbols}\label{sec:real}
+Keep the full array before sending a residue to its tame character. For a good prime $\ell$ put
+\[
+ m_\ell(a)=\Re F(a/\ell)/w,\qquad
+ D_\ell(n)=\frac2\ell\sum_{a=1}^{\ell-1}m_\ell(a)\cos(2\pi na/\ell).
+\]
+For $r>0$ define a real kernel by
+\[
+ I_n=\int_{1/\sqrt N}^\infty e^{-2\pi ny}\log^r(\sqrt N y)\,\dd y,\qquad
+ K_r(x)=\frac{8\pi}{r!}\sum_{n\ge1}n I_n\cos(2\pi nx).
+\]
+All coefficients decay exponentially. Set
+$\mathcal M_\ell(m)=\ell^{-1}\sum_{a=1}^{\ell-1}m(a)K_r(a/\ell)$.
+
+\begin{theorem}\label{thm:real}
+For any $\varepsilon>0$, as $\ell$ runs through good primes,
+\[
+ \mathcal M_\ell(m_\ell)=\frac{L^{(r)}(E,1)}{r!\,w}
+                +O_{E,\varepsilon}(\ell^{-1/4+\varepsilon}).
+\]
+For a fixed prime $p$ let $\Pi_\ell$ be averaging over the kernel of any multiplicative character quotient at $\ell$ killing $p$. One can make each of the Chebotarev choices used for the tame directions with
+\[
+   \mathcal M_\ell(\Pi_\ell m_\ell)=o(1),\qquad
+   \mathcal M_\ell((1-\Pi_\ell)m_\ell)\longrightarrow R_\infty\alpha_E .
+\]
+Here $p$ is fixed along each sequence. The projected array contains all the fiber sums of the single-prime tame symbol. The complementary array has zero fiber sums.
+\end{theorem}
+\begin{proof}
+Write $\epsilon=(-1)^r$. For $a\ne0\bmod\ell$ choose $d$ with $aNd\equiv1\bmod\ell$. A Fricke representative with entries $aN,(aNd-1)/\ell,\ell N,dN$ gives
+\[
+ F(a/\ell)=F(a/\ell+iy)+\epsilon F(-d/\ell+iy'),\qquad
+ yy'=1/(N\ell^2).
+\]
+Indeed the weight-two eigenvalue is $-\epsilon$ and the matrix sends the second interior argument to the first. Integrate from infinity. Choose $y=\ell^{-3/2}/\sqrt N$, $y'=\ell^{-1/2}/\sqrt N$.
+
+For $1\le n\le\ell/3$, insert the first interior series into $D_\ell(n)$. The missing residue zero costs $O_{E,\varepsilon}(\ell^{-1/4+\varepsilon})$ by $|a_j|\ll_\varepsilon j^{1/2+\varepsilon}$ and summation of $j^{-1/2+\varepsilon}e^{-2\pi jy}$. The complete cosine average selects $j\equiv\pm n\bmod\ell$. The term $j=n$ is $a_ne^{-2\pi ny}/(nw)$. The others cost at most a constant times
+\[
+ \sum_{k\ge1}(k\ell)^{-1/2+\varepsilon} e^{-c k/\sqrt\ell}
+       \ll_\varepsilon \ell^{-1/4+2\varepsilon}
+\]
+for $c>0$ depending on $N$. In the second series the sum over $a$ is a linear combination of Kloosterman sums with first argument $\pm n$ nonzero modulo $\ell$. The Weil bound gives
+\[
+ \ll_{E,\varepsilon}\ell^{-1/2}\sum_{j\ge1}j^{-1/2+\varepsilon}
+               e^{-2\pi jy'}\ll_{E,\varepsilon}\ell^{-1/4+\varepsilon}.
+\]
+Removing $e^{-2\pi ny}$ in the main term costs $O_{E,\varepsilon}(n^{1/2+\varepsilon}y)$. Shrinking the auxiliary exponent yields $D_\ell(n)=a_n/(nw)+O_{E,\varepsilon}(\ell^{-1/4+\varepsilon})$ uniformly in the stated range. Also $m_\ell(a)=O_E(\log\ell)$ uniformly by continued fractions: each unimodular edge is in one of finitely many $\Gamma_0(N)$-orbits. Thus the exponentially small kernel tail is harmless. Now
+\[
+ \mathcal M_\ell(m_\ell)=\frac{4\pi}{r!}\sum_{n\ge1} n I_n D_\ell(n)
+       \longrightarrow \frac{4\pi}{r!\,w}\sum_{n\ge1}a_n I_n
+       =\frac{L^{(r)}(E,1)}{r!\,w}.
+\]
+The last equality is the split Mellin integral of \cite[Corollary 16.9]{Rk}, using that all lower Taylor terms vanish.
+
+Write $H$ for the character kernel and $h=|H|$. For $n$ prime to $\ell$, the average of $e^{2\pi ina/\ell}$ over multiplication by $H$ has squared norm $1/h$ for the normalized counting measure on all residues, by additive orthogonality. Restricting to nonzero residues can only decrease that norm. Since averaging is self-adjoint, Cauchy--Schwarz and absolute summability give
+\[
+ |\mathcal M_\ell(\Pi_\ell m_\ell)|\ll_E(\log\ell)(h^{-1/2}+e^{-c'\ell})
+\]
+for some $c'>0$. We have $h\ge\ord_\ell(p)$. For a fixed finite Chebotarev prescription there are $\gg x/\log x$ eligible primes in $[x,2x]$. Those with $\ord_\ell(p)\le x^{1/4}$ divide $\prod_{j\le x^{1/4}}(p^j-1)$, so there are $O_p(x^{1/2})$ of them even by the crude logarithmic bound. At each finite precision take $x$ sufficiently large for that prescription and then increase precision. This proves the two limits.
+\end{proof}
+
+\paragraph{What the projection test rules out.}
+Replacing every entry by its character-fiber mean and then applying the real kernel gives zero in the limit just constructed. The complementary part is essential for this direct linear recovery, even when the tame determinant is a unit. This is a statement about a specified projection and functional. It does not preclude a nonlinear identity or a relation using Hecke equivariance between different conductors. The complementary arrays separately need not be modular symbols of newforms.
+\paragraph{Numerical diagnostic on 389a1.}
+The file \texttt{projections.gp} applies the kernel through frequency 100 to the actual arrays. The target $L''(E,1)/(2w)$ is approximately $0.30492036$. The second column gives the character order. These floating-point checks have no role in the proof or the interval certificate below.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\ell$ & order & full & fiber means & remaining part\\\midrule
+4271 &5&0.31810772&$-0.00070861$&0.31881633\\
+6067 &9&0.34278034&$-0.00011824$&0.34289858\\
+12911 &5&0.26204581&0.00007174&0.26197408\\
+226451 &25&0.30193683&0.00018319&0.30175364\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A certified interval and one missing inclusion}\label{sec:interval}
+
+\begin{proposition}\label{prop:interval}
+On 389a1,
+\[
+ \left|\frac{L''(E,1)}{2w R_\infty}-2\right|<10^{-350}.
+\]
+\end{proposition}
+\begin{proof}
+Here are exact bounds and a reproducible ball-arithmetic certificate in \texttt{recognition.py}. We detail the remainders to separate the strict inequality from any assertion of equality.
+
+For $w$ use the real roots $e_3<e_2<e_1$ of $4x^3+4x^2-8x+1$ isolated in $(-3,-2),(0,1/2),(1/2,1)$ and the arithmetic-geometric mean formula
+$w=\pi/\operatorname{AGM}(\sqrt{e_1-e_3},\sqrt{e_1-e_2})$.
+The program bisects each bracket 1450 times. For the regulator take the abscissas $0,1,-2$ of $P,Q,P+Q$. In primitive homogeneous coordinates $[A:B]$ with $B>0$, duplication gives
+\[
+ U=A^4+4A^2B^2-2AB^3+3B^4,\qquad
+ V=4A^3B+4A^2B^2-8AB^3+B^4 .
+\]
+There is no finite gcd loss. For a prime dividing $B$ the numerator is a unit. Otherwise a simultaneous zero would give a singular reduction by the tangent identity in Theorem 2.1. Every rational point has nonsingular reduction on this model, since the only bad fiber has type $I_1$. For $M=\max(|A|,B)$ one has
+$M^4\le\max(|U|,|V|)\le17M^4$ by the coefficients and $4A^2-2AB+3B^2\ge B^2$. Thus the logarithmic correction at doubling $k$ lies in $4^{-k}[0,\log17]$. Rescale the coordinates to maximum one after each step. After 700 steps the omitted total is at most $4^{-700}\log(17)/3$. Use the polarization convention of \S1.
+
+Set $\beta=2\pi/\sqrt{389}$. The split Mellin formula gives $L''(E,1)/2=\beta\sum_{n\ge1}a_n J(n\beta)$, where
+\[
+ J(x)=\int_1^\infty e^{-xt}\log^2 t\,\dd t
+ =\frac{(\log x+\gamma)^2+\pi^2/6}{x}
+      -2\sum_{j\ge0}\frac{(-x)^j}{j!(j+1)^3}.
+\]
+Differentiate the gamma integral twice and subtract the integral from zero to one to get the series. At $n\le2600$, $x<840$, so after 3400 terms the alternating tail is bounded by twice the first omitted absolute term. The $a_n$ are calculated by finite point counts and the Hecke recurrence including $a_{389}=1$. Using $|a_n|\le n^2$ and $\log t\le t-1$ for $t\ge1$ gives
+\[
+ \beta\sum_{n>M}|a_n|J(n\beta)\le
+ \frac{2e^{-\beta(M+1)}}{\beta^2(M+1)(1-e^{-\beta})}.
+\]
+The certificate uses $M=2600$ and 5120-bit Arb enclosures. It checks the final strict bound by interval comparison, independently of the order of Sha.
+\end{proof}
+
+\begin{corollary}\label{cor:final}
+On 389a1 the complex formula is equivalent to the single inclusion
+\[
+ \boxed{\qquad
+  \frac{1}{R_\infty}\lim_{\ell\to\infty}\mathcal M_\ell(m_\ell)
+   \ \stackrel{?}{\in}\
+  I=\{x\in\Q:x\in\kappa_p(E)\Z_p\text{ for all }p\}.
+ \qquad}
+\]
+In fact it would suffice to put the left side in $d^{-1}I$ for a positive integer $d<10^{350}$ coprime to $n$ of Theorem~\ref{thm:example}.
+\end{corollary}
+\begin{proof}
+The left side is $\alpha_E$ by Theorem~\ref{thm:real}, and $I=2n^2\Z$. Under the weaker inclusion $d\alpha_E$ is an integer at distance less than one from $2d$. Thus $\alpha_E=2$. Now $n^2\mid d$ forces $n=1$. Conversely the complex formula gives $\alpha_E=2n^2\in I$.
+\end{proof}
+
+The inclusion remains open. The known coprimality allows, for example, a denominator supported on $2,3,5,389$ below the displayed bound. A denominator bound for $\alpha_E$ alone would prove $\alpha_E=2$ at this precision, while still leaving $n$ undetermined. The period algorithm discussed in \S4 would require an independent period presentation for the real limit. The tame arrays and the convergence estimate do not provide that presentation.
+
+\clearpage
+\setcounter{section}{26}
+\section{Residual descent without complete splitting}\label{sec:residual}
+
+We now use the same modular symbols as in \S19 to bound the possible prime divisors of the arithmetic factor in Corollary~\ref{cor:final}. Requiring an auxiliary character to kill both $p$ and 389 makes finding examples expensive. We remove those restrictions from the character on which the computation is performed. The spanning characters used in the proof can still be chosen split.
+
+\begin{theorem}\label{thm:range}
+For 389a1,
+\[
+ \Sha(E/\Q)[p^\infty]=0\qquad\text{for every prime }p\le 5000.
+\]
+Consequently either $\#\Sha(E/\Q)=1$ or $\#\Sha(E/\Q)\ge 5003^2$.
+\end{theorem}
+
+The proof uses the rank and finiteness inputs, the square-order classes and their period law, and exact arithmetic. It uses neither an analytic order of Sha nor the comparison between the two leading terms. In particular the descents below are independent of the cyclotomic main conjecture in \S17.
+
+\subsection{A single character test}
+Let $p\ge7$, $p\ne389$, and put $m=\#E(\F_p)$. Suppose some $U\in E(\Q)$ satisfies
+\begin{equation}\label{eq:pprim}
+ v_p(x(mU))=-2.
+\end{equation}
+For a good prime $\ell\ne p$ with $p\mid\ell-1$ and $p\nmid\#E(\F_\ell)$ take any surjection $\lambda:\F_\ell^\times\to\F_p$. With the integral symbol normalization of \S12 put
+\[
+ T_\ell(X)=\sum_{a=1}^{\ell-1} m_\ell(a)(1+X)^{\lambda(a)}
+ \quad\text{in }\F_p[X]/X^p,\qquad
+ T_{\ell,2}=\sum_{a=1}^{\ell-1}m_\ell(a)\binom{\lambda(a)}2 .
+\]
+The binomial polynomial is over $\F_p$. Impose only the following extra conditions:
+\[
+ p\mid m\ \Longrightarrow\ \lambda(p)\ne0,\qquad
+ p=97\ \Longrightarrow\ \lambda(389)\ne0.
+\]
+\begin{proposition}\label{prop:nonsplit}
+If $T_{\ell,2}\ne0$, the Selmer dimension is two and $\Sha(E/\Q)[p^\infty]=0$.
+\end{proposition}
+
+\begin{proof}
+Write $s=\dim_{\F_p}\Sel_p(E/\Q)$. If the conclusion fails then $s\ge4$. Indeed $s=2+\dim_{\F_p}\Sha[p]$ by Kummer, and the perfect alternating Cassels--Tate pairing on the finite odd primary group makes its elementary divisors occur in pairs. One can split off a pair of elements of maximal order pairing to that order and iterate on the orthogonal complement.
+
+Adjoin a list of order-$p$ characters at other good primes, split at $p,389$, whose residual heights on the \emph{whole} Selmer space span $\Sym_s$. Require the auxiliary point counts to be prime to $p$. This uses the residual proof of Lemma~\ref{lem:span}, with $\F_p$ in place of $\F_5$, and full image from \S18. In particular $\mathrm{SL}_2(\F_p)$ is perfect and one may take Tate target $-I$. Denote their variables by $Y=(Y_1,\ldots,Y_h)$ and keep $X$ for $\ell$. Write $B$ for the product of all moving primes and $\Gamma$ for the product of the cyclic quotients. Choose the smoothing integers by the Chinese remainder theorem to be $1\bmod389$, prime to $6Bp$, and neither zero nor one modulo $p$. Use the class of \S8 with these character quotients. The integral square construction and \cite[Proposition 5.4]{O} apply to even characters before any splitting restriction. For a nonsplit character read the differential after restriction to the field trivializing it, as in \cite[Proposition 4.5]{two}.
+
+\paragraph{An integral singular coordinate at the good prime.}
+We give the local details since simply applying the split formula at this point would lose control of the answer. By Hasse's bound $p\mid m$ implies $m=p$ for $p\ge7$ (the upper bound is strictly below $2p$). The formal logarithm identifies the formal group over $\Q_p$ with $p\Z_p$. Condition \eqref{eq:pprim} makes $mU$ a generator there. If $m=p$, the pro-$p$ completion of the local group is generated by $U$, since its subgroup of index $p$ is generated by $pU$. If $p\nmid m$, multiplication by $m$ is invertible on that completion. In both cases $E(\Q_p)[p]=0$ and $U$ is nonzero in the local Kummer line modulo $p$.
+
+Let $K/\Q_p$ be the unramified extension cut out locally by the $X$ character, with group $D$ of order $1$ or $p$. Then $E(K)[p]=0$ by the fixed vector property of $p$-groups. The module $H^1(K,T_pE)$ is free of rank two over $\Z_p[D]$. Indeed by local Shapiro the coefficient module is the regular twist. Its reduction at the maximal ideal has zero $H^0,H^2$ and two-dimensional $H^1$ by local duality and Euler characteristic. A minimal free model of the perfect local cochains therefore has just that degree, as in \cite[Lemma 3.1]{O}. Its specialization to $\Z_p$ is corestriction.
+
+The compact point module is a free direct summand of rank one. To see this, norm on points is onto after completion. On formal groups it is trace on $p\mathcal O_K$ and is onto by unramifiedness. On reductions, if $F$ is residue Frobenius and $d=[K:\Q_p]$, the isogeny $1+F+\cdots+F^{d-1}$ is surjective over the algebraic closure. A preimage of a rational point is killed by $F^d-1$. Lifting and correcting proves the norm assertion. Choose a lift of a generator under norm. Its Kummer class is primitive at the maximal ideal, so generates a free direct summand. The compact point module has the same $\Z_p$-rank $d$ and contains this saturated summand, hence equals it.
+
+Extend this splitting by the other, locally trivial, variables, using induction from $D$ to $\Gamma$. Write $W$ for the projection of our class to the free rank-one quotient in the chosen basis. Its augmentation vanishes by the period law at the trivial character and $L(E,1)=0$. Restrict the local twist to $K$ and take $p\exp^*/\omega$ on each coefficient. This is integral since the logarithms of formal points contain $p\mathcal O_K$ and the trace dual of $\mathcal O_K$ is itself. The map kills the compact point summand. Hence the resulting array is a multiple of $W$ in $\mathcal O_K[\Gamma]$. This uses actual restriction and the trace pairing, with no division by $d$.
+
+\paragraph{Vanishing through degree three if $s\ge4$.}
+Work modulo $p$ in the group ring with relations $X^p=Y_i^p=0$. At 389 the local residual Kummer condition is unramified. Indeed the Tate parameter has valuation one, so points can be represented by units, with unramified $p$-division of units. Inertia invariants form the line $\mu_p$, and the unramified dimension agrees with that of local points modulo $p$. If $p\ne97$ there is no local residual cohomology in degree one, as $p\nmid388$. For $p=97$ one must check that the given twisted class is unramified to the degrees needed here.
+
+In fact $H^1(I_{389},E[p])$ is the inertia coinvariant line twisted by $-1$. The tame pro-$p$ generator acts by a transvection, its coinvariant is the trivial Tate quotient, and wild and prime-to-$p$ inertia add no cohomology. Thus Frobenius acts on that line by $389^{-1}=1$ in $\F_{97}$. On tensoring by our unramified local character the inertia restriction of the global class must be killed by
+$(1+X)^{\pm\lambda(389)}-1$. Its annihilator is $(X^{p-1})$ since $\lambda(389)\ne0$. In particular this restriction is zero in degrees through three. The same conclusion for $p\ne97$ follows from the invertible Frobenius difference. These statements concern cohomology on inertia, so global coboundary corrections preserve them.
+
+Here is a direct way to use the split spanning list without calculating the $X$ height. Suppose all global cochain terms below total degree $a$ have been removed and $W$ vanishes through degree $a$, starting with $a=0$. For $a+1\le3$ the degree-$a$ class is Selmer by the preceding local descriptions, the split quotient at the augmentation, and the moving-prime argument of Lemma~\ref{lem:cup}. Write its coefficient vector as $v_a(X,Y)$ in a residual Selmer basis. We prove $v_a=W_{[a+1]}=0$ by increasing powers $X^j$, $0\le j\le a+1$.
+
+Suppose all smaller powers in both expressions are zero, with the corresponding degree-$a$ cochains killed by coboundaries. In the equation for the coefficient of $X^j$ in degree $a+1$, the term from the $X$ character acts on the already removed coefficient of $X^{j-1}$. Thus only the split $Y$ characters act. At $p$ the local action and choice of quotient vary only in $X$. The local singular component at this step is therefore the augmentation projection of the coefficient, since all possible corrections involve lower total degrees or a smaller $X$ power in degree $a$. More explicitly, in each fixed $Y$ monomial the first surviving $X$ coefficient specializes by the ordinary local projection. The local free complex above commutes with truncation, and lifting a coboundary correction one degree higher does not change the quotient. At 389 the next coefficient is unramified, hence pairs trivially with local Selmer classes. At $\ell$ the $Y$ characters are unramified and the local untwisted cohomology is zero. Lemma~\ref{lem:cup}, now applied to these coefficients, gives
+\[
+ H(Y)[X^j]v_a=\pm b[X^j]W_{[a+1]} .
+\]
+Here $b$ is the nonzero localization column dual to the chosen singular coordinate. Nonvanishing follows from $U$. The scalar on the right has $Y$ degree $a+1-j<s$. Lemma~\ref{lem:matrix} forces it and the vector to vanish, including the last step when the vector is absent. Remove the zero class by a twisted coboundary. Its effect begins in the selected degree and monomial, so the induction is valid. This proves the asserted vanishing of $W$.
+
+\paragraph{Reading the order from one modular symbol.}
+Set $Y=0$ in the restricted differential array. Extend unramified coefficients to contain the $\ell$-th roots of unity. Write $[u]=(1+X)^{\lambda(u)}$, $\iota$ for inversion, and $\tau_\ell$ for the Gauss array in \S11. In the integral group ring, before reduction, the result is up to common sign
+\[
+ \Delta\,\big(p-a_p[p]+[p]^2\big)
+ \big(1-[389]/389\big)
+ \prod_{q\mid B/\ell}(1-a_q[q]/q+[q]^2/q)
+ \ \frac{\theta_\ell^\iota}{\tau_\ell^\iota}.
+\]
+Indeed evaluate at all characters in characteristic zero by the period law, retaining the omitted Euler factors. The trivial component is zero. The Gauss array need not be rational over $\Q_p$, but has augmentation $-1$ and is a unit over the unramified integers. Thus the identity is integral and reduces modulo $p$. The image of $\theta_\ell$ is $T_\ell$.
+
+The smoothing and extra moving factors are units at augmentation. The first displayed Euler polynomial has unit constant unless $m=p$, in which case it reduces to $[p]([p]-1)$ and has order one. The second has unit constant except at 97, where it has order one. These exceptions are disjoint since $\#E(\F_{97})=107$. Consequently $T_{\ell,2}\ne0$ gives order at most three for the restricted array, contradicting its divisibility by $W$ of order at least four. This proves the proposition.
+\end{proof}
+
+\subsection{The finite computation}
+\begin{proof}[Proof of Theorem~\ref{thm:range}]
+Sections 11--12 and 18 settle $2,3,5,389$. For the other 665 primes the certificate \texttt{residual.gp} loads \texttt{tame.gp} for the calibrated symbol and prints one witness per prime in \texttt{residual.txt}. No search failure is skipped. The following are the first prime, the exceptional local cases, the change of point and the last prime. Here $g$ generates $\F_\ell^\times$ and $\lambda(g)=1$.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$& $m$ & $U$ & $\ell$ & $\#E(\F_\ell)$ & $g$ & $T_{\ell,2}$\\\midrule
+7&13&$P$&29&36&2&1\\
+97&107&$P$&971&967&6&86\\
+499&536&$Q$&1997&2013&2&105\\
+859&859&$P$&18899&18814&2&706\\
+1213&1213&$P$&14557&14508&2&120\\
+1493&1493&$P$&20903&20814&5&248\\
+1951&1951&$P$&42923&43008&2&693\\
+2521&2521&$P$&30253&30096&2&935\\
+4999&4940&$P$&19997&19936&2&2414\\\bottomrule
+\end{tabular}
+\end{center}
+For \eqref{eq:pprim} compute the division polynomials $\psi_j(U)$ modulo $p^2$ by their odd and even recurrences. Here $\psi_2(U)=1$ at both points. The test is $v_p(\psi_m(U))=1$. Indeed the reduction of $U$ has order dividing $m$ and is nonzero, so $\psi_{m-1}(U)$ and $\psi_{m+1}(U)$ are units by the divisor of the multiplication functions on the good fiber. The multiplication formula
+$x(mU)=x(U)-\psi_{m-1}(U)\psi_{m+1}(U)/\psi_m(U)^2$
+gives the assertion. The certificate also checks both neighboring values by recurrence. The program tests the relevant nonsplitting by a power modulo $\ell$, counts points, and evaluates the symbol at powers $g^i$ for $0\le i<(\ell-1)/2$, doubling by evenness. It checks vanishing in degrees zero and one and requires nonvanishing in degree two. Proposition~\ref{prop:nonsplit} applies to every row. The lower bound on any nontrivial order follows from the square-order theorem.
+\end{proof}
+
+\paragraph{Consequence for the real inclusion.}
+The possible denominator in Corollary~\ref{cor:final} can now be any positive integer below $10^{350}$ with prime factors at most 5000. Also, if the order of Sha could be bounded independently by a number strictly below $25\,030\,009$, the finite group would be trivial. Neither conclusion places the Mellin value in a rational lattice.
+
+\subsection{The exact index at an arbitrary remaining prime}\label{sec:index}
+We can formulate the remaining arithmetic question entirely on the rational Hecke line, even when the local primitivity condition \eqref{eq:pprim} is unavailable. This also explains the difference between losing information by the projection of \S19 and recovering a symbol subject to its Hecke equations.
+
+Fix $p>5000$. At depth $m$ take the set $\mathcal A_m$ of single good primes $\ell\ne p$ and surjections
+$\lambda:\F_\ell^\times\to\Z/p^m$
+killing $p$ and 389 with $p\nmid\#E(\F_\ell)$. For the moment use the symbol $\phi(a/\ell)=m_\ell(a)$ of \S19. Define
+\[
+ C_{\ell,\lambda}(\phi)=
+ \sum_{a=1}^{\ell-1}\phi(a/\ell)\binom{\lambda(a)}{2}\pmod{p^m},
+ \qquad
+ d_m=\min_{\mathcal A_m}\min\{m,v_p(C_{\ell,\lambda}(\phi))\}.
+\]
+Use any lifts in the binomial, with $v_p(0)=+\infty$. This only uses ordinary rational modular symbols and residue characters.
+
+\begin{theorem}\label{thm:index}
+On 389a1 the sequence $d_m$ is nondecreasing and is eventually constant with
+\[
+ \lim_m d_m=v_p(\#\Sha(E/\Q)).
+\]
+In particular $\Sha[p]=0$ if and only if there are split single-prime moments nonzero modulo $p$ at arbitrarily large depths. This assertion has no hypothesis on the reduction of the point logarithms.
+\end{theorem}
+\begin{proof}
+The sets are nonempty at every depth. In fact the proof of Lemma~\ref{lem:span} supplies primes with residual Frobenius $-I$ and invertible residual height on the two rational points. To spell out the stronger prescription, impose splitting in the field generated by $\mu_{p^m}$ and the $p^m$-th roots of $p,389$. It is solvable. The residual image over this field contains $\mathrm{SL}_2$ by perfectness and the full image of \S18. On the further kernel fixing $E[p]$, the translations of the two independent Kummer classes still fill $E[p]^2$ by the no-trivial-quotient argument in \S9. Commutators therefore translate the symmetric matrix by any residual symmetric matrix with the field and Tate actions fixed. Starting at $-I$, prescribe an invertible matrix and apply Chebotarev at finite level. Changing the residue generator by a unit preserves invertibility. Reduction of a depth $m+1$ character to depth $m$ preserves the hypotheses and the moment modulo $p^m$. This proves monotonicity.
+
+Along any sequence of depths tending to infinity choose a convergent subsequence of Tate and cochain data and compatible residue bases as in Theorem~\ref{thm:shape}. The matrices $A-1$ remain invertible modulo $p$. In particular the limiting height $H$ on the two points is integral. For the cochains in \eqref{eq:h} choose integral primitives by the finite-level local-global injection of \S9 applied to the point Kummer classes, followed by compatible extraction. Their cups vanish locally by Kummer isotropy at every level. Compactness for extraction of primitives can also be seen by fixing one solution at each level, since the space of choices is a torsor for the finite group of scalar cocycles at that level. The evaluation of $H$ modulo $p$ is the prescribed residual evaluation.
+
+At every single prime the period formula and Gauss identity give
+\[
+ Z_\ell/(D e_\ell)=
+ U_\ell\,\theta_\ell^\iota/(e_\ell\tau_\ell^\iota),
+ \qquad U_\ell(0)=1,\quad \tau_\ell^\iota(0)=-1.
+\]
+One may use $c=d=779$ and exclude its prime divisors, which are smaller than any $\ell$ here. Both $U_\ell$ and the Gauss inverse have integral coefficients since $p$ splits for the character and the smoothing augmentation is a unit. The equality holds over $\Q_p$ even if $D$ has nonzero valuation. Through degree two take limits by compactness, using the integral expression on the right. Theorem~\ref{thm:shape} first forces the limiting constant and linear coefficients of $\theta_\ell$ to vanish. Inversion then preserves its quadratic term. Consequently on the subsequence
+\[
+ \lim C_{\ell,\lambda}(\phi)
+   =-\kappa_p(E)(\lim e_\ell)\det H
+\]
+in $\Z_p$, with $e_\ell$ a unit. Every limit has valuation at least $a=v_p(\#\Sha)$ by Theorem~\ref{thm:example}. Choosing minimizers at unbounded depths with $d_m<a$ would contradict this by reduction modulo $p^a$. Conversely the invertible residual prescription gives a subsequence with limit of valuation exactly $a$. Monotonicity proves stabilization.
+\end{proof}
+
+\begin{corollary}[Higher moments]\label{cor:index}
+Take the elliptic quotient of \S8 in any rank $r>0$, and a good prime $p\ge5$ with $p>r$, full residual image and $p$-integral normalized even cusp symbols at the indicated fractions. Assume the tame valuation equality of Theorem~\ref{thm:main} at $p$. In $\mathcal A_m$ impose splitting at $p$ and all bad primes, excluding the fixed smoothing support. Use the binomial $\binom{\lambda(a)}r$ in place of the quadratic binomial. Then
+\[
+ d_m\ \longrightarrow\
+ v_p\left(c_\infty\,\#\Sha(E/\Q)\prod_{q\mid N}c_q/t_E^2\right).
+\]
+\end{corollary}
+\begin{proof}
+Since $p>r$, the binomial is well defined modulo $p^m$. Use a saturated basis so its Kummer images are independent modulo $p$. The same commutators prescribe an invertible $r$ by $r$ symmetric matrix. Choose smoothing prime to $p$ with unit augmentation by the Chinese remainder theorem. At every nontrivial character of the single-prime quotient the conductor is $\ell$, and at the trivial character $L(E,1)=0$. Thus the same Gauss identity holds. By Theorem~\ref{thm:shape} the limiting symbol coefficients below degree $r$ vanish successively, and inversion multiplies the first remaining term by $(-1)^r$. The limiting moment is therefore $(-1)^{r+1}\kappa_p(E)(\lim e_\ell)\det H$. Apply the two valuation bounds in the preceding proof. The assertion computes the arithmetic valuation from central twists under the stated hypotheses. It does not give a valuation of a real number of unknown rationality.
+\end{proof}
+
+\paragraph{An integral interpretation of the loss.}
+Let $L_p$ be the $\Z_p$-lattice on the simultaneous eigenline of $T_2,T_3$ and star in \S12 with integral path values. It has basis $\phi$ because the symbol has half-integral values and value $-2$ at $2/5$. Write $L_p^\vee$ for its dual. The submodule of $L_p^\vee/p^m$ generated by the above moment functionals is precisely
+$p^{d_m}L_p^\vee/p^m L_p^\vee$.
+Thus the inverse limit of these images is $\#\Sha(E/\Q)L_p^\vee$. In particular any one nonzero moment in characteristic zero determines the entire symbol once the Hecke conditions are imposed. For a chosen integer lift of that functional $C$ and the eigenvector $\phi_0$ with value one at $2/5$, the inverse is
+\[
+ \phi=\frac{C(\phi)}{C(\phi_0)}\,\phi_0 .
+\]
+At large depth the least possible loss of $p$-adic precision for such inversion from the recorded moments is exactly $a$. Indeed at depth $m>a$ with $d_m=a$ their common kernel on $L_p/p^mL_p$ is $p^{m-a}L_p/p^mL_p$. Applying the real functional of \S19 after rational inversion therefore recovers the actual Mellin value even though applying it directly to fiber averages can lose the entire limit.
+
+\paragraph{What remains on this one line.}
+Put $x_\infty=L''(E,1)/(2wR)$ and let $e$ be the dual basis vector defined by $e(\phi)=1$ on the rational symbol line. The real functional of \S19 divided by $R$ is $x_\infty e$ there. By Theorems~\ref{thm:range} and \ref{thm:index}, its membership in the arithmetic lattice is equivalent to
+\[
+ x_\infty\in 2\Z,\qquad
+ x_\infty e\bmod p^m\in
+ \langle C_{\ell,\lambda}:(\ell,\lambda)\in\mathcal A_m\rangle
+ \quad(p>5000,\ m\ge1).
+\]
+The first assertion would force $x_\infty=2$ by Proposition~\ref{prop:interval}. The second would then require a nonzero moment modulo $p$ at every depth for each remaining prime. Finiteness ensures this fails at most at finitely many primes but supplies no upper bound for the last exception. The inverse formula reconstructs a vector on the Hecke line. It does not prove integrality of the real functional on that vector.
+
+\section{Keeping the test character at finite depth}\label{sec:depth}
+The auxiliary variables used to force a determinant need not include the variable being measured. This observation gives a finite-depth refinement of \S\ref{sec:index}.
+
+\begin{theorem}\label{thm:depth}
+On 389a1, for each $p>5000$ and every $m\ge1$,
+\[
+ d_m=\min\{m,v_p(\#\Sha(E/\Q))\}.
+\]
+In particular one split character of order $p$ with nonzero quadratic moment suffices to exclude $p$, and such a character exists whenever $\Sha[p]=0$. No condition on the reduction of the two point logarithms is required.
+
+The same formula holds in the setting of Corollary~\ref{cor:index} if $E(\Q_q)[p]=0$ at the bad places, the bad Euler factors at one are units, and the normalized even symbols of \S18 are $p$-integral for square-free products of the allowed primes. Here the moment has degree $r$.
+\end{theorem}
+
+\begin{proof}
+Put $a=v_p(\#\Sha)$ and $s=\dim_{\F_p}\Sel_p(E)$. In the higher-rank assertion all the additional factors in the valuation of Corollary~\ref{cor:index} are units. Indeed at a bad place the compact group has order prime to $p$ modulo its pro-residue-characteristic kernel, so its component quotient has order prime to $p$. Monotonicity and the limiting formula already give $d_m\le\min(m,a)$. We prove the opposite inequality for each individual moment.
+
+Fix $(\ell,\lambda)\in\mathcal A_m$, and write
+\[
+ A=\Z_p[X]/((1+X)^{p^m}-1),\qquad
+ R=A[[Y_1,\ldots,Y_h]],\qquad \mathfrak n=(p,X)\subset A .
+\]
+Here $1+X$ is the generator at $\ell$. Add fresh split characters of increasing orders in the $Y$ directions, with residual Tate action $-I$. Only the new depths go to infinity. Choose the directions as specified below. In particular their residual forms on the full Selmer group span $\Sym_s$. We use the square model of \S13 with two details made explicit.
+
+\paragraph{Local condition and singular column.}
+At $p$ the action on all variables is trivial locally. Let $T=T_pE$ and $L=E(\Q_p)^\wedge_p$. Use the compact Kummer complex $L[-1]$ mapping to local cochains by Kummer. Over $\Z_p$ this map may be taken from the inclusion in $H^1$ by truncation, since $H^0(\Q_p,T)=0$. The quotient complex has $H^1=J=\operatorname{Hom}(L,\Z_p)$ by local duality and $H^2$ the finite dual of local point torsion. The free singular line $J[-1]$ maps canonically into the quotient by truncation. All this extends by flat scalar extension to the finite group rings. In particular even when there is local point torsion, the image of an integral global degree-one class in the quotient is in this line.
+
+For clarity the derived reduction of the compact complex has $H^0=L[p]$ and $H^1=L/pL$, mapping isomorphically to local invariants and injectively to the local Kummer subspace respectively. This follows from the multiplication-by-$p$ sequence, since the singular quotient in degree one is free. Thus the reduced Selmer condition is the usual self-annihilating one. The global degree-one and degree-two identifications in \S13 follow as there by Kummer and duality, with no assumption of torsion-freeness of $L$. The other finite local groups are acyclic at residual level by hypothesis or the moving-prime condition. Use the same marked minimal models as in \S13 over the finite rings, retaining the connecting map from $J[-1]$. The integral class with singular coordinate $W$ gives a relation in degree two. Passing to the limit gives
+\[
+ Mv=bW,\qquad M\in\operatorname{Mat}_s(R),\qquad W=\lim\rho_p Z_B .
+\]
+Here $\rho_p$ generates the logarithm image, and $b$ represents the connecting map on a basis of $J$. The limit uses only the marked finite-precision extraction of \cite[Lemma 3.1]{O}. At each precision retain the relation in $A$ exactly, and only truncate the $Y$ variables and $p$-precision. The new group relations eventually disappear at each such precision. The matrices, the column, witnesses $v$ and the class can be extracted together because those rings are finite. At $X=Y=0$ the Smith form of $M$ has $r$ zeros and remaining diagonal entries with product of valuation $a$, by \S13.
+
+\paragraph{A second translation when the column vanishes.}
+Put $D=\det M$. Over $\F_p[[Y]]=R/\mathfrak n R$ the matrix starts with a generic symmetric linear matrix $H(Y)$ in dual bases, by the first-order pairing of \S13. We claim some entry $F$ of $\adj(M)b$ reduces to a series whose initial form is coprime to $\det H$. If the constant column is nonzero modulo the maximal ideal, this follows from Lemma~\ref{lem:matrix} as in \S13.
+
+Otherwise take a global residual class $t$ lifting the singular generator. More precisely the reduction of $J$ injects into the degree-one cohomology of the reduced quotient complex by the coefficient exact sequence. Its connecting image is zero by assumption. Exactness gives a lift in unrestricted global $H^1$, independent of the Selmer basis $x_1,\ldots,x_s$. At $p$ its pairing with each $x_i$ vanishes by global reciprocity, since away from $p$ all the local pairings vanish. Thus the scalar cups $t\cup x_i$ admit primitives on the fixed support by the same Brauer injection as in \S9.
+
+Modulo $\mathfrak n$, the linear column of $b$, up to sign and addition of $H(Y)c$ for a constant column $c$, is the vector of mixed pairings of $t$ against the $x_i$. Indeed over dual numbers in a split direction $\lambda'$ the obstruction to lifting $t$ with its singular coordinate unchanged is $\lambda'\cup t$ with zero local correction at $p$. One obtains this by lifting the constant cochain and applying the twisted differential. In the cone the chosen local identification with the singular generator lifts unchanged since the local deformation is trivial. Pairing with $x_i$ uses the primitive of $t\cup x_i$ and the moving-place correction of \eqref{eq:h}, exactly as for the linear block in \S13. Changing the lift by a Selmer class adds the indicated column. Equivalently the obstruction is the first-order part of $b-Mc$ in the minimal presentation.
+
+Apply the residual translation argument of \S9 to the independent list $(x_1,\ldots,x_s,t)$. The cochains for the mixed entries exist as just shown. No primitive for $t\cup t$ is needed. Commutators supported on two Selmer indices give the symmetric block, and those supported on the last index and one Selmer index give independent mixed entries with zero symmetric block. The kernel translations are full by the same restriction and simplicity argument, which only uses independence in global $H^1$. Consequently we can arrange that the mixed column $u(Y)$ and $H(Y)$ are independent linear coordinates. Then $\adj(H)u$ has an entry nonzero modulo $\det H$, for instance by specializing $H$ to $\operatorname{diag}(1,\ldots,1,0)$ and $u$ to the last vector. Adding $Hc$ changes the product by a multiple of $\det H$. This proves the claim in the zero-column case too.
+
+\paragraph{Division over the finite group ring.}
+The reduced pair $(\bar D,\bar F)$ is a regular sequence in $\F_p[[Y]]$ by the coprime initial forms. Indeed the initial determinant is irreducible and the power series ring is factorial. The pair lifts to a regular sequence in $R$, with $R/(D)$ flat over $A$. Here are details to avoid treating $A$ as a domain. In the $\mathfrak n$-adic filtration of $R$ the graded pieces are copies of $\F_p[[Y]]$ indexed by bases of $\mathfrak n^i/\mathfrak n^{i+1}$. Multiplication by $D$ preserves exact filtration order by injectivity on each piece. The graded pieces of the quotient are therefore copies of $\F_p[[Y]]/(\bar D)$, on which $\bar F$ is injective. Separatedness gives the claimed regularity. Also $R$ is $A$-flat and the two-term resolution by $D$ gives zero first Tor against $A/\mathfrak n$, so flatness follows by the local criterion for flatness for the local map $A\to R$ and the finite $R$-module $R/(D)$. In particular $p$ is regular on the quotient. The adjugate equation gives $FW\in(D)$ and hence $W\in(D)$.
+
+We must remove the local multiplier \emph{before} setting $Y=0$. Use the integral unsmoothed array construction of \S18 for every finite list. Its proof works for cyclic orders $p^j$ since the idempotent denominator $p^j$ divides the corresponding auxiliary prime minus one. All fixed Euler factors are constant. With unit smoothing augmentation the period law gives $W=\rho_p D_0 U V$, where $D_0$ is the constant called $D$ in \S8, $U$ a unit and $V$ the limit of the integral unsmoothed arrays. The Gauss arrays are integral units since the characters kill $p$. The scalar $\rho_p D_0$ is nonzero and integral: its valuation is the length of local point torsion at $p$ by the formal logarithm index and the good Euler factor. Thus $V\in(D)$ by $p$-regularity. At $Y=0$ the omitted auxiliary Euler operators are units, and the single-prime Gauss identity gives
+\[
+ \theta_\ell^\iota\in(\det M(X,0))\quad\text{in }A .
+\]
+This specialization follows at finite characters before taking limits. The extra Euler factors stay units since their augmentations are units.
+
+Finally pass to $(\Z/p^m)[X]/X^{r+1}$, a quotient of $A$ since $r<p$. In Smith bases the first $r$ columns of $M$ vanish at zero, so its determinant has no terms below $r$. The coefficient of $X^r$ uses the linear terms of those columns and the constant terms of all others. It is divisible by $p^a$. Multiplication by an arbitrary element and inversion of $1+X$ preserve this bound. This proves the opposite inequality and the theorem.
+\end{proof}
+
+For 389a1 the two outstanding assertions now take the form
+\[
+ \frac{L''(E,1)}{2wR}\in 2\Z,\qquad
+ \forall p>5000\text{ prime}\quad
+ \exists(\ell,\lambda)\in\mathcal A_1:\quad T_{\ell,2}\ne0.
+\]
+Together they imply the inclusion of Corollary~\ref{cor:final}, and conversely that inclusion implies both. The depth is now fixed. There is still no uniform existence proof as $p$ varies, and the integral division above takes place in a group ring, without a map carrying it to the real Mellin functional.
+
+\begin{corollary}[One prescribed test]\label{cor:prescribed}
+In Theorem~\ref{thm:depth} select \emph{any} admissible pair whose free-point matrix $H_\ell$ is invertible modulo $p$. For that pair alone,
+\[
+ \min\{m,v_p(C_{\ell,\lambda})\}=\min\{m,a\}.
+\]
+Such pairs exist at every depth. In particular there is a terminating procedure at each individual prime to compute $a$, without knowing an upper bound for it.
+\end{corollary}
+\begin{proof}
+Include among the $Y$ directions a single direction with invertible residual free-point matrix, as in \S\ref{sec:index}. Write $V=DG_1$ after removing the local multiplier in the proof of Theorem~\ref{thm:depth}. Set $X$ and all but this one $Y$ variable to zero. The single-prime limit calculation in \S\ref{sec:index} gives order $r$ and leading coefficient of valuation exactly $a$ for $V$ on this slice. Indeed the omitted Euler operators at the other primes have unit augmentation, including that at the fixed $\ell$. The determinant has order at least $r$ with degree-$r$ coefficient divisible by $p^a$ by the same Smith expansion over $\Z_p$. Hence $G_1$ has unit augmentation.
+
+On the finite $X$ slice the degree-$r$ determinant coefficient modulo $p^m$ is the product of the nonzero Smith entries times the determinant of the free linear block. This block modulo $p$ is the restriction of the first-order pairing to the reductions of the free points, up to invertible basis changes. To see the restriction on the row side, the torsion in the dual Selmer module is the annihilator of the divisible point subgroup. Modulo $p$ its quotient thus pairs with the reductions of the free points by Kummer duality. On the column side the kernel of the integral Smith matrix is the compact point module. Therefore the block is invertible by the hypothesis on $H_\ell$. All the remaining factors have unit augmentation and inversion contributes only a sign. This proves the equality.
+
+The residual commutator construction in \S\ref{sec:index} ensures that searching for a qualifying pair terminates. For 389a1 one can compute the free-point matrix by the division and divisor evaluation of \S12 with multiplier $p$, choosing equivalent disjoint representatives as necessary. More generally the residual cocycles and their cup primitives can be found by enumeration of finite Galois extensions unramified outside the fixed support and finite cochains, since the continuous finite-valued solutions factor through a finite quotient. Evaluate at Frobenius as in \eqref{eq:h}. Increase $m$ until the observed truncated valuation is less than $m$. This happens at $a+1$ by finiteness. Termination is per prime, with no claim about running time or a final prime to test.
+\end{proof}
+\setcounter{section}{30}
+\section{Integral moments without a rank restriction}\label{sec:mixed}
+The bound $r<p$ in \S28 came from identifying a coefficient in the usual polynomial representative of a cyclic group ring. There are two ways to avoid it. One uses the augmentation filtration itself. The other uses distinct characters for the different derivatives. The latter also recovers the elementary divisors of a finite group.
+
+\paragraph{Hypotheses for the arithmetic applications.}
+Use the elliptic quotient and the integral smoothed classes of \S8 in rank $r>0$. Fix an odd good $p$ with full residual image. Assume no local $p$-torsion at bad places, unit bad Euler factors at one, and $p$-integral normalized even symbols at square-free products of the allowed primes. Choose smoothing integers with unit smoothing augmentation. These are the local conditions in the general assertion of Theorem~\ref{thm:depth}, now without $p>r$. We distinguish the additional input
+\begin{equation}\label{eq:unitindex}
+ v_p(\kappa_p)=a,\qquad a=\len_{\Z_p}\Sha(E/\Q)[p^\infty].
+\end{equation}
+Under the stated local conditions all the other factors of $B_E$ are units. Thus \eqref{eq:unitindex} follows in the cases of Theorem~\ref{thm:main} with its specified hypotheses. At 3 we require the equality separately when used. On 389a1 at 3 it follows from Corollary~\ref{cor:three}. The proofs using only integral division will be indicated explicitly.
+
+Fix $m\ge1$ and a list of distinct auxiliary primes $\ell_i$, with product $B$. Use order-$p^m$ characters as in \S8, split at $p$ and the bad primes, with $p\nmid\#E(\F_{\ell_i})$. Put
+\[
+ A=\Z_p[\Gamma_B],\quad X_i=[g_i]-1,\quad I=(X_i)_i,\quad
+ V_B(\nu)=L^{(B)}(f,\nu,1)/w .
+\]
+Here $g_i$ is the chosen cyclic generator, and $V_B$ is the integral array denoted by $Y_B$ in \S18. We keep $Y$ for fresh variables. Put $H_i$ equal to the free-point matrix \eqref{eq:h} modulo $p^m$. The matrices are integral because $A_{\ell_i}-1$ is invertible on Tate coefficients, and symmetric modulo $p^m$ because $\ell_i\equiv1\bmod p^m$. The integral primitives and their independence in these directions are as in \S\S9 and 27.3.
+
+\begin{theorem}[Finite augmentation class]\label{thm:augmentation}
+With the above hypotheses, even without \eqref{eq:unitindex}, $\kappa_p\in p^a\Z_p$, $V_B\in I^r$, and in $I^r/I^{r+1}$ one has
+\begin{equation}\label{eq:finiteclass}
+ V_B=e_B\,\kappa_p\det\left(\sum_i X_i H_i\right).
+\end{equation}
+The right side is the image of the polynomial under multiplication in the associated graded ring. No freeness of its monomials is presumed.
+\end{theorem}
+
+\begin{proof}
+We give the details of carrying the finite variables through \S28 since the restriction on $r$ must be removed before using its conclusion. In place of a single test quotient keep $A$ and take the maximal ideal $(p,I)$ in it. Use $R=A[[Y]]$ for the additional split directions, chosen to span all residual symmetric forms and, if necessary, the extra mixed column of \S28. At $p=3$ the radical fields here are metabelian, and the argument with $-I$ in Corollary~\ref{cor:three} applies at every depth. In particular on the joint kernel the translations are still full by the absence of a trivial quotient under $-I$. Commutators translate the symmetric entries independently since $2$ is invertible. Include a $Y$ direction with invertible residual free form.
+
+All the steps of \S28 through division by the local multiplier apply unchanged. More explicitly, at the maximal ideal of $A$ the fixed characters have disappeared, and each extra fixed moving place has acyclic residual cochains. Thus the same generic matrix and column occur over $\F_p[[Y]]$. The associated graded proof of regularity uses only the local base $A$ and its residue field, and $p$ is regular on $A$ by its group basis. In the imprimitive correction the denominator of a removed character idempotent divides $\ell_i-1$ regardless of the other depths. Hence the integral limit $V$ of the unsmoothed arrays on both lists satisfies
+\[
+ V=D G,\qquad D=\det M,\qquad G\in R .
+\]
+This is prior to the polynomial truncation at the end of Theorem~\ref{thm:depth}. In particular it uses no bound on $r$. Write $e'$ for the limiting product of the fresh Euler factors, a unit after subsequential extraction. At $Y=0$ the array $V$ is $V_B$ times a unit of augmentation $e'$ by the omitted Euler factors. At $X=0$ the analogous factor has augmentation $e_B$.
+
+Let $J=(I,Y)$. The Smith expansion gives $D\in J^r$. Its class in $J^r/J^{r+1}$ is a constant $\eta p^a$, $\eta\in\Z_p^\times$, times the determinant of the free linear block, using saturated point bases. Indeed in a term of order $r$ one must use all nonzero constant Smith pivots. The other entries project from the kernel to the torsion-free cokernel. As in the first-order pairing of \S13, the block in the $Y$ variables is the sum of the height matrices with coefficients $Y_j$, and the $X_i$ block is $H_i X_i$. For the latter apply the obstruction calculation with coefficients modulo $p^m$ and a square-zero variable. The group relation is then satisfied since $p^m X_i=0$. The two Kummer classes in that calculation come from integral points and the singular correction is zero at the split places. This computes precisely the free-to-free entries, by evaluating the dual Selmer target on the divisible point subgroup. The same choices of bases and reciprocity sign apply to every variable. Absorb their constant determinants into $\eta$. The finite entries only need lifts modulo $p^m$ because $p^m I\subset I^2$.
+
+Now set $X=0$. In the $Y$ variables Theorem~\ref{thm:shape} and the period law give the leading term $e_B e'\kappa_p\det H(Y)$ for $V$; the smoothing divided by its augmentation has constant one. The coefficient of the pure power in the chosen invertible direction gives
+\[
+ \eta p^a G(0,0)=e_B e'\kappa_p .
+\]
+This proves integrality and divisibility and determines the scalar, including its unit. Setting $Y=0$ instead and removing $e'$ proves \eqref{eq:finiteclass}.
+\end{proof}
+
+\begin{corollary}[One cyclic direction in any degree]\label{cor:divide}
+For a single prime write $X=[g]-1$. Each $I^r/I^{r+1}$, $r\ge1$, is cyclic of exact order $p^m$ with generator $X^r$. In this coordinate
+\[
+ \theta_\ell\equiv(-1)^{r+1}e_\ell\kappa_p\det H_\ell\ X^r
+      \pmod{I^{r+1}} .
+\]
+Under \eqref{eq:unitindex} a single invertible direction therefore measures $\min(m,a)$ for every rank.
+\end{corollary}
+\begin{proof}
+Write $(1+X)^{p^m}-1=XN(X)$, with $N(0)=p^m$. Multiplication by $X^r$ identifies $\Z_p[X]/(N)$ with $I^r$, since $N$ is coprime to $X$ over $\Q_p$ and monic division is integral. Modding out by $X$ gives the assertion. Apply the single-prime Gauss identity and use its augmentation and inversion sign. For actual extraction divide by $X$ once and perform the remaining divisions in $\Z_p[X]/(N)$, where multiplication by $X$ is injective. At each step the constant term is a multiple of $p^m$ and can be removed by subtracting that multiple of $N/p^m$, meaning $(c/p^m)N$ for constant term $c$. After all divisions reduce the constant modulo $p^m$. Reading a raw coefficient of an arbitrary lift would be wrong in high degree.
+\end{proof}
+
+\paragraph{An example of the distinction.}
+For order three the fourth power $X^4$ reduces to $9X+6X^2$ in the group ring. Its usual representative has fourth coefficient zero, whereas the class in $I^4/I^5$ is a generator.
+
+\subsection{A formula using only ordinary modular symbols}
+For $k$ distinct primes define a moment at depth $m$ by
+\[
+ C_m(\ell_1,\ldots,\ell_k)=
+ \sum_{u\in(\Z/B)^\times}
+ \frac{\Re F(u/B)}w \prod_{i=1}^k\lambda_{\ell_i}(u)
+ \quad\bmod p^m .
+\]
+Characters are included in the choice of list. For $k=r$ this is an alternating volume calculation in the following sense:
+\begin{corollary}\label{cor:mixed}
+For $k<r$ the moment vanishes. For $k=r$,
+\[
+ C_m(\ell_1,\ldots,\ell_r)=
+ e_B\kappa_p[X_1\cdots X_r]\det\left(\sum_i X_i H_i\right)
+ \quad\bmod p^m .
+\]
+One can prescribe residual $H_i=v_iv_i^{\mathsf t}$ for a basis of columns $v_i$. In that case the mixed determinant reduces to $\det(v_1,\ldots,v_r)^2$ modulo $p$.
+\end{corollary}
+\begin{proof}
+Pass to $(\Z/p^m)[X_1,\ldots,X_k]/(X_i^2)_i$. Each relation vanishes and $I^{k+1}=0$ there. For every removed prime in \S18 the norm sum is $p^m+\binom{p^m}{2}X_i$ in that variable and so vanishes in this quotient for odd $p$. The denominator of the idempotent was already cancelled by $1-\ell_i^{-1}$. Consequently $\theta_B^\iota=\tau_B^\iota V_B$ in the quotient. The inversion sign $(-1)^k$ cancels the Gauss augmentation $\mu(B)$. Apply Theorem~\ref{thm:augmentation}. For the prescription use the residual commutators on the point basis with a fresh prime for each column. Finally factor the rank-one sum as the column matrix times a diagonal matrix times the transpose of the column matrix.
+\end{proof}
+
+On 389a1, \texttt{mixed.gp} checks four two-prime cases at $p=3$ using the calibrated symbols and the separate divisor computations of \S12. The rows for $(61,103),(61,193),(61,613),(193,613)$ give respectively $2,2,0,1$ modulo three, including a zero mixed coefficient. Here $\kappa_3\equiv2\bmod3$ by Corollary~\ref{cor:three}. These finite checks do not enter the proof.
+
+\section{Recovering the entire primary group}\label{sec:polygon}
+An order misses the difference between one large cyclic factor and many small ones. We prove a general determinant result explaining how all the factors appear, then apply it to the moments above. In this section the field size need not exceed the matrix size.
+
+\subsection{The determinant of a deformed presentation}
+Work over a discrete valuation ring with uniformizer $\pi$ and residue field $k_0$. A square presentation of size $s$ has constant matrix $M_0$ of rank $t=s-r$, with $r>0$. Suppose its nonzero Smith entries have valuations
+\[
+ 1\le b_1\le\cdots\le b_t,\qquad
+ h(j)=\sum_{i=1}^{s-j} b_i\quad(r\le j\le s).
+\]
+Use $h(j)=+\infty$ for $j<r$ and $h(j)=0$ for $j>s$. By a vertex we mean either endpoint or a strict change of slope of $h$ on $[r,s]$. For $t=0$ there is one vertex.
+
+\begin{theorem}\label{thm:polygon}
+Let $M$ deform $M_0$ in $j$ variables $X_i$ with $X_i^2=0$, and let $U$ be an integral scalar series. Then
+\[
+ v_\pi\big([X_1\cdots X_j]\,U\det M\big)\ge h(j).
+\]
+The bound also holds after truncating both sides at the precision in a quotient by $\pi^m$. At a vertex $j$ with $h(j)<m$, assume $U(0)$ is a unit. The coefficient attains the bound exactly when the mixed determinant of the $j$ residual linear blocks on the unselected Smith rows and columns is nonzero. Here the selected indices are the first $s-j$ Smith pivots, in increasing valuation order.
+
+Suppose before Smith basis changes that each residual linear direction can be prescribed independently as any symmetric $s$ by $s$ matrix. Then the bound is attained at every vertex, even if the Smith changes on source and target are unrelated.
+\end{theorem}
+\begin{proof}
+At most $j$ columns can contribute a nonconstant term. Expanding in Smith bases leaves at least $s-j$ constant pivots, proving the bound. At a vertex the minimizing subset is unique. If $0<s-j<t$ this uses $b_{s-j}<b_{s-j+1}$. At either end it is immediate. Any additional pivot costs positive valuation. Consequently, modulo one power beyond $h(j)$, only the specified pivots, $U(0)$ and $j$ linear columns can contribute. Removing the pivot product gives the mixed determinant in the statement times a unit.
+
+In the original coordinates the remaining blocks have the form $P H_i Q$, with $P$ a full row rank $j$ by $s$ matrix and $Q$ a full column rank $s$ by $j$ matrix over $k_0$. Choose columns $v_i$ successively so both $(Pv_i)_i$ and $(Q^{\mathsf t}v_i)_i$ are bases. At each step one must avoid two proper subspaces. Their union cannot exhaust a vector space, even over $\F_2$: if neither contains the other, the sum of one vector exclusive to each is outside both. With $H_i=v_i v_i^{\mathsf t}$ the mixed determinant is the product of the two nonzero basis determinants. No assumption of noncancellation for equal pivots between the vertices is needed.
+\end{proof}
+
+\subsection{Applying the polygon to one fixed curve}
+Keep the hypotheses of \S\ref{sec:mixed} including \eqref{eq:unitindex}, and write
+\[
+ \Sha(E/\Q)[p^\infty]\simeq\bigoplus_{i=1}^t\Z/p^{b_i}\Z,\qquad
+ s=\dim_{\F_p}\Sel_p(E)=r+t,\qquad a=\sum_i b_i .
+\]
+For $j\ge1$ let $w_m(j)$ be the minimum, over split $j$-prime lists at depth $m$, of the valuation of $C_m$ truncated at $m$.
+\begin{theorem}\label{thm:recover}
+For $m>a$ the first $j$ with $w_m(j)=0$ is $s$. On $[r,s]$ the lower convex envelope of the points $(j,w_m(j))$ is precisely the polygon of $h$. The negatives of its successive unit-interval slopes, in reverse order, are the elementary divisor exponents $b_1,\ldots,b_t$.
+
+A finite set of measurements suffices. In place of the minimum over all lists, take $s$ pairwise disjoint families of primes whose residual forms each span $\Sym_s(\F_p)$ on the full Selmer group. For degree $j$ choose one prime from each of the first $j$ families and minimize over those choices.
+\end{theorem}
+\begin{proof}
+Apply the proof of Theorem~\ref{thm:augmentation} to any fixed list. Specialize the fresh directions to zero. In the square-zero quotient the array $\theta_B^\iota$ equals a unit times $\det M(X,0)$: the imprimitive corrections vanish as in Corollary~\ref{cor:mixed}, and $G(0,0)$ is a unit by the equality $\eta p^a G(0,0)=e_B e'\kappa_p$. Its constant Smith exponents are exactly the listed ones by the dual Selmer description. The residual linear blocks on all $s$ coordinates are the cup matrices of \S13. In particular Theorem~\ref{thm:polygon} gives the bound on every list.
+
+To check that the choice of minimizing directions is independent of the auxiliary extraction, mark the source and target at augmentation by the fixed compact Selmer complex before reduction. Moving places give equivalences there. Fix the Smith bases once on a minimal representative of this complex. Changes lifting the marking can be absorbed into the two bases over the finite group ring since a matrix invertible at augmentation is invertible over the local ring. The residual linear term is independent of these lifts because the constant differential is zero modulo $p$. The same $P,Q$ of Theorem~\ref{thm:polygon} therefore apply across the lists at a given vertex. The mixed determinant is multilinear in its $j$ arguments. Since it is nonzero for some symmetric arguments, it is nonzero on some selection from any $j$ spanning families. Such disjoint families exist by the residual commutator prescription and Chebotarev.
+
+Thus the bound is sharp at each vertex. All intermediate points are on or above the straight segments, whose slopes are nondecreasing by the ordering of the $b_i$. This proves the envelope assertion. The bound is strictly positive before $s$ and zero is attained at $s$, proving the first assertion.
+\end{proof}
+
+\paragraph{What the finite assertion requires.}
+Given the residual Selmer group with representatives, its dimension and the residual cup forms are available. The same argument gives a stopping rule for the precision without knowing $a$: increase $m$ until the spanning-family minimum at $r$ is less than $m$. Indeed the lower bound is $\min(m,a)$ and equality holds for $m>a$. Alternatively, a certificate of the dimension needs only $s$ independent Selmer classes and a unit $s$-fold moment. The lower bound in Theorem~\ref{thm:polygon} excludes any larger dimension even at depth one. Independence and local membership must be checked separately. This determines the primary group for a specified prime from the indicated data. No finite list of coefficient primes is asserted to suffice.
+
+\paragraph{Cancellation and the need for a convex envelope.}
+Consider a free block of size two and a torsion block
+$p^b\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+With a symmetric linear deformation, the contribution with just one constant torsion entry cancels: the determinant of the linear matrix plus a scalar times this alternating matrix is invariant under negating that scalar, by transposition. Hence the degree-three term vanishes, even though the vertices in degrees two and four have heights $2b$ and zero. The missing intermediate value is recovered by the segment, not by a claim of generic noncancellation in every degree.
+
+\begin{thebibliography}{99}\small
+\bibitem{Cond} N. Etz and J. Gray, \emph{Elliptic Curves by Conductor: Asymptotics, Selmer Moments, Goldfeld's Conjecture, and the Birch--Swinnerton-Dyer Formula}, \href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/blob/main/papers/elliptic-curves-by-conductor-selmer-goldfeld-bsd/Elliptic-Curves-by-Conductor-Selmer-Goldfeld-and-BSD.pdf}{public edition and proof audit}.
+\bibitem{Per} J. Gray, \emph{Period Algorithms, Relative Schanuel, Exact Gamma Degrees, MZV Weight Grading, and Effective Semiabelian Orbits}, staged edition and proof audit.
+\bibitem{Rk} OpenAI, \emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\Q$}, family 386, December 19, 2026.
+\bibitem{Fin} OpenAI, \emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}, family 386, December 19, 2026.
+\bibitem{RH} OpenAI, \emph{The Riemann hypothesis for elliptic curves over $\Q$ and their symmetric powers}, family 386, December 19, 2026.
+\bibitem{FF} OpenAI, \emph{The Tate conjecture for divisors in positive characteristic}, family 386, December 19, 2026.
+\bibitem{O} OpenAI, \emph{Exact Birch--Swinnerton-Dyer Formula from Low Selmer Corank}, October 7, 2026.
+\bibitem{ZP} OpenAI, \emph{Effective Zilber--Pink for mixed Shimura varieties}, December 11, 2026.
+\bibitem{Sch} OpenAI, \emph{Schanuel's conjecture}, December 2026, Theorem 1.1.
+\bibitem{Data} J. Cremona, \href{https://github.com/JohnCremona/ecdata}{\texttt{ecdata}}, tables \texttt{allgens.00000-09999} and \texttt{allbsd.00000-09999}.
+\bibitem{two} OpenAI, \emph{The two-primary Birch--Swinnerton-Dyer formula in Selmer corank at most one}, October 6, 2026.
+\bibitem{manin} K. \v Cesnavi\v cius, \emph{The Manin constant in the semistable case}, \href{https://arxiv.org/abs/1703.02951}{arXiv:1703.02951}.
+\bibitem{bstw} A. Burungale, C. Skinner, Y. Tian, and X. Wan, \emph{Zeta elements for elliptic curves and applications}, \href{https://arxiv.org/abs/2409.01350v2}{arXiv:2409.01350v2}.
+\bibitem{bks} D. Burns, M. Kurihara, and T. Sano, \emph{On derivatives of Kato's Euler system for elliptic curves}, \href{https://arxiv.org/abs/1910.07404v2}{arXiv:1910.07404v2}.
+\bibitem{mt} D. Burns, M. Kurihara, and T. Sano, \emph{On derivatives of Kato's Euler system and the Mazur--Tate conjecture}, \href{https://arxiv.org/abs/2103.11535}{arXiv:2103.11535}.
+\bibitem{kim} C.-H. Kim, \emph{The structure of Selmer groups and the Iwasawa main conjecture for elliptic curves}, \href{https://arxiv.org/abs/2203.12159v6}{arXiv:2203.12159v6}.
+\bibitem{kato} K. Kato, \emph{$p$-adic Hodge theory and values of zeta functions of modular forms}, Ast\'erisque 295 (2004), 117--290.
+\bibitem{imai} H. Imai, \emph{A remark on the rational points of abelian varieties with values in cyclotomic $\Z_p$-extensions}, Proc. Japan Acad. 51 (1975), 12--16.
+\bibitem{serre} J.-P. Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Invent. Math. 15 (1972), 259--331.
+\bibitem{recovery} \emph{What one number forces about abelian paths}, repository guide in \texttt{research/period-recovery}, Theorems 1--3.
+\bibitem{orbit} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}}, December 11, 2026, Theorem 7.3 and pp.~42--43.
+\bibitem{bco} J. M. Ball, J. C. Currie and P. J. Olver, \emph{Null Lagrangians, weak continuity, and variational problems of arbitrary order}, J. Funct. Anal. 41 (1981), 135--174.
+\end{thebibliography}
+\end{document}

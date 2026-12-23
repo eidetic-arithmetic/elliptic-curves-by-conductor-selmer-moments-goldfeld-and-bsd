@@ -1,0 +1,11 @@
+# Recovering the primary Tate–Shafarevich group — conditional research draft
+
+[LaTeX manuscript](primary-sha-recovery.tex) · [Finite checks and recorded outputs](checks/)
+
+The main result is Theorem 32.2, together with the determinant-polygon theorem (32.1) and the finite-character calculations in Section 31. The source preserves the numbering of the original companion manuscript and includes the preceding mathematical proof material on which the result depends.
+
+Fix an elliptic curve of positive rank at one odd good prime (p) with full residual image, subject to Section 31's local torsion, Euler-factor, integral normalized-symbol, smoothing, and auxiliary-prime conditions. The additional valuation equality (v_p(\kappa_p)=\operatorname{length}_{\mathbf Z_p}\operatorname{Sha}(E/\mathbf Q)[p^\infty]) is a separate hypothesis (the displayed valuation equality in Section 31), required unless established case by case. It is not implied by the general recovery argument. The manuscript requires the residual Selmer representatives and their verified local membership and independence, as well as disjoint split-prime families spanning the indicated space of residual symmetric forms.
+
+If the primary group has elementary divisors (p^{b_1},\ldots,p^{b_t}) and (a=\sum b_i), then at precision (m>a) the first degree with a unit moment gives the residual Selmer dimension (s=r+t); the lower convex envelope of the degree–valuation points on ([r,s]) recovers the elementary divisor exponents from its slopes. No assumption of noncancellation at intermediate degrees is made. The included finite computations are illustrative; mixed.gp checks selected two-prime moments on 389a1, while polygon.py tests the algebraic mechanism. The rank equality, finiteness, and other imported external results are identified in the manuscript. The general real BSD leading coefficient and a finite list of primes sufficient to recover the whole group remain separate problems.
+
+This draft has not been independently refereed or formally verified in Lean. The scripts and recorded outputs are copied for reproducibility, not described as a fresh run here. The standalone source can be compiled with a standard LaTeX distribution; no newly rebuilt PDF is claimed for this source-only edition. The prior public manuscript, tags, and its Lean library are unchanged.

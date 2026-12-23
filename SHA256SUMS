@@ -17,7 +17,7 @@ cb1e505c616e5946c3ff7e4df90cc15a8ff0330b8a602b85b86ceebcdff7e677  ./Lean/Ellipti
 13ea93f193c0198e25c908193060085bf4ba733fc3e8753d1ba25665bb8dacb9  ./Lean/lake-manifest.json
 ece94ac559f40b132bc7e9996887bc06498b2a389e1d289df72fa96e8c4dc246  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-d3cdfcdd73445cb3797e135c1f13a8633b1057dd5a3a6fcfa49baac2c0fca55b  ./README.md
+b0b1dd9429951e742e43cca68c2b9bc86193402ac2c8e19666bc61b7af9e3fff  ./README.md
 3d54996207462d671f8981350e4d1079664c3ab8fcd0b5ea1cd09b22896423fb  ./papers/elliptic-curves-by-conductor-selmer-goldfeld-bsd/Elliptic-Curves-by-Conductor-Selmer-Goldfeld-and-BSD.pdf
 2eea3569b40e6b068d29bca8523120f6c82078d3968e5dbe6fcf60c70ee0f31c  ./papers/elliptic-curves-by-conductor-selmer-goldfeld-bsd/Elliptic-Curves-by-Conductor-Selmer-Goldfeld-and-BSD.tex
 a29f8b880a80a4ee42b3af44acec153c392bcff78b4eda981970fd071de9a35d  ./papers/elliptic-curves-by-conductor-selmer-goldfeld-bsd/PROOF-AUDIT.md
@@ -27,3 +27,17 @@ d874a462ca941899438da36b9007e3b79fc31ea69d6f4f4a4108e8ae1d26051e  ./scripts/bala
 9bcafdd6140f36eb293c80cd5b8031e742d6d4ddea5c49c27b0231de4bb0f34e  ./scripts/check_matching.py
 b0d561201b68db372b98153aa14aa129f571daae3446bdb02dda72df97be07e3  ./scripts/verify.sh
 21f0a601f847cbc5a5a6f04b7a0d23f1b2b388472b490b90c47e57c2bc6590c2  ./scripts/verify_all.py
+19827568d466cbe69b255a4639454bc25e986f9ae972348ec2dbfbc351fad6d0  ./research-drafts/primary-sha-recovery/checks/check.gp
+1fe6bc44478e346e2c6cba054afc40bfb11269b3a465136cf565852b1fea2bc2  ./research-drafts/primary-sha-recovery/checks/conductor.gp
+8913d8bbce85253cc0d1c801e65b7888ea056ec7e0b014764ea10781e74e69a3  ./research-drafts/primary-sha-recovery/checks/mixed.gp
+f69e9490ff99145493629eb1f219dd99cddb473f33ab8d36e2a0591d1427508f  ./research-drafts/primary-sha-recovery/checks/mixed.txt
+2ce32939a999a19dc0f0f258980d853648621fbe2761d5b2ef185d255669c092  ./research-drafts/primary-sha-recovery/checks/polygon.py
+685eee1d844b0849acf82c582e9b83634eb5ba74b8f8ec9493c8e1e43a9cb705  ./research-drafts/primary-sha-recovery/checks/polygon.txt
+d6505e31eccbaadaa678412a499024cb0f25d187981e510ab68bed65d9d7aa17  ./research-drafts/primary-sha-recovery/checks/projections.gp
+d7a956125b8dc50c986e42dc5e8b14d44df74d65245e3dd4e300a477b8ad69a1  ./research-drafts/primary-sha-recovery/checks/recognition.py
+6cb3d7b7fd8209fac4554a1bc11fd39095d8880b1bd45a6b9c612b9f23b21c07  ./research-drafts/primary-sha-recovery/checks/residual.gp
+6c143bf6d97fde1cef45703924f13e0b986aab816eddf7f9f2bc36ba669a3364  ./research-drafts/primary-sha-recovery/checks/residual.txt
+2ef99f46270c88a7b105caba9b738b337b8e0fe0b7ba88ca2d50bc8c2356a2d4  ./research-drafts/primary-sha-recovery/checks/tame.gp
+0c841738c7a7f38e1ae80718f691d3eef2d708181cb25bffd46ca33512d1d487  ./research-drafts/primary-sha-recovery/checks/tame.txt
+8ab1438ae4daa3c0617752091a3c5914e1e09b392ce22bf20c5335290344f281  ./research-drafts/primary-sha-recovery/primary-sha-recovery.tex
+ae82f333bbb4e60396aa00e827ab3006602c771dbe6376d5c2b527aefebc405b  ./research-drafts/primary-sha-recovery/README.md
