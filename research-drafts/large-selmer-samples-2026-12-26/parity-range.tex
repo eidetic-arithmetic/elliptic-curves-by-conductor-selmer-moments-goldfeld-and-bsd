@@ -1,0 +1,535 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\rk}{rank}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{How large a conductor permits uniform twist parity?}
+\author{Research note for the elliptic curves programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let the sample consist of both signs of the squarefree integers up to $X$.
+The root numbers of the quadratic twists of every rational elliptic curve
+of conductor at most $B$ are uniformly balanced precisely when
+$\log(2B)=X^{o(1)}$. The obstruction comes from semistable curves.
+At the scale $\log B=X^\alpha$ it has size at least
+$\rho(1/\alpha)$, where $\rho$ is the Dickman function.
+We also construct curves for which \emph{every} sign agrees up to $X$
+at conductor $\exp(O(X/\log X))$.
+A second obstruction concerns prescribing unit square classes at bad
+primes. Already at conductor $\exp(O(\log X\log\log X))$ a nonempty
+profile can consist of a single twist of rank at least two. We give
+examples with and without rational two-torsion.
+\end{abstract}
+
+\section{The two directions of uniformity}\label{sec:law}
+
+For $E/\Q$ write $N_E$ for its conductor, $w(E)$ for its global root
+number and $E^d$ for its quadratic twist. Put
+\[
+ \D(X)=\{d\in\Z:0<|d|\le X,\ \mu^2(|d|)=1\},\qquad
+ A(X,B)=\sup_{N_E\le B}\left|\frac1{|\D(X)|}
+                    \sum_{d\in\D(X)}w(E^d)\right|.
+\]
+We take $B\ge 11$ and use natural logarithms. Put $P^+(1)=1$ and
+write $\rho$ for the continuous function equal to $1$ on $[0,1]$
+and satisfying $u\rho'(u)=-\rho(u-1)$ for $u>1$.
+It is positive at every finite argument and tends to zero at infinity.
+
+\begin{theorem}\label{thm:threshold}
+For every function $B=B(X)$,
+\[
+ A(X,B)\longrightarrow0\quad\Longleftrightarrow\quad
+ \frac{\log\log(2B)}{\log X}\longrightarrow0 .
+\]
+More precisely, for each fixed $\alpha>0$,
+\begin{equation}\label{eq:range}
+ \rho(1/\alpha)
+ \ \le\ \liminf_{X\to\infty} A(X,e^{X^\alpha})
+ \ \le\ \limsup_{X\to\infty} A(X,e^{X^\alpha})
+ \ \le\ \rho(1/(2\alpha)).
+\end{equation}
+The lower bound holds even on semistable curves of odd squarefree
+conductor. The upper bound allows every reduction type and includes
+twists with $(d,2N_E)>1$.
+\end{theorem}
+
+The fixed-curve rank laws of Smith and OpenAI
+\cite{smith,goldfeld,mean} and the moving-curve law
+\cite[Theorems 1.1--1.2]{universal} concern more than parity.
+By the functional equation and the rank theorem \cite{rank},
+$w(E^d)=(-1)^{\rk E^d(\Q)}$. If the absolute mean sign is $b$, the
+less frequent parity has mass $(1-b)/2$. Thus at least one of the
+proportions of ranks zero and one falls short of $1/2$ by at least
+$b/2$. The necessity in Theorem~\ref{thm:threshold} applies to any
+uniform half-and-half theorem. Its sufficiency concerns parity only.
+
+The proof separates two observations on the same parameter.
+The largest prime of $|d|$ supplies a nonprincipal character sum even
+when the smaller factors have changed the curve. In the other
+direction, one congruence on a Weierstrass parameter at each small
+prime makes all smooth twists retain the same sign. We average over
+the remaining freedom in that parameter to exclude cancellation by
+the other twists.
+
+\subsection{The largest prime}
+
+For a signed squarefree integer $d$ let $D_d$ be its fundamental
+discriminant (with $D_1=1$), and put $\chi_{D_d}(n)=(D_d/n)$, the
+Kronecker character. We use the coprime twist formula
+\cite{rohrlich,tate}
+\begin{equation}\label{eq:twist}
+ w(F^d)/w(F)=\chi_{D_d}(-N_F)\qquad ((D_d,N_F)=1).
+\end{equation}
+Indeed at primes of the conductor the unramified twists give
+$\chi_{D_d}(N_F)$, while the product of the ramified quadratic
+local signs at good primes gives $\chi_{D_d}(-1)$.
+At odd $p$ write $p^*=(-1)^{(p-1)/2}p$. Quadratic reciprocity gives
+$\chi_{p^*}(n)=(n/p)$ for all signed $n$.
+
+\begin{lemma}\label{lem:largest}
+For $3\le y\le X$ and $N=N_E$,
+\[
+ \left|\sum_{d\in\D(X)}w(E^d)\right|
+ \le 2\#\{1\le n\le X:\mu^2(n)=1,\ P^+(n)\le y\}
+       +O\!\left(\frac{X\log(2NX)}{\sqrt y}\right).
+\]
+\end{lemma}
+\begin{proof}
+The smooth part costs the displayed count. Twists with largest prime
+$p>y$ dividing $2N$ cost at most $2X\sum_{p\mid 2N,\ p>y}1/p
+\ll X\log(2N)/y$. For the rest write $d=a m p^*$ with $m$ positive
+squarefree, $a=\pm1$, and $p=P^+(|d|)$. At each $m\le X/y$ and each
+$a$ the whole interval
+\[
+        \max(y,P^+(m))<p\le X/m,\qquad p\nmid 2N
+\]
+is present. For $F=E^{am}$, only primes of $2Nm$ can divide $N_F$,
+and $N_F\ll N m^2$ by the conductor bound for quadratic twists
+(the exponent at 2 is bounded). The summand is
+$w(F)(-N_F/p)$. The field $\Q(\sqrt{-N_F})$ is quadratic, even if
+$N_F$ is a square. Its discriminant has absolute value at most $4N_F$.
+
+By the extended Riemann theorem \cite{erh} and the degree-two
+effective Chebotarev estimate \cite{lo}, the split-minus-inert
+count up to $Z$ is $O(\sqrt{Z}\log(2N_F Z))$.
+Deleting primes dividing $2Nm$ costs $O(\log(2Nm))$. This also
+accounts for square factors removed in forming the field. Applying
+the estimate at both endpoints and summing gives
+\[
+ \ll\sum_{m\le X/y}\sqrt{X/m}\log(2NX)
+ \ll X y^{-1/2}\log(2NX).
+\]
+The sign choice in $a m p^*$ is why no parity of the prime modulo
+four needs to be held fixed.
+\end{proof}
+
+For $y=X^{\delta+o(1)}$ with fixed $\delta>0$, the smooth count in
+Lemma~\ref{lem:largest} is
+\begin{equation}\label{eq:smooth}
+ \#\{n\le X:\mu^2(n)=1,\ P^+(n)\le y\}
+    =\big(\rho(1/\delta)+o(1)\big)X/\zeta(2).
+\end{equation}
+Insert $\sum_{h^2\mid n}\mu(h)$, use Dickman's theorem
+\cite{dickman} at $X/h^2$ for each fixed $h$, then use
+$\sum_{h>H}X/h^2\ll X/H$. If $\log(2B)=X^{o(1)}$, take
+$y=X^\delta$ and then let $\delta$ decrease to zero. If
+$B=e^{X^\alpha}$ and $2\alpha<1$, take $\delta>2\alpha$ and
+then decrease $\delta$ to $2\alpha$. This proves both upper bounds.
+
+\subsection{One curve for an entire smooth population}\label{sec:smooth}
+
+\begin{lemma}\label{lem:crt}
+For $z=X^{\beta+o(1)}$, $0<\beta\le1$, $z\le X$, there are
+semistable curves of odd squarefree conductor $N$ with
+\[
+ \log N\le(4+o(1))z,\qquad
+ \frac1{|\D(X)|}\sum_{d\in\D(X)} w(E^d)w(E)
+                   \ge \rho(1/\beta)-o(1).
+\]
+If $z=X$ one can make every summand equal to one.
+\end{lemma}
+\begin{proof}
+Use
+\[
+ E_t:\ y^2+xy=x^3+t,\qquad c_4=1,\qquad
+ \Delta=-t(1+432t),\qquad N=\rad(t(1+432t))
+\]
+with $t$ positive. The invariant $c_4$ makes the model minimal and
+every bad prime multiplicative. Put $M=8\prod_{3\le p\le z}p$.
+Choose $1\le t_0\le M$ so that $\Delta$ is a unit square modulo
+$8$ and all odd $p\le z$. Use $t_0=7\bmod8$ and $2\bmod3$.
+At $p\ge5$ the quadratic has two simple zeros and the sum of its
+Legendre symbols is $-\left(\frac{-432}{p}\right)$, leaving at least
+$(p-3)/2$ choices. Use the Chinese remainder theorem.
+
+Average over $t=t_0+kM$, $1\le k\le M$. Apart from $o(M)$ choices
+both $t$ and $1+432t$ are squarefree. Indeed a prime square divisor
+has base $z<p\ll M$ and excludes at most $2(M/p^2+1)$ choices.
+Summation costs $O(M/z+\pi(CM))=o(M)$. On the retained choices
+$-N=\Delta$, since the two factors are coprime, and $\log M\sim z$.
+Every $z$-smooth $|d|$ now gives sign ratio one by
+\eqref{eq:twist}, including negative and even $d$.
+
+For each other $d$ put $r=\prod_{p\mid d,\ p>z}p>1$. The fraction
+of choices with $(r,\Delta)>1$ is
+$O(\sum_{p\mid r}1/p+\omega(r)/M)=o(1)$ uniformly, since
+$\omega(r)\le\log X/\log z$. On the remaining squarefree choices
+the sign ratio is
+\[
+                  \prod_{p\mid r}\leg{-t(1+432t)}p .
+\]
+Here the odd prime discriminants $p^*$ and the character of
+conductor dividing eight multiply to $\chi_{D_d}$.
+Average the product over all $k$ before the deletions. A complete
+period modulo $r$ has mean of absolute value $1/r$, by the same
+quadratic sum and $(r,M)=1$, and the endpoint error is $O(r/M)$.
+Thus the average over the retained choices is $o(1)$ uniformly
+for every nonsmooth $|d|$. Interchange the two finite averages
+and use \eqref{eq:smooth}. At $z=X$ there is no nonsmooth term.
+\end{proof}
+
+Take $z=\min(X,X^\alpha/5)$ to prove the lower bound in
+\eqref{eq:range}. If the logarithmic condition of
+Theorem~\ref{thm:threshold} fails, along a subsequence $B\ge
+e^{X^\alpha}$ for some fixed $\alpha>0$. This proves the converse.
+The construction of Lemma~\ref{lem:crt} uses only classical results.
+
+\section{How long can one sign persist?}\label{sec:constant}
+
+There is a less expensive way to prescribe all the signs at once.
+The square class of the conductor will be that of one prime. We
+sieve this prime to keep the other bad primes out of the sample.
+
+\begin{theorem}\label{thm:constant}
+For each $\eps>0$ and every sufficiently large $X$ there is an
+elliptic curve $E/\Q$ such that
+\[
+ \log N_E\le(6\log 2+\eps)X/\log X,\qquad
+                  w(E^d)=w(E)\quad(d\in\D(X)).
+\]
+\end{theorem}
+\begin{proof}
+We seek a prime $t>X$ subject to
+\begin{equation}\label{eq:sieved}
+ t\equiv7\bmod8,\qquad
+ \leg{-t}p=1\ (3\le p\le X),\qquad
+ p\nmid 1+1728t\ (5\le p\le X).
+\end{equation}
+Here and below $p$ runs over primes. Set $r=1+1728t$ and take
+\[
+ E_t:\ y^2+xy=x^3-36tx-t,\qquad
+ c_4=r,\quad c_6=-r,\quad \Delta=tr^2,\quad j=r/t .
+\]
+At $t$ the reduction is multiplicative. At every prime of $r$,
+necessarily at least five, the integral $j$ gives potentially good
+reduction and conductor exponent zero or two. Hence
+$N=t b^2$ with $b\mid r$, and $N$ has no prime factor at most $X$.
+The integer $-N$ is a unit square at every such prime by
+\eqref{eq:sieved}, so \eqref{eq:twist} gives every desired sign.
+
+To produce $t$, take $k=\pi(X)-1$, $M=8\prod_{3\le p\le X}p$,
+and $T=\exp((2\log2+\delta)\pi(X))$ with fixed $\delta>0$.
+On $(\Z/M\Z)^\times$ the first two conditions cut out a coset of
+density $a=1/(4\cdot2^k)$. Within it, the forbidden residue
+at $p\ge5$ has relative density $b_p$ equal to zero or $2/(p-1)$.
+For a set $S$ of such primes, the first two conditions and the
+forbidden residues in $S$ form either a coset or the empty set.
+Consequently the sum of $\log t$ on these primes $T<t\le 2T$ is
+\[
+             Ta\prod_{p\in S} b_p+O\big(\sqrt T\log^2(MT)\big).
+\]
+Indeed an indicator of a coset has character expansion of absolute
+coefficient sum one. Use the prime number theorem for Dirichlet
+characters under \cite{erh} in its usual explicit-formula form
+\cite[Chapter 5]{ik}. The Dirichlet zero statement follows by
+factorization of cyclotomic Dedekind zeta functions. Imprimitive
+factors and prime powers are covered by the error.
+
+Apply the lower Bonferroni bound through an odd $J\sim\log X$.
+Here $\sum b_p=O(\log\log X)$, all $b_p\le1/2$ and
+$\prod(1-b_p)\gg(\log X)^{-C}$ for an absolute $C$. The truncated
+main density divided by $a$ differs from this product by at most
+$(\sum b_p)^{J+1}/(J+1)!$, negligible by Stirling's formula.
+The number of error terms is at most
+$\exp(O(\log^2 X))=\exp(o(\pi(X)))$. Their total is
+$o(Ta(\log X)^{-C})$ by the choice of $T$. This gives a prime
+as required. Finally $\log N\le 3\log T+O(1)$, so take $3\delta<\eps$
+and apply the prime number theorem.
+\end{proof}
+
+\subsection{A quantitative comparison}
+
+For later use we record a smoothed version of the same prime estimate.
+For a fixed nonnegative smooth $W$ supported in $(1,2)$ with
+$\int W=1$, and a real Dirichlet character $\chi$ modulo $m$,
+\begin{equation}\label{eq:pnt}
+ \sum_p W(p/Y)(\log p)\chi(p)=
+ \mathbf 1_{\chi\ {\rm principal}}Y+
+                   O_W\big(\sqrt Y\log(2mY)\big),\qquad Y\ge2 .
+\end{equation}
+In the explicit formula the Mellin transform decreases faster than
+any fixed power in vertical strips. On the critical line the number
+of zeros in any unit interval at ordinate $u$ is
+$O(\log(2m(2+|u|)))$, giving the displayed bound by \cite{erh,ik}.
+The prime powers cost $O(\sqrt Y\log Y)$ and the missing primes
+$O(\log(2m))$.
+
+Let $D(E)$ be the least $|d|$ with $w(E^d)=-w(E)$.
+For all curves, and along an infinite sequence, respectively,
+\[
+ D(E)\ll \log^2(2N_E),\qquad
+ D(E)\ge\left(\frac1{6\log2}-o(1)\right)
+                    \log N_E\log\log N_E .
+\]
+For the upper bound apply \eqref{eq:pnt} to the nonprincipal
+Kronecker character $(-4N_E/{\cdot})$ and the principal character
+modulo $4N_E$ at $Y=C\log^2(2N_E)$, $C$ sufficiently large.
+A prime with value $-1$ supplies $d=p^*$. For the lower bound
+use Theorem~\ref{thm:constant} with $\eps$ tending slowly to zero.
+The conductors tend to infinity by the upper bound.
+
+\section{When local data determine the integer}\label{sec:selector}
+
+Prescribing square classes of units is part of the finer version of
+the twist law \cite[Theorem 1.2]{universal}. For an integer $H\ge1$
+write
+\[
+ \mathcal U(X,H)=
+ \{1\le d\le X:\mu^2(d)=1,\ d\in\Z_p^{\times 2}
+                                           \ \text{for all }p\mid H\}.
+\]
+The sign is positive and every unit label is that of $1$. Put
+$L=\log X$. The restriction to squarefree integers is essential.
+
+\begin{theorem}\label{thm:profile}
+For every fixed $A>9/(2\log2)$ and all large $X$, there are curves
+$E/\Q$ with
+\[
+ \log N_E\le A L\log L,\qquad
+ \mathcal U(X,2N_E)=\{1\},\qquad \rk E(\Q)\ge2.
+\]
+One can require $\dim_{\F_2}E(\Q)[2]$ to be either zero or one.
+In contrast, if $\log H\le A' L\log L$ for a fixed
+$0<A'<1/(2\log2)$, then uniformly
+\[
+              |\mathcal U(X,H)|\ge X^{1-A'\log2-o(1)}.
+\]
+\end{theorem}
+
+Thus the order $L\log L$ is sharp for isolation, even using only
+the primes in $2N_E$. At this order a compatible profile can have
+zero probability of rank at most one, with no auxiliary abelian
+condition. This does not imply failure on the unrestricted sample.
+We first prove the two estimates about integers, then realize the
+required primes as primes of bad reduction.
+
+\begin{lemma}\label{lem:select}
+For each $\eta>0$ and all large $X$ there is a squarefree product $M$
+of primes in $(77,L^3]$ with
+\[
+ \mathcal U(X,M)=\{1\},\qquad
+ \log M\le\big(3/(2\log2)+\eta\big)L\log L .
+\]
+\end{lemma}
+\begin{proof}
+First use the $k=\lceil L/(2\log 2)\rceil$ smallest primes above 77.
+Their product $M_0$ has $\log M_0\sim k\log L$. There are at most
+$X^{1/2+o(1)}$ survivors. To see this, majorize the indicator on
+$1\le n\le X$ by
+\[
+      e\,e^{-n/X}2^{-k}\prod_{p\mid M_0}(1+(n/p)).
+\]
+The expansion has one principal term of size $O(X/2^k)$ after
+normalization. Every other character $\chi$ is nonprincipal with
+conductor $m\mid M_0$. For fixed $0<\delta<1/4$ the smoothed sum
+is $O_\delta(X^{1/2+\delta+o(1)})$ uniformly. Indeed move the line
+in Mellin inversion of $\Gamma(s)L(s,\chi)X^s$ to
+$\sigma=1/2+\delta$. Here for $|u|\le X$ we have
+\begin{equation}\label{eq:logl}
+ \log|L(\sigma+iu,\chi)|\ll_\delta
+           \big(\log(2m(2+|u|))\big)^{1-c_\delta}=o(L)
+\end{equation}
+for some $c_\delta>0$. For completeness, \cite{erh} gives an
+analytic logarithm in $\Re s>1/2$, normalized at the right by
+its Dirichlet series. On $\Re s=1/2+\delta/2$ its modulus is
+$O_\delta(\log(2m(2+|\Im s|)))$ by Borel--Carath\'eodory
+on discs about $2+i\Im s$ of outer radius $3/2-\delta/4$,
+using the polynomial bound for $L$ there. That bound also follows
+by partial summation of sums of the character, bounded by $m$.
+On $\Re s=2$ the logarithm is bounded. Apply the three-lines
+theorem to $\exp((s-iu)^2)\log L(s,\chi)$ between these abscissae
+to get \eqref{eq:logl}. Beyond $|u|=X$ exponential decay of
+$\Gamma$ suffices. Let $\delta$ decrease to zero to obtain the
+survivor bound.
+
+Now fix $2<B<3$ and $c>1/(2\log2)$. Draw $\lceil cL\rceil$ primes
+independently with probabilities proportional to $W(p/Y)\log p$,
+$Y=L^B$. For every surviving squarefree $d>1$ the quadratic
+character of $D_d$ is nonprincipal. By \eqref{eq:pnt} the
+probability of $(d/p)=1$ in one draw is at most
+\[
+              \tfrac12+O(L/\sqrt Y)=\tfrac12+o(1)
+\]
+uniformly. Thus the expected number of such $d$ surviving all
+draws is at most $X^{1/2-c\log2+o(1)}=o(1)$. Take a successful
+selection and multiply the distinct primes, including those of
+$M_0$. Its logarithm is at most
+$(1/(2\log2)+Bc+o(1))L\log L$. Taking $B$ and $c$ sufficiently
+close to their lower endpoints proves the assertion.
+\end{proof}
+
+For the lower bound in Theorem~\ref{thm:profile}, write $k=\omega(H)$.
+The bound $H\ge k!$ gives $k\le(A'+o(1))L$. Partition the
+$\gg\sqrt X/L$ odd primes up to $\sqrt X$ outside $H$ by their
+unit square classes at its prime divisors. There are at most
+$2^{k+1}$ boxes, allowing four classes at 2. By Cauchy--Schwarz
+there are $\gg X/(L^2 2^k)$ unordered pairs of distinct primes
+in common boxes, since $A'\log2<1/2$. Their products are distinct
+members of $\mathcal U(X,H)$.
+
+\subsection{Making the tests intrinsic to the curve}\label{sec:realize}
+
+Split the primes of Lemma~\ref{lem:select} into two products $M_1,M_2$
+by placing each successive prime in the smaller product. Thus
+$\max(M_1,M_2)\le M^{1/2}L^{3/2}$. We use a positive fraction
+$u/v$ with $v=M_2$, $u=bM_1$ for a bounded positive multiplier $b$
+coprime to $v$. Put $Z=\max(u,v)$. In each construction below every
+prime dividing $M$ is bad and $N_E\ll Z^6$. The choice of a fraction
+lets the poles of the parameter supply part of the required local
+information.
+
+\paragraph{No rational two-torsion.}
+Take $a=u/v\equiv2\bmod7$, $a\equiv4\bmod11$, choosing $1\le b\le77$
+by the Chinese remainder theorem.
+Set
+\[
+ E_a:\ y^2=x^3+a x^2-(12+5a)x+16,\quad
+       P=(0,4),\quad Q=(5,9).
+\]
+The discriminant is $16a(25a^3+556a^2+2304a+5184)$.
+At 7 the reduced cubic has no root, so $E_a(\Q)[2]=0$.
+At 11 its roots are $1,8,9$ and the values of the three
+quadratic characters of $x-1,x-8,x-9$ on $P,Q$ are
+$(-,+,-)$ and $(+,-,-)$, respectively. These are the coordinates
+of the split two-descent map over $\F_{11}$ \cite{sil}.
+Independence after reduction gives independence modulo doubles
+over $\Q$, hence rank at least two.
+
+At $p\mid M_1$ the invariant $c_4=16(a^2+15a+36)$ is a unit,
+and the discriminant vanishes modulo $p$. At $p\mid v$ the
+valuation of $j$ is $-2$, by the leading terms of $c_4$ and
+$\Delta$. Both kinds of primes are bad. Away from $2,3$ and $v$,
+the conductor divides the numerator of the displayed discriminant.
+At $p\mid v$ the exponent is at most two. Thus, allowing bounded
+exponents at $2,3$,
+\[
+             N_{E_a}\ll v^2 u(25u^3+556u^2v+2304uv^2+5184v^3)
+                         \ll Z^6 .
+\]
+
+\paragraph{One rational two-torsion direction.}
+Take $t=u/v\equiv1\bmod5$ using $1\le b\le5$, and set
+\[
+ E_t:\ y^2=x(x^2+(t^2+6t-2)x-12t),\quad
+ P=(2,2t),\quad Q=(3,3(t+1)),\quad T=(0,0).
+\]
+The remaining quadratic has discriminant
+$f(t)=t^4+12t^3+32t^2+24t+4\equiv3\bmod5$.
+The two-isogeny descent homomorphism to $\Q^\times/\Q^{\times2}$
+sends $P,Q,T$ to $2,3,-12t$ \cite{sil}. These are independent
+since $t>0$. The map kills doubles, giving rank at least two.
+
+On scaling $x,y$ by $v^2,v^3$ the integral coefficients of $x^2,x$
+are $A=u^2+6uv-2v^2$ and $B=-12uv^3$. The discriminant is
+$16 B^2(A^2-4B)$ and $c_4=16(A^2-3B)$. Away from $2,3$
+the coefficients $A,B$ are coprime, so every prime of the
+discriminant is multiplicative, including all primes of $M$.
+Consequently $N_{E_t}\ll uv(A^2-4B)\ll Z^6$.
+
+In both cases $\log N_E\le3\log M+O(\log L)$.
+Choose $\eta$ small in terms of $A$ and observe that
+$\{1\}\subseteq\mathcal U(X,2N_E)\subseteq\mathcal U(X,M)$.
+This completes the proof of Theorem~\ref{thm:profile}.
+
+\section{Examples and remaining gaps}\label{sec:checks}
+
+The accompanying \texttt{check\_parity\_range.gp} checks all forty
+signed squarefree parameters through 31 for $t=412395958703$ in
+Lemma~\ref{lem:crt} and $t=7280736694871$ in
+Theorem~\ref{thm:constant}. Both signs are $+1$ throughout.
+For a smaller illustration of Section~\ref{sec:realize}, use
+\[
+ M_1=758537,\quad M_2=72239,\quad
+ \{p:p\mid M_1M_2\}=\{13,19,29,37,47,53,83\}.
+\]
+The multipliers 25 and 2 respectively are coprime to $M_2$.
+The script checks the two independent point classes, computes the
+conductors, tests inclusion of these primes among their factors
+and enumerates the two profiles through 1000. The seven primes
+alone suffice to leave just 1 in each case.
+
+The bounds leave three different questions. How close can one
+come to the lower Dickman bound in \eqref{eq:range} from above?
+How late can the first change of sign occur? Finally, how far
+does concentration on ranks zero and one hold in the unrestricted
+sample \emph{within} the range of balanced signs? The profile
+construction uses simultaneous local observations of a single
+integer. Its conclusion cannot be applied to that last question
+by dropping the observations.
+
+\begin{thebibliography}{99}
+\bibitem{smith} A. Smith,
+\href{https://arxiv.org/abs/2503.17619}{The Birch and
+Swinnerton-Dyer conjecture implies Goldfeld's conjecture}.
+\bibitem{goldfeld} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Goldfelds-analytic-density-conjecture-and-the-2-converse-for-elliptic-curves-October-7-2026/paper.pdf}
+{Goldfeld's analytic density conjecture and the 2-converse for
+elliptic curves}, 7 October 2026.
+\bibitem{mean} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-mean-analytic-rank-of-quadratic-twists-of-elliptic-curves-October-6-2026/paper.pdf}
+{The mean analytic rank of quadratic twists of elliptic curves},
+6 October 2026.
+\bibitem{universal} Companion paper,
+\href{https://github.com/eidetic-arithmetic/elliptic-curves-by-conductor-selmer-moments-goldfeld-and-bsd/tree/main/research-drafts/uniform-squarefree-twist-law}
+{Uniform Goldfeld for all elliptic curves}, Theorems 1.1 and 1.2.
+\bibitem{rank} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}
+{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over
+$\Q$}, 19 December 2026.
+\bibitem{rohrlich} D. Rohrlich, Variation of the root number
+in families of elliptic curves, \emph{Compositio Math.}
+87 (1993), 119--151.
+\bibitem{tate} J. Tate, Number theoretic background,
+\emph{Automorphic Forms, Representations and $L$-Functions},
+Proc. Sympos. Pure Math. 33, part 2 (1979), 3--26.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{lo} J. Lagarias and A. Odlyzko,
+\emph{Effective versions of the Chebotarev density theorem},
+Algebraic Number Fields (1977), 409--464.
+\bibitem{ik} H. Iwaniec and E. Kowalski,
+\emph{Analytic Number Theory}, AMS, 2004.
+\bibitem{dickman} K. Dickman, On the frequency of numbers
+containing prime factors of a certain relative magnitude,
+\emph{Ark. Mat. Astr. Fys.} 22A (1930), no. 10, 1--14.
+\bibitem{sil} J. Silverman, \emph{The Arithmetic of Elliptic Curves},
+second edition, Springer, 2009, Chapters III and X.
+\end{thebibliography}
+\end{document}

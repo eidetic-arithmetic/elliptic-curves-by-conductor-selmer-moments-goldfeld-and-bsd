@@ -1,0 +1,914 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ncrk}{\operatorname{ncrk}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\M}{\mathcal M}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\degf}{\operatorname{deg}}
+\newcommand{\smin}{s_{\mathrm{min}}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\AAf}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Err}{\operatorname{Err}}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\ttt}{\mathfrak t}
+\newcommand{\js}{\{0,1728\}}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\Ainf}{K_\infty}
+\newcommand{\DD}{\mathfrak D}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\inv}{\operatorname{inv}}
+
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\sS}{\mathscr S}
+\newcommand{\NmH}{\mathcal N}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\Selm}{\mathcal S}
+\newcommand{\ww}{\mathfrak w}
+\title{Selmer averages by conductor\\
+\large A quantitative transfer for all four coregular models over number fields}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $n=2,3,4,5$ we obtain the average $\sigma(n)$ for the
+size of the $n$-Selmer group of elliptic curves over a fixed
+number field ordered by conductor norm or minimal discriminant
+norm. The error saves a power. The comparison includes the full
+discrete local corrections between these orderings, growing
+congruence moduli and real regions. In the rational case the
+exact Birch--Swinnerton-Dyer formula follows for a lower
+proportion at least $19/24$. We combine the Selmer orbit
+method of Bhargava, Shankar and Wang with the uniform polynomial
+contact estimates and the conductor tail established in the
+companions. A finite transporter over the nonsingular locus
+bounds the precision needed to assign local orbit weights.
+\end{abstract}
+
+\section{Results}
+
+Fix a number field $K$ of degree $d$. Take one representative
+of each $K$-isomorphism class of elliptic curves in the form
+$E_{A,B}:y^2=x^3+Ax+B$. We use the normalization of
+\cite{nf}. In detail, the fractional ideal $\cc$ with
+\[
+ e_\pp=v_\pp\cc
+    =\min(\lfloor v_\pp A/4\rfloor,\lfloor v_\pp B/6\rfloor)
+\]
+is chosen from fixed integral representatives of the ideal
+classes. Use a half-open fundamental parallelepiped of the
+unit logarithms, with multiplier twelve, for the vector of
+$\log h_v$ minus its weighted mean, where
+\[
+ h_v=\max(|A_v|^3,|B_v|^2),\qquad
+ H_E=(\Nm\cc)^{-12}\prod_{v\mid\infty}h_v^{d_v},
+ \quad d_v=[K_v:\R] .
+\]
+Take a fixed semialgebraic choice for the remaining finite
+ambiguity under roots of unity, for example the lexicographic
+minimum on embedding coordinates. Write $N_E$ and $D_E$ for
+the norms of the conductor and minimal discriminant ideals.
+We count each class once, without automorphism weights.
+
+Write $\Delta=-16(4A^3+27B^2)$,
+$a_\pp=v_\pp\Delta-12 e_\pp$. The discrete record
+$\mathcal R_Q$ consists of
+\begin{itemize}
+\item $\cc$ and $(A,B)\bmod Q\OO_K$,
+\item the prime labels $\pp$, $a_\pp$, conductor exponents
+and minimal discriminant exponents at all $\pp\mid6$ and all
+remaining $\pp$ with $a_\pp\ge2$.
+\end{itemize}
+It determines $|\Nm_{K/\Q}\Delta|/(N_E(\Nm\cc)^{12})$
+and the analogous quotient for $D_E$.
+
+For each record allow a real test on $(A,B)$ in
+$(K\otimes\R)^2$. It may be any indicator from a fixed
+definable family in the real exponential field, with arbitrary
+parameters depending on the record and the cutoff. For
+example it may be a Boolean combination of a bounded number
+of polynomial inequalities of bounded degree. The empty and
+whole regions are allowed, so arbitrary selection by record
+is included. Write $T(E)$ for the resulting indicator.
+
+\begin{theorem}\label{main}
+Let $L$ be any of $H,N,D$, and $n\in\{2,3,4,5\}$.
+For some $\rho,\delta>0$, uniformly for integers $1\le Q\le X^\rho$
+and the tests above,
+\begin{equation}\label{mean}
+ \sum_{L_E\le X} T(E)\left(|\Sel_n(E/K)|-\sigma(n)\right)
+                              =O(X^{5/6-\delta}),
+\end{equation}
+where $\sigma(n)=\sum_{a\mid n}a$. Constants can depend on
+$K$, the chosen normalization and the definable family.
+In particular the four averages for all curves ordered by
+$N$ or by $D$ are $3,4,7,6$ with power saving, also for
+any fixed signs of the real discriminants.
+\end{theorem}
+
+The average size by $H$ on large families is a theorem
+of Bhargava--Shankar over $\Q$ and of
+Bhargava--Shankar--Wang over number fields
+\cite{bs2,bs3,bs4,bs5,bsw}. We use their parametrizations,
+reduction theory, cusp estimates and local mass computation.
+We will need quantitative control inside a varying family.
+A qualitative limiting average by height alone would not
+justify integration over heights much larger than the conductor.
+Our additional arithmetic inputs are consequences of OpenAI's
+truncated Vojta theorem \cite{voj}, specifically
+\cite{contact,ram,nf}. No approximation to a Selmer average
+conditional on a conjectural conductor distribution is used.
+
+\begin{corollary}\label{bsd}
+In each of these orderings the average Mordell--Weil rank
+over $K$ is at most $21/20$ in upper limit. For $K=\Q$,
+a lower proportion at least $19/24$ have equal analytic and
+Mordell--Weil ranks in $\{0,1\}$, finite Tate--Shafarevich
+group and the full Birch--Swinnerton-Dyer leading-term
+formula. The same bounds hold after any of the tests of
+Theorem~\ref{main} retaining a positive lower proportion.
+\end{corollary}
+\begin{proof}
+Use $20r-15\le5^r\le|\Sel_5|$ for rank $r$ and the mean six.
+A proportion at most $5/24$ in upper limit can have
+$|\Sel_5|\ge25$. For the others the $5^\infty$-Selmer corank
+is at most one by Kummer theory, since its $5$-torsion is a
+quotient of the $5$-Selmer group. Apply OpenAI's exact formula
+from low Selmer corank \cite{bsd}.
+\end{proof}
+
+\section{Precision in a polynomial sieve}
+
+The following observation separates the counting from the
+geometry of integral models. Write $p$ for rational primes.
+
+\begin{lemma}\label{precision}
+Let $F\in\Z[z_1,\ldots,z_b]$ be fixed and reduced over $\Q$,
+of positive degree. Sample $z$ uniformly in a cube of $J$
+consecutive integers per coordinate with arguments of size
+at most a fixed power of $J$. For fixed $C\ge1$ integral,
+record at every $p^2\mid F(z)$ the prime, the exact valuation
+$u_p$ and the input modulo $p^{C u_p}$. Also record $z$ modulo
+an integer $Q'\le J^\alpha$. For some $\alpha,\beta>0$ the
+following comparison holds. A test of the record and of the
+real location, bounded by one and with uniformly bounded
+variation on all coordinate lines for each record, has
+expectation within $O(J^{-\beta})$ of its expectation with
+independent profinite input and uniform real location in the
+cube. Omit integer zeros of $F$ in the test.
+\end{lemma}
+
+\begin{proof}
+Write $M$ for the contact modulus of
+\cite[Section 4]{contact} at threshold two. At a recorded
+prime its exponent is the least $a$ for which the minimum
+coefficient valuation of $F(z+p^a Z)$ equals $u_p$.
+Thus
+\[
+                   P=\prod_{p^2\mid F(z)}p^{u_p}
+                       \ \le\ |\operatorname{cont}(F)| M^{\deg F},
+\]
+because integral translation preserves the minimum coefficient
+valuation before scaling. By \cite[Theorem 3.1]{contact}
+the part with $P>J^\alpha$ costs a power saving in both
+experiments, for each fixed small $\alpha>0$. In particular
+the record is finite almost surely.
+
+For each $P_0\le J^\alpha$ work in the classes of modulus
+$q=Q' P_0^C$, testing $P=P_0$. On $z=z_0+q y$ use the
+record theorem \cite[Theorem 4.1]{contact} for
+$F(z_0+q y)$ at threshold two. It is reduced with coefficients
+and arguments in a fixed polynomial range in $J/q$ if
+$(C+1)\alpha<1/2$. The resulting valuation record tests
+$P=P_0$ exactly, and on that event the class supplies the
+additional digits. The class box has sides differing by at
+most one. Removing a terminal strip to use a cube costs
+$O_b(q/J)$ in relative volume, also for matching the real
+integrals in the original coordinates. The record theorem
+holds here for coordinatewise variation in place of the
+Lipschitz bound: in the last grid comparison of its proof
+replace the residue grids by integrals in successive coordinates.
+For precision modulus $m\le J'$ in a cube of side $J'$ this
+costs $O_b(m^{-b}m/J')$ times the bound for sup norm and
+variation in each residue class. Apply this to each summand
+of the finite difference there. Its support and the number
+of summands are unchanged, and the truncations use only
+the sup norm. Averaging over the classes gives
+$O((J/q)^{-1/3})$ for the comparison for this $P_0$.
+Summing over $P_0$ still saves a power for small enough
+$\alpha$, as asserted.
+\end{proof}
+
+We will apply this result to a discriminant on the representation
+itself. A fixed definable family of bounded tests taking only
+boundedly many values on definable pieces has the required
+uniform coordinatewise variation, by o-minimality and uniform
+finiteness \cite{wilkie}. We also use finite linear combinations
+and products of such tests with bounded record weights.
+
+
+\section{Orbit and measure inputs}
+
+We specify the inputs from the Selmer parametrization and
+the conventions under which we use them. In the notation of
+\cite[Sections 3 and 5]{bsw}, take the connected split
+semisimple group $G$ and its representation $V$ for $n$:
+\[
+\begin{array}{c|c|c|c}
+ n&V&(a,b)&D=\dim V\\ \hline
+ 2&\text{binary quartics}&(2,3)&5\\
+ 3&\text{ternary cubics}&(4,6)&10\\
+ 4&\text{pairs of quaternary quadrics}&(8,12)&20\\
+ 5&\text{five alternating five-by-five matrices}&(20,30)&50
+\end{array}
+\]
+Here $(a,b)$ are the degrees of the two invariant coefficients
+$(A,B)=\inv(v)$. Use the determinant-normalized actions of
+\cite{bs2,bs3,bs4,bs5}, in particular for $n=5$ the quotient
+of $(\det g)^2\det g'=1$ by $(\lambda I,\lambda^{-2}I)$,
+acting by congruence $g$ on each matrix and mixing the five
+matrices by $g'$. Put $h=3a=2b$, so $D=5h/6$. We choose the
+fixed scalars converting the homogeneous invariants to $A,B$
+as in \cite[Theorem 5.2 and Section 5.1]{bsw}, including fixed
+denominators needed for minimization. Thus over a local field
+each soluble orbit with integral $A,B$ under consideration
+has an integral representative. Scalar changes of Weierstrass
+model here are fixed and do not affect the curve. Write
+$\Delta_V(v)=\Delta(\inv(v))$.
+
+Here are the specific orbit facts used.
+\begin{enumerate}
+\item Over $\Delta\ne0$, the geometric fibers are single
+orbits with stabilizer $E_{A,B}[n]$. There is an algebraic
+section for the trivial covering. The torsor of group elements
+taking the section to $v$ represents the covering class in
+$H^1(E_{A,B}[n])$, with the base field understood.
+Locally soluble $G(K)$-orbits with fixed invariants correspond
+to $\Sel_n(E_{A,B}/K)$, and soluble $G(K_v)$-orbits locally to
+$E_{A,B}(K_v)/n E_{A,B}(K_v)$ at each place. See
+\cite[Theorem 5.2]{bsw} and the parametrizations cited there.
+Equivalently the class is the torsor of the geometric solutions $P$ of
+$nP\sim\mathcal O(1)$ on the covering curve, with the degree
+two bundle used for $n=2$. There are $n^2$ geometric solutions.
+For $n=4$ the induced class in $H^1(E[2])$ is represented by
+the binary quartic resolvent, by the factorization of the
+four-covering in \cite[Section 2]{bs4}.
+\item Call a nonsingular $v$ generic if the class is nontrivial
+for $n=2,3,5$, or has nontrivial image in $H^1(E[2])$ for
+$n=4$. These tests make sense without local solubility.
+For $n=4$ we use the condition that the resolvent has no rational
+linear factor. We do not need to identify this condition with
+order four when rational two-torsion exists.
+The generic fiber counts among locally soluble orbits are
+$|\Sel_n|-1$ for $n$ prime and
+\[
+              |\Sel_4|-|\im(\Sel_2\to\Sel_4)|
+\]
+for $n=4$. Indeed the kernel of $\Sel_4\to\Sel_2$ induced
+by multiplication by two is the indicated image. To see the
+local condition on a lift, the diagram of Kummer sequences
+maps $H^1(E[2])$ to $H^1(E[4])$ compatibly with the map to
+$H^1(E)$, so local triviality there pulls back. The image has
+size $|\Sel_2|$ when $E[2](K)=0$, by the exact sequence of
+the two torsion modules.
+\item At all but finitely many finite places, if $v$ is
+integral and $v_\pp\Delta_V(v)<2$, it is soluble and its
+integral representatives in its local orbit form a single
+integral orbit, with full stabilizer integral. This is the
+local weight property used in \cite[Sections 5.2--5.5]{bsw};
+see also \cite[Proposition 3.18]{bs2},
+\cite[Proposition 38]{bs3}, \cite[Section 4]{bs4} and
+\cite[Proposition 11]{bs5}.
+\end{enumerate}
+
+Fix an ideal class representative $\cc$ and work with
+$A\in\cc^4,\ B\in\cc^6$ and the primitivity and real unit
+conditions in Section 1. We use the following weighted form
+of the orbit decomposition. For representatives $\beta$
+of the finite double coset set
+\[
+      \prod_{\pp} G(\OO_\pp)\backslash G(\Ad_{K,f})/G(K)
+\]
+let $\Lambda_\beta$ be the lattice of $v\in V(K)$ with
+$\beta_\pp v\in V(\OO_\pp)$ at all finite places and let
+$\Gamma_\beta$ be the corresponding arithmetic group
+$G(K)\cap\beta^{-1}\prod G(\OO_\pp)\beta$. They are
+commensurable with the usual integral lattice and group.
+For the local weight at a nonsingular integral $w$ put
+\begin{equation}\label{mass}
+ m_\pp(w)=
+ \frac{\one_{\{w\ {\rm soluble}\}}}
+ {\vol\{g\in G(K_\pp):g w\in V(\OO_\pp)\}},
+\end{equation}
+using Haar measure giving $G(\OO_\pp)$ volume one. This
+number is in $[0,1]$. Indeed the denominator counts left
+cosets of $G(\OO_\pp)$, and each integral orbit in the
+rational orbit contributes the quotient of the rational
+stabilizer order by its integral stabilizer order. This
+is precisely \cite[(13)]{bsw} with the local invariant
+conditions kept separate.
+
+By \cite[(11)--(13) and Lemma 3.1]{bsw}, the sum over
+locally soluble generic $G(K)$-orbits with weight
+$1/|E_{A,B}[n](K)|$ is obtained by summing over $\beta$
+and generic $\Gamma_\beta$-orbits in $\Lambda_\beta$,
+soluble at the infinite places, with weight
+\begin{equation}\label{orb}
+      \frac{\prod_\pp m_\pp(\beta_\pp v)}
+                 {|\Stab_{\Gamma_\beta}(v)|}.
+\end{equation}
+This is an identity for each fixed nonsingular pair of allowed
+invariants, so arbitrary common tests of the invariants may
+be imposed. We do not assume finite-prime tests have a
+product form.
+
+The mass computation we use is the one in
+\cite[Proposition 3.4, Lemma 3.7, (22) and Section 5.6]{bsw}.
+When the weighted orbit sums are replaced by their real
+volumes and normalized lattice Haar integrals, summed over
+$\beta$, the result is $n$ times the corresponding additive
+volume count for the invariant pairs $(A,B)$. Here the
+real domain is restricted to the soluble orbits. On both
+sides real volumes are divided by the respective lattice
+covolumes. To specify its use, first take products of tests
+of the invariants at the places, with integral invariant
+conditions at the finite places. In each local disintegration
+the orbit ratio for fixed nonsingular invariants is
+\[
+          \frac{|E(K_v)/n E(K_v)|}{|E[n](K_v)|}
+                        =|n|_v^{-1}
+\]
+with normalized local absolute values, by the derivative of
+multiplication by $n$ on the local compact Lie group. These
+factors cancel across the places. The constant Jacobians in
+the orbit formula cancel by the product formula, and the
+sum of the group covolumes with the finite-place normalizations
+is the Tamagawa number $n$ for $G$. The same statement for
+coupled measurable tests of the invariants follows by the
+monotone class theorem on bounded real invariant regions.
+All measures used here are finite on these regions. The
+geometry-of-numbers task is to justify the volume replacement
+with a power saving.
+
+
+\section{Finite transporters and the precision of the mass}
+
+\begin{lemma}\label{precisionorb}
+At any finite place and any nonsingular integral $w$, the local
+weight \eqref{mass} is determined by the input modulo
+$\pp^{C(1+\max(0,v_\pp\Delta_V(w)))}$ with a fixed integral
+$C$. The same precision, on increasing $C$, suffices to decide
+the invariant ideal and primitivity tests for the fixed $\cc$
+and to read the relevant local invariant record.
+\end{lemma}
+
+\begin{proof}
+Let $S^*$ and $V^*$ be the open loci $\Delta\ne0$,
+$\Delta_V\ne0$. The transporter
+\begin{equation}\label{transport}
+ G\times V^*\longrightarrow V^*\times_{S^*}V^*,
+                      \qquad(g,v)\longmapsto(v,gv)
+\end{equation}
+is finite. Indeed the section of the preceding paragraph
+and geometric transitivity show $V^*\to S^*$ is smooth:
+the differential is onto at the section, hence everywhere,
+and the source and target are smooth. The orbit differentials
+have full fiber rank by finiteness of the stabilizer. The
+map from $G\times S^*$ obtained by acting on the section
+is therefore surjective \'etale. It is a torsor for the
+stabilizer of that section, the finite \'etale group $E[n]$
+over $S^*$. Equivalently the stabilizer is \'etale by those
+differentials and has constant geometric order $n^2$, hence
+is finite \'etale, as can be checked after strict henselization.
+The same argument applies to \eqref{transport} using the
+stabilizer of the first entry, a conjugate locally for this
+\'etale cover.
+
+Every matrix coefficient of $g$ acting on $V$ consequently
+satisfies a monic polynomial in the coordinate ring of
+the target of \eqref{transport}. Its coefficients are
+polynomials in $v,gv$ divided by fixed powers of $\Delta_V$
+with fixed scalar denominators. Put $u=\max(0,v_\pp\Delta_V(w))$.
+When $w,gw$ are integral these monic equations bound each
+matrix entry below in valuation by $-C_1(1+u)$, by the
+nonarchimedean root bound. If $w'$ agrees with $w$ to
+sufficiently large precision $C(1+u)$ it has the same
+discriminant valuation and every such $g$ also carries
+$w'$ into integral vectors. The converse is identical.
+Thus the two transporter volumes agree exactly.
+
+For solubility use the smooth projective family of covering
+curves over $V^*$. We spell out the precision argument so no
+uniform version of local constancy is needed. Take a projective
+embedding and in each standard affine chart use polynomial
+equations after clearing powers of $\Delta_V$. By smoothness,
+over $\Delta_V\ne0$ the family admits a finite cover by
+principal open subsets on which a list of defining equations
+has a nonsingular fiber Jacobian minor of the corresponding
+codimension and generates the ideal. Include that minor in
+the polynomial defining each open. This follows from the
+relative Jacobian criterion, localizing further if necessary.
+The polynomials of the opens together with the original
+equations have no common zero over $\Delta_V\ne0$. The
+Nullstellensatz thus puts a fixed power of $\Delta_V$ in
+their ideal, with fixed coefficients after clearing scalar
+denominators. At a soluble point choose the projective chart
+in which all affine coordinates are integral. Some open
+polynomial, including its Jacobian minor, has valuation
+at most $C_2(1+u)$. All fixed polynomials can be taken
+integral by clearing constants. Perturbing $w$ to $w'$
+as above, Hensel's lemma in the variables of the minor,
+keeping the free coordinates fixed, gives a zero of the
+chosen equations for $w'$ in the same open. Indeed choose
+the precision larger than twice the minor valuation and
+large enough that the correction has valuation exceeding
+that of the open polynomial. The converse follows by
+symmetry. This applies also to the degree-two model using
+a projective embedding of its weighted presentation.
+
+The invariant tests use fixed-denominator polynomials,
+bounded local normalizations for the fixed ideal, and
+\cite[Section 4]{nf} for the conductor and discriminant
+exponents at the places over six. At all other places
+minimality and whether the discriminant and the first
+coefficient vanish on reduction suffice, together with the
+exact normalized discriminant valuation. These data require
+at most the asserted precision.
+\end{proof}
+
+Choose a $\Z$-basis of $\Lambda_\beta$ and in these coordinates
+take the integral polynomial
+\[
+                     F=c\,\Nm_{K/\Q}(\Delta_V)
+\]
+with a fixed clearing factor $c$. It is reduced. Over
+$\overline K$, the connected semisimple group preserves every
+irreducible factor of $\Delta_V$ up to a character, hence
+fixes it. In the polynomial invariant ring the discriminant
+is irreducible. Taking the norm introduces one copy for
+each embedding in independent sets of variables, after a
+linear change of coordinates over $\overline\Q$.
+
+Except at fixed primes over the denominators, $\cc$, $6$,
+the lattice choices, the discriminant of $K$, and the local
+exceptions in Section 3, $p^2\nmid F$ implies that all the
+local weights above $p$ are one, the primitivity tests are
+automatic, and no invariant record there is needed. For
+$p^2\mid F$, the valuation of $\Delta_V$ at every place
+over $p$ is bounded above by $C_3(1+v_p F)$, including at
+ramified and exceptional primes, since each individual
+valuation is bounded below by a fixed constant. At the fixed
+exceptional primes with $p^2\nmid F$ all required precisions
+are thus bounded as well. Lemma~\ref{precisionorb}, applied
+to $\beta_\pp v$, proves that all finite weights and tests
+on this lattice are functions of the record in
+Lemma~\ref{precision} with fixed $C$ and with $Q'$ a fixed
+multiple of $Q$. This argument includes the input congruence
+$(A,B)\bmod Q\OO_K$ by clearing the fixed denominators
+in the invariants. It is essential here that the admissible
+precision can exceed the depth at which the valuation first
+stabilizes.
+
+
+\section{A positive-density sieve for non-generic elements}
+
+We give the quantitative step which allows a power saving
+without requiring a density estimate at every rational prime.
+
+\begin{lemma}\label{nongen}
+In any fixed lattice $\Lambda_\beta$, the number of
+nonsingular non-generic elements in the coordinate cube
+$[-J,J]^{dD}$ is $O(J^{dD-\zeta})$ for some $\zeta>0$.
+Likewise among the invariant pairs in the ideal lattices
+of Section 1 with $H_E\le X$ and the prescribed real
+normalization, only $O(X^{5/6-\zeta})$ have nonzero rational
+$n$-torsion, decreasing $\zeta$ if necessary.
+\end{lemma}
+
+\begin{proof}
+Let $\ell=n$ for $n$ prime and $\ell=2$ for $n=4$.
+Use rational primes $p$ splitting completely in a fixed
+number field containing the normal closure of $K$ and a
+further fixed field specified below. For each such prime
+fix $\pp$ over $p$ in $K$. Discard finitely many primes.
+The section torsor $G\times S^*\to V^*$, its stabilizer
+and its quotient by the kernel of $E[n]\to E[\ell]$ spread
+out with the indicated properties, with $n$ invertible.
+At a positive proportion of pairs of invariants modulo $\pp$
+the discriminant is a unit and the entire $E[n]$ is rational
+over $k=\OO_K/\pp=\mathbb F_p$. Indeed the finite \'etale
+scheme of ordered bases of the $n$-torsion over the nonsingular
+invariant plane has a geometric irreducible component of
+dimension two dominating the plane. Include a field of
+definition of this component among the fixed splitting
+conditions. For all remaining primes its reduction is
+geometrically integral and the Lang--Weil estimate gives
+$\gg p^2$ rational points, with bounded fibers.
+
+For each of these pairs, write $H=E[n](k)$. The $G(k)$-orbits
+in the geometric fiber on $k$-points are indexed by $H$.
+Explicitly, if $v=g s$ for the section $s$, the Frobenius
+difference $g^{-1}\operatorname{Fr}(g)\in H$ is independent
+of choices since $H$ is constant and commutative. All values
+occur by Lang's theorem, as $G$ is connected. Each orbit has
+$|G(k)|/|H|\asymp p^{D-2}$ points. In particular a positive
+fraction of the entire space consists of points with nonzero
+image of this difference in $E[\ell](k)$. Such a point cannot
+be the reduction of a non-generic element. A trivial induced
+class has a rational point on the quotient torsor, which
+extends and reduces by finiteness over the nonsingular locus.
+The reduction of the lattice is uniform in this space for
+uniform coordinates modulo $p$ outside the fixed exclusions.
+
+For the torsion assertion we need a positive fraction of
+invariant pairs with $E[\ell](k)=0$. For odd $\ell$ apply
+a fixed nonsquare quadratic twist over $k$ to the full
+torsion pairs above. This permutes the invariant pairs and
+gives Frobenius acting by $-1$. For $\ell=2$ use irreducible
+depressed cubics $x^3+Ax+B$. Their proportion is bounded
+below since translation removes the quadratic coefficient
+of every monic cubic in characteristic greater than three
+and there are $(p^3-p)/3$ monic irreducible cubics. At good
+reduction rational prime-to-$p$ torsion injects into the
+residue group.
+
+Here is the elementary sieve estimate completing both arguments.
+On any integral box of shortest side $J$ in fixed dimension,
+suppose a set avoids at least a fixed positive fraction of
+classes modulo every such $p\in[J^{1/8},2J^{1/8}]$.
+There are $\gg J^{1/8}/\log J$ such primes by Chebotarev.
+Sum the indicators of these forbidden classes. For a uniform
+box point the mean is at least a constant times the number
+$P$ of primes, while the variance is
+$O(P+P^2 J^{-3/4})$. This follows by comparing with uniform
+residues modulo $p$ and $pp'$ with errors $O(p/J)$ and
+$O(pp'/J)$, and using the Chinese remainder theorem.
+Chebyshev gives a power saving on the fraction with zero sum.
+Use this on the specified cube for $V$. For invariant pairs
+the fixed real normalization encloses the region in boxes
+with $d$ sides of order $X^{1/(3d)}$ and $d$ of order
+$X^{1/(2d)}$, so the same argument applies.
+\end{proof}
+
+By \cite[Section 5]{ram} we have the pointwise bound
+\begin{equation}\label{pointwise}
+                   |\Sel_n(E/K)|\ll_{K,\epsilon}N_E^\epsilon
+\end{equation}
+for fixed $n$. In fact the cocycles are unramified outside
+the primes of bad reduction and those over $n$, and the
+fixed ramification theorem bounds the full cohomology group.
+Also $N_E\le D_E\ll_K H_E$ by Ogg's formula and the estimate
+for the archimedean discriminant. Hence the torsion exceptions
+in Lemma~\ref{nongen} are negligible with power saving even
+with Selmer weights at height $\le X$. This justifies
+discarding the rational stabilizer factor and replacing the
+image size in Section 3 by $|\Sel_2|$ in accumulated sums.
+
+
+\section{Archimedean counting}
+
+Put $J=X^{1/(hd)}$, so $J^{dD}=X^{5/6}$. We prove the
+volume replacement for each fixed $\cc,\beta$ and $H_E\le X$.
+All archimedean invariant regions include the fixed real unit
+normalization of Section 1. Ignore the record-dependent tests
+when constructing the domain and insert them when counting.
+
+\subsection{Bounded sections and averaging}
+
+There is a definable set $\mathcal A_X$ of representatives
+of the soluble archimedean orbits in this region, contained
+in a box of side $O(J)$. Indeed divide the representation
+coordinates by $J$. The invariant pairs are then bounded
+at every place by homogeneity and the fixed shape region.
+Over $\C$ and for odd $n$ over $\R$ there is just the
+trivial class. A polynomial section is given in
+\cite[Section 5.1]{bsw} and \cite[(4)]{bs5}. Over $\R$
+for even $n$ the only additional class occurs for the split
+real cubic, since $E(\R)/nE(\R)$ then has order two.
+
+Here are explicit bounded representatives for the latter
+class. In the usual short equation coordinates let $e$ be
+the least real root of $x^3+Ax+B$. For degree two take
+\[
+              f(u,v)=u^4-6e u^2v^2-(3e^2+4A)v^4 .
+\]
+Its invariants in the binary quartic convention are
+$-48A,-1728B$, so rescales by fixed positive constants
+align it with the chosen normalization. It is soluble at
+infinity and has no real linear factor: the roots in
+$(u/v)^2$ are $3e\pm2\sqrt{3e^2+A}$, both negative since
+$e<0$ and $-3e^2-4A$ is the squared difference of the
+other roots. For degree four use the two quadrics in
+$[s:x:y:w]$
+\[
+           xw-e sw-ys,\qquad yw-x^2-e xs-(A+e^2)s^2 .
+\]
+They have the point $[0:0:0:1]$ and the determinant
+of the pencil of doubled symmetric matrices is precisely
+$f$. Thus the resolvent class is nontrivial, as required.
+In both cases the trivial orbit has a section with a real
+linear factor in the quartic or the resolvent. The fixed
+rescalings above amount to using a fixed homothety in the
+invariants or in the representation. The roots $e$ are
+bounded on bounded pairs, and all choices can be made
+semialgebraically. Restoring $J$ gives the assertion.
+We exclude singular invariant pairs throughout.
+
+Let $\mathcal F_\beta$ be a measurable fundamental domain
+for $\Gamma_\beta$ on $G_\infty=\prod_{v\mid\infty}G(K_v)$.
+Take a bounded semialgebraic open neighborhood $C$ of the
+identity in $G_\infty$ of positive Haar volume. The usual
+averaging formula \cite[proof of Theorem 4.1]{bsw} counts
+the weighted generic orbits on this lattice by integrating
+over $g\in\mathcal F_\beta$ the lattice counts in
+\[
+                         g C\,\mathcal A_X
+\]
+and dividing by $\vol(C)$. In the lattice count include
+the finite weights of \eqref{orb}, the tests and the
+multiplicity of the real multiset divided by the archimedean
+stabilizer order. This last ratio is in $[0,1]$. More
+explicitly the multiplicity counts $c\in C$ for which
+$w\in gc\mathcal A_X$. Before interchanging the integrals,
+one averages translates $\mathcal F_\beta c$ of a
+fundamental domain. Each orbit is then counted with
+multiplicity the archimedean stabilizer order divided by
+the integral stabilizer order. This gives exactly
+\eqref{orb}, and the corresponding real integral is the
+volume used in Section 3. For each $g$, the multiset
+multiplicity and the stabilizer order have bounded
+definable level sets, uniformly in $g,X$. Indeed they
+are cardinalities of definable sets with cardinalities
+bounded by a fixed power of $n$, so boundedly many
+quantifiers suffice. The fundamental domain itself
+need not be definable.
+
+\subsection{The cusp bound used here}
+
+We give the details on the strength of the cusp estimates,
+since a little-$o$ bound in the full averaged formula
+would not suffice. For each fixed small $\lambda>0$ the
+domain may be split into parts with the following properties:
+\begin{enumerate}
+\item On the first part, $g C\mathcal A_X$ is in a
+coordinate cube of side $O(J^{1+C_1\lambda})$ centered
+at zero, with $C_1$ independent of $\lambda$.
+\item On the second, the integrated unweighted count
+of generic lattice points and the corresponding integrated
+real volume are $O_\lambda(J^{dD-\zeta_\lambda})$ for
+some $\zeta_\lambda>0$.
+\end{enumerate}
+These are the weight bounds in
+\cite[Theorem 4.1, its proof, and Sections 5.2--5.5]{bsw}.
+To see the powers explicitly, use the finite covering by
+Siegel sets there. After fixed left rational multipliers
+the group entries have form $u t k$, with bounded unipotent
+and compact parts and simple root moduli $|\alpha(t)|$
+bounded below. Root moduli here use the product over
+infinite places, with the complex weight two. The individual
+ordinary moduli at all infinite places are comparable to the
+$d$-th root of that product by the unit restriction on the
+Siegel sets. For the first part take
+$\max_\alpha|\alpha(t)|\le J^\lambda$. The finitely many
+representation weights are rational combinations of simple
+roots and $t^{-1}ut$ remains bounded. This proves the
+first assertion.
+
+For the rest put $R=J^d$. In a weight coordinate $\chi$,
+the product size of the coordinate box is
+$O(R|\chi(t)|)$ and each ordinary archimedean side
+is $O((R|\chi(t)|)^{1/d})$. The fixed rational changes
+leave the lattices commensurable with integral lattices.
+When this product is below a sufficiently small constant
+the coordinate is forced to zero. Otherwise the number
+of possible entries in it is $O(R|\chi(t)|)$.
+The region on which no coordinate is forced to zero
+therefore costs $O(R^D)$ times the Haar measure of the
+remaining cusp, since the product of the weights is one.
+That measure saves a power of $J$ from the strictly negative
+simple-root coefficients of the Haar character. The same
+volume estimate works on the whole remaining cusp by
+measure preservation on $V$.
+
+For precision about the forced zeros, we recall the
+combinatorial input in the cited proof. The weights form
+a multiset $U_0$; use $U$ for a nonempty set of coordinates
+forced zero by size. One may use the saturated sets in
+\cite[Section 4.1]{bsw}: rescale the simple-root variables
+by fixed constants to be at least one and choose a common
+sufficiently small threshold for $R|\chi(t)|$ in the
+rescaled variables. Then convex combinations and downward
+closure give the required saturation. Unless the forced
+zeros imply non-genericity, the cusp weight estimates there
+give a monomial $\pi_U$ of nonnegative rational exponents
+on the other weights of total exponent $e_U<|U|$, such that
+\[
+          \pi_U+\delta_{\rm Haar}
+                  +\sum_{\chi\notin U}\chi
+\]
+has strictly negative simple-root coefficients, in additive
+notation. The input is purely about weights and the
+non-generic zero patterns for these four representations.
+For degrees four and five it is the table computation
+of \cite[Lemmas 13--15]{bs4} and
+\cite[Propositions 18, 20]{bs5} used in
+\cite[Sections 5.4--5.5]{bsw}. In the version using
+nonpositive coefficients and bounded polynomial ranges
+for the simple roots, the extra cost is only a fixed
+power of $\log J$. Equivalently one can perturb zero
+coefficients by the negative combinations controlling
+the simple roots, using the strict slack $e_U<|U|$.
+The same non-generic implications hold over $K$: they
+use a rational root, flex, singularity or trivial
+covering, over the field in use.
+
+Now $R^{e_U}|\pi_U(t)|\gg1$ on this region. Multiplying
+the count by a constant times this factor and integrating
+the resulting monomial against the torus measure gives
+$O(R^{D-|U|+e_U})$, with the allowed logarithms in the
+nonpositive version. This saves a power. The case $U$
+empty was handled separately above, so we have not used
+a qualitative assertion about non-generic points in
+the main body. The boundedness of the sections and
+the fixed number of archimedean stabilizers suffice
+throughout this cusp calculation.
+
+\subsection{Comparison in the first part}
+
+On this part enclose each real multiset in a cube of
+side $O(J^{1+C_1\lambda})$ in lattice coordinates, taking
+a common enclosing cube of this order. Omitting the
+non-generic restriction in the lattice sum costs a power
+saving relative to the cube by Lemma~\ref{nongen}. The
+remaining integrand is a bounded function of the finite
+record from Lemma~\ref{precision} and of the real location
+with uniformly bounded coordinatewise variation. This uses
+the definability of real multiplicity just established,
+the fixed logarithmic shape inequalities, and Section 4
+for the finite part. Apply Lemma~\ref{precision} with
+$Q'$ a fixed multiple of $Q$. The integer zeros of its
+polynomial are exactly the singular discriminants, which
+are already omitted. The integral is replaced by independent
+finite Haar measure and real volume with a power saving
+relative to the cube. All exponents in these two estimates
+can be fixed independently of sufficiently small $\lambda$,
+taking $\rho$ small in Theorem~\ref{main}. Choose $\lambda$
+so the loss from $J^{C_1\lambda dD}$ is smaller than half
+these savings. The group volume integrated over is bounded
+independently of $X$. Combining both parts gives a total
+$O(X^{5/6-\delta_1})$ error for some $\delta_1>0$.
+
+
+\section{Transferring the averages}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First use $L=H$. Sum the preceding comparison over the
+finitely many $\beta$ and ideal representatives. By the
+mass formula of Section 3, the main term for the generic
+weighted orbit sum is exactly $n$ times the independent
+real and finite volume for the invariant count with the
+same tests.
+
+The latter volume differs from the actual invariant count
+by $O(X^{5/6-\delta_2})$ for some $\delta_2>0$. One can
+use the argument in \cite[Section 6]{nf}, or directly
+Lemma~\ref{precision} on the lattice $\cc^4\oplus\cc^6$
+with polynomial the norm of $\Delta(A,B)$. This is reduced
+by the same disjoint-embeddings argument. In a residue of
+the precision supplied at a prime, all individual valuations
+of the discriminants over it can be read since they are
+nonnegative and bounded by the norm valuation, and the other
+local tests use fixed precision. Use a fixed multiple of
+$Q$ to include the places over six and the fixed ideal.
+Tile the enclosing rectangle by cubes of side
+$\lfloor X^{1/(6d)}\rfloor$, discarding boundary strips
+of relative volume and count $O(X^{-1/(6d)})$. Its volume
+is $O(X^{5/6})$. The coefficients and arguments are of
+polynomial size in the side of these cubes. This proves
+the assertion for small enough $\rho$.
+
+The torsion and stabilizer adjustments of Section 5 save
+a power. Thus the generic counts are $n$ times the number
+of curves with the same tests, up to power saving. Add
+the identity for $n=2,3,5$. For $n=4$ add the result for
+$n=2$, including the identity, by the exact sequence of
+Section 3. This proves \eqref{mean} for $H$.
+
+For $L=N$ or $D$ choose small $\theta>0$. By the tail bound
+\cite[Proposition 3.1]{nf}, the curves with $L_E\le X$ and
+$H_E>X^{1+\theta}$ contribute
+\[
+                 O_\epsilon(X^{5/6-\theta/6+\epsilon}
+                                         +X^{1/2+\epsilon})
+\]
+including their Selmer weights, by \eqref{pointwise}
+and $N_E\le L_E$. On the rest the cutoff $L_E\le X$
+is an allowed real test given the record, since it
+is equivalent to
+\[
+                0<|\Nm_{K/\Q}\Delta(A,B)|
+                     \le X(\Nm\cc)^{12} M_L ,
+\]
+where $M_L$ is read from that record. Apply the height
+result with parameter $X^{1+\theta}$. Its power saving is
+fixed for this definable family, independently of $\theta$.
+Taking $\theta$ sufficiently small and then $\epsilon$
+sufficiently small proves the stated comparison.
+The positive constants of \cite[Theorem 1.1]{nf} give
+the asserted averages.
+\end{proof}
+
+The theorem is a statement about the first Selmer moments
+against these observations. It does not assert statistical
+independence of the Selmer groups, either from each other or
+from all local data. For example rational torsion, if imposed
+as an additional global condition, would require a different
+analysis.
+
+\begin{thebibliography}{99}
+\bibitem{bs2} M. Bhargava and A. Shankar,
+\href{https://arxiv.org/abs/1006.1002}{Binary quartic forms
+having bounded invariants, and the boundedness of the average
+rank of elliptic curves}.
+\bibitem{bs3} M. Bhargava and A. Shankar,
+\href{https://arxiv.org/abs/1007.0052}{Ternary cubic forms
+having bounded invariants, and the existence of a positive
+proportion of elliptic curves having rank 0}.
+\bibitem{bs4} M. Bhargava and A. Shankar,
+\href{https://arxiv.org/abs/1312.7333}{The average number
+of elements in the 4-Selmer groups of elliptic curves is 7}.
+\bibitem{bs5} M. Bhargava and A. Shankar,
+\href{https://arxiv.org/abs/1312.7859}{The average size of
+the 5-Selmer group of elliptic curves is 6, and the average
+rank is less than 1}.
+\bibitem{bsw} M. Bhargava, A. Shankar and X. Wang,
+\href{https://arxiv.org/abs/2604.16978v1}{Geometry-of-numbers
+methods over global fields II: Coregular representations},
+2026.
+\bibitem{wilkie} A. J. Wilkie, Model completeness results
+for expansions of the ordered field of real numbers by
+restricted Pfaffian functions and the exponential function,
+\emph{J. Amer. Math. Soc.} 9 (1996), 1051--1094.
+\bibitem{bsd} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}
+{Exact Birch--Swinnerton-Dyer formula from low Selmer corank},
+7 October 2026.
+\bibitem{voj} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, Theorem A,
+11 December 2026.
+\bibitem{ram} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/field-counts/ramification.pdf}
+{How many number fields can share a set of ramified primes?}
+\bibitem{contact} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/contact.pdf}
+{Uniform polynomial contact estimates from truncated Vojta}.
+\bibitem{nf} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/number-fields.pdf}
+{Counting elliptic curves over varying number fields}.
+\end{thebibliography}
+\end{document}

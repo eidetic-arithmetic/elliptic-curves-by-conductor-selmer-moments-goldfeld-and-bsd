@@ -1,0 +1,1004 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\loc}{loc}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\inv}{inv}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\SelE}{\mathcal S}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Large elementary two-primary Tate--Shafarevich groups\\
+in the full family of elliptic curves}
+\author{Research note for the elliptic curves programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each $k\ge0$ a positive lower proportion of rational elliptic
+curves have surjective mod-two representation, two-Selmer dimension
+$k$, rank $k\bmod 2$ and elementary two-primary Tate--Shafarevich
+group. They satisfy the full Birch--Swinnerton-Dyer formula.
+By conductor the lower proportion is at least
+$2^{-7k^2/6-O((k+1)\log(k+2))}$, with a finite-cutoff
+version up to a constant times the square root of the logarithm
+of the cutoff. We also treat height and minimal discriminant.
+The proof uses many local observations of one class to raise the
+dimension. For the final twist a proper isometry lifting the
+second-class parametrization gives the cochain for the change
+of the Cassels--Tate pairing. A local similitude reverses its sign.
+This makes the relevant prime averages accessible to a count of
+pairs of classes on the same curve.
+\end{abstract}
+
+\section{The result}\label{sec:main}
+
+Count rational isomorphism classes once, using the primitive short
+equation $E:y^2=x^3+Ux+V$ with integral $U,V$, so no prime satisfies
+$p^4\mid U$ and $p^6\mid V$. Write $\Delta=-16(4U^3+27V^2)$,
+$H_E=\max(|U|^3,V^2)$, $D_E$ for the absolute minimal discriminant,
+and $N_E$ for the conductor. Put
+\[
+ M=E[2],\quad \SelE(E)=\Sel_2(E/\Q),\quad s(E)=\dim_{\F_2}\SelE(E),
+ \qquad S(E)=2^{s(E)}.
+\]
+We write $\Sha(E)$ for the Tate--Shafarevich group over $\Q$.
+Let $\CC_k$ consist of the curves with $\Gal(\Q(M)/\Q)=S_3$
+and the following properties, with $e=k\bmod 2\in\{0,1\}$:
+\begin{equation}\label{eq:C}
+ \begin{gathered}
+ s(E)=k,\qquad \rk E(\Q)=\operatorname{ord}_{s=1}L(E,s)=e,
+ \qquad \Sha(E)[2^\infty]\simeq(\Z/2\Z)^{k-e},\\
+ \Sha(E)\text{ is finite and the full Birch--Swinnerton-Dyer
+ leading-term formula holds.}
+ \end{gathered}
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Let $(L,d)$ be $(N,2)$, $(D,6)$ or $(H,6)$, and put
+$c_d=5d/6-1/2$. There is an absolute constant $C$ such that
+for every integer $k\ge0$ and
+$\log_2 X\ge d k^2+C(k+1)\log_2(k+2)$,
+\begin{equation}\label{eq:tail}
+ \#\{E\in\CC_k:L_E\le X\}\ \ge\
+         X^{5/6}2^{-c_d k^2-C(k+1)\log_2(k+2)}.
+\end{equation}
+Here $c_2=7/6$ and $c_6=9/2$. In each ordering every $\CC_k$
+has positive lower density.
+\end{theorem}
+
+Thus every elementary two-group of even dimension occurs as
+the \emph{entire} two-primary group at each of ranks zero and one
+on positive proportions. A consequence for higher moments in
+the full family is as follows. Write $\E_{L\le X}$ for the uniform
+average and $\CC=\bigcup_k\CC_k$.
+
+\begin{corollary}\label{cor:mom}
+For $t\ge1$,
+\[
+ \liminf_{X\to\infty}\log_2 \E_{L\le X}
+              [\one_{\CC}(E)\,|\Sha(E)[2^\infty]|^t]
+       \ \ge\ \frac{t^2}{4c_d}-O(t\log(t+2)).
+\]
+The same lower bound holds with $S(E)^t$, and on restricting the
+indicator to either rank in \eqref{eq:C}.
+\end{corollary}
+\begin{proof}
+Use the nearest $k$ of the desired parity to $t/(2c_d)$
+and the counting asymptotics of \cite{nf}. For the dimension
+of the two-primary group lose at most one.
+\end{proof}
+
+The predicted third moment of $S$ is $135$ \cite{pr}. Its exact
+evaluation over all curves remains open. The first two moments
+by themselves would allow distributions of finite support.
+Our use of the orbit counts \cite{first,second} retains tests on
+the classes before the orbits are summed. We explain the new tests
+in detail. We also give a second, pointwise argument for large $k$.
+It avoids any uniform orbit comparison at an excessively large
+product of primes.
+
+\subsection{Two prime operations}\label{sec:steps}
+
+Take a fixed integer $m$ divisible by 8 and by every prime up to
+a sufficiently large absolute $p_0$. The integer can be enlarged
+by fixed factors. At the start we use curves with
+$v_p\Delta\le1$ for $p\nmid m$. We twist by distinct primes
+$p\equiv1\bmod m$ of good reduction with Frobenius a
+transposition on $M$. Write $a_0$ for the product of primes
+already used. At every $p\mid a_0$ the primitive short discriminant
+now has valuation six. Throughout the construction the primes
+outside $ma_0$ have $v_p\Delta\le1$.
+
+At a fresh transposition prime $p$, the unramified Kummer line
+is $M/(\mathrm{Frob}_p-1)M\simeq\F_2$. Write
+$\lambda_p:\SelE(E)\to\F_2$ for localization there. Under the
+canonical identification of residual modules,
+\begin{equation}\label{eq:step}
+ s(E^p)=
+ \begin{cases}
+ s(E)+1&\lambda_p=0,\\
+ s(E)-1&\lambda_p\ne0.
+ \end{cases}
+\end{equation}
+Indeed at a good odd prime the ramified twist gives a Kummer
+space transverse to the unramified one. These are the two
+singular lines in the split quadratic plane of local cohomology,
+so both ramified unit choices give the same line. This also
+shows that the marked conditions at primes of $a_0$ stay
+unchanged. Elsewhere the twist is locally trivial at $m$ and
+infinity, or the condition is unramified on both curves,
+including at multiplicative primes of discriminant valuation
+one. At the latter primes the geometric component group is
+trivial. These local facts and the common quadratic refinement
+are those of \cite{kmr,kmrm,pr}. Relaxing at $p$ gives a
+localization image equal to one of the two lines by Poitou--Tate
+duality and quadratic reciprocity. The two closed Selmer groups
+contain the same strict kernel and exactly one has dimension
+one more, proving \eqref{eq:step}.
+
+The second operation uses a prime $\ell\equiv1\bmod m$ of good
+reduction with Frobenius of order three on $M$, called inert here.
+Require also $(\ell/p)=1$ for $p\mid a_0$. Then
+$\SelE(E^\ell)=\SelE(E)$, since the local cohomology at $\ell$
+is zero and the remaining conditions agree. Write $b_E$ for the
+alternating Cassels--Tate form on $\SelE(E)$ with values in $\F_2$.
+Its radical is the image of $\Sel_4(E/\Q)$
+\cite{smith,morgan,tower}. For independent $x,y\in\SelE(E)$ put
+\begin{equation}\label{eq:sign}
+ \epsilon_\ell(E,x,y)=(-1)^{b_{E^\ell}(x,y)+b_E(x,y)} .
+\end{equation}
+We will estimate averages of these signs while keeping $E,x,y$
+together. We call this operation a final twist.
+
+\begin{lemma}\label{lem:rad}
+Suppose $E$ has surjective mod-two action and $s(E)=k$. If in
+a nonempty finite set of eligible final primes every sign in
+\eqref{eq:sign} has absolute mean at most $2^{-k}/4$, at least
+one quarter of those primes give $E^\ell\in\CC_k$.
+\end{lemma}
+\begin{proof}
+Write $S=2^k$. For $x\ne0$ the indicator that $x$ lies in the
+radical is $S^{-1}\sum_y(-1)^{b_{E^\ell}(x,y)}$. The two terms
+$y=0,x$ equal one. Summing also over $x$ gives
+\[
+      \E_\ell|\rad b_{E^\ell}|
+          \le 1+\frac{S-1}{S}\left(2+\frac{S-2}{4S}\right)
+          \le 13/4
+\]
+for $S\ge2$, and the case $S=1$ is immediate. The radical dimension
+has the parity of $k$. For even $k$ a nonminimal radical has size
+at least four, for odd $k$ at least eight. This proves the stated
+proportion with radical dimension $e$.
+
+With no rational two-torsion the $2^\infty$-Selmer group
+is a sum of a divisible part of corank $h$ and a finite
+group with even multiplicity at every cyclic order, by
+Cassels--Tate duality. Its two-torsion is $\SelE(E^\ell)$.
+The radical dimension is $h$ plus the number of cyclic factors
+of order at least four. Thus $h=e$ and there are no such factors.
+Apply the exact low-corank theorem of OpenAI \cite{bsd} at 2
+to obtain all assertions in \eqref{eq:C}.
+\end{proof}
+
+\section{The sign on a pair of classes}\label{sec:sign}
+
+\subsection{An isometry and a cochain}\label{sec:iso}
+
+We recall exactly which representatives are counted
+\cite{bss,second}. For an ordered independent pair $x,y$ take
+a locally soluble integral binary quartic
+\[
+ f(X,Y)=aX^4+bX^3Y+cX^2Y^2+dXY^3+e'Y^4
+\]
+representing $x$, with invariants $-48U,-1728V$ and discriminant
+$2^8\Delta$. It has no rational root, so $a\ne0$. The four roots
+form the $M$-torsor of $x$. For the absolute scaling $\kappa$ of
+\cite[Theorem 3.2]{bss}, put
+\[
+ g(t)=a^{-1}f(t,\kappa a),\quad
+ K=\Q[t]/g,\quad \disc g=\kappa^{12}a^6\disc f .
+\]
+Use the symmetric antidiagonal matrix $A$ with ones on the
+antidiagonal. The second class is represented by an integral
+symmetric matrix $B$ with $T=-A^{-1}B$ of characteristic polynomial
+$g$. At $p>p_0$ with $p\parallel a$ require
+$\operatorname{rank}(B\bmod p)\le1$. The cutoff $p_0$ includes
+all fixed exceptional primes of \cite{second} and all divisors
+of $6\kappa$.
+
+The reference operator is multiplication by $t$ on $K$ with
+pairing $\Tr(zw/g'(t))$, written in a rational basis with Gram
+matrix $A$. The transporter in $\operatorname{PSO}_A$ from the
+reference to $T$ represents $y$. Over $\overline{\Q}$ lift it to a
+proper isometry $h$. Its cocycle
+$c_\sigma=h^{-1}\sigma(h)$ consists of even sign changes on
+the four eigenlines, before quotienting by simultaneous negation.
+In particular it retains one more bit than the projective cocycle.
+
+Choose an origin on the root torsor and use the additive Weil
+pairing $\langle\, ,\,\rangle$. The roots are labelled by $u\in M$
+with action $u\mapsto x_\sigma+\sigma u$. An even sign function
+in additive notation is affine linear on this plane. Thus
+\begin{equation}\label{eq:c}
+ c_\sigma(u)=\gamma_\sigma+\langle y_\sigma,u\rangle,\qquad
+                      d\gamma=x\cup y .
+\end{equation}
+Indeed the even subsets modulo complements are the three pair
+partitions and zero, identified with $M$ by their directions,
+so the linear part gives the indicated representative of $y$.
+Substitution into the cocycle law, acting on functions by
+pullback under the inverse affine action, gives
+$d\gamma(\sigma,\tau)=\langle x_\sigma,\sigma y_\tau\rangle$.
+
+Locally view the vector space of $T$ as a rank-one module over
+$K_p=K\otimes\Q_p$ with pairing $\Tr(\beta zw)$. For a field
+factor $F$ of $K_p$ with root $r$ put
+\begin{equation}\label{eq:alpha}
+           \alpha_r=\beta_r g'(r)\quad\bmod F^{\times2}.
+\end{equation}
+On the stabilizer of $r$, evaluation $c_\sigma(r)$ is the
+quadratic character of $\alpha_r$. In fact the isometry on that
+line uses a square root of $(\beta_r g'(r))^{-1}$.
+Changing a module generator changes this element by a square.
+Equivalently $\alpha_r=g'(r)v^tAv$ modulo squares for any
+nonzero $r$-eigenvector over $F$.
+
+\subsection{The local formula}\label{sec:local}
+
+In this section we need only that $\ell\equiv1\bmod m$ is inert
+of good reduction and a local square at every prime with
+$p^2\mid\Delta$. Let $S_0$ be the primes dividing $m$ together
+with all primes satisfying $p^2\mid\Delta$. At the prime $\ell$ write $r_\ell$
+for the unique rational root over $\Q_\ell$ and $v$ for any
+primitive integral eigenvector of $T$ there. Indeed the
+unramified affine Frobenius on the root torsor has invertible
+linear part minus the identity, so exactly one fixed point.
+
+\begin{proposition}\label{prop:sign}
+For every pair of representatives above,
+\begin{equation}\label{eq:formula}
+ \epsilon_\ell(E,x,y)=
+       \leg{g'(r_\ell)v^tAv}{\ell}.
+\end{equation}
+Both factors are units. The test needs only $B\bmod\ell$,
+including when $\ell\mid a$. No hypothesis on the square
+part of the leading coefficient is needed.
+\end{proposition}
+
+\begin{proof}
+We first prove a local observation at every $p\notin S_0$.
+The reduction of $g$ has a simple root over $\overline{\F}_p$.
+If $p\nmid a$, the discriminant valuation is at most one,
+so there is at most one double root and the other roots are
+simple. Indeed the resultant matrix for $g,g'$ has nullity
+$\deg\gcd(\bar g,\bar g')$, bounded by that valuation.
+If $p\mid a$, then $b$ is a unit. Otherwise $p^2\mid\disc f$,
+since on setting $a=0$ the binary discriminant is $b^2$ times
+the discriminant of the remaining cubic. Now
+\[
+                         \bar g=t^3(t+\overline{\kappa b}),
+\]
+with a simple nonzero root. At the inert prime $\ell$ the
+simple rational root is unique in either case. For $\ell\nmid a$
+the factorization type is $13$.
+
+Lift a simple root $r$ in an unramified extension. Its spectral
+projector $\adj(rI-T)/g'(r)$ is integral and self-adjoint.
+The corresponding eigenline lattice is an orthogonal direct
+summand of the unimodular lattice. Thus any primitive generator
+has unit norm and $\alpha_r$ is a unit square class. In particular
+the character $c_\sigma(r)$ is trivial on inertia. At $\ell$
+the reduction of the primitive eigenvector spans the simple
+eigenline modulo $\ell$, giving the claimed precision.
+
+Let $\chi$ be the additive quadratic character of $\ell$. As
+in \cite[Definition 3.2]{ms}, \cite[Section 3]{morgan} and
+\cite[Lemma 3.1]{prime}, the exponent in \eqref{eq:sign}
+is the sum of the local invariants, in bits, of
+\begin{equation}\label{eq:local}
+       D_v=W_v\cup y+\chi\cup\gamma,\qquad
+       W_v=\phi_v'-\phi_v,\qquad dW_v=\chi\cup x.
+\end{equation}
+Here $\phi_v,\phi_v'$ are local four-Kummer cocycles reducing
+to the same representative $x$. To see the comparison, identify
+the underlying four-torsion groups. Their actions differ by
+$(-1)^\chi$. A common global cochain lifting $x$ has two
+differentials in $M$ differing by $\chi\cup x$. After cupping
+with $y$ the two global correcting cochains can therefore be
+taken to differ by $\chi\cup\gamma$, by \eqref{eq:c}.
+The local terms from subtracting the two Kummer lifts give
+$W_v\cup y$. This proves \eqref{eq:local}. At $S_0$ and infinity
+the local lifts can be identical and the invariant is zero.
+
+We spell out the local freedom in \eqref{eq:local} since $M$
+can be ramified. A change of origin by $P\in M$ adds $dP$ to
+$x$ and $P\cup y$ to $\gamma$. Add to the local lifts the
+respective coboundaries of the same lift of $P$. This adds
+$\chi\cup P$ to $W_v$ and leaves $D_v$ unchanged. Replacing
+$c$ by its sum with the coboundary of $u\mapsto\langle Q,u\rangle$
+adds $dQ$ to $y$ and $x\cup Q$ to $\gamma$. It changes $D_v$
+by $d(W_v\cup Q)$. On the stabilizer of any root the value
+of $c$ at that root is unaffected by such a coboundary.
+
+At $p\notin S_0\cup\{\ell\}$ choose an inertia-fixed root as
+origin. Both $x,y$ can now be taken zero on inertia, using
+the second change for $y$. They are inflated with values in
+$M^I$ for inertia $I$. The local four-Kummer lifts can be
+taken unramified even with these exact representatives. For
+good reduction this follows by reduction and Hensel lifting.
+For type $I_1$ the Tate parameter over the maximal unramified
+extension has valuation one, so every point has a unit
+representative and is divisible by four there. Further,
+$E[4]^I\to E[2]^I$ is onto, being $\mu_4\to\mu_2$ in this
+case. The same holds on the unramified twist. Thus after
+taking unramified lifts of the classes we can adjust by
+unramified coboundaries to match the exact representative.
+
+Take the lifted simple root for the origin. Then
+$\gamma(i)=c_i(r)=0$ on inertia by the unit calculation,
+which is unaffected by the local coboundary changes.
+By \eqref{eq:c} also $\gamma$ factors through the unramified
+quotient. Consequently $D_p$ is inflated and has zero invariant
+by cohomological dimension one.
+
+At $\ell$ take $r_\ell$ as origin. Then $x$ is locally
+zero as a cocycle and both lifts can be zero. The term
+$\chi\cup\gamma$ gives the quadratic Hilbert symbol
+$(\ell,\alpha_{r_\ell})_\ell$. Since the second argument
+is a unit, this is \eqref{eq:formula}.
+\end{proof}
+
+\begin{lemma}\label{lem:digits}
+In the local matrix integral at $\ell$, with $a$ fixed, a
+measure-preserving transformation fixes $f$ and both orbit
+weights, and negates the sign. It preserves the signs for
+all other eligible final primes.
+\end{lemma}
+\begin{proof}
+At $\ell$ take $P=\operatorname{diag}(z,z,1,1)$ for a nonsquare
+unit $z$. This is a proper similitude with multiplier $z$.
+Send $T$ to $PTP^{-1}$ or equivalently $B$ to $zP^{-t}BP^{-1}$.
+It is an automorphism of the integral symmetric lattice preserving
+the rank test, the characteristic polynomial and the local orbit.
+The eigenline square class at $\ell$ gains $z$, changing the
+Legendre symbol by $-1$. The formula for every other
+final prime uses only the matrix at that other place.
+\end{proof}
+
+There is no conflict with invariance under a rational change
+of representative. A rational proper similitude between two
+integral representatives has multiplier of even valuation
+at each $p\notin S_0$, by applying the simple-root calculation
+to both lattices in the same unramified factor. Its local
+Hilbert symbol with $\ell$ is therefore trivial away from
+$\ell$, including at $S_0$ by the imposed squares. Reciprocity
+then gives the trivial symbol at $\ell$ as well. The reversal
+in Lemma~\ref{lem:digits} operates at a single coordinate of
+the volume integral.
+
+\section{Averages retaining the classes}\label{sec:marked}
+
+The next estimate is uniform in the number of test primes. For
+$p>p_0$ put $t_p=1$ for good transposition reduction and $i_p=1$
+for good inert reduction, with value zero otherwise. Use the
+primitive short model and require $p\nmid\Delta$ in both indicators.
+Define
+\[
+ u_p(E,x)=t_p(E)(-1)^{\lambda_p(x)},\qquad
+ v_\ell(E,x,y)=i_\ell(E)\epsilon_\ell(E,x,y).
+\]
+When the indicator is zero the product means zero. Use $v_\ell$
+only for $\ell\equiv1\bmod m$ with $\ell$ square at every prime
+of repeated discriminant. In a sum over all curves set it to
+zero when this last compatibility fails. Write $\sum^*$ for the
+ordered independent pairs in $\SelE(E)$.
+
+\begin{proposition}\label{prop:marks}
+There are constants $\rho,\delta>0$ with the following property.
+Take distinct primes in a nonempty set $J$ above $p_0$ with
+$\prod_{p\in J}p\le Z^\rho$, and positive integers $n_p$
+at least one of which is odd. Then
+\begin{align}
+ \sum_{H_E\le Z}\ \sum_{0\ne x\in\SelE(E)}
+               \prod_{p\in J}u_p(E,x)^{n_p}
+       &\ll Z^{5/6-\delta},\label{eq:single}\\
+ \sum_{H_E\le Z}\ \sum_{x,y}^*
+               \prod_{\ell\in J}v_\ell(E,x,y)^{n_\ell}
+       &\ll Z^{5/6-\delta}.\label{eq:pair}
+\end{align}
+In the second line require $\ell\equiv1\bmod m$ throughout $J$.
+The bounds are on the absolute values of the displayed sums.
+\end{proposition}
+
+\begin{proof}
+These assertions use the volume comparisons in the proofs
+of the first and second moments. It is important to insert
+the extra signs \emph{before} disintegration. We detail the
+changes as the statements for invariant tests alone would
+not justify either assertion.
+
+For \eqref{eq:single} use the quartic count of \cite{first}.
+At a marked good prime the root torsor has good reduction,
+and $\lambda_p(x)=0$ if and only if this torsor has a fixed
+point under Frobenius. This is a residue test on the quartic,
+including the point at infinity. At fixed $U,V$ the two
+soluble orbits have equal mass. Indeed the stabilizer has
+order $|E[2](\Q_p)|$ in both, and the reciprocal transporter
+volume cancels the integral representatives in each orbit
+\cite[Section 3]{first}. Thus the local integral at any
+odd multiplicity is zero.
+
+The extended-precision comparison \cite[Lemma 2.1]{first}
+allows bounded tests of the orbit coordinates modulo the
+additional integer $\prod_{p\in J}p$, jointly with the
+repeated-prime record. The real tests are unchanged. The
+cusp and nongeneric bounds there apply by domination. Hence
+for some fixed small $\rho$ the error saves a power, uniformly
+in this one residue function. The rational stabilizer divisor
+can be removed at power-saving cost. An integral root of the
+cubic has size $O(Z^{1/6})$ and together with $U$ determines
+$V$, so there are $O(Z^{1/2})$ such curves. Use
+$S(E)\ll_\varepsilon Z^\varepsilon$ as in \cite[Section 1]{second}.
+This gives the first line.
+
+For \eqref{eq:pair} use the two successive unfoldings in
+\cite[Section 4]{second}. In that notation we insert the
+product into the sum over integral $B$ with $a$ fixed, in
+the identity for $I_2$. The unrestricted sum there counts
+ordered independent pairs with divisor $|E[2](\Q)|^2$.
+On the present support even one inert prime precludes rational
+two-torsion. Formula \eqref{eq:formula} represents an intrinsic
+sign on \emph{each} pair for every choice of integral
+representatives, so unfolding with it is valid. In particular
+it is unnecessary to choose representatives coherently from
+one class to another.
+
+Here are the precise modulus and support checks. Put
+$Q=\prod_{\ell\in J}\ell$ and
+$q=\prod_{p>p_0,\ p\parallel a}p$. The rank tests are those
+at $q$. In \cite[Section 6]{second} the comparison on the
+retained range uses
+\[
+        (C_3 Q |a|/q)^{C_4},\qquad
+        F_q(B)=q^{-6}\disc g=\kappa^{12}(a/q)^6\disc f .
+\]
+It reads $B$ modulo that integer and at every prime where
+$j=v_p F_q(B)\ge2$ it reads $p,j$ and $B\bmod p^{C_5j}$,
+with fixed sufficiently large $C_4,C_5$. The conditions
+at all primes of repeated $\Delta$ are therefore available
+as in the invariant comparison. Each new sign reads only
+$B\bmod\ell$, covered even when $\ell\mid q$. No test at
+the other primes of $q$ is added. Thus the sign product is
+a single bounded function of precisely this record. On the
+product of local spaces use the right side of
+\eqref{eq:formula} as its definition.
+
+The small leading coefficient, large $|a|/q$, cusp and global
+exclusion errors are bounded by their unsigned counterparts
+\cite[Sections 5--6]{second}. For the remaining comparison
+use \cite[Corollary 5.1]{patch} with the same fixed precision
+exponents as above, decreasing $\rho$ if necessary. A signed
+test is the difference of its two indicator tests. Its real
+superlevel sets belong to the same fixed families, since all
+new data are finite-place data. This gives the same power
+saving after summing $a$ and integrating the real groups.
+For each $a$ the volume integral is zero by the change
+of variables of Lemma~\ref{lem:digits} at any $\ell$ of odd
+multiplicity, with all other coordinates fixed. Hence the
+second line follows.
+\end{proof}
+
+\subsection{Simultaneous control of prime averages}\label{sec:concentration}
+
+Let $\cP$ be any set of $n$ distinct primes in $(p_0,R]$,
+all $1\bmod m$. For the final twist restrict attention to
+curves on which every prime of $\cP$ satisfies the required
+square conditions at repeated primes. Equivalently, one
+can impose them before selecting $\cP$ for a given list of
+repeated primes.
+
+\begin{lemma}\label{lem:concentration}
+There are constants $C_0,\delta,\rho>0$ such that, for
+$h\ge1$ integral, $R^{2h}\le Z^\rho$ and $0<\tau\le1/100$,
+at most
+\begin{equation}\label{eq:exception}
+ C_0 Z^{5/6}
+ \left\{\left(\frac{C_0 h}{n\tau^2}\right)^h+
+                         Z^{-\delta}\tau^{-2h}\right\}
+\end{equation}
+curves of height at most $Z$ fail any of the following tests:
+\begin{enumerate}
+\item Both $\sum_{p\in\cP}t_p$ and $\sum_{p\in\cP}i_p$ are
+at least $n/5$.
+\item For every $x\ne0$ in $\SelE(E)$,
+$\left|\sum_{p\in\cP}u_p(E,x)\right|\le n\tau$.
+\item For every independent pair,
+$\left|\sum_{\ell\in\cP}v_\ell(E,x,y)\right|\le n\tau$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Expand the $2h$-th power of the sum in the second test and
+sum over all curves and nonzero classes. There are at most
+$(2h)^h n^h$ tuples in which every prime occurs evenly,
+by pairing the occurrences. Each costs $O(Z^{5/6})$ by the
+first moment. The other tuples cost $O(n^{2h}Z^{5/6-\delta})$
+in total by \eqref{eq:single}. Divide by $(n\tau)^{2h}$.
+This counts a failing curve at least once. The same argument
+with the second moment $15$ and \eqref{eq:pair} treats
+the third test. In particular no high moment of $S(E)$ is
+being assumed.
+
+For the first test we can count all integral short pairs in
+the height box, omitting the primitivity requirement for this
+upper bound. For uniform residues at $p$ the probabilities
+of types $12$ and $3$ are respectively $(p-1)/(2p)$ and
+$(p^2-1)/(3p^2)$. For type $12$ choose a root and a remaining
+irreducible quadratic with prescribed trace. For type $3$
+count trace-zero elements of $\F_{p^3}$ outside $\F_p$ and
+divide by three. The two probabilities exceed $1/4$. For
+a product of at most $2h$ distinct primes the independent
+residue law has total variation error $O(R^{2h} Z^{-1/3})$
+by counting in the two intervals. Under the product law
+the centered sums have $2h$-th moments at most $(C h n)^h$
+by the bounded independent variable inequality, or by
+integrating its Gaussian tail. Expanding the moment to
+compare the two laws costs $O(n^{2h}Z^{-\delta})$ after
+decreasing $\rho,\delta$. This gives \eqref{eq:exception}.
+\end{proof}
+
+The passage from the second test to the entire group is the
+identity
+\begin{equation}\label{eq:fourier}
+ \frac{\#\{p\in\cP:t_p=1,\ \lambda_p=0\}}{\sum_{p\in\cP}t_p}
+  =\frac1{S(E)}
+   \left(1+\sum_{0\ne x\in\SelE(E)}
+                \frac{\sum_{p\in\cP}u_p(E,x)}{\sum_{p\in\cP}t_p}
+   \right).
+\end{equation}
+It follows from orthogonality on the vector space of classes.
+For $s(E)=j$ and $\tau=2^{-j}/100$ this gives at least
+$n2^{-j}/10$ upward choices in \eqref{eq:step}. For $j=1$
+there are also at least $n/20$ downward choices. With
+$\tau=2^{-k}/100$ the first and third tests give the
+hypothesis of Lemma~\ref{lem:rad} on the inert primes
+when all square conditions hold.
+
+\subsection{A supply of starting curves}\label{sec:seeds}
+
+\begin{lemma}\label{lem:seeds}
+For some fixed $m$ as above and some prime $w\nmid m$ there
+are $\gg Y^{5/6}$ curves of height at most $Y$ for every large
+$Y$ with
+\[
+ s(E)=0,\quad \Gal(\Q(M)/\Q)=S_3,\quad
+ v_w\Delta=1,\qquad v_p\Delta\le1\quad(p\nmid m).
+\]
+\end{lemma}
+\begin{proof}
+Start with $m$ divisible by 8 and all primes through $p_0$.
+Fix $w>p_0$ and a congruence modulo $w^2$ giving $v_w\Delta=1$,
+using a smooth point of $4U^3+27V^2=0\bmod w$. At another
+fixed prime prescribe good inert reduction. The remaining
+condition $v_p\Delta\le1$ off $m$ has positive joint density
+with these tests by the squarefree record count of \cite{nf,contact}
+(the excluded probabilities are $O(p^{-2})$). One can
+impose primitivity at the fixed small primes by congruences.
+The cubic is irreducible with nonsquare discriminant by the
+two fixed tests. The average of $S$ is three by \cite{first}
+with this record. As $S\ge1$ and $S\ge4$ on $s\ge2$, at least
+$1/3-o(1)$ of this family has $s\le1$.
+
+Apply the first two tests of Lemma~\ref{lem:concentration}
+with $h=1$, $\tau=1/200$ and a sufficiently large fixed
+list of primes $1\bmod m$ away from $w$ and the other
+prescribed prime. Its exceptional set has smaller upper
+density than half this supply. Retain $s=0$ and twist
+each remaining $s=1$ down to zero using one of the listed
+primes. This loses at most a fixed multiplicity and a fixed
+height factor. Rescale the starting cutoff and enlarge $m$
+to include the entire fixed list. The valuation at $w$ is
+unchanged. This proves the lemma.
+\end{proof}
+
+\section{The pointwise comparison}\label{sec:chebotarev}
+
+A different use of the same one- and two-class signs gives
+short prime lists for each individual curve once the target
+dimension is sufficiently large compared to the base cutoff.
+In this section take $E$ obtained from Lemma~\ref{lem:seeds}
+by the transposition steps of Section~\ref{sec:steps}.
+Exclude $w$ from all lists. Let $j=s(E)$, $N=N_E$ and
+$P\ge3$. All implicit constants may depend on the fixed $m$.
+
+\begin{lemma}\label{lem:individual}
+For primes $p\in(P,2P]$, $p\equiv1\bmod m$, the number of
+good transpositions with $\lambda_p=0$ is
+\begin{equation}\label{eq:pointstep}
+   \frac{2^{-j}}{2\varphi(m)}
+       \int_P^{2P}\frac{dt}{\log t}
+        +O\big(\sqrt P\log(2NP)\big).
+\end{equation}
+For final primes in the same interval impose also
+$(\ell/p)=1$ at the $b=\omega(a_0)$ earlier primes.
+The number of eligible inert primes is
+\begin{equation}\label{eq:pointfinal}
+   \frac{2^{-b}}{3\varphi(m)}
+       \int_P^{2P}\frac{dt}{\log t}
+        +O\big(2^{C_1 b}\sqrt P\log(2NP)\big)
+\end{equation}
+for an absolute $C_1$. The sum of $\epsilon_\ell(E,x,y)$
+over these eligible primes for any independent pair is
+$O(2^{C_1 b}\sqrt P\log(2NP))$.
+\end{lemma}
+
+\begin{proof}
+The quadratic subfield of $\Q(M)$ ramifies at $w$. Hence
+$\Q(M)$ is disjoint from the compositum of $\Q(\zeta_m)$
+and the quadratic fields of the earlier prime characters,
+which is abelian and unramified at $w$. The latter characters
+are independent over $\Q(\zeta_m)$ by their distinct ramified
+primes.
+
+For a nonzero class $x$, the restriction of its cocycle to
+the kernel of the action on $M$ has full image $M$. Indeed
+$H^1(S_3,M)=0$ by the normal order-three subgroup and $M$
+is simple. For an independent pair the image is $M^2$,
+since $\operatorname{End}_{S_3}(M)=\F_2$. Those images persist
+after adjoining the abelian fields above, since commutators
+with a lift of a three-cycle give the whole image. Thus
+conditional on transposition action and the progression
+the nonzero single classes have balanced evaluation bits.
+Apply effective Chebotarev \cite{lo,erh} separately for
+each class in \eqref{eq:fourier}, using its numerator version.
+The normalized sum of the error bounds is bounded by the
+single-class error. This gives \eqref{eq:pointstep}.
+
+For the last assertion take the cochain in \eqref{eq:c}.
+At each good prime outside $S_0$ the cocycles $x,y$ are
+themselves unramified and so is $\gamma$. Indeed for an inertia
+element $i$ the sign function $c_i$ is constant since $y_i=0$,
+and it is zero at the simple root used in the local calculation.
+For an element $\sigma$ acting as a three-cycle put
+\[
+ \psi(\sigma)=\gamma_\sigma+
+         \langle(\sigma-1)^{-1}x_\sigma,y_\sigma\rangle .
+\]
+This is evaluation at the unique fixed root of the even-sign
+cocycle, hence conjugation invariant. By \eqref{eq:formula}
+at an eligible inert prime
+$\epsilon_\ell(E,x,y)=(-1)^{\psi(\mathrm{Frob}_\ell)}$.
+
+In the group recording the action on $M$ and the values
+of $x,y,\gamma$, the commutator of lifts with trivial
+action and values $(x_1,y_1),(x_2,y_2)$ changes only the
+central bit, by
+$\langle x_1,y_2\rangle+\langle x_2,y_1\rangle$. Some choice
+gives one, since the image is $M^2$. It leaves all abelian
+conditions fixed. Multiplication by this element pairs the
+two signs. This is the governing-sign argument of
+\cite[Section 4]{tower} and \cite{unrestricted}, here
+with the cochain supplied by the quartic and its lift.
+
+For clarity, the fields in the first estimate have bounded
+degree. In the other two, adjoining the $b$ characters gives
+degree $D\ll 2^b$, with ramification confined to $mN$.
+The different bound at each ramified prime gives log absolute
+discriminant $O(D\log(2DmN))$ (use $v_p(e)\le v_p(D)$
+in a Galois extension). Sum the Chebotarev error
+$O(\sqrt P(\log|\disc|+D\log P))$ over at most $D$ conjugacy
+classes. Removing bad primes and prime divisors of $m$ costs
+$O(\log(2mN))$. This proves the asserted errors, and the
+densities follow from disjointness and the counts in $S_3$.
+\end{proof}
+
+\section{Building the large groups}\label{sec:count}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take the starting curves of Lemma~\ref{lem:seeds} of height
+at most $Y$, for $Y\ge Y_0$ sufficiently large. We show that
+from this supply one can produce at least
+\begin{equation}\label{eq:endpoints}
+       Y^{5/6}\,2^{k^2/2-O((k+1)\log(k+2))}
+\end{equation}
+distinct members of $\CC_k$ by positive squarefree twists
+whose parameters are at most
+\begin{equation}\label{eq:parameter}
+                2^{k^2+O((k+1)\log(k+2))}.
+\end{equation}
+We give details uniform in $Y$ and $k$. Let $K=k+2$.
+
+\paragraph{Prime intervals.}
+For $0\le j<k$ choose the distinct intervals $(P_j,2P_j]$
+with $P_j=A K^{B}4^j$, and use primes $1\bmod m$ there.
+Use a last disjoint interval $(P_*,2P_*]$ with
+$P_*=A K^B 2^{B K}$, requiring the same progression and
+the $k$ square-symbol conditions from the earlier choices.
+Here $B$ is a sufficiently large fixed integer, then $A$
+a sufficiently large constant. All primes exceed $w,p_0$.
+The number $n_j$ of candidates before the good transposition
+test satisfies $n_j\gg_m P_j/\log P_j$. For every prefix of
+$k$ choices the last list has
+$n_*\gg_m 2^{-k}P_*/\log P_*$. For this last estimate apply
+the progression and symbol tests to primes by character
+expansion and \cite{erh,ik}, with error
+$O(\sqrt{P_*}\log^2(2m a_0 P_*))$ for log-weighted primes.
+The sum of the absolute Fourier coefficients is one and
+$\log a_0=O(k^2+k\log(AK^B))$. This proves the bound for
+the stated choices of constants. The product of the upper
+endpoints satisfies \eqref{eq:parameter} since
+$2\sum_{j<k}j=k(k-1)$.
+
+\paragraph{When $\log Y<K^4$.}
+Apply Lemma~\ref{lem:individual} pointwise at every step.
+All intermediate log conductors are
+$O(K^4+K\log A+BK\log K+K^2)$ by \eqref{eq:parameter}.
+Thus \eqref{eq:pointstep} provides
+$\gg_m 2^{-j}P_j/\log P_j$ choices increasing dimension
+$j$ to $j+1$, at every prefix. Indeed
+$\sqrt{P_j}/2^j=\sqrt A K^{B/2}$ dominates the two logarithms
+in the relative error. In \eqref{eq:pointfinal} there are
+$\gg_m 2^{-k}P_*/\log P_*$ eligible primes, and the absolute
+mean of each sign is at most $2^{-k}/4$, by taking
+$B>2C_1+10$ and large enough for the polynomial factors.
+Use Lemma~\ref{lem:rad} to make the final choice.
+
+\paragraph{When $\log Y\ge K^4$.}
+We use the comparisons of Section~\ref{sec:marked}. This
+regime includes every fixed $k$ at large cutoff. For a prefix
+of $j$ primes, put $a_0$ equal to their product and
+$Z=Y a_0^6$. The map from starting curves to their current
+twists is injective at a fixed prefix and the latter curves
+have height at most $Z$. At the next list apply
+Lemma~\ref{lem:concentration} with
+\[
+             h=H_0 K^2,\qquad \tau=2^{-j}/100
+\]
+for a fixed sufficiently large integer $H_0$, using $j=k$
+for the last list. For that list the square-symbol conditions
+are already imposed on its primes. In the earlier lists
+we use only the first two tests. The modulus condition holds
+uniformly once $Y_0$ is sufficiently large, since
+$2h\log(2P_*)=O_{A,B,H_0}(K^3)$ and $\log Y\ge K^4$.
+For bounded $K$ use the lower cutoff $Y_0$.
+
+Here are explicit checks that the exceptional sets may be
+discarded \emph{simultaneously} for every possible prefix.
+For fixed $B$ and $A\ge2$, the number of prefixes of all
+lengths, multiplied by the largest $a_0^5$ among them,
+is bounded by
+\[
+      (k+1)\left(\prod_{j<k}2P_j\right)^6
+       \le \exp(C_B K^2+6k\log A).
+\]
+For any list, $n\tau^2\gg_m A K^B/(\log A+C_B K)$.
+Hence, relative to $Y^{5/6}$, the total exception from
+the first term in \eqref{eq:exception} is at most
+\[
+  C_0\exp(C_B K^2+6k\log A)
+    \left(\frac{C_{m,B} H_0 K^2(\log A+C_B K)}{A K^B}
+    \right)^{H_0 K^2}.
+\]
+This can be made smaller than a quarter of the starting
+density uniformly for $K\ge2$, taking $B$ large as above,
+$H_0\ge 10$ and then $A$ large. Indeed $6k\le K^2$
+and $\log A+C_B K\le(\log A+C_B)K$. The second term costs
+$Y^{-\delta}\exp(O_{A,B,H_0}(K^3))$ on the same scale,
+again smaller than a quarter for large enough $Y_0$.
+This argument never conditions a moment theorem on the
+dimension already achieved along a path.
+
+For the surviving $\gg Y^{5/6}$ starting curves, at every
+actual prefix of successive rises, \eqref{eq:fourier}
+gives $\gg_m 2^{-j}P_j/\log P_j$ choices for the next
+rise. At the last step Lemma~\ref{lem:rad} applies as
+explained after \eqref{eq:fourier}.
+
+\paragraph{Counting distinct curves.}
+In either case take just one successful last prime per path.
+The final curve determines every choice: outside $m$ the primes
+with $v_p\Delta=6$ are exactly the selected primes. Indeed
+at a new good prime scaling $U,V$ by $p^2,p^3$ preserves
+primitivity there and increases the discriminant valuation
+by six. At other primes the scaling is by units. The
+intervals distinguish the steps, and twisting back recovers
+the original curve. The base-two logarithm of the number
+of paths per surviving curve is at least
+\[
+ \sum_{j<k}\big(\log_2 P_j-j-\log_2\log P_j-O_m(1)\big)
+                         \ge k^2/2-O(K\log K).
+\]
+This proves \eqref{eq:endpoints}.
+
+For a resulting twist of parameter $a$, the height is
+at most $Y a^6$ and the minimal discriminant is $O(Y a^6)$.
+The conductor is $O(Y a^2)$, since the new primes have
+conductor exponent two and the other local twists are
+unramified or trivial. Consequently take
+$Y=X2^{-d k^2-C'K\log_2 K}$ for sufficiently large $C'$
+and enlarge $C$ to ensure $Y\ge Y_0$. Substitution proves
+\eqref{eq:tail}. The total counts are asymptotic to positive
+constants times $X^{5/6}$ by \cite{nf}, completing the proof.
+\end{proof}
+
+\section{A numerical check of both operations}\label{sec:example}
+
+Consider $E:y^2=x^3-4x+1$ of conductor $916$, with
+$P=(0,1)$ and $Q=(2,-1)$. The two Kummer classes are independent.
+At 7 and 23 the unique residual roots of the cubic are 4 and
+11, respectively. Taking the quadratic character of the
+$x$-coordinate minus the root on $P,Q$ gives $(-,-)$ and
+$(+,-)$. The following calculation predicts the sign
+\eqref{eq:sign} from one quartic root, independently of
+computing a Cassels pairing by descent.
+
+The pencil of lines $y=-tx-1$ through $-P$ cuts out, after
+removing $-P$, a degree-two map with fiber class $O+P$ on $E$.
+Its discriminant quartic is $f(t)=t^4+8t+16$, the discriminant
+of $x^2-t^2x-4-2t$. Thus the branch points $R_i$ are the
+halves of $P$, with $t$-coordinates $r_i$. An even-sign lift
+of the second class, up to adding the first, is given by the
+square roots of $-r_i$. Indeed $\prod_i(-r_i)=16$.
+For completeness set $D=Q-O$ and take a geometric degree-zero
+divisor $Z$ with $2Z-D=\operatorname{div}(w)$, moving $Z$
+off the branch points and the poles of $t$. Then
+\[
+ h_{ij}=(t-r_i)/(t-r_j),\quad \operatorname{div}h_{ij}=2(R_i-R_j),
+ \qquad u_i=(t-r_i)(Z)/w(R_i).
+\]
+By Weil reciprocity $(u_i/u_j)^2=h_{ij}(D)=r_i/r_j$.
+The Galois ratios of $u_i/u_j$ are the Weil pairings of
+$\sigma Z-Z$ with $R_i-R_j$, directly from the divisor
+formula for the Weil pairing, with Galois permuting the
+indices. Hence the signs from $\sqrt{-r_i}$ project to the
+Kummer class of $Q$ modulo the kernel of the map to all signs
+modulo constants. That kernel consists of $0$ and the branch
+torsor, by the norm sequence \cite[Section 2]{second}.
+Adding the first class to the second leaves the alternating
+pairing unchanged.
+
+The $r_i$ are units away from 2. The same cochain comparison
+as in Section~\ref{sec:local} therefore gives the sign
+$(r_\ell/\ell)$ at a good inert $\ell\equiv1\bmod24$.
+The script \texttt{check\_large\_sha.gp} checks this prediction
+for every such $\ell\le800$. In increasing order of primes
+$97,337,409,433,457,673,769$ the signs are
+$-,-,-,+,-,-,+$. The base has rank and two-Selmer dimension
+two. For the negative signs the twisted pairing has rank two,
+and for the positive signs it has rank zero.
+
+Starting at this same curve, the successive transposition
+twists by $1153,2521,4441,9817$ give dimensions $3,4,5,6$.
+The last pairing has radical dimension two. The inert prime
+$6361$ is a square at all four primes. The cumulative twist by
+\[
+              1153\cdot2521\cdot4441\cdot9817\cdot6361
+                            =806096643342234721
+\]
+has radical zero and hence rank zero and two-primary group
+$(\Z/2\Z)^6$. The check uses the unconditional descent outputs
+of PARI/GP \texttt{ellrank} \cite{pari}. With no rational
+two-torsion its second and third entries are the radical
+dimension and the pairing rank, respectively. Their sum gives
+the two-Selmer dimension even when descent leaves the rank
+undetermined. These computations illustrate the argument
+and are unnecessary for the estimates.
+
+\section{Scope and further questions}\label{sec:scope}
+
+Large two-primary groups in twist samples have also been
+studied using isogenies, for example in \cite{bkls}.
+Here the denominator counts all rational curves under
+one of three cutoffs. The prescribed elementary group
+comes with a full mod-two image, a specified rank and
+the exact leading-term formula. Our constants in the lower
+bounds need not be optimal. A rank increase in the residual
+group requires a zero functional. To see one by the method
+above at dimension $j$ we test single classes to accuracy
+a small multiple of $2^{-j}$, using about $4^j$ primes
+up to polynomial factors. The final test only has to make
+the radical minimal. It controls the mean over primes of
+each pairing sign on an independent pair, which suffices
+by Lemma~\ref{lem:rad}. Neither step asserts that arbitrary
+lists of three global classes are equidistributed.
+
+The confinement to elementary groups is a precise limitation
+of the final operation. To force an element of order four
+in $\Sha$ one would need to leave a nonminimal radical
+while controlling the \emph{next} pairing on that radical.
+To obtain the full-family third moment one would need to
+count three classes on one curve or otherwise account for
+their joint law. Neither follows from small errors for the
+two-class signs of \eqref{eq:pair}.
+
+
+\begin{thebibliography}{99}
+\bibitem{pr} B. Poonen and E. Rains,
+\href{https://arxiv.org/abs/1009.0287}{Random maximal
+isotropic subspaces and Selmer groups}.
+\bibitem{bss} M. Bhargava, A. Shankar and A. Swaminathan,
+\href{https://arxiv.org/abs/2110.09063}{The second moment
+of the size of the 2-Selmer group of elliptic curves}.
+\bibitem{kmr} Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}{Disparity in
+Selmer ranks of quadratic twists of elliptic curves}.
+\bibitem{kmrm} Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1303.6507}{A Markov model
+for Selmer ranks in families of twists}.
+\bibitem{smith} A. Smith,
+\href{https://arxiv.org/abs/2207.05674}{The distribution
+of $\ell^\infty$-Selmer groups in degree $\ell$ twist
+families I}.
+\bibitem{morgan} A. Morgan,
+\href{https://arxiv.org/abs/2309.02374}{Hasse principle
+for Kummer varieties in the case of generic $2$-torsion}.
+\bibitem{ms} A. Morgan and A. Smith,
+\href{https://arxiv.org/abs/2103.08530}{The Cassels--Tate
+pairing for finite Galois modules}.
+\bibitem{ik} H. Iwaniec and E. Kowalski,
+\emph{Analytic Number Theory}, AMS, 2004.
+\bibitem{lo} J. Lagarias and A. Odlyzko,
+\emph{Effective versions of the Chebotarev density
+theorem}, Algebraic Number Fields (1977), 409--464.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{bsd} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}
+{Exact Birch--Swinnerton-Dyer formula from low Selmer
+corank}, 7 October 2026.
+\bibitem{contact} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/contact.pdf}
+{Uniform polynomial contact estimates from truncated Vojta}.
+\bibitem{nf} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/number-fields.pdf}
+{Counting elliptic curves over varying number fields}.
+\bibitem{first} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/selmer.pdf}
+{Selmer averages by conductor}.
+\bibitem{patch} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/patches.pdf}
+{Short polynomial patches on quadratic congruences}.
+\bibitem{tower} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/tower.pdf}
+{One matrix for a cube of twists}.
+\bibitem{unrestricted} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/unrestricted.pdf}
+{Uniform Goldfeld without restrictions on the initial Selmer rank}.
+\bibitem{second} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/second.pdf}
+{The second moment of the $2$-Selmer group. An asymptotic with power saving by height, discriminant and conductor}.
+\bibitem{prime} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/prime-twists.pdf}
+{Small prime twists of every elliptic curve without rational two-torsion}.
+\bibitem{bkls} M. Bhargava, Z. Klagsbrun, R. J. Lemke Oliver and
+A. Shnidman, \href{https://arxiv.org/abs/1904.00116}{Elements of given order
+in Tate--Shafarevich groups of abelian varieties in quadratic twist families}.
+\bibitem{pari} The PARI Group, \emph{PARI/GP}, version 2.17.2,
+\href{https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html#ellrank}
+{User's Guide, \texttt{ellrank}, Technical explanation}.
+\end{thebibliography}
+\end{document}

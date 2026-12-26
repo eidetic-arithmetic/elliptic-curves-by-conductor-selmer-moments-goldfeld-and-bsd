@@ -1,0 +1,1277 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\loc}{loc}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\inv}{inv}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\SelE}{\mathcal S}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\PR}{\mathcal P}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\coker}{coker}
+\title{A transition at the third Selmer moment\\
+\large Elliptic curves with many large primes of type $I_0^*$}
+\author{Research note for the elliptic curves programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Order rational elliptic curves by conductor up to $Y$. Put
+$m=\lfloor(\frac12\log Y)^{1/3}\rfloor$ and retain every curve
+with at least $m$ primes of Kodaira type $I_0^*$ above
+$Y^{1/(2m)}e^{-B}$. For a fixed $B>3/2$ the third moment
+of the size of the two-Selmer group tends to $135$ if
+$B>6\log(27/8)$ and to infinity otherwise. In both cases the
+two-Selmer dimension has the same limiting distribution.
+We give the transitions for every higher moment and for
+two other orderings. On the surjective mod-two part all
+fixed moments have the Poonen--Rains values throughout.
+The exceptional contribution is computed by comparing
+two isogeny descents on one random symmetric matrix.
+We also determine the limiting two-primary Selmer tower,
+including the distribution of ranks and two-primary
+Tate--Shafarevich groups, and obtain the exact
+Birch--Swinnerton-Dyer formula in density one in these samples.
+\end{abstract}
+
+\section{The samples and their laws}\label{sec:main}
+
+Count rational isomorphism classes of elliptic curves once.
+Use the integral short equation
+\[
+ E:y^2=x^3+Ux+V,\qquad
+       \Delta=-16(4U^3+27V^2)\ne0
+\]
+with no $p$ satisfying $p^4\mid U$ and $p^6\mid V$. Let $N$
+denote the conductor, $H=\max(|U|^3,V^2)$, and $D$ the absolute
+minimal discriminant. Write $S(E)=|\Sel_2(E/\Q)|$, $r(E)=\log_2 S(E)$.
+For $L=N,H,D$ put respectively $h=2,6,6$ and set
+\begin{equation}\label{eq:sample}
+ s=5/6,\qquad m=\lfloor(\log Y/h)^{1/3}\rfloor,\qquad
+ P=Y^{1/(hm)} e^{-B},\qquad B>3/2 .
+\end{equation}
+Except where stated $B$ is fixed and logarithms are natural.
+Let $\AAc_L(Y,B)$ consist of \emph{all} curves $L_E\le Y$
+with at least $m$ primes $q\ge P$ of type $I_0^*$.
+Nothing is prescribed about the individual primes, the
+remaining bad reduction or the torsion of the curve.
+
+Write $c_L$ for the leading constant in the count of all curves
+by $L$ \cite{counts,watkins}, and put
+\[
+ Z_a(P)=\sum_{q\ge P,\ q\ {\rm prime}}q^{-a},\qquad
+        C_j=\prod_{i=1}^j(1+2^i),\quad C_0=1 .
+\]
+All expectations on a finite sample are uniform.
+A superscript $\circ$ on the sample denotes restriction to
+$\Gal(\Q(E[2])/\Q)=S_3$.
+
+\begin{theorem}\label{thm:sample}
+For some $c>0$,
+\begin{align}
+ |\AAc_L(Y,B)|&=\frac{c_LY^s}{m!}\,Z_{hs}(P)^m
+                     (1+O(e^{-cm}))=Y^{1/h+o(1)},\label{eq:mass}\\
+ \Prob_{\AAc_L}(\AAc_L^\circ)&=1-O(e^{-cm}).\label{eq:S3}
+\end{align}
+On $\AAc_L^\circ$ for each fixed nonnegative integer $j$,
+\[
+                    \E S^j=C_j+O_j(e^{-c_j m})
+\]
+for some $c_j>0$. In particular the third moment is $135+o(1)$
+and the mean number of ordered independent triples is $64+o(1)$.
+\end{theorem}
+
+For each integer $j\ge3$ set
+\begin{align}
+ \Lambda_j&=\frac{2+2^j+2^{-j}}4,\qquad
+ \Gamma_j=\frac{1+2^j}2,\nonumber\\
+ b_{N,j}&=6\log(4\Lambda_j/3),&
+ b_{H,j}&=\tfrac12\log(2\Lambda_j),&
+ b_{D,j}&=\tfrac12\log(2\Gamma_j).\label{eq:thresholds}
+\end{align}
+
+\begin{theorem}\label{thm:transition}
+On the whole sample $\AAc_L(Y,B)$, for each fixed integer $j\ge3$,
+\[
+ \E S^j =
+ \begin{cases}
+ C_j+O_j(e^{-c_j m}) & B>b_{L,j},\\
+ \text{a quantity tending to }+\infty & 3/2<B\le b_{L,j}.
+ \end{cases}
+\]
+In the first case the same estimate holds for all lower
+nonnegative integral powers with their own $C_i,c_i$.
+In particular for $L=N$ the transition for the third moment
+is at $6\log(27/8)$. At equality the moment diverges.
+For $H,D$ the third moment is $135+o(1)$ throughout the stated range.
+\end{theorem}
+
+There is also one sample without a Galois condition giving every
+fixed moment. For positive integers $m,b$ put
+\begin{align*}
+ M_{m,b}&=\max_{[F:\Q]=3,\ |\disc F|\le 2^{100bm}}
+            \dim_{\Ftwo}\operatorname{Cl}(F)[2],\\
+ B_m&=\max\big(\{1\}\cup
+ \{1\le b\le\sqrt{\log_2(m+2)}:\ b M_{m,b}\le m\}\big)
+\end{align*}
+with empty class-rank maximum zero. This is computable by
+effective Hermite--Minkowski and class group algorithms.
+
+\begin{corollary}\label{cor:growing}
+$B_m\to\infty$. With $B=B_m$ in \eqref{eq:sample},
+\eqref{eq:mass}--\eqref{eq:S3} hold and for every fixed
+nonnegative integer $j$,
+$\E_{\AAc_L} S^j=C_j+O_j(e^{-c_jm})$.
+\end{corollary}
+
+For the next statement let $R_1$ have probabilities
+\begin{equation}\label{eq:pr}
+ \pi_r=\prod_{v\ge0}(1+2^{-v})^{-1}
+           \prod_{i=1}^r\frac{2}{2^i-1},\qquad r\ge0.
+\end{equation}
+Given $R_k$, take $R_{k+1}$ to be the nullity of a fresh uniform
+alternating form on $\Ftwo^{R_k}$. Write $e=R_1\bmod 2$ in
+$\{0,1\}$ and set
+\[
+     G=\bigoplus_{k\ge1}(\Z/2^k)^{R_k-R_{k+1}} .
+\]
+Almost surely $R_k=e$ eventually.
+
+\begin{theorem}\label{thm:tower}
+For each of the samples in
+Theorem~\ref{thm:sample} and Corollary~\ref{cor:growing},
+including the whole sample on either side of every transition,
+$r(E)$ has law \eqref{eq:pr} with total variation error $O(e^{-cm})$.
+Write
+\[
+ r_k(E)=\dim_{\Ftwo}\im(\Sel_{2^k}(E)\longrightarrow\Sel_2(E)).
+\]
+The joint law of
+\[
+ \big((r_k(E))_{k\ge1},\ \rk E(\Q),\
+       \ord_{s=1}L(E,s),\ \Sha(E)[2^\infty]\big)
+\quad\text{is within } O\big(m^{-2}(\log m)^6\big)
+\]
+in total variation of the law of $((R_k)_{k\ge1},e,e,G)$.
+The exact Birch--Swinnerton-Dyer formula holds outside an
+exception of the same relative size.
+In particular, for each finite abelian two-group $A$,
+each of ranks zero and one occurs with $\Sha[2^\infty]\simeq A\oplus A$
+and the exact formula on a positive limiting proportion.
+\end{theorem}
+
+These results concern specified thin sets. For comparison the
+unrestricted sample has size asymptotic to $c_LY^{5/6}$.
+The first and second size moments in that sample are known
+\cite{first,second}. Its third moment remains open.
+The mechanism here uses an operation forced by the reduction
+type. Removing a marked prime has an exact cost $q^h$.
+At the remaining primes of the curve the cumulative change
+in the first descent is observable in a small set of quadratic
+characters. All marked primes then act on the same global
+cohomology space. In particular the two isogeny descents see
+the same pairwise residue symbols. Their combined effect is
+responsible for \eqref{eq:thresholds}.
+We use the arithmetic inputs of
+\cite{erh,voj,bsd} and the tower method of \cite{tower}.
+Constants may depend on $B$ in the fixed-$B$ assertions.
+
+\section{Removing the marked primes}\label{sec:count}
+
+For odd primes $q$ put $q^*=(-1)^{(q-1)/2}q$. For $q\ge5$ the
+condition $I_0^*$ on our short model is
+\[
+            q^2\mid U,\quad q^3\mid V,\quad v_q(\Delta)=6
+\]
+by Tate's algorithm. Twisting by $q^*$ removes it and gives
+good reduction. Conversely a good prime becomes $I_0^*$, with
+conductor exponent two. At the other finite places this twist
+is unramified, including at two. It preserves the conductor
+exponent and minimal discriminant valuation. For the latter
+one may pass to the unramified extension over which the curves
+are isomorphic and use unramified base change for the N\'eron
+differential. For $H$ use the rescaling on the short model.
+
+Consequently stripping any $m$ such primes from $E$ gives a
+curve $A$, called the core, with
+\begin{equation}\label{eq:core}
+ d=\prod_{i=1}^m q_i^*,\qquad E=A^d,\qquad
+ L_A\le W=\frac Y{|d|^h}\le e^{Bhm}.
+\end{equation}
+Here and below the formulas include $B_m$ unless restricted.
+As $N_A\le D_A\le496H_A$ and $\log P=m^2+O(m)$,
+all primes at least $P$ are good for $A$. Thus there are
+exactly $m$ marked primes and \eqref{eq:core} gives a bijection
+with unordered sets of $m$ distinct primes $q_i\ge P$ and
+arbitrary cores subject to this size constraint. We count
+ordered tuples and divide by $m!$.
+The two-torsion representation $M=A[2]$ is unchanged.
+
+\subsection{Core counts}
+
+Let $\mathcal C_L(W)$ count all cores of size at most $W$.
+We will use, for $W\ge1$,
+\begin{equation}\label{eq:corecount}
+ \mathcal C_L(W)=c_L W^s+O(W^{s-\delta}),\qquad
+ \#\{A:L_A\le W,\ \Gal(\Q(M)/\Q)\ne S_3\}
+              \ll W^{s-1/13}.
+\end{equation}
+The first estimate follows from \cite[Theorem 1.1]{watkins}
+for $N,D$, and from lattice counting with M\"obius inversion
+for $H$, with $c_H=4/\zeta(10)$.
+For the second we record the finer upper bounds needed below.
+
+\begin{lemma}\label{lem:cores}
+For a marked rational point $T$ of order two use coordinates
+\begin{equation}\label{eq:ab}
+ A:y^2=x(x^2+a x+b),\qquad T=(0,0),\qquad D_0=a^2-4b.
+\end{equation}
+The entries in the following table are exponents $\beta$
+giving upper bounds $O_\eps(W^{\beta+\eps})$ for counts with
+$L_A\le W$. The middle column requires a rational $T$ with $b$
+a square, or full rational two-torsion.
+\[
+\begin{array}{c|ccc}
+ L& \text{rational }T& b\text{ square or full}&
+             M\text{ irreducible cyclic}\\ \hline
+ N&3/4&2/3&3/4\\
+ H&1/2&1/3&1/3\\
+ D&1/2&1/2&3/4
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Translate the integral short root $u$ to zero to get
+$a=3u$, $b=3u^2+U$. For $H_A\le W$ we have
+$|u|\ll W^{1/6}$ and $|b|\ll W^{1/3}$.
+Choosing $u,U$ specifies the curve. For square $b$ choose
+$u,\sqrt b$ instead, and for full two-torsion choose two
+roots. Square discriminant requires
+$w^2+27V^2=-4U^3$, with $U\ne0$. For fixed $U$ this gives
+$O_\eps(W^\eps)$ possibilities by counting ideals of this
+norm in $\Q(\sqrt{-3})$ and using its six units.
+
+For $N_A\le W$ the number above height $T_0$ is
+$\ll_\eps W^\eps(WT_0^{-1/6}+W^{1/2})$
+by \cite[Proposition 3.1]{counts}, including the exceptional
+$j$-invariants. Apply this at $T_0=W^{3/2}$ for the outside
+columns and at $T_0=W^2$ for full rational two-torsion.
+If $b$ is square the quotient by $T$ has full two-torsion
+and the same conductor. The dual isogeny leaves at most three
+choices for the preimage.
+The cyclic bound for $D$ follows from $N\le D$.
+
+Finally for $D_A\le W$ one has $0<|b^2D_0|\ll W$.
+Indeed the short primitive discriminant $16b^2D_0$ is
+minimal outside $2,3$, with bounded excess there by the
+valuations of $c_4,c_6$ and short primitivity.
+Then $0<|b|\ll\sqrt W$ and for fixed $b$ the set of $a$
+satisfying $|a^2-4b|\ll W/b^2$ lies in at most two intervals of
+total length $O(\sqrt W/|b|)$. This gives
+$O(\sqrt W\log(2W))$ pairs. These arguments prove the table
+and hence \eqref{eq:corecount}.
+\end{proof}
+
+\subsection{Small starting spaces}\label{sec:small}
+
+Put $\Sigma=\{p:p\mid 2N_A\}$, including just the finite primes.
+Uniformly in \eqref{eq:core} one has
+\begin{equation}\label{eq:small}
+ |\Sigma|=o(m),\qquad
+ \dim_{\Ftwo}H^1(G_{\Q,\Sigma},M)=o(m),
+\end{equation}
+where the group allows ramification also at infinity.
+Indeed $|\Sigma|\ll 1+B m/\log m$ by the primorial bound.
+For $M$ reducible use the cohomology sequence of its filtration
+with trivial factors and the squareclasses of $\Q$ supported on
+$\Sigma$. Otherwise $M$ is the augmentation summand of the
+permutation representation on its three nonzero points. For
+the corresponding cubic field $F$, Shapiro and the unit and
+class group sequences give the bound
+\[
+        3+3|\Sigma|+\dim_{\Ftwo}\operatorname{Cl}(F)[2].
+\]
+Here $F$ is unramified outside $\Sigma$, and Shapiro applies
+to classes unramified off $\Sigma$, by restriction to inertia.
+The different bound $e-1+e v_p(e)$ over the maximal unramified
+subextension gives $|\disc F|\le216 N_A^2$.
+The class group torsion theorem of \cite{ram} gives
+$M_{m,b}=o_b(m)$ for each fixed $b$. This proves $B_m\to\infty$,
+and $M_{m,B_m}\le m/B_m=o(m)$ for all large $m$.
+The discriminant bound fits the defining cutoff of $M_{m,b}$
+with $b=\lceil B\rceil$. This proves \eqref{eq:small}.
+In particular any initial Selmer structure unramified outside
+$\Sigma$ and infinity has size $\exp(o(m))$. Relaxing at each
+marked prime adds at most two dimensions by restriction to tame
+inertia. Thus even pointwise
+\begin{equation}\label{eq:crude}
+                  S(A^d)\le 4^m\exp(o(m)).
+\end{equation}
+
+\subsection{Prime sums and the cutoff}\label{sec:bins}
+
+Partition $[P,\infty)$ into half-open intervals of logarithmic
+width $e^{-m}$ starting at $P$. A box is a product of $m$
+such intervals. Throughout, prime tuples in a box have distinct
+entries. If the box meets the constraint $W\ge1$ all its primes
+satisfy $\log q=m^2+o(m^2)$. For any fixed $a>1$,
+\[
+ Z_a(P)=\frac{P^{1-a}}{(a-1)\log P}
+                    (1+O_a(1/\log P))
+\]
+by the prime number theorem and integration. Under independent
+weights $q^{-a}/Z_a(P)$ the probability of a repeated entry is
+$O_a(m^2\log P/P)$. For $\theta<a-1$,
+\[
+ \E(q/P)^\theta\longrightarrow
+                  \frac{a-1}{a-1-\theta}.
+\]
+Thus for $\liminf B>1/(a-1)$ there is $\eta>0$ such that
+\begin{equation}\label{eq:bulk}
+           \Prob(W<e^{\eta m})\ll e^{-\eta m}.
+\end{equation}
+Use a sufficiently small fixed $\theta>0$ in the exponential
+Markov bound for $\sum_i\log(q_i/P)$, then decrease $\eta$.
+If $B=B_m$, the probability of $W<e^{Bhm/2}$ is
+$\exp(-\Omega(Bm))$ by taking $\theta=(a-1)/2$.
+
+In a box let $W_-$ and $W_+$ be the minimum and maximum from
+its closed endpoints. They differ by a factor $\exp(hm e^{-m})$.
+For a nonnegative summand bound the sum from below by including
+all cores $L_A\le W_-$ and from above by including all
+$L_A\le W_+$. Thus we may evaluate means over a \emph{whole box}
+for a fixed core first. In particular for $a=hs$, applying
+\eqref{eq:corecount}, \eqref{eq:bulk} and the bound
+$\mathcal C_L(x)\ll x^s$ on the remaining boxes gives both
+\eqref{eq:mass} and \eqref{eq:S3}. Here $1/(hs-1)\le3/2$.
+For either endpoint the sum of $W^s$ in the bulk over ordered
+distinct tuples equals $Y^sZ_{hs}(P)^m(1+O(e^{-cm}))$.
+The same argument transfers uniform box means with errors to
+the actual sample, for nonnegative tests with bounded main
+term, including indicators of arbitrary events. It does not
+require bounding a high moment on a thin boundary shell.
+
+For later use, for fixed $h\beta>1$,
+\begin{equation}\label{eq:ratio}
+ \frac{Y^\beta Z_{h\beta}(P)^m}{Y^s Z_{hs}(P)^m}
+  =(1+O(1/m))
+       \left(\frac{hs-1}{h\beta-1}e^{-hB(s-\beta)}\right)^m.
+\end{equation}
+The relative error tends to zero even at a transition since
+$m/\log P=O(1/m)$. For upper bounds one can sum $W^\beta$
+over all prime tuples. For lower bounds the same main term
+comes from $W_-\ge e^{\eta m}$ if $B>1/(h\beta-1)$, decreasing
+$\eta$ in \eqref{eq:bulk}.
+
+\section{The irreducible case}\label{sec:irreducible}
+
+Here we work in one box for one core. We use effective
+Chebotarev \cite{lo,erh}. In each coordinate we may impose
+a nonempty conjugacy-stable Frobenius condition in a Galois
+extension of degree $\exp(o(m^2))$, with the sum of logarithms
+of its ramified primes bounded by $\exp(o(m^2))$.
+The fraction is the group proportion with relative error
+$O(e^{-c m^2})$ for an absolute $c>0$ and large $m$, uniformly
+when the little-oh bounds are uniform. Indeed for degree $n$
+the logarithmic discriminant is at most
+$n(\log n+\sum_{p\ {\rm ramified}}\log p)$ by the local
+different bound. Apply the endpoint estimates with square-root
+error times a polynomial in the degree, logarithmic
+discriminant and $\log q$. The interval length is
+$\asymp q e^{-m}$, the group proportion is at least $1/n$,
+and deleting $O(m)$ primes makes negligible difference.
+
+\subsection{Freezing the local conditions}\label{sec:freeze}
+
+For $S_3$ image, call the three types of primes $F,T,I$
+according as Frobenius on $M$ is the identity, a transposition
+or a three-cycle. Their probabilities are $1/6,1/2,1/3$.
+For cyclic irreducible image they are $1/3,0,2/3$.
+These probabilities hold jointly in each box up to a uniform
+relative $O(e^{-cm^2})$, by successive sampling or falling
+factorials within each interval. Given the types, the primes
+of each type in each interval are uniform without replacement.
+Denote the type counts by $f,t,i$.
+
+Write signs additively over $\Ftwo$ in the following profile:
+\[
+   \psi(q)=\big(\leg{-1}q,\leg2q,(\leg pq)_{p\mid N_A,\ p\ \mathrm{odd}}\big)
+     \in V,\qquad \psi=\sum_{q\mid d}\psi(q).
+\]
+By reciprocity these coordinates specify the sign of $d$,
+its unramified dyadic class and its classes at all odd bad
+primes of $A$. The dual characters are the distinct squareclasses
+generated by $-1,2$ and the odd bad primes. For $S_3$ the sign
+character $\sigma\in V^\vee$ of the action on $M$ is given by
+$\Delta_A$ and is nonzero. Thus $\sigma(\psi)=t\bmod 2$.
+
+Fix a possible total $\psi$ in advance, and one bit for each
+$F$ slot specifying the squareclass of the unit $d/q^*$ at $q$.
+Start with the indicated twisted Kummer conditions at
+$\Sigma\cup\{\infty\}$ and unramified conditions elsewhere.
+Expose the $F$ slots in order, imposing the ramified Kummer
+plane given by the bit each time. Then expose the $T$ slots
+and impose the unique ramified Kummer line at each.
+These statements use the local quadratic refinement for
+twists \cite[Sections 3 and 5]{kmr} as in \cite[Section 2]{defect}.
+At a good odd prime of Frobenius $g$ the unramified space
+$M/(g-1)M$ is Lagrangian, and a ramified condition is
+transverse to it. In dimension two there is just one other
+totally singular line. At $I$ primes the whole local
+cohomology vanishes. The refinement is common to all
+twists, and the image on relaxing at one place is Lagrangian
+by reciprocity and Poitou--Tate, even with the other frozen
+conditions unrelated to a single global twist.
+When the profile and bits take their actual values the final
+space is exactly $\Sel_2(A^d)$.
+
+\subsection{Contraction of all fixed moments}\label{sec:contract}
+
+Let $S$ be the size at an intermediate stage, conditional
+on all choices made so far in this frozen process. Every
+nonzero current class defines an affine cocycle field with
+full translation group $M$. In fact $H^1(G,M)=0$ for either
+linear image $G$ by the normal subgroup of order three with
+no invariants. The restriction to the kernel of $G$ must
+therefore be nonzero, hence surjective by irreducibility.
+This bounded degree field is unramified outside $\Sigma$ and
+the primes so far exposed. Conditional on a fresh $F$ or $T$
+prime, a nonzero class has zero localization with respective
+probabilities $1/4$ and $1/2$, up to $O(e^{-cm^2})$, by testing
+whether the translation is in $(g-1)M$.
+
+At $F$ the number of nonzero annihilating characters of
+the current localization into the unramified plane is
+\[
+          S^{-1}\sum_x(4\one_{\loc_q x=0}-1).
+\]
+Thus the probability that this localization fails to be
+onto is at most $3/S+O(e^{-cm^2})$. If onto, the relaxed
+image is that plane, and transversality divides $S$ by four.
+In every case the factor is at most four. Writing $M_j$ for
+the current frozen expectation of $S^j$ and primes for the
+next step, we have for $j\ge1$
+\[
+ M_j'\le (4^{-j}+O_j(e^{-cm^2}))M_j+O_j(M_{j-1}).
+\]
+By \eqref{eq:small}, induction and geometric summation, every
+fixed moment stays $\exp(o_j(m))$ throughout these steps.
+
+At $T$ the size doubles if the current localization is zero
+and halves otherwise. Indeed exactly one of the two lines
+equals the relaxed image. The probability of doubling is
+$1/S+O(e^{-cm^2})$ by averaging
+$S^{-1}\sum_x(-1)^{\loc_q x}$, where the target line is
+identified with $\Ftwo$. Consequently
+\begin{equation}\label{eq:rec}
+ M_j'=2^{-j} M_j+(2^j-2^{-j})M_{j-1}
+                         +O_j(e^{-cm^2}M_j).
+\end{equation}
+The fixed moments are $C_0=1$, $C_j=(1+2^j)C_{j-1}$.
+Successively subtract these equations from \eqref{eq:rec}
+and sum the geometric series. After $t$ such steps,
+\begin{equation}\label{eq:contraction}
+   |M_j-C_j|\ll_j e^{-c m^2}+\exp(o_j(m))(3/4)^t .
+\end{equation}
+For example the coefficients on the respective same-level
+errors are at most $5/8$ for large $m$, and the lower-level
+terms with decay $(3/4)^t$ preserve that decay.
+
+\subsection{One inert prime realizes all the choices}\label{sec:restore}
+
+Given the $F,T$ choices and all but one of the $I$ primes,
+the last $I$ prime makes the total profile and the $f$ bits
+uniform, with relative error $O(e^{-c m^2})$, on
+\[
+ \{\psi:\sigma(\psi)=t\bmod 2\}\times\Ftwo^f
+\]
+in the $S_3$ case, and on $V\times\Ftwo^f$ in the cyclic case.
+Indeed at the selected $F$ prime $q$ its contribution is
+$(q/q_{\rm new})$. These additional characters are independent
+of all the old ones by ramification at their distinct primes.
+The multiquadratic field meets $\Q(M)$ in precisely the sign
+field for $S_3$ and trivially for cyclic image. The degree
+is at most $\exp(O(m))$, and the assertion follows from the
+box Chebotarev estimate. Translation by the already chosen
+primes leaves exactly the indicated set. This uniformity is
+relative, so we may average any positive moment over the
+frozen choices before averaging over $F,T$.
+
+When $i=0$ sum over the frozen choices for an upper bound,
+at cost $2^f\exp(o(m))$. The total moment from these allocations
+is $\ll(5/6)^m\exp(o_j(m))$ in the $S_3$ case and
+$\ll(2/3)^m\exp(o_j(m))$ in the cyclic case, by summing the
+product type weights. For $i\ge1$ all allocations contribute
+at most $\exp(o_j(m))$ per conditional mean. With $S_3$ image
+the probability of $t<m/100$ is exponentially small and
+\eqref{eq:contraction} applies to the rest. Thus the box
+means are
+\begin{equation}\label{eq:irr}
+       C_j+O_j(e^{-c_jm})\quad(S_3),\qquad
+       \exp(o_j(m))\quad(\text{cyclic}).
+\end{equation}
+The box transfer proves Theorem~\ref{thm:sample}, since
+$(S-1)(S-2)(S-4)$ counts ordered independent triples.
+For $B=B_m$, in the bulk $W\ge e^{Bhm/2}$ the
+non-$S_3$ fraction is $\ll e^{-Bhm/26}$, up to the harmless
+endpoint perturbation. On the complement use the stronger tail
+bound following \eqref{eq:bulk}. Both savings absorb
+\eqref{eq:crude} raised to any fixed power. This proves
+Corollary~\ref{cor:growing}.
+
+\subsection{The dimension law}\label{sec:rank}
+
+On the $S_3$ part the conditional $T$ transitions couple,
+at total cost $O(e^{-cm^2})$, to the chain on $r\ge0$ moving
+up with probability $2^{-r}$ and down otherwise. Detailed
+balance gives \eqref{eq:pr}, with normalization by Euler's
+product identity. Both parities have mass $1/2$, since
+each step flips parity. Start two chains of the same parity
+using common uniform variables. They stay ordered and meet
+by the time the higher one hits zero. For the chain killed at
+zero put $V_0(0)=0$, $V_0(1)=9/4$ and $V_0(r)=2^r$ for $r\ge2$.
+Direct substitution gives $\E_r V_0(r')\le(15/16)V_0(r)$
+for $r\ge1$. Couple with \eqref{eq:pr} conditioned on
+the initial parity. By the first moment bound after the $F$
+steps and the finite $V_0$-mean of \eqref{eq:pr}, when
+$t\ge m/100$ the terminal law is exponentially close to
+\eqref{eq:pr} conditioned on the terminal parity.
+
+For $i\ge1$ every permitted profile is realized, so one can
+read its terminal parity from an actual twist. By the two-parity
+theorem \cite[Theorem 39]{bs} and the root number formula for
+a fundamental discriminant prime to $N_A$,
+\[
+       (-1)^{r(A^d)}=W(A)\chi_d(-N_A).
+\]
+Here $W(A)$ denotes the root number, $\chi_d$ the quadratic
+character of $d$, and $A^d(\Q)[2]=0$. The core primes give
+$\chi_d(N_A)$ and the selected primes give $\prod_{q\mid d}(-1/q)$.
+The resulting character $\nu$ on $V$ corresponds to $-N_A$,
+hence is nonzero. If $\nu\ne\sigma$ the two parities balance
+on each profile coset. If $\nu=\sigma$ they balance by the
+binomial law for $t$ with parameter $1/2$, with exponentially
+small errors from the omitted allocations. This proves the
+first assertion of Theorem~\ref{thm:tower} by \eqref{eq:S3}
+and box transfer. In particular we have obtained the dimension
+law separately from the moment calculation.
+
+\section{Two descents on one symmetric matrix}\label{sec:isogeny}
+
+We next determine the exponential size of every fixed moment
+for a core with a rational point of order two. In this section
+$B$ is fixed. The error terms $o_j(m)$ are uniform in each
+box and core under consideration.
+
+\subsection{Random symbols}\label{sec:symbols}
+
+We can prescribe independently for each prime its Frobenius
+conjugacy class in any one fixed bounded degree Galois extension
+attached to the core, containing $\Q(\zeta_8)$, unramified at
+the selected primes and with logarithmic discriminant $O(m^{O(1)})$.
+In addition we may prescribe independently one Legendre symbol
+for each pair of different primes, using the other direction
+as determined by quadratic reciprocity. The joint law is the
+product of the group proportions and the independent fair bits
+up to a uniform relative $O(e^{-cm^2})$. Indeed at each step
+the squareclasses of the earlier primes are independent over
+the fixed field by ramification. The compositum used in
+Chebotarev has degree at most $\exp(O(m))$. Multiplying the
+relative estimates along an ordered choice proves the assertion,
+even for a particular array of all the symbols. Thus all
+expectations of nonnegative functions of these data can be
+computed in the product model to the indicated relative accuracy.
+
+Write $\one=(1,\ldots,1)$ and $V_m=\Ftwo^m$.
+Select independent fair bits for the strict upper triangle,
+reflect across the diagonal, and fill each diagonal position
+with the sum of all other entries in its row. This is a uniform
+symmetric matrix $U_0$ killing $\one$, equivalently a uniform
+symmetric bilinear form on $V_m/\langle\one\rangle$. For
+$C,R\subset\{1,\ldots,m\}$ write $V_C,V_R$ for the coordinate
+subspaces and $U_{R,C}$ for the submatrix of $U_0$.
+
+\begin{lemma}\label{lem:matrix}
+For any fixed linear map $J:V_C\to V_R$ and fixed integer
+$k\ge1$,
+\[
+        \E|\ker(U_{R,C}+J)|^k
+                 \ll_k 2^{k(|C|-|R|)_+}.
+\]
+For a uniform $U_0$ acting on two copies of $V_m$, and
+any fixed endomorphism $J$ of their direct sum,
+\[
+        \E|\ker((U_0\otimes 1_{\Ftwo^2})+J)|^k\ll_k 1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Given an ordered $k$-tuple of would-be kernel vectors, let
+$r$ be the dimension spanned by their projections modulo
+$\one$. Their number for each $r$ is at most
+$2^{r|C|+O(k^2)}$, by choosing a projected basis from the
+tuple, then linear combinations and lifts. The conditions
+prescribe the values of a uniform symmetric form between this
+span and the projected row subspace of dimension at least
+$|R|-1$. This gives at least $r(|R|-1)-\binom r2$ independent
+conditions if consistent. Indeed choose bases adapted to the
+intersection of the two spaces. Only the strict off-diagonal
+pairs inside that intersection are counted twice.
+Summing over $r$ gives the first bound. For the second use
+the $2k$ coordinate vectors of the $k$ pairs, with
+$C=R=\{1,\ldots,m\}$. The right sides may mix the coordinates,
+but are prescribed once the tuple is given.
+\end{proof}
+
+\subsection{The local equations}\label{sec:local}
+
+Suppose first there is just one rational point of order two,
+so $D_0$ in \eqref{eq:ab} is nonsquare. Let $\phi:A\to A'$
+be the isogeny with kernel generated by $T$, and use
+\[
+           A':y^2=x(x^2-2a x+D_0)
+\]
+with dual $\widehat\phi$. We use the same letters for the
+twisted isogenies. Put
+\[
+        A_i=\tfrac12\left(\leg b{q_i}-\leg {D_0}{q_i}\right),
+                \qquad a_*=\sum_i A_i.
+\]
+At $q_i$ the local condition for $\Sel_\phi(A^d)$ in
+$\Q_{q_i}^\times/\Q_{q_i}^{\times2}$ has dimension $1+A_i$.
+Indeed the quotient of the size of the cokernel by the size
+of the kernel is the Tamagawa ratio $c_{q_i}((A')^d)/c_{q_i}(A^d)$
+at an odd prime. This follows from the formal and reduction
+sequences, since the degree is prime to $q_i$ and the
+connected special fibers here are additive. The $I_0^*$
+Tamagawa numbers are one plus the number of roots of the
+respective good reduction cubics before twisting, hence four
+or two according to the characters of $b,D_0$, respectively.
+
+Partition the indices into $P_+$ and $P_-$ with $A_i=1,-1$,
+and $C_0,Z_0$ with both symbols negative, both positive,
+respectively. The four conditions are
+\[
+\begin{array}{c|cccc}
+ &P_+& P_-&C_0&Z_0\\ \hline
+ \phi&\text{all}&0&\text{unramified line}
+                 &\langle d(a+2\sqrt b)\rangle .
+\end{array}
+\]
+In fact the connecting map for this isogeny is the squareclass
+of $x$ on $(A')^d$, with the point at zero giving $d^2D_0$,
+by the usual two-isogeny descent \cite[Chapter X]{aec}.
+This gives the unramified generator at $C_0$. At $Z_0$
+the two nonzero roots of the residual quadratic factor give
+the same ramified class since their product is $d^2D_0$.
+For the dual, interchange $P_+$ and $P_-$ and use the analogous
+formula for $(-2a,D_0)$.
+
+Use Section~\ref{sec:symbols} with a fixed field containing
+$\sqrt b,\sqrt{D_0}$ and the square roots of
+$a\pm2\sqrt b$ and $-2a\pm2\sqrt{D_0}$, including all
+conjugates. It is of bounded degree and ramifies only at
+$2,3$ and bad primes of the core, by the norms $D_0,16b$.
+At $Z_0$ the unit bits just used are then fixed by the
+individual Frobenius classes, independently of root choices.
+Removing the primes $2,3$ and those dividing $N_A$ from the
+support of a squareclass, and removing its sign, costs at
+most $2^{O(1+|\Sigma|)}$ in the size of a Selmer group.
+More precisely use the basis of signed primes $q^*$ together
+with these other generators for the allowed global
+squareclasses and intersect with the subspace generated just
+by the $q_i^*$. The codimension drops by at most the number
+of other generators. All good odd unselected places impose
+unramifiedness. For an upper bound we can now forget the
+remaining old local conditions.
+
+Let $x_i$ be the coefficient of $q_i^*$. Then $x$ is supported
+on $C=P_+\cup Z_0$, with equations indexed by
+$R=P_-\cup Z_0$. In additive notation, putting
+$\ell_{ij}=(q_j^*/q_i)$ for $i\ne j$, they are
+\[
+ \sum_{j\ne i}\ell_{ij}x_j+
+       \one_{i\in Z_0}\left(\sum_{j\ne i}\ell_{ij}+u_i\right)x_i=0
+       \qquad(i\in R),
+\]
+where $u_i$ is the fixed unit bit. This is exactly
+$U_{R,C}+J$ of Lemma~\ref{lem:matrix}, with a fixed correction
+$J$ for reciprocity and the units. Indeed $\ell_{ij}$ and
+$\ell_{ji}$ differ by a fixed bit from the two mod-four
+classes, and the diagonal of the submatrix only occurs on
+$Z_0$. For the dual the very same random upper triangle is
+used and $R,C$ interchange.
+
+If $M$ is entirely rational, work directly with two coordinates
+of global squareclasses. At a selected prime the local Kummer
+plane is the graph over the inertia coordinate $P_0\in M$
+given by the classes
+\[
+         g\longmapsto (g\widetilde P_0-\widetilde P_0)
+                                      +\chi_d(g)P_0,
+          \qquad 2\widetilde P_0=P_0,\quad\widetilde P_0\in A[4],
+\]
+with the character read additively \cite[Lemma 2.1]{defect}.
+The first summand is unramified and determined by Frobenius on
+$A[4]$. The image on $A[4]$ is abelian since it is trivial
+modulo two. Evaluate on a Frobenius lift on which the character
+of $q_i^*$ vanishes. The second term contributes
+$\sum_{j\ne i}\ell_{ij}P_0$. Thus, after the same support
+restriction in each coordinate and conditioning on
+$\Q(A[4],\zeta_8)$, the equations use $U_0\otimes 1_{\Ftwo^2}+J$
+with fixed $J$. This proves a box bound $\exp(o_j(m))$ for
+$\E S^j$ in this case.
+
+\subsection{Upper and lower comparison}\label{sec:comparison}
+
+In the one-point case let $S_\phi,S_{\widehat\phi}$ be the two
+isogeny Selmer sizes. The isogeny sequence gives
+\begin{equation}\label{eq:isosel}
+       S_\phi/2\le S(A^d)\le S_\phi S_{\widehat\phi}.
+\end{equation}
+Indeed the kernel of the first map into the two-Selmer group
+is a quotient of $(A')^d(\Q)[\widehat\phi]$ and the second
+map lands in the dual Selmer group. Applying
+Lemma~\ref{lem:matrix} with $k=2j$ to each factor and using
+Cauchy--Schwarz, the mean upper bound after fixing the
+individual Frobenius data is
+\[
+       \exp(o_j(m))\,2^{j((a_*)_++(-a_*)_+)}
+                     =\exp(o_j(m))\,2^{j|a_*|}.
+\]
+This step does not assume independence of the descents.
+For $b,D_0$ independent in $\Q^\times/\Q^{\times2}$,
+$A_i$ has probabilities $1/4,1/2,1/4$ at $1,0,-1$.
+For square $b$, the probabilities at $1,0$ are each $1/2$.
+Otherwise the only dependent case has $bD_0$ square, giving
+$A_i=0$. Averaging the upper bound in the product model gives
+\begin{equation}\label{eq:upperiso}
+ \E S(A^d)^j\le\exp(o_j(m))
+ \begin{cases}
+  \Lambda_j^m & b,D_0\ \text{independent},\\
+  \Gamma_j^m & b\ \text{square},\\
+  1 & bD_0\ \text{square}.
+ \end{cases}
+\end{equation}
+For the first line use $2^{j|x|}\le 2^{jx}+2^{-jx}$.
+
+For the lower bound let
+\[
+ \alpha_v(A,d)=\dim_{\Ftwo}
+ \big((A')^d(\Q_v)/\phi A^d(\Q_v)\big)-1 .
+\]
+The global isogeny ratio formula \cite{cassels} gives
+\begin{equation}\label{eq:loweriso}
+ \frac{S_\phi}{S_{\widehat\phi}}
+       =2^{a_*+\sum_{v\mid 2N_A\infty}\alpha_v(A,d)},\qquad
+ S(A^d)\ge\tfrac12
+       2^{a_*+\sum_{v\mid 2N_A\infty}\alpha_v(A,d)} .
+\end{equation}
+Here both rational kernel sizes are two and at odd primes
+$\alpha_v$ is the base-two logarithm of the Tamagawa ratio.
+For odd multiplicative reduction this also follows by comparing
+the component groups and the connected multiplicative groups,
+which have the same split character. At good unselected
+odd primes the local ratio is one. Each old contribution
+is at least $-1$. If $\lambda(A)$ is any uniform lower bound
+for the sum over the old places, the box mean is therefore
+at least
+\begin{equation}\label{eq:basiclower}
+ (1-O(e^{-cm^2}))\,2^{j(\lambda(A)-1)}
+ \begin{cases}
+ \Lambda_j^m& b,D_0\ \text{independent},\\
+ \Gamma_j^m& b\ \text{square and }D_0\ \text{nonsquare}.
+ \end{cases}
+\end{equation}
+Indeed $2^{ja_*}$ alone has exactly the displayed expectation
+in the independent prime model of Section~\ref{sec:symbols}.
+
+\section{The exceptional contribution and its boundary}\label{sec:boundary}
+
+We need an unbounded factor at equality in
+\eqref{eq:thresholds}. It comes from ordinary small primes
+of the core. We give the estimates with uniform lower bounds
+$\lambda(A)$ as in \eqref{eq:basiclower}.
+
+\begin{lemma}\label{lem:lowercores}
+For each fixed $j\ge3$ the following ratios tend to infinity
+as $W\to\infty$.
+\begin{enumerate}
+\item For $L=N,H$, respectively, the sum of $2^{j\lambda(A)}$
+over cores of size at most $W$ with $b,D_0$ independent, divided
+by $W^{3/4},W^{1/2}$ respectively.
+\item For $L=D$ the sum over cores of size at most $W$ with
+$b$ square, $D_0$ nonsquare, divided by $W^{1/2}$.
+\end{enumerate}
+Here one can take for $\lambda(A)$ the minimum sum of old
+contributions over all signed twisting discriminants prime
+to $2N_A$.
+\end{lemma}
+
+\begin{proof}
+For the first assertion put $T=cW^{1/4}$ for $N$ and
+$T=cW^{1/6}$ for $H$. Take $T\le a\le2T$ positive squarefree
+and $-2T^2\le b\le-T^2$ integral. In these boxes
+$H_A\ll T^6$ by conversion to short form and
+$N_A\ll|bD_0|\ll T^4$. For the latter bound outside $2,3$
+a prime dividing exactly one of $b,D_0$ gives multiplicative
+reduction, and a common prime costs at most exponent two.
+Use the bounded wild exponents at $2,3$.
+Take $c>0$ sufficiently small. Impose
+\[
+               (a,b)\equiv(1,1)\pmod5,\qquad
+               (a,b)\equiv(1,3)\pmod7 .
+\]
+The symbol pairs $(b,D_0)$ are $(+,-)$ and $(-,-)$, forcing
+independence. The models give distinct classes. The rational
+point of order two is unique, so an isomorphism preserves
+zero in these coordinates and rescales $a,b$ by a square and
+its square, respectively. Squarefreeness of positive $a$
+forces that square to be one.
+
+At $p\ge11$ with $p\nmid a$, the contribution is $-1$ for
+$p\parallel b$ and $+1$ for $p\parallel D_0$. The multiplicative
+types change from $I_2$ to $I_1$ and conversely, with Tamagawa
+numbers independent of splitness in these two types.
+They are unchanged by the allowed unramified twists.
+When $p\nmid bD_0$ assign zero. At all remaining primes
+dividing $bD_0$ assign the lower bound $-1$ if the simple
+rule does not apply. This also bounds a zero contribution
+when reduction is good. The places below 11 and infinity
+cost a bounded factor.
+
+Fix $R\ge11$. At each $11\le p\le R$ impose $p\nmid a$ and
+$p^2\nmid bD_0$. With the weight $2^{j\alpha_p}$ the local
+mass relative to unrestricted pairs is exactly
+\begin{equation}\label{eq:factor}
+       (1-1/p)
+       \left(1-2/p+(1/p-1/p^2)(2^j+2^{-j})\right)
+       =1+\frac{2^j+2^{-j}-3}p+O_j(p^{-2}).
+\end{equation}
+We show that conditional on any admitted pair of residue
+classes at the fixed primes, the mean of the sum of our
+assigned lower bounds at $p>R$ is at least $-O(1)$ with an
+absolute constant in the limit as $T\to\infty$.
+For $R<p\le T^{1/5}$ first fix $a$ prime to $p$.
+Over the progression for $b$ the two congruences
+$p\mid b,p\mid D_0$ have equal densities $1/p$ with errors
+$O_R(T^{-2})$, and each squared congruence costs
+$1/p^2+O_R(T^{-2})$. Thus the loss in the signed mean
+is $O(1/p^2)+O_R(T^{-2})$. For $p\mid a$ only $p\mid b$
+can contribute, and the chance of $p\mid a$ is
+$O(1/p)+O_R(1/T)$ with absolute leading constant.
+Indeed count multiples in the progression before imposing
+squarefreeness, whose conditional limiting density is bounded
+below by an absolute constant by the squarefree sieve.
+The sums of the resulting errors are bounded independently of
+$R$ in the limit. Primes above $T^{1/5}$ cost only $O(1)$
+per pair by $|bD_0|\ll T^4$.
+
+Jensen's inequality gives a positive lower bound depending
+only on $j$ for the conditional mean of the remaining exponential
+weight. For fixed $R$ use the Chinese remainder theorem and
+the elementary squarefree density in each progression. The
+squarefree factors at unconditioned primes have product
+bounded below independently of $R$. Thus the lower limit of
+the normalized sum is at least a fixed positive multiple of
+the product of \eqref{eq:factor}, which diverges with $R$.
+
+For $D$ take $b=1$ and $3\le a\le c\sqrt W$ with $c$ small.
+Then $D_0=a^2-4$ is nonsquare, $D_A\le16|D_0|$,
+and $b=1$ fixes the scaling. At any odd $p\mid D_0$ the
+multiplicative types change from $I_n$ to $I_{2n}$ for
+$n=v_pD_0$. They have the same split character. In the split
+case the Tamagawa ratio is two. In the nonsplit case it is
+two for odd $n$ and one for even $n$. This remains true after
+any unramified twist. Thus the old sum is at least
+$\#\{p\ge5:p\parallel a^2-4\}-O(1)$. For primes up to a
+fixed $R$, their weight has limiting mean
+\[
+        \prod_{5\le p\le R}
+             \left(1+(2^j-1)(2/p-2/p^2)\right)
+\]
+by the two distinct simple roots. Letting $R$ increase
+proves the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transition}]
+The cyclic irreducible, full rational and $bD_0$ square cases
+give exponentially small contributions after normalization,
+by \eqref{eq:corecount}, \eqref{eq:bulk}, \eqref{eq:irr}
+and Section~\ref{sec:isogeny}. For the other two cases
+combine Lemma~\ref{lem:cores}, \eqref{eq:upperiso} and
+\eqref{eq:ratio}. For a core exponent $\beta$ and prime factor
+$z$ the normalized contribution is bounded above by
+\[
+ \exp\left(m\left[
+       \log\frac{z(hs-1)}{h\beta-1}-hB(s-\beta)+o_j(1)\right]\right).
+\]
+Indeed $W_+\le e^{Bhm}$, so a factor $W_+^{o(1)}$ costs only
+$\exp(o(m))$ uniformly. The two exponents before the $o_j(1)$ are
+\begin{equation}\label{eq:rates}
+\begin{array}{c|cc}
+ L& b,D_0\ \text{independent}& b\ \text{square}\\ \hline
+ N&\log(4\Lambda_j/3)-B/6 &\log(2\Gamma_j)-B/3\\
+ H&\log(2\Lambda_j)-2B   &\log(4\Gamma_j)-3B\\
+ D&\log(2\Lambda_j)-2B   &\log(2\Gamma_j)-2B .
+\end{array}
+\end{equation}
+For $x=2^j\ge8$, $(4\Lambda_j/3)^2>2\Gamma_j$ because
+$(x+1)^3>9x^2$. For $H$, $(2\Lambda_j)^3> (4\Gamma_j)^2$
+when $x\ge32$ since $(x+1)^4>32x^3$. At $j=3,4$ both height
+thresholds are below $3/2$. For $D$ use $\Gamma_j>\Lambda_j$.
+Thus both entries are negative when $B>b_{L,j}$. This proves
+the convergence assertion using \eqref{eq:irr}. On all exceptional
+cores the lower powers are dominated by $S^j$, proving the
+claim for those powers as well.
+
+For divergence keep the first column for $N,H$ and the
+second for $D$. At $W_-$ the lower bounds
+\eqref{eq:basiclower} and Lemma~\ref{lem:lowercores}
+give the corresponding power $W_-^\beta z^m$ times a factor
+tending to infinity with $W_-$. If $B>1/(h\beta-1)$, sum over
+the bulk for this exponent as in \eqref{eq:ratio}. The lower
+bound is then the exponential of $m$ times the corresponding
+entry of \eqref{eq:rates}, times a factor tending to infinity.
+This includes equality at the transition.
+For the remaining range $L=N$, $3/2<B\le2$, use the bulk
+for $s$ instead. There $W_-^{3/4}\ge W_-^s e^{-Bm/6}$.
+The exponent $\log\Lambda_j-B/6$ is positive already at $j=3$.
+\end{proof}
+
+\section{The higher descents}\label{sec:tower}
+
+We prove the remaining assertions of Theorem~\ref{thm:tower}.
+The algebra used here is the relaxed graph and its
+specialization on cubes in \cite[Sections 2--4]{tower}.
+We give the prime selection and all error comparisons for
+our boxes. In particular the moving primes have comparable
+logarithms, and a logarithmic number of free slots will suffice.
+Work first with one $S_3$ core in one box, and put
+\[
+       K=\left\lfloor\log_2\frac{m^2}{(\log m)^6}\right\rfloor .
+\]
+
+\subsection{Injectivity and probes}\label{sec:probe}
+
+Except on an exponentially small fraction we have $i,t\ge m/100$
+and the intervals of the tuple are distinct after averaging
+the boxes. For the latter assertion, in the product weights
+of Section~\ref{sec:bins} the mass of a single interval is
+$O(e^{-m})$ by the prime count, so use a union bound over pairs.
+The remaining arguments are uniform for distinct intervals.
+By \eqref{eq:irr} we can also require $r=r(A^d)\le20\log_2 m$
+at cost $O(m^{-20})$.
+
+With exponentially small failure probability the map from
+$S_1=\Sel_2(A^d)$ to the sum of the inertia restrictions at
+the selected $F,T$ primes is injective. Indeed a nonzero
+class in its kernel is unramified at all selected primes
+and has zero localization there by transversality.
+It lies in $H^1(G_{\Q,\Sigma},M)$, of size $\exp(o(m))$.
+For each such nonzero class the probability of zero
+localization at all $t$ transposition primes, given the type
+assignment, is at most $(1/2+O(e^{-cm^2}))^t$. Sum these bounds
+before prescribing any further symbols.
+
+Fix the type assignment, the residues modulo eight, the
+symbols at all odd bad core primes and the pairwise Legendre
+symbols of the selected primes. For each $1\le k\le K$, use
+the first $k$ inert slots as free slots, freezing all the
+other primes. The conditions just imposed have the following
+consequences.
+\begin{itemize}
+\item $S_1$ as a subspace of global cohomology, its dimension
+and the injectivity requirement are fixed. No additional
+conditioning on free primes is needed to enforce the good
+event.
+\item For two choices in one slot the quotient character,
+called the switch, is trivial at $2$, infinity, all bad core
+primes and all frozen twist primes. On a cube of two choices
+in each slot whose vertices all meet the pairwise conditions,
+it is also trivial at the primes switched in other slots.
+This follows from the individual data and reciprocity.
+\end{itemize}
+
+Here are details supplying the auxiliary primes, called probes
+in \cite{tower}. For any prescribed basis of $S_1$ place
+any desired partition into pairs and singletons at separate
+good primes, using both unramified coordinates for a pair
+and one for a singleton. We need splitting at precision
+$n_0=k+2$, including the congruence $1\bmod 2^{n_0+1}$.
+Let $A_*$ be $A$ twisted by the frozen signed product.
+Restriction to the kernel of the action on
+\[
+            \Q(A_*[2^{n_0}],\mu_{2^{n_0+1}})
+\]
+is injective on $S_1$. At any frozen $F,T$ prime, inertia
+acts through the central scalar $-1$ on the displayed
+torsion and trivially on the cyclotomic field. For an inflated
+cocycle the value at this central element acting trivially on
+$M$ must be invariant in $M$, hence zero. Coboundaries vanish
+there as well. This would contradict inertia injectivity.
+Since $M$ is simple with endomorphism field $\Ftwo$, the
+joint restrictions of the basis classes therefore range over
+$M^r$ on that kernel. A proper submodule would give a
+nontrivial linear relation.
+
+Thus for each requested probe take $\lceil(\log m)^5\rceil$
+distinct candidate primes in $[e^m,2e^m]$ splitting the
+displayed field and giving the specified basis readings,
+choosing a place above each candidate. Avoid $\Sigma$ and
+the other candidates. Effective Chebotarev applies since the
+log degree is $O(k+r+1)$ and the sum of logarithms in the
+ramification support is $O(m^3)$.
+Fix the symbols of the free primes at all these candidates.
+Conditional on all but one free prime the product symbols
+are independent fair bits up to relative $O(e^{-cm^2})$.
+Indeed these extra quadratic characters are independent by
+their ramification, and the log degree including the individual
+conditions is $O(m+(\log m)^6)$. Except in relative mass
+$O(\exp(-c(\log m)^5))$, for every requested probe there
+is a candidate with product symbol $+1$. Use the first such
+one. Then the actual torsion modules split to the required
+precision, and every switch is trivial at the probes.
+The resulting partition may depend on the basis and on the
+test to be used.
+
+\subsection{The last prime average}\label{sec:fourier}
+
+For each $k$ let $\beta_k$ be the alternating obstruction
+form on $S_k=\im(\Sel_{2^k}(A^d)\to S_1)$ with radical $S_{k+1}$,
+as in \cite[Lemma 2.2]{tower}. For a specified history of
+the forms through $k-1$ and a nonzero linear functional $\ell$
+on the space of alternating forms on the resulting $S_k$,
+we claim
+\begin{equation}\label{eq:fourier}
+ \left|\E\one_{\rm history}(-1)^{\ell(\beta_k)}\right|
+                                   \ll \exp(-c(\log m)^5).
+\end{equation}
+The expectation is over the $k$ free choices given the data
+before the probe partition. It is zero for unattainable
+histories. Reduce the bivector defining the functional to
+a sum of disjoint pairs of basis vectors, extend to a basis
+of $S_1$, and choose probes as above with those pairings.
+
+On each successful part use the relaxed graph matrix $A_0$
+modulo $2^{k+1}$ from \cite[Lemmas 2.1 and 2.2]{tower}.
+The test with its indicator equals
+\[
+        e\big(P_1(A_0)/2^{k+1}\big)\,F(A_0\bmod 2^k),
+      \qquad |F|\le1,\qquad e(x)=\exp(2\pi\sqrt{-1}\,x),
+\]
+where $P_1$ sums the entries in the indicated pairs.
+Indeed the lower residue determines all earlier forms and
+the top bit varies by restriction of the matrix change to
+$S_k$. Fourier expansion of $F$, extended by zero, gives at
+most $\exp(O(kr^2))$ terms with coefficients bounded by one.
+The phases to be estimated are
+\[
+       e\big(P_1(A_0)/2^{k+1}+P_0(A_0)/2^k\big)
+\]
+for integral linear $P_0$.
+Temporarily choose the $k$ primes independently subject to
+their individual conditions and multiply the phase by the
+indicator of the required pairwise symbols. The probability
+of those symbols is at least $\exp(-O(k^2))$ by successive
+Chebotarev. Each individual slot has at least $\exp(c m^2)$
+choices by the same estimate.
+
+By Cauchy--Schwarz in each free coordinate the $2^k$-th
+power of the absolute mean is bounded by the expected
+alternating product on the cube of two choices per slot.
+Repeated choices cost $O(k e^{-cm^2})$. Every contributing
+cube has all vertices admissible, and its switches are
+independent by ramification at disjoint pairs of primes.
+At each moving prime $M$ is unramified with order-three
+Frobenius. The switch conditions of \cite[Section 3]{tower}
+therefore hold, with all fixed bad places split.
+The specialization identity there kills $P_0$ and leaves
+for each selected pair the top coefficient of the graph
+over the switch field, modulo two.
+
+Fix the first $k-1$ switches. By \cite[Proposition 4.1]{tower}
+the remaining sign is a product of two copies of a Frobenius
+sign, evaluated at the two last primes. The local correction
+from nonsplit fixed multiplicative places is absent since
+all old symbols are fixed. The residual graph over the
+first switch field is fixed as the last primes vary.
+At a moving prime the residual cohomology is zero even after
+a multiquadratic extension, and elsewhere the residual
+conditions remain fixed. Thus the cochains defining the
+sign may be taken independent of the last choices and
+unramified there. Their augmentations are the chosen basis
+vectors of $S_1$, since corestriction adds the entries at
+the split probes. By \cite[Lemma 4.2]{tower} the central
+involution has zero action on the prescribed residual and
+quadratic data and reverses the sign. Its mean on the
+corresponding group is zero. The required field has log
+degree
+\[
+        O\big(2^k(r+1)+m+(\log m)^6\big)=o(m^2),
+\]
+including the quadratic constraints. The sum of logarithms
+in the ramification support is polynomial in $m$.
+Thus the box Chebotarev estimate bounds the cube expectation
+by $O(e^{-cm^2})$, including the possible repetitions.
+For clarity, once the earlier switches are fixed, the tests
+for compatibility with them are individual quadratic tests
+on each last choice. Empty sets give zero and otherwise
+the same estimate applies after conditioning.
+
+Taking the $2^k$-th root gives $\exp(-\Omega((\log m)^6))$.
+This absorbs the pairwise normalization and all lower
+Fourier terms. Averaging the probe partition, including
+its failures, proves \eqref{eq:fourier}.
+
+\subsection{The infinite tower}\label{sec:complete}
+
+All histories and tests through step $K$ together number
+at most $\exp(O(Kr^2))=\exp(O((\log m)^3))$.
+Fourier inversion in \eqref{eq:fourier} compares the joint
+law of each history and the next form with the same history
+followed by a uniform alternating form. There is no division
+by the probability of the history. Average the frozen data
+at each step and replace the forms from last to first.
+The total error on the good event is still
+$O(\exp(-c(\log m)^5))$. The same initial group is retained
+in these comparisons.
+
+For a uniform alternating form in dimension $r\ge1$, the
+expected radical size is $1+(2^r-1)2^{1-r}$ by testing each
+nonzero vector. Thus for $e=r\bmod 2$,
+\[
+      \E(2^{R_{k+1}}-2^e\mid R_k=r)
+                  \le \tfrac12(2^r-2^e),
+\]
+also at zero. Parity is preserved. The first size moment on
+the $S_3$ part is bounded. Hence the simulated probability of
+not reaching dimension $e$ after $K$ steps is
+$O(2^{-K})=O(m^{-2}(\log m)^6)$. The actual process also
+stops changing once the dimension is zero or one, since
+all obstruction forms are alternating.
+
+Since $M(\Q)=0$, the $2^k$-torsion in the direct-limit Selmer
+group is the finite $2^k$-Selmer group by the Kummer sequences.
+The structure theorem for the dual identifies the stable
+dimension with the corank, and $r_k-r_{k+1}$ with the
+multiplicity of $\Z/2^k$ in the finite quotient. On reaching
+zero or one apply the exact formula of \cite{bsd} at two.
+It gives both ranks, finiteness of $\Sha$ and the leading
+coefficient formula. The finite quotient identifies with
+$\Sha[2^\infty]$. The initial rank law in
+Section~\ref{sec:rank}, \eqref{eq:S3} and the box transfer now
+give the asserted total variation bound. Any prescribed
+sequence of even drops ending in dimension zero or one
+occurs with positive probability, by taking forms of the
+specified ranks in the finite list and using $\pi_r>0$.
+This proves Theorem~\ref{thm:tower}.
+
+\begin{corollary}\label{cor:finite}
+On $\AAc_L^\circ$ or in Corollary~\ref{cor:growing}, any fixed
+mixed moment $\E\prod_{k=1}^n|\Sel_{2^k}(E)|^{a_k}$, for
+nonnegative integers $a_k$, tends to
+\[
+             \E 2^{\sum_{k=1}^n a_k\sum_{l=1}^k R_l}.
+\]
+The same holds on the whole fixed-$B$ sample if
+$\sum k a_k\le j$ for an integer $j$ on the convergent side
+of Theorem~\ref{thm:transition}.
+\end{corollary}
+\begin{proof}
+On the $S_3$ part use the finite group identification above
+and uniform integrability from the higher moments of $S$.
+On exceptional curves the product is bounded by
+$S^{\sum k a_k}$ via the exact sequences
+$0\to E[2]\to E[2^k]\to E[2^{k-1}]\to0$ with the Kummer
+conditions. In fact the inverse image of the local Kummer
+subgroup under the first map on cohomology is Kummer,
+by passage to $H^1(\Q_v,E)$. Use the exceptional contribution
+estimate in the proof of Theorem~\ref{thm:transition} or
+Corollary~\ref{cor:growing}.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{pr} B. Poonen and E. Rains,
+\href{https://arxiv.org/abs/1009.0287}{Random maximal
+isotropic subspaces and Selmer groups}.
+\bibitem{kmr} Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}{Disparity in
+Selmer ranks of quadratic twists of elliptic curves}.
+\bibitem{bs} M. Bhargava and A. Shankar,
+\href{https://arxiv.org/abs/1312.7859}{The average size of
+the 5-Selmer group of elliptic curves is 6, and the average
+rank is less than 1}.
+\bibitem{lo} J. Lagarias and A. Odlyzko,
+\emph{Effective versions of the Chebotarev density
+theorem}, Algebraic Number Fields (1977), 409--464.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{bsd} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}
+{Exact Birch--Swinnerton-Dyer formula from low Selmer
+corank}, 7 October 2026.
+\bibitem{voj} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, Theorem A,
+11 December 2026.
+\bibitem{ram} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/field-counts/ramification.pdf}
+{How many number fields can share a set of ramified primes?}
+\bibitem{watkins} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/watkins.pdf}
+{Rational elliptic curves ordered by conductor}.
+\bibitem{counts} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/number-fields.pdf}
+{Counting elliptic curves over varying number fields}.
+\bibitem{first} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/selmer.pdf}
+{Selmer averages by conductor}.
+\bibitem{second} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/second.pdf}
+{The second moment of the $2$-Selmer group. An asymptotic with power saving by height, discriminant and conductor}.
+\bibitem{defect} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/defect.pdf}
+{Relations among Selmer groups under a common twist}.
+\bibitem{tower} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/tower.pdf}
+{One matrix for a cube of twists}.
+\bibitem{aec} J. H. Silverman, \emph{The Arithmetic of Elliptic
+Curves}, second edition, Springer, 2009.
+\bibitem{cassels} J. W. S. Cassels, Arithmetic on curves of
+genus 1. VIII. On conjectures of Birch and Swinnerton-Dyer,
+\emph{J. Reine Angew. Math.} \textbf{217} (1965), 180--199.
+\end{thebibliography}
+\end{document}

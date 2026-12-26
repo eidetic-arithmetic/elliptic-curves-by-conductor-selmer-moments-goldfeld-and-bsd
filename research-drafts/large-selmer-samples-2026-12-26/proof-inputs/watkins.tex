@@ -1,0 +1,768 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ncrk}{\operatorname{ncrk}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\M}{\mathcal M}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\degf}{\operatorname{deg}}
+\newcommand{\smin}{s_{\mathrm{min}}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\AAf}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Err}{\operatorname{Err}}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\ttt}{\mathfrak t}
+\newcommand{\js}{\{0,1728\}}
+\title{Rational elliptic curves ordered by conductor\\
+\large The Watkins and Brumer--McGuinness laws with power saving}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We obtain the asymptotic count by conductor of all rational elliptic
+curves, with an explicit positive leading constant, power saving,
+and the full distribution of the correction from discriminant to
+conductor. The same method gives the count by absolute minimal
+discriminant. The arithmetic input is the truncated Vojta theorem
+of OpenAI. Its use on a suitable modification of a product of
+marked projective lines bounds the number of distinct $j$-invariants
+in a very short interval. Combined with a twist count this gives,
+for $j\ne0,1728$, the bound $O_\epsilon(X^{1+\epsilon}H^{-1/6})$
+on the number of curves of conductor at most $X$ and naive
+height above $H$. We also give the transition in the positive
+moments of height divided by conductor. The two exceptional
+$j$-invariants change the answer even though they have density zero.
+\end{abstract}
+
+\section{Counting conventions and results}
+
+Every $\Q$-isomorphism class has exactly one short integral model
+\[
+ E_{A,B}:\ y^2=x^3+Ax+B,\qquad
+ \Delta(A,B)=-16(4A^3+27B^2)\ne0,
+\]
+satisfying $\M_p:\ p^4\nmid A$ or $p^6\nmid B$ at each prime $p$.
+Indeed the only freedom in short form is rescaling by fourth
+and sixth powers. Write
+\[
+ H_E=\hh(A,B)=\max(|A|^3,B^2),\qquad N_E=\text{conductor of }E,
+ \qquad D_E=|\Delta_{\min}(E)|.
+\]
+Here $N_E\mid D_E\mid |\Delta(A,B)|$ by the conductor formula
+of Ogg and minimality. The sign of $\Delta$ is unchanged on
+passing to a minimal model. We count classes once, with no
+automorphism weights. The letter $L$ can denote either $N$ or
+$D$. Let $l_p$ denote the exponent of $p$ in $L$ on local
+models and put, on $\M_p$ and away from the null set $\Delta=0$,
+\[
+ M_{L,p}=p^{v_p\Delta-l_p},\qquad
+ I_{L,p}(s)=\int_{\Z_p^2}\one_{\M_p}M_{L,p}^s\,dA\,dB
+\]
+with Haar probability and integrand zero off $\M_p$. Write
+\[
+ \Omega_\sigma=\{(a,b)\in\R^2:0<\sigma\Delta(a,b)\le1\},
+ \qquad \sigma\in\{+1,-1\}.
+\]
+
+\begin{theorem}\label{main}
+For some $\delta>0$, as $X\longrightarrow\infty$,
+\[
+ \#\{E:L_E\le X,\ \sigma\Delta(E)>0\}
+  = \vol(\Omega_\sigma)\prod_p I_{L,p}(5/6)\,X^{5/6}
+         +O(X^{5/6-\delta}).
+\]
+The constants in the main term are finite and strictly positive.
+\end{theorem}
+
+This proves the predictions of Brumer--McGuinness and Watkins
+in their adelic form
+\cite{bm,wat,cow}. The local probabilities for $N$ can for
+instance be read off from \cite[Tables 4.1--4.3]{cow},
+multiplying each proportion satisfying $\M_p$ by its corresponding
+power of $p$. We give the distributional strengthening in
+Section~\ref{law}. In particular arbitrary tests of the exact
+integer $|\Delta|/N$ can be inserted. The input for the local
+sieve is the companion polynomial contact theorem \cite{contact}.
+Both that theorem and the tail argument below use \cite[Theorem A]{voj}.
+No uniformity in the exceptional varieties of that result as the
+dimension grows is used.
+
+\begin{theorem}\label{tail}
+For every $\epsilon>0$ and $X,H\ge1$,
+\[
+ \#\{E:j(E)\notin\js,\ N_E\le X,\ H_E\ge H\}
+              \ll_\epsilon X^{1+\epsilon}H^{-1/6}.
+\]
+All these curves satisfy $H_E\ll_\epsilon N_E^{6+\epsilon}$.
+Those with $j\in\js$ and $N_E\le X$ number
+$O_\epsilon(X^{1/2+\epsilon})$ and satisfy $H_E\ll X^5$.
+\end{theorem}
+
+The exponent $1/6$ in the tail will also follow as the critical
+moment for the generic family. For the whole family there is a
+transition earlier at $1/12$, and for positive discriminant alone
+at $2/21$. These assertions and power-saving asymptotics for the
+moments on both sides of the transition are made precise below.
+
+\section{Many points on one marked line}
+
+For $j=a/c\in\Q\setminus\js$ in lowest terms with $c>0$, put
+\[
+ b=a-1728c,\qquad W(j)=\max(|a|,c),\qquad
+ R(j)=\frac{\rad(abc)}{W(j)} .
+\]
+The radical is the product of distinct positive prime factors.
+
+\begin{lemma}\label{spacing}
+For every $\xi>0$ one has $R(j)\gg_\xi W(j)^{-\xi}$.
+For $U\ge2$ and $V>0$,
+\[
+ \#\{j:W(j)\le U,\ R(j)\le V\}
+                  \ll_\epsilon U^\epsilon V .
+\]
+\end{lemma}
+
+\begin{proof}
+The input \cite[Theorem A]{voj} for rational points of a smooth
+integral projective variety $Y/\Q$ and a reduced divisor $D$
+with geometric normal crossings is
+\begin{equation}\label{voi}
+ h_{K_Y+D}\le N^{(1)}(D)+\xi h_{\mathcal A}+O(1)
+\end{equation}
+off a proper closed subset. Here $\mathcal A$ is big,
+$\xi>0$ can be arbitrarily small and rational, heights are
+logarithmic, and $N^{(1)}$ counts $\log p$ once at primes of
+contact outside a fixed finite set, on a fixed model. The
+normalized field discriminant term vanishes. Apply this first
+to the projective line with marks $0,1728,\infty$. The log
+canonical bundle has degree one, and the count is at most
+$\log\rad(abc)+O(1)$. This proves the first assertion after
+absorbing finitely many points.
+
+Fix $k\ge3$. On $Y_0=(\PP^1)^k$ take $D_0$ to be the sum of
+the pullbacks of the three marks. Blow up the three points
+where all coordinates equal the same mark. On this first
+modification $Y_1$,
+\[
+ K_{Y_1}+D_1=\pi_1^*(K_{Y_0}+D_0)
+\]
+for the reduced inverse image $D_1$, since exactly $k$ branches
+pass through each center of codimension $k$. The strict
+diagonal $\Lambda\simeq\PP^1$ meets $D_1$ transversally in
+three smooth points of $D_1$. Indeed for a coordinate $t$
+vanishing simply at a mark the blow-up chart near this meeting
+has coordinates $t_1,t_2/t_1,\ldots,t_k/t_1$, with the ratios
+equal to one on $\Lambda$ and $D_1$ given there by $t_1=0$.
+Now blow up $\Lambda$ to obtain $Y$ with exceptional divisor
+$E_\Lambda$. For $D$ the reduced inverse image of $D_1$,
+\[
+ K_Y+D=\pi^*(K_{Y_0}+D_0)+(k-2)E_\Lambda .
+\]
+Here $\pi$ is the composite. The transversality just checked
+gives simple normal crossings, and $\Lambda$ is not contained
+in the boundary. These identities are understood up to linear
+equivalence. The pullback $\mathcal A$ of
+$\mathcal O(1,\ldots,1)$ is big.
+
+Use disjoint small real neighborhoods of the marks and
+coordinates $t=j,j-1728,1/j$ respectively. Partition points
+in each neighborhood by sign and $r\le |t|<2r$ on dyadic
+scales. On each scale take subintervals of length at most
+$\rho r$ in $t$, for $0<\rho\le1/10$. On the remaining compact
+set take intervals of length at most $\rho$ in $j$. There are
+$O(\rho^{-1}\log(2U))$ intervals meeting $W\le U$, by the
+nonzero rational lower bounds on $|t|$. For any tuple in a
+single interval off the diagonal we have
+\[
+                    h_{E_\Lambda}\ge \log(1/\rho)-O_k(1).
+\]
+Indeed in the displayed blow-up chart the local ideal of
+$\Lambda$ is generated by the ratios minus one, each $O(\rho)$
+on a fixed compact set. Away from the marks use ordinary
+differences on compact sets. The archimedean Weil function of
+the exceptional divisor is minus the logarithm of the maximum
+of the absolute values of these generators up to bounded error.
+The sum of finite contributions is bounded below by effectivity,
+using integral models outside a fixed finite set.
+
+Off finitely many primes the support of reduction onto $D$ maps
+into the support of reduction onto $D_0$. Consequently
+\eqref{voi} gives, outside the exceptional set, for a tuple
+of our points in one interval,
+\[
+ (k-2)\log(1/\rho)
+      \le\sum_{i=1}^k(\log R(j_i)+\xi\log W(j_i))+O_{k,\xi}(1)
+      \le k\log(V U^\xi)+O_{k,\xi}(1).
+\]
+If there is any candidate point, the first assertion gives
+$VU^\xi\gg_\xi1$. Take
+$\rho^{-1}=C_{k,\xi}(V U^\xi)^{k/(k-2)}$ with a sufficiently
+large constant. Then the entire Cartesian $k$-th power of the
+candidate set in each interval is contained in a fixed proper
+closed subset of $Y_0$, consisting of the image of the
+exceptional set and the diagonal. A nonzero polynomial on the
+affine chart vanishing on that closed subset bounds the number
+of candidates per interval by its maximum individual degree,
+by interpolation. Since $R(j)\ll U^2$, we may truncate $V$ at
+a constant times $U^2$. Choose $k$ large and then $\xi$ small
+in terms of $\epsilon$, absorbing also $\log(2U)$. This proves
+the bound.
+\end{proof}
+
+\section{From the marked line to all twists}
+
+For $E=E_{A,B}$ with $j\notin\js$ define
+\[
+ G(E)=\prod_{\substack{p\ge5,\ p\mid N_E\\p\nmid abc}}p .
+\]
+These are the primes of bad reduction invisible in the three
+marks. We shall use the following inequality:
+\begin{equation}\label{compare}
+          R(j(E))\ll \frac{N_E}{G(E) H_E^{1/6}} .
+\end{equation}
+To see it, write $j=1728\cdot4A^3/(4A^3+27B^2)$, so
+$j-1728=-1728\cdot27B^2/(4A^3+27B^2)$. With
+$g=\gcd(A^3,B^2)$, the heights satisfy $W(j)\asymp H_E/g$,
+by the fixed invertible rational linear change on the
+projective pair. Moreover $|AB|\le H_E^{5/6}$. Hence
+\[
+ R(j)\ll H_E^{-1/6}\,\frac{g\rad(abc)}{|AB|}.
+\]
+At $p\ge5$ put $r=v_p A$, $s=v_p B$ and $m=\min(3r,2s)$.
+The short equation is minimal here. The conductor exponent
+is zero at good primes, one at multiplicative primes
+($p\mid\Delta,\ p\nmid A$), and two at additive primes
+($r,s>0$). These are the usual criteria in residue
+characteristic greater than three, see also \cite[Table 4.1]{cow}.
+The local exponent to bound in the last fraction is
+\[
+             m-r-s+\one_{p\mid abc}.
+\]
+If $r=s=0$, the last indicator detects multiplicative reduction.
+If exactly one vanishes the exponent is nonpositive. If both
+are positive, $m-r-s\le1$. Indeed $r\le3$ or $s\le5$, hence
+$m\le10$ and $r+s\ge5m/6$. Thus the exponent is at most two,
+and at most one if the prime is invisible. At $2,3$ it is
+bounded by the same elementary inequality. This proves
+\eqref{compare}.
+
+In particular Lemma~\ref{spacing}, $W(j)\ll H_E$ and
+\eqref{compare} give
+\[
+          H_E\ll_\epsilon (N_E/G(E))^{6+\epsilon} .
+\]
+For $X\ge2$, $N_E\le X$ and $T\le G(E)<2T$,
+$H_E\ge H$ the number of possible distinct $j$ is therefore
+\[
+                 \ll_\epsilon X^{1+\epsilon}/(T H^{1/6})
+\]
+by the second part of the lemma with a polynomial upper bound
+for $W(j)$.
+
+For each such $j$ and each fixed integer $G$ in the band,
+all possible curves have good reduction outside the prime
+divisors of $6abcG$. Fix one curve in the set if nonempty.
+Every other curve with this $j$ is a quadratic twist of it:
+if the two pairs are $(A,B)$ and $(A',B')$ then
+$(A'/A)^3=(B'/B)^2$, so $A'/A=u^2$, $B'/B=u^3$ with
+$u\in\Q^\times$. Its square class determines the isomorphism
+class. At every $p\nmid6abcG$ both short discriminants are
+units, whence $v_p(u)=0$. This gives
+$O(2^{\#\{p:p\mid6abcG\}})\ll_\epsilon X^\epsilon$ choices
+since $|6abcG|$ is polynomial in $X$. Multiplication by
+$O(T)$ and summation over dyadic bands proves the generic
+part of Theorem~\ref{tail}, on adjusting $\epsilon$.
+
+For $j=0$ one has $A=0$ and $B$ sixth-power-free. For $j=1728$
+one has $B=0$ and $A$ fourth-power-free. At every $p\ge5$
+dividing the nonzero parameter the conductor exponent is two.
+The product of these primes is at most $\sqrt X$, with a bounded
+choice of exponents at each prime and at $2,3$. This gives the
+claimed exceptional count and height bounds, proving
+Theorem~\ref{tail}. \qed
+
+\medskip
+The treatment of invisible primes explains why spacing must be
+applied with weights. A prime of bad reduction invisible to
+the marked line costs two powers of $p$ in the conductor. One
+power suffices for the local height comparison. The other
+pays for the choice of the twist as the support varies.
+
+
+\section{The local law and its transfer}\label{law}
+
+At a profinite pair $(\widehat A,\widehat B)$ with Haar probability
+write $\M=\bigcap_p\M_p$ and $M_L=\prod_p M_{L,p}$ on $\M$.
+The record $\mathcal R$ on $\M$ consists of
+\[
+ (v_p\Delta,\ v_p N,\ v_p D)
+\]
+at $2,3$ and at every $p\ge5$ with $v_p\Delta\ge2$, including
+the prime labels. The exponents are the local ones.
+At all other primes the exponents agree, so both $M_N$ and $M_D$
+are determined. On integral curves use the same record.
+
+\begin{lemma}\label{mom}
+The record is finite almost surely on $\M$ and, for $0\le s<1$,
+\[
+ 0<\EE[\one_\M M_L^s]=\prod_p I_{L,p}(s)<\infty .
+\]
+Moreover, $\vol(\Omega_\sigma)$ is finite and positive and, for
+$T\ge1$,
+\[
+ \vol\{(a,b)\in\Omega_\sigma:\hh(a,b)>T\}\ll T^{-1/6}.
+\]
+\end{lemma}
+
+\begin{proof}
+First take $p\ge5$. The local discriminant is minimal on $\M_p$.
+At unit pairs the mass with $v_p\Delta\ge n$ is $O(p^{-n})$
+for $n\ge1$, by lifting in $B$ with unit derivative. The
+conductor exponent for $v_p\Delta>0$ here is one, so terms
+with $n\ge2$ contribute $O_s(p^{-2+s})$ to the $s$-moment.
+At pairs with positive valuations $r,t$ and $3r\ne2t$ put
+$m=\min(3r,2t)$. Then $2\le m\le10$, $v_p\Delta=m$, and the
+conductor exponent is two. For each $m$ this costs at most
+\[
+ p^{-\lceil m/3\rceil-\lceil m/2\rceil+s(m-2)} .
+\]
+At $s=1$ the exponent is at most $-1$, and for $m=2$ it
+is $-2$ for all $s$. If $3r=2t$ with $r,t>0$ we must have
+$(r,t)=(2,3)$ and $v_p\Delta=6+n$ with $n$ the valuation on
+a unit pair. The contribution is $O_s(p^{-5+4s})$. These
+estimates prove convergence, since the mass omitted by
+$\M_p$ is $p^{-10}$, and also give summable probabilities
+for the records at $p\ge5$.
+
+For each fixed $p=2,3$ the mass on $\M_p$ with $v_p\Delta\ge n$
+is $O(p^{-n})$. Indeed for $n$ large the valuations in the
+two terms of $4A^3+27B^2$ must agree and both are bounded,
+by $\M_p$. The $B$-derivative thus has bounded valuation.
+For example, on a ball in $B$ of sufficiently small fixed
+radius the valuation of the difference of two discriminants
+is the valuation of the difference of the arguments plus
+that of the derivative, by factoring the difference of squares.
+This proves the claimed mass bound. All the integrals are
+positive, and independence gives the product identity, for
+instance by first conditioning on $\M$ of probability
+$\prod_p(1-p^{-10})>0$ and using monotone convergence.
+
+In the real region, on a dyadic shell $\hh\asymp T$ for
+large $T$ the two terms must have opposite signs and comparable
+size $\asymp T$. For each $a$ the available lengths in $b$
+are $O(T^{-1/2})$, over $O(T^{1/3})$ choices in length of $a$.
+Summing dyadic shells proves the bound, and positivity follows
+from the interior.
+\end{proof}
+
+Let $Q$ be an integer with $1\le Q\le X^{1/24}$. We may also
+record both coefficients modulo $Q$ and call the enlarged
+record $\mathcal R_Q$. For each possible record choose any
+real semialgebraic set $S(\mathcal R_Q)\subseteq\R^2$, possibly
+empty. Assume only a fixed bound on the number and degrees of
+the polynomials in its Boolean description. Coefficients and
+the dependence on the record and on $X$ are unrestricted.
+
+\begin{theorem}\label{joint}
+Uniformly with the given complexity bounds,
+\begin{align*}
+ &\#\{E:L_E\le X,\ \sigma\Delta(E)>0,\
+                (A,B)\in S(\mathcal R_Q)\}\\
+ &\quad=\EE\left[\one_\M
+     \int_{S(\mathcal R_Q)}
+          \one_{\{0<\sigma\Delta(a,b)\le X M_L\}}\,da\,db\right]
+                        +O(X^{5/6-\delta})
+\end{align*}
+for an absolute $\delta>0$. One may exclude $j=0,1728$ in the
+count without changing the result. On the right the record
+is read at the profinite pair.
+\end{theorem}
+
+\begin{proof}
+Take $H_0=X^{1+\eta}$, with $\eta>0$ small and fixed below.
+On the counting side the complement of $\hh\le H_0$ costs
+$O_\epsilon(X^{5/6-\eta/6+\epsilon}+X^{1/2+\epsilon})$
+by Theorem~\ref{tail}. On the expectation side, by the change
+of variables with factors $(X M_L)^{1/3},(X M_L)^{1/2}$
+and Lemma~\ref{mom}, the omitted volume in expectation is
+\[
+ \ll X^{5/6}\EE\left[\one_\M M_L^{5/6}
+               \min\big(1,(X M_L/H_0)^{1/6}\big)\right]
+ \ll_\kappa X^{5/6-\eta\kappa}\qquad (0<\kappa<1/6).
+\]
+We compare the two sides in the remaining rectangle of area
+$4H_0^{5/6}$.
+
+Here are the precise features of the input
+\cite[Section 4, Theorem 4.1]{contact}. For a reduced integral
+polynomial $F$ of bounded degree on a square of side $J$ of
+consecutive integers, suppose the coefficients and the integer
+arguments are bounded by fixed powers of $J$. At each prime
+with $v_p F\ge2$ one may record the exact valuations of all
+integral factors of $F$, simultaneously at all such primes.
+For a test of the record and the real location scaled to the
+unit square, bounded by one and Lipschitz in location with
+constant one, the difference of expectations between the
+integer experiment and the independent Haar and uniform
+real experiment is $O_\epsilon(J^{-1/2+\epsilon})$.
+Polynomial zeros are omitted in the integer test. All constants
+are uniform for the fixed bounds.
+
+We use the same assertion with a semialgebraic indicator of
+bounded complexity depending arbitrarily on the record.
+For clarity this follows directly from the proof of the
+cited theorem. The real regularity is used in the residue
+grid comparison for each precision modulus $n\le J$. On
+one line the real test now has uniformly bounded variation:
+the univariate polynomial signs cut out a bounded number
+of intervals and points, including when some specialized
+polynomials vanish identically. Replacing the two grid
+measures successively by the two integrals gives an error
+$O(n^{-2}n/J)$ in any class modulo $n$ including its
+frequency. The comparison holds for each summand of the
+finite difference in that proof, retaining the same
+$2^{\#\{p:p\mid n\}}$ factor and support. All discarded
+terms there use just the sup norm. This proves the version
+needed here.
+
+Take
+\[
+ m=\left\lfloor\frac{\log X}{100\log6}\right\rfloor,
+ \qquad q=\lcm(Q,6^m)\le X^{1/24+1/100}.
+\]
+On $\M_p$ at $p=2,3$, if $v_p\Delta\le m/2$, the local
+record is determined modulo $p^m$ for $m$ sufficiently
+large. In detail, the reduction criteria
+\cite[Tables 4.2--4.3 and Remark 4.4]{cow}
+for short integral models use fixed congruences and
+valuation tests, and the unbounded rows of type $I_n$ or
+$I_n^*$ use precision at most $v_p\Delta+O(1)$.
+The rows with nonminimal equation subtract twelve from
+$v_p\Delta$ to obtain the minimal discriminant exponent.
+The condition $\M_p$ itself is a bounded congruence. Discard
+the pairs satisfying $\M_p$ with $v_p\Delta>m/2$ for either
+of these primes. The Haar proportion is $O(2^{-m/2})$ by
+Lemma~\ref{mom} and its proof. The same estimate holds
+in the integer rectangle up to a constant factor by counting
+classes modulo $q$, since both side lengths exceed $q$.
+
+Condition on both entries modulo $q$. At a remaining class
+$(u,v)$ put $A=u+q x$, $B=v+q y$ and take
+\[
+                  F=AB(4A^3+27B^2)
+\]
+in these two variables. This polynomial is reduced over $\Q$.
+If $p\ge5$ and $p^2\nmid F$, the condition $\M_p$ holds and
+there is no entry of $\mathcal R$ at $p$. Otherwise the
+record for $F$ supplies $v_p A,v_p B,v_p\Delta$, determining
+$\M_p$ and the local entry by the conductor criteria already
+used. Thus the record of the polynomial and the class supply
+the full test, including the semialgebraic inequality
+$0<\sigma\Delta(A,B)\le X M_L$ and the set $S(\mathcal R_Q)$.
+On the integer side $F=0$ costs $O(H_0^{1/2})$ over all
+classes by elementary slicing. On the profinite side such
+local zeros are null. The independent Haar pair in $(x,y)$
+pushes to exactly the conditional Haar law given the class.
+
+Tile each class rectangle in $(x,y)$ by squares of
+$J=\lfloor X^{1/8}\rfloor$ consecutive integers, discarding
+the terminal strips. The arguments and coefficients are
+in a fixed polynomial range in $J$ uniformly for $0<\eta<1$,
+and the discarded relative area or count is
+$O(qJ/H_0^{1/3})$. Apply the indicated grid theorem in every
+square. Under the affine change to $(A,B)$ the independent
+real integral for each square, multiplied by its number
+of integer points, is $q^{-2}$ times the ordinary integral
+on its image. Replacing the union of images in each class
+by the whole rectangle costs the same relative strip bound.
+Summing with the class probabilities $q^{-2}$ yields the
+claimed Haar expectation with total comparison error
+\[
+ \ll_\epsilon H_0^{5/6}
+       \left(2^{-m/2}+qJ/H_0^{1/3}+J^{-1/2+\epsilon}\right)
+          + H_0^{1/2}.
+\]
+Each relative error saves a fixed power of $X$ independently
+of $\eta$. Taking for instance $\eta=1/10000$ and then
+$\epsilon$ sufficiently small proves the result.
+\end{proof}
+
+Taking $S$ equal to the plane in Theorem~\ref{joint} and
+scaling the real integral proves Theorem~\ref{main}.
+Taking $S$ to be either the plane or empty according to
+the record gives the following stronger interpretation.
+Under the conductor cutoff and fixed discriminant sign, the
+distribution of $\mathcal R_Q$ differs in total variation by
+$O(X^{-\delta})$ from that under the independent local laws
+\[
+             \frac{\one_{\M_p}M_{N,p}^{5/6}}{I_{N,p}(5/6)}
+                              \,dA\,dB\quad(p\text{ prime}).
+\]
+The same holds for $D$. The real location in this model,
+scaled by $(X M_L)^{1/3},(X M_L)^{1/2}$, is
+independently uniform in $\Omega_\sigma$. The real comparison
+is for semialgebraic tests as stated.
+
+
+\section{Moment transitions and exceptional twists}
+
+For a fixed sign and $q>0$ consider
+\[
+ P_{L,\sigma}(q,X)=\sum_{\substack{L_E\le X\\\sigma\Delta(E)>0}}
+                  (H_E/L_E)^q .
+\]
+Use a superscript $\circ$ for the same sum with $j\notin\js$.
+For $q<1/6$ put
+\[
+ B_{L,\sigma}(q)=\prod_p I_{L,p}(5/6+q)
+       \int_{\Omega_\sigma}
+              \left(\frac{\hh(a,b)}{|\Delta(a,b)|}\right)^q da\,db .
+\]
+
+\begin{theorem}\label{generic}
+For $0<q<1/6$ and either ordering,
+\[
+ P^\circ_{L,\sigma}(q,X)=B_{L,\sigma}(q)X^{5/6}
+                              +O_q(X^{5/6-\delta_q})
+\]
+with $0< B_{L,\sigma}(q)<\infty$ and $\delta_q>0$.
+For $D$ this remains true without the superscript. For both
+orderings and $q\ge1/6$,
+\[
+ X^{-5/6}P^\circ_{L,\sigma}(q,X)\longrightarrow\infty,
+ \qquad P^\circ_{L,\sigma}(q,X)\ll_{q,\epsilon}X^{5q+\epsilon}.
+\]
+At $q=1/6$ the normalized moment is $\gg\log X$ for $D$.
+For $N$ it is at least
+$\exp(c\sqrt{\log X/\log\log X})$ for $N$, for some $c>0$
+and large $X$.
+\end{theorem}
+
+\begin{proof}
+On $\Omega_\sigma$ the area with $\hh/|\Delta|>T$ is
+$\asymp T^{-1/6}$ for $T$ large. For the upper bound
+decompose by $|\Delta|\asymp 2^{-j}$ and rescale, using
+Lemma~\ref{mom} with a summable factor $2^{-5j/6}$.
+For the lower bound take $-a$ between $2T^{1/3}$ and
+$3T^{1/3}$ and $b>0$ with $1/2<\sigma\Delta\le1$. This
+gives length $\asymp T^{-1/2}$ in $b$. It follows that
+the integral for $B$ converges precisely for $q<1/6$
+in the range of positive $q$.
+
+By Theorem~\ref{joint}, the count with $H_E/L_E>T$, divided
+by $X^{5/6}$, is within $O(X^{-\delta})$, uniformly in $T$,
+of the mass on
+\[
+        M_L\,\hh(a,b)/|\Delta(a,b)|>T
+\]
+in the product of Lebesgue measure on $\Omega_\sigma$ and
+the finite measure $\one_\M M_L^{5/6}$ times Haar probability.
+Indeed the inequality before rescaling is semialgebraic given
+the record. The $q$-moment in this model is $B_{L,\sigma}(q)$.
+For the actual generic family dyadically decompose $L_E\le X$
+and use Theorem~\ref{tail} and $N_E\le L_E$. It gives the
+following upper bound for the normalized count for $T\ge1$:
+\[
+                          \ll_\epsilon X^\epsilon T^{-1/6}.
+\]
+Also $H_E/L_E\ll_\epsilon X^{5+\epsilon}$. Integration against
+$qT^{q-1}dT$ proves the stated upper bounds for $q\ge1/6$.
+When $q<1/6$, compare the two integrals up to $X^\theta$ for
+small $\theta>0$ with $\theta q<\delta$. The actual tail
+saves a power by the displayed bound with sufficiently small
+$\epsilon$, and the model tail does too by its finite moment
+of order strictly between $q$ and $1/6$. This proves the
+asymptotic. At $j\in\js$, $H_E/D_E$ is bounded since the
+short discriminant has size comparable to $H_E$ and can
+lose only a bounded factor at $2,3$. Theorem~\ref{tail}
+therefore gives the extension for $D$. For $q\ge1/6$ the
+same comparison up to $X^\theta$ now gives divergence and
+at least the logarithmic lower bound at the endpoint,
+using the real lower bound and $M_L\ge1$.
+
+For the stronger lower bound at the conductor endpoint
+one can restrict to a compact real subset of positive area
+in $\Omega_\sigma$ where $\hh/|\Delta|$ lies between two
+positive constants. On integrating the count up to $X^\theta$
+at $q=1/6$, this yields, up to fixed factors and the negligible
+comparison error, a lower bound of
+\[
+                \EE[\one_\M M_N\one_{\{M_N\le Y\}}],
+                   \qquad Y=X^{\theta/2}.
+\]
+For each $p\ge5$ and every $e\ge1$, the local mass on
+$\M_p$ with $M_{N,p}=p^e$ is at least $c_0 p^{-e-1}$ with
+absolute $c_0>0$. Use the $p-1$ unit solutions
+$(A,B)=(-3t^2,2t^3)$ modulo $p$, $t\ne0$, and smooth lifting
+to $v_p\Delta=e+1$. The product of the masses of
+$\M_p,\ M_{N,p}=1$ over $p\ge5$ is positive. At $2,3$ fix
+any entries of positive mass. Set
+$P=c_1\sqrt{\log Y/\log\log Y}$. Allow $P\le p\le P^2$
+to have exponent zero or any $1\le e\le\lfloor P\rfloor$,
+with lower weights $1$ and $c_0/p$ respectively after
+factoring out the zero mass. The product of the sums of
+these weights is at least $\exp(c_2 P)$ by
+$\sum_{P\le p\le P^2}1/p\to\log 2$. Under their normalized
+product law the expected number of nonzero exponents is
+$O(P)$. At least half the weight thus has at most $C P$ such
+exponents, forcing $\log M_N\le 2 C P^2\log P+O(1)\le\log Y$
+when $c_1$ is small enough. This proves the claim.
+\end{proof}
+
+For the two exceptional families the next computation gives
+constants as well as exponents. Parameterize by the nonzero
+integer $z$ according to
+\[
+\begin{array}{c|c|c|c|c}
+ j &z & e & h &\text{allowed signs of }z\\ \hline
+ 0&B&5&2& \text{both for }\sigma=-1,\ \text{none for }\sigma=1\\
+ 1728&A&3&3&-\sigma
+\end{array}
+\]
+so $H_E=|z|^h$ and $z$ has prime exponents at most $e$.
+Write $P^{[e]}_{N,\sigma}$ for the corresponding contribution.
+
+\begin{proposition}\label{special}
+For each $q>0$ and nonempty row at the given sign, with
+$t=(he-2)q$,
+\[
+      P^{[e]}_{N,\sigma}(q,X)
+       =C_{e,\sigma}(q) X^{(1+t)/2}
+                 +O_q(X^{(1+t)/2-\delta_q}),\qquad
+             0<C_{e,\sigma}(q)<\infty .
+\]
+\end{proposition}
+
+\begin{proof}
+Write uniquely
+\[
+ z=\lambda\prod_{i=1}^e d_i^i,\qquad
+ \lambda=\pm2^a3^b,\quad 0\le a,b\le e
+\]
+with allowed sign, $d_i$ positive pairwise coprime squarefree
+integers prime to six. Then $N_E=n(z)(\prod_i d_i)^2$ where
+$n(z)$ is the bounded $2,3$-part of the conductor. It depends
+only on $z\bmod Q_0$ for a fixed power $Q_0$ of six since
+the discriminant valuations there are bounded. Fix
+$\lambda,d_1,\ldots,d_{e-1}$ and
+$u=d_e\bmod Q_0\in(\Z/Q_0)^\times$. Write
+$R=\prod_{i<e}d_i$, $n=n(\lambda u^e\prod_{i<e}d_i^i)$,
+using residue classes in the argument, and $Y=(X/n)^{1/2}$.
+The sum over $d_e\le Y/R$ uses, for $Z\ge1$,
+\[
+ \sum_{\substack{d\le Z,\ d\equiv u\bmod Q_0\\(d,R)=1}}
+       \mu^2(d)d^t
+ =\frac{c(R)}{1+t}Z^{1+t}
+           +O_t(\tau(R) Z^{1/2+t}),
+ \qquad
+ c(R)=\frac1{Q_0}\prod_{p\mid R}(1-p^{-1})
+                     \prod_{p\nmid6R}(1-p^{-2}).
+\]
+Here $\mu$ and $\tau$ are the M\"obius and divisor functions.
+Expand squarefreeness by square divisors coprime to $6R$
+and coprimality by divisors of $R$. The progression estimate
+with error one gives the unweighted formula, extending the
+absolutely convergent square-divisor sum with error
+$O(\sqrt Z)$, and partial summation gives the displayed version.
+
+It follows that the constant is
+\[
+ C_{e,\sigma}(q)=
+ \frac1{1+t}\sum_{\lambda,u}|\lambda|^{hq}
+    \sum_{d_1,\ldots,d_{e-1}}
+        c(R)n^{-q-(1+t)/2}
+        \prod_{i<e}d_i^{-1-h(e-i)q},
+\]
+with precisely the conditions above. This series remains
+absolutely convergent after insertion of $\tau(R)R^\beta$
+for any $0<\beta<\min(1/2,hq)$. This saves a power in
+extending the main term from $R\le Y$ to infinity. The
+error terms after normalization by $X^{(1+t)/2}$ are
+bounded by a constant times the same weights without $c(R)$,
+multiplied by $\tau(R)(R/Y)^{1/2}\ll_q\tau(R)(R/\sqrt X)^\beta$
+when $R\le Y$. This proves the power saving and positivity.
+\end{proof}
+
+\begin{corollary}\label{transition}
+For negative discriminant put $q_0=1/12$, $q_1=1/2$ and
+$e=5$. For positive discriminant put $q_0=2/21$, $q_1=1/3$
+and $e=3$. For $0<q<q_1$ the leading term of
+$P_{N,\sigma}(q,X)$ is
+\[
+ \begin{cases}
+ B_{N,\sigma}(q)X^{5/6},&q<q_0,\\
+ (B_{N,\sigma}(q)+C_{e,\sigma}(q))X^{5/6},&q=q_0,\\
+ C_{e,\sigma}(q)X^{(1+(he-2)q)/2},&q>q_0 .
+ \end{cases}
+\]
+In every case the relative error saves a power depending on
+$q$. Without sign restriction the first transition is at
+$1/12$.
+\end{corollary}
+
+\begin{proof}
+Compare the powers in Theorem~\ref{generic} and
+Proposition~\ref{special}. For $q\ge1/6$ the upper
+bound $X^{5q+\epsilon}$ for the generic sum is of smaller
+order by a power throughout the indicated open range $q<q_1$.
+\end{proof}
+
+The thresholds $q_1$ are where the individual height bound
+used here stops separating the two contributions. We make no
+assertion of a further transition there.
+
+\begin{thebibliography}{9}
+\bibitem{bm} A. Brumer and O. McGuinness,
+The behavior of the Mordell--Weil group of elliptic curves,
+\emph{Bull.\ Amer.\ Math.\ Soc.} 23 (1990), 375--382.
+\bibitem{wat} M. Watkins, Some heuristics about elliptic curves,
+\emph{Experiment.\ Math.} 17 (2008), 105--125.
+\bibitem{cow} A. Cowan,
+\href{https://arxiv.org/abs/2408.09745v3}{Conductor distributions of elliptic curves},
+2025.
+\bibitem{voj} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, Theorem A,
+11 December 2026.
+\bibitem{contact} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/contact.pdf}
+{Uniform polynomial contact estimates from truncated Vojta},
+Section 4.
+\end{thebibliography}
+\end{document}

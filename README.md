@@ -140,3 +140,4 @@ Part of the Eidetic Arithmetic release program.
 
 - [Recovering a primary Tate–Shafarevich group](research-drafts/primary-sha-recovery/): conditional recovery from modular-symbol moments at one specified odd prime, with the valuation equality as a separate hypothesis. Source and finite example checks; not a Lean-verified extension.
 - [Uniform squarefree twist law for all elliptic curves](research-drafts/uniform-squarefree-twist-law/): conditional moving-conductor law for signed squarefree twists, with the cited proof manuscripts and external inputs. Not a Lean-verified extension.
+- [Selmer moments, large elementary Sha, and moving twist parity (26 December 2026)](research-drafts/large-selmer-samples-2026-12-26/): three exact draft manuscripts on parity thresholds, lower densities and moment transitions in a thin large-additive-prime sample; the unrestricted third Selmer moment remains open. Dated source provenance and finite verification notes.

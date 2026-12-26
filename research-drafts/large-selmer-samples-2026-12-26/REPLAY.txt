@@ -1,0 +1,8 @@
+Fresh finite arithmetic replay, 2026-12-26 UTC, exact source snapshot 5d4b23dea4b188169d942820a78c306b69c1e422.
+
+Original PARI/GP tests not freshly replayed (gp unavailable). Portable exact independent arithmetic subset:
+$ python3 -B check_portable_arithmetic.py
+Parity arithmetic: two discriminants, 80 signed-twist symbol comparisons, selector singleton through 1000 and point coordinates.
+Large Sha arithmetic: 2 class localizations, 7 inert-prime eigenline signs (5 negative), 4 transposition and 1 final inert-prime tests; no global descents.
+Large additive: 31668 symmetric-matrix images, exact fixed points and threshold branches through order 12.
+Exit status: 0. No validation of local reduction/actual root numbers or global descents, analytic arguments or tower.

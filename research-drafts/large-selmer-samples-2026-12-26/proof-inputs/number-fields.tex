@@ -1,0 +1,789 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\overline{\mathbb Q}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ncrk}{\operatorname{ncrk}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\M}{\mathcal M}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\degf}{\operatorname{deg}}
+\newcommand{\smin}{s_{\mathrm{min}}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\AAf}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Err}{\operatorname{Err}}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\ttt}{\mathfrak t}
+\newcommand{\js}{\{0,1728\}}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\Ainf}{K_\infty}
+\newcommand{\DD}{\mathfrak D}
+\newcommand{\vv}{\mathbf v}
+\title{Counting elliptic curves over varying number fields\\
+\large A uniform conductor exponent and an adelic asymptotic}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For number fields $K$ of degree $d$ and absolute discriminant
+$D_K$ we bound the number of $K$-isomorphism classes of elliptic
+curves of conductor norm at most $X$ by
+$O_{d,\epsilon}(D_K^\epsilon X^{5/6+\epsilon})$.
+We obtain an explicit asymptotic, with a relative power saving
+uniform for $D_K\le X^{\eta_d}$ with some $\eta_d>0$, for
+both conductor and minimal discriminant norms. This includes
+arbitrary real signs. Our input is OpenAI's truncated Vojta
+theorem and two of its consequences, the uniform polynomial
+contact estimate and the fixed-exponent class group torsion
+bound. A principal rescaling on short pieces of a logarithmic
+unit domain allows a uniform sieve even when the fundamental
+units have exponentially large height.
+\end{abstract}
+
+\section{Statement}
+
+Let $K$ be any number field of degree $d$, signature $(r_1,r_2)$
+and absolute discriminant $D_K$. Write $r=r_1+r_2$, and let
+$h_K,R_K,w_K$ denote its class number, regulator and number of
+roots of unity, with $R_K=1$ in unit rank zero. Use the regulator
+convention with twice the logarithm of the complex modulus.
+For a $K$-isomorphism class $E$ of elliptic curves put
+\[
+       N_E=\Nm\mathfrak N(E),\qquad D_E=\Nm\DD_{\min}(E),
+\]
+the norms of the conductor and minimal discriminant ideals
+respectively. Use $L=N$ or $D$. Prescribe a sign $\sigma_v$
+of the discriminant at each real place. These signs are unchanged
+by isomorphism since the discriminant changes by a twelfth power.
+Write $n_{K,L,\sigma}(X)$ for the number of such classes with
+$L_E\le X$.
+
+We describe the constants. Write
+\[
+ E_{a,b}:\ y^2=x^3+ax+b,\qquad
+ \Delta(a,b)=-16(4a^3+27b^2).
+\]
+At a finite place $\pp$ use valuation normalized to have value
+group $\Z$ and put $q_\pp=\Nm\pp$. Use product Haar probability
+on the square of the local integer ring. Let $\M_\pp$ denote the
+condition $v_\pp a<4$ or $v_\pp b<6$. For the conductor or
+minimal discriminant exponent $l_\pp$ of $E_{a,b}$, put
+\[
+       M_{L,\pp}=q_\pp^{v_\pp\Delta-l_\pp},
+       \qquad
+       I_{L,\pp}(s)=\int_{\M_\pp} M_{L,\pp}^s\,da\,db ,
+\]
+omitting the null locus $\Delta=0$. At infinite places use
+ordinary Lebesgue measure on $K_v^2$, with the complex plane
+of real area one on a unit square, and put
+\[
+       V_v=\vol\{(a,b)\in K_v^2:0<|\Delta(a,b)|\le1,\
+                                \text{prescribed sign if real}\}.
+\]
+Define
+\begin{equation}\label{constant}
+ C_{K,L,\sigma}=
+ \frac{2\cdot 4^{r_2}10^{r-1}h_K R_K}{w_K D_K}
+             \prod_{v\mid\infty} V_v
+             \prod_{\pp} I_{L,\pp}(5/6).
+\end{equation}
+
+\begin{theorem}\label{main}
+With all parameters as above, uniformly in $K$ of degree $d$,
+for $X\ge2$,
+\begin{align}
+ n_{K,L,\sigma}(X)&\ll_{d,\epsilon}D_K^\epsilon X^{5/6+\epsilon},
+                                                     \label{uniform}\\
+ n_{K,L,\sigma}(X)&=C_{K,L,\sigma}X^{5/6}
+               +O_d(D_K^{C_d} X^{5/6-\delta_d})       \label{asymp}
+\end{align}
+for some constants $C_d,\delta_d>0$ depending only on $d$.
+Here $C_{K,L,\sigma}\gg_d D_K^{-1}$, so for some $\eta_d>0$
+and $D_K\le X^{\eta_d}$ the second estimate is an asymptotic
+with a relative power saving.
+\end{theorem}
+
+There is also an entire record of local data with the same
+comparison error in \eqref{asymp}, described at the end of the
+proof. For $K=\Q$ see \cite{watkins}, including the moment
+transitions peculiar to the exceptional twists. We first give
+the uniform tail estimate needed for both assertions here.
+All unspecified constants below can depend on $d$.
+
+\section{The intrinsic height and the marked-line estimate}
+
+Choose any short model $E_{A,B}$ over $K$ and form the fractional
+ideal $\cc$ with valuations
+\[
+  e_\pp=\min\big(\lfloor v_\pp A/4\rfloor,\lfloor v_\pp B/6\rfloor\big),
+   \qquad v_\pp(0)=\infty .
+\]
+For $v\mid\infty$ use $d_v=[K_v:\R]$ and ordinary real or
+complex modulus, and put
+\[
+ h_v(A,B)=\max(|A_v|^3,|B_v|^2),\qquad
+ H_E=\frac{\prod_{v\mid\infty}h_v(A,B)^{d_v}}{(\Nm\cc)^{12}} .
+\]
+The change $(A,B)\mapsto (u^4 A,u^6 B)$ for $u\in K^\times$
+replaces $\cc$ by $(u)\cc$ and leaves $H_E$ unchanged. These
+are exactly the changes between short models of isomorphic
+curves. The local pair obtained by dividing by the fourth
+and sixth powers of a uniformizer to the power $e_\pp$
+is integral and satisfies $\M_\pp$. Changing uniformizer has
+no effect on the indicated valuations or reduction data.
+
+For $j\in K\setminus\js$ let $W(j)$ be its multiplicative
+projective Weil height raised to $d$, and put
+\[
+ S(j)=\{\pp:\text{the reduction of }j
+                         \text{ lies in }\{0,1728,\infty\}\},
+ \qquad
+ R(j)=\frac{\prod_{\pp\in S(j)}q_\pp}{W(j)} .
+\]
+
+\begin{lemma}\label{mark}
+Uniformly in degree $d$, for $\xi,\epsilon>0$,
+\[
+ R(j)\gg_{d,\xi} D_K^{-1} W(j)^{-\xi},\qquad
+ \#\{j\in K\setminus\js:W(j)\le U,\ R(j)\le V\}
+       \ll_{d,\epsilon}(D_K U)^\epsilon(1+V)
+\]
+for $U\ge2$ and $V>0$.
+\end{lemma}
+
+\begin{proof}
+Apply OpenAI's Theorem A \cite{voj} over $\Q$ with degree
+bound $d$. In the normalization multiplying the inequality
+by $d$, the discriminant term is at most $\log D_K$, by the
+tower formula. The truncated count can also be bounded using
+the primes of $K$: above an original prime of contact the
+residue weights account for at least the original count in
+the unramified case, and for ramified primes any deficit
+is absorbed by the discriminant difference. More explicitly
+let $F\subseteq K$ be the point field and $m=[K:F]$. For
+each prime $\mathfrak q$ of $F$ the deficit in the unnormalized
+truncated count is at most
+\[
+ \left(m-\sum_{\pp\mid\mathfrak q} f_{\pp/\mathfrak q}\right)
+                      \log\Nm\mathfrak q
+ =\sum_{\pp\mid\mathfrak q} f_{\pp/\mathfrak q}
+     (e_{\pp/\mathfrak q}-1)\log\Nm\mathfrak q .
+\]
+The different exponent is at least $e_{\pp/\mathfrak q}-1$.
+Summing uses at most $\log D_K-m\log D_F$. Thus the sum of
+both terms admits the desired upper bound in $K$.
+Apply this first to the three-marked line. It gives the first
+inequality since the log canonical degree is one, with the
+finitely many exceptional geometric points absorbed into the
+constant.
+
+For the second assertion take the same modification of
+$(\PP^1)^k$ as in \cite[Section 2]{watkins}: first blow up
+the three points with all slots equal to the same mark, then
+the strict diagonal. The reduced inverse image of the union
+of slot marks is simple normal crossings and its log canonical
+bundle equals the pullback of $\mathcal O(1,\ldots,1)$ plus
+$k-2$ times the second exceptional divisor. Indeed the first
+centers are full crossings, and in coordinates $t$ near any
+mark the strict diagonal on the first modification is given
+by $t_i/t_1=1$ for $i>1$, transverse to $t_1=0$.
+Use \cite{voj} on this fixed variety with the big pullback
+of $\mathcal O(1,\ldots,1)$ and small rational tolerance $\xi$.
+
+At each infinite place cover the complement of small
+neighborhoods of the marks by cells of diameter $O(\rho)$.
+Near each mark use dyadic shells of $|t|$ and cells of diameter
+$O(\rho |t|)$, where $t=j,j-1728,1/j$ respectively. For
+$W(j)\le U$ each $|t|$ in use is $\gg_d U^{-1}$, by the
+height bound and the product formula. Thus the product cover
+has size $O_d(\rho^{-d}\log(2U)^r)$ for $0<\rho<1/10$.
+A tuple in one cell, off the strict diagonal, has absolute
+exceptional height at least $\log(1/\rho)-O_{d,k}(1)$ by
+the ordinary differences away from the marks and the ratios
+minus one in these charts. The archimedean weights sum to one.
+Finite places contribute a bounded error from below by
+effectivity. As in the rational proof, all contacts with
+the boundary map to contacts with slot marks outside a fixed
+finite set. Consequently, off a fixed proper closed subset,
+\[
+ (k-2)d\log(1/\rho)
+       \le\log D_K+k\log(V U^\xi)+O_{d,k,\xi}(1).
+\]
+Taking $\rho^{-d}$ a sufficiently large constant times
+$\max(1,D_K^{1/(k-2)} (V U^\xi)^{k/(k-2)})$ forces every
+Cartesian $k$-th power within a cell into a fixed proper
+closed subset, after including the diagonal and projecting.
+Polynomial interpolation bounds the size in each cell by
+a fixed constant. Finally $R(j)\ll_d W(j)^2$ by bounding
+the norms of the zeros and poles of $j,j-1728$, so we may
+truncate $V$ at a constant times $U^2$. Choosing $k$ large
+and then $\xi$ small gives the assertion.
+\end{proof}
+
+\section{Twists, height tails and uniform counting}
+
+We need the following consequence of the fixed ramification
+theorem in \cite[Class group torsion corollary]{ram}:
+\begin{equation}\label{tors}
+                    |\Cl(K)[m]|\ll_{d,m,\epsilon}D_K^\epsilon
+\end{equation}
+for fixed $m\ge2$. Two basic uniform estimates will be useful.
+The number of ideals of norm at most $Y$ is $O_{d,\epsilon}(Y^{1+\epsilon})$
+for $Y\ge1$, by bounding the Euler factors by those of
+$\zeta(s)^d$ at $s=1+\epsilon$. For every finite set $S$ of
+finite places and fixed $m$, the number of $u\in K^\times$
+modulo $m$-th powers with $v_\pp u$ a multiple of $m$ off $S$ is
+\begin{equation}\label{classes}
+                  \ll_{d,m,\epsilon} D_K^\epsilon m^{|S|}.
+\end{equation}
+Indeed prescribing the remaining exponents modulo $m$ leaves
+at most $|\Cl(K)[m]|$ choices for the class of the fractional
+ideal whose $m$-th power accounts for the rest. After that
+there are only units modulo $m$-th powers, bounded in number
+by Dirichlet's theorem. Also $m^{|S|}\ll_{d,m,\epsilon}
+(\prod_{\pp\in S}q_\pp)^\epsilon$ since at most $d$ primes lie
+over each rational prime.
+
+\begin{proposition}\label{tail}
+For $j(E)\notin\js$ one has
+$H_E\ll_{d,\epsilon}(D_K N_E)^{6+\epsilon}$ and
+\[
+ \#\{E/K:j(E)\notin\js,\ N_E\le X,\ H_E\ge H\}
+       \ll_{d,\epsilon}(D_K X)^\epsilon
+                        (X H^{-1/6}+X^{1/2}) .
+\]
+Classes with $j(E)\in\js$ and $N_E\le X$ number
+$O_{d,\epsilon}((D_K X)^\epsilon X^{1/2})$.
+\end{proposition}
+
+\begin{proof}
+For $j\notin\js$ let
+\[
+ G=\prod_{\substack{\pp\mid\mathfrak N(E),\ \pp\nmid6\\
+                           \pp\notin S(j)}} q_\pp .
+\]
+We claim $G^2\mid N_E$ and
+\begin{equation}\label{key}
+                   R(j(E))\ll_d N_E/(G H_E^{1/6}).
+\end{equation}
+At $\pp$ write $r_\pp=v_\pp A-4e_\pp$,
+$t_\pp=v_\pp B-6e_\pp$, $m_\pp=\min(3r_\pp,2t_\pp)$.
+Put $\mathfrak g=\prod_\pp\pp^{m_\pp}$. The usual formula
+$j=1728\cdot4A^3/(4A^3+27B^2)$ gives
+$W(j)\asymp_d H_E/\Nm\mathfrak g$ by invariance of projective
+height up to fixed factors under the indicated linear change.
+Since $|\Nm_{K/\Q}(AB)|/(\Nm\cc)^{10}\le H_E^{5/6}$,
+\[
+ R(j)\ll_d H_E^{-1/6}
+     \prod_\pp q_\pp^{m_\pp-r_\pp-t_\pp+\one_{\pp\in S(j)}}.
+\]
+For $\pp\nmid6$ the normalized model is minimal and has
+conductor exponent one at multiplicative reduction and two
+at additive reduction. If $r_\pp=t_\pp=0$, membership in
+$S(j)$ detects multiplicative reduction. If exactly one is
+zero, the exponent displayed is nonpositive and reduction is
+good. If both are positive there is additive reduction and
+$m_\pp-r_\pp-t_\pp\le1$, since $m_\pp\le10$ and
+$r_\pp+t_\pp\ge5m_\pp/6$. This leaves an exponent at most
+one at invisible bad primes and at most two at the others.
+The bounded factors for $\pp\mid6$ are harmless. This proves
+both claims and gives the individual height bound by
+Lemma~\ref{mark}.
+
+In a band $T\le G<2T$, Lemma~\ref{mark} now bounds the number
+of possible $j$ by
+\[
+        \ll_{d,\epsilon}(D_K X)^\epsilon
+                        (1+X H^{-1/6}/T).
+\]
+For fixed $j$ and fixed ideal of invisible primes with norm
+$G$, all twists have good reduction away from that ideal,
+the primes over six and $S(j)$. The product of the norms
+in this union is bounded by a fixed power of $D_K X$.
+The classes differ by quadratic twists, and the square class
+has even valuation outside the union by comparison of
+discriminants modulo twelfth powers. Thus \eqref{classes}
+bounds the multiplicity by $O_{d,\epsilon}((D_K X)^\epsilon)$.
+There are $O_{d,\epsilon}(T^{1+\epsilon})$ choices of ideal;
+sum over dyadic $T\le X^{1/2}$, adjusting $\epsilon$.
+
+For $j=0,1728$ the only nonzero parameter is $B,A$ respectively
+and is defined up to sixth or fourth powers. Outside the
+primes over six its nonzero valuation residues modulo six or
+four are precisely the additive primes, consuming two powers
+each. The ideal count and \eqref{classes} again apply.
+\end{proof}
+
+For $H_E\le X$ and $AB\ne0$ count the two integral ideals
+$\mathfrak a=(A)\cc^{-4}$ and $\mathfrak b=(B)\cc^{-6}$.
+Their norms are at most $X^{1/3},X^{1/2}$ respectively.
+The ideal class of $\cc$ then has at most $|\Cl(K)[2]|$
+possibilities since its fourth and sixth powers are prescribed.
+For a fixed representative $\cc$, the parameters with
+these ideals differ by units in each coordinate. Their ratio
+$A^3/B^2$ varies by a unit and has relative multiplicative
+height at most $H_E\le X$. There are at most
+$O_d((1+\log X)^r)$ possible ratios: the quotient of two
+has height at most $X^2$, and the logarithm lattice of units
+has shortest nonzero vector bounded away from zero in bounded
+degree by Northcott's theorem. Its torsion kernel has bounded
+order as well. Given the ratio, the remaining ambiguity is
+a unit modulo squares. Indeed equal ratios give
+$A'/A=u^2$, $B'/B=u^3$ with $u$ a unit, and unit squares
+give isomorphic models. Combining these estimates with
+\eqref{tors} bounds the small-height count by the right
+side of \eqref{uniform}. Since $N_E\le D_E$, the proposition
+proves \eqref{uniform} in full.
+
+
+\section{Finite local laws and rational coordinate records}
+
+Use independent Haar pairs at all finite places, and write
+$\M=\bigcap_\pp\M_\pp$, $M_L=\prod_\pp M_{L,\pp}$ on $\M$.
+
+\begin{lemma}\label{local}
+For $0\le s<1$,
+\[
+       1\ll_{d,s}\EE[\one_\M M_L^s]
+             =\prod_\pp I_{L,\pp}(s)\ll_{d,s}1 .
+\]
+The following record is almost surely finite on $\M$: the
+triple consisting of $v_\pp\Delta$ of the normalized local
+pair, the conductor exponent and the minimal discriminant
+exponent at each $\pp\mid6$ and at all other places with
+$v_\pp\Delta\ge2$. At places over six the latter two exponents
+on $\M_\pp$ are determined by $v_\pp\Delta$ and a fixed
+residue of the pair, of precision bounded solely in terms of $d$.
+\end{lemma}
+
+\begin{proof}
+At $\pp\nmid6$ use $q=q_\pp$. The excluded probability
+is $q^{-10}$. For unit pairs the mass with $v_\pp\Delta\ge n$
+is $O(q^{-n})$ for $n\ge1$ by smooth lifting, so the contribution
+of recorded unit pairs to the $s$-moment is $O_s(q^{-2+s})$.
+If both valuations $r',t'$ are positive and $3r'\ne2t'$,
+put $m=\min(3r',2t')$. Then $2\le m\le10$, the conductor
+exponent is two and the contribution for each $m$ is at most
+$q^{-\lceil m/3\rceil-\lceil m/2\rceil+s(m-2)}$, summable
+over places. If $3r'=2t'$ with both positive,
+$(r',t')=(2,3)$ and the valuation is six plus that for a
+unit pair. This costs $O_s(q^{-5+4s})$. All estimates are
+uniform since at most $d$ places lie over each rational prime.
+
+At $\pp\mid6$ there are only finitely many local fields to
+consider in bounded degree, by local field finiteness. On
+$\M_\pp$ the mass with $v_\pp\Delta\ge n$ is $O_d(q^{-n})$.
+Indeed for large $n$ the valuations of $4a^3$ and $27b^2$ must
+agree and are bounded, so the derivative in $b$ has bounded
+valuation. Partition into balls of fixed small radius in $b$,
+where the valuation of the difference of discriminants equals
+the valuation of the difference of arguments plus that of the
+derivative, by factoring the difference of squares. This proves
+the mass bound. The moment assertions now follow by independence
+and monotone convergence on conditioning on $\M$, whose mass
+is $\prod_\pp(1-q_\pp^{-10})\ge\zeta(10)^{-d}$.
+
+We include details on the fixed residue assertion. For a local
+uniformizer $\pi$, the number $k$ of powers by which one
+can lower the model, subtracting $12k$ from the discriminant
+valuation, is bounded since $4k\le v_\pp(-48a)$ and
+$6k\le v_\pp(-864b)$, and at least one right side is bounded
+on $\M_\pp$. Existence of an integral change with scale
+$u=\pi^k$ is a fixed precision condition. Indeed for a change
+$x=u^2 x'+r'$, $y=u^3 y'+u^2 s'x'+t'$ the coefficients of
+weights $1,2,3,4,6$ after multiplication by the corresponding
+power of $u$ are
+\[
+  2s',\quad 3r'-(s')^2,\quad 2t',\quad
+        a+3(r')^2-2s't',\quad b+r'a+(r')^3-(t')^2 .
+\]
+The first three bound denominators of $r',s',t'$ uniformly.
+Thus for sufficiently close pairs the same changes work in
+both directions. A unit factor in the scale is immaterial.
+
+The conductor exponent is locally constant at nonsingular
+models by Tate's algorithm, which terminates there using
+finitely many residue tests. It is also constant on the
+nonsingular part of a sufficiently small neighborhood of
+each singular pair in $\M_\pp$. At such a pair $a,b$ are
+both nonzero, so nearby nonsingular models have negative
+$j$-valuation and fixed square class of $-c_6=864b$.
+By Tate uniformization their $\ell$-adic representations,
+for a prime $\ell$ different from the residue characteristic,
+are those of Tate curves twisted by the quadratic character
+$\chi$ attached to this square class. Recall the splitting
+character can be read this way because for a Tate curve
+$-c_6=1-504\sum_{n\ge1}n^5 q_T^n/(1-q_T^n)$ is a square
+for Tate parameter $|q_T|<1$, also at residue characteristic
+two, and twisting multiplies $c_6$ by a cube. The conductor
+exponent is one for unramified $\chi$ and twice the conductor
+exponent of $\chi$ otherwise: the untwisted inertia has
+nontrivial unipotent tame action and trivial wild action, so
+the invariant space has dimension one or zero respectively
+and the wild term is twice that of $\chi$. See
+\cite[Chapters IV--V]{sil} for Tate's algorithm and
+uniformization. Compactness of $\M_\pp$ gives a uniform
+precision, as claimed.
+\end{proof}
+
+Fix an integral ideal $\cc$ and choose integral bases over
+$\Z$ of $\cc^4$ and $\cc^6$. In the resulting $2d$ rational
+coordinates $z$ of $(A,B)$ use the integral polynomial
+\begin{equation}\label{poly}
+                     F(z)=\Nm_{K/\Q}(AB(4A^3+27B^2)).
+\end{equation}
+It is reduced over $\Q$. Indeed over $\overline\Q$ the choices
+of bases identify the two systems of conjugates with independent
+variables, and in each disjoint pair of variables the displayed
+product before taking norm is reduced.
+
+We recall exactly how the repeated-factor record of
+\cite[Theorem 4.1]{contact} can be used for this polynomial.
+For each $p^2\mid F(z)$, it retains $v_p F(z)$ and $z$ modulo
+$p^a$, where $a$ is the least depth at which the minimum
+valuation among coefficients of $F(z+p^a Z)$ equals $v_p F(z)$.
+Suppose $F(z)\ne0$. In a finite extension of $\Q_p$ containing
+all embeddings of $K$, factor the polynomial into the three
+indicated factors for each embedding separately. The minimum
+coefficient valuation of a product is the sum of the minimum
+coefficient valuations, by the Gauss lemma, including in a
+ramified extension. Each individual minimum after this
+substitution is at most the valuation of that factor at $z$.
+Equality for the product forces equality for every factor.
+The minima are unchanged by translating $Z$ integrally.
+Thus the residue and the record determine the valuations of
+$A,B,4A^3+27B^2$ at every $\pp$ over $p$. Subtract the known
+contributions from $\cc$ for the normalized local pairs.
+
+At primes $p\ge5$ not recorded for $F$, all normalized pairs
+over $p$ satisfy $\M_\pp$ and none have $v_\pp\Delta\ge2$,
+since any contrary event contributes at least two to $v_p F$.
+For $p=2,3$ not recorded for $F$ all the factor valuations
+before normalization are bounded by $d$ in local integral
+units, so fixed precision suffices. Consequently the record
+of $F$, with the input modulo a fixed power $Q_0$ of six,
+determines $\M$ and the entire record of Lemma~\ref{local}
+on $\M$. The fixed modulus suffices after normalization
+because the chosen bases already map onto the corresponding
+local powers of $\cc$. More precisely tensoring with $\Z_p$
+and dividing in each component by the local generators of
+$\cc^4,\cc^6$ identifies Haar probability on the rational
+coordinates with the independent Haar pairs, even at ramified
+primes. It also identifies congruence modulo $p^m$ with
+congruence modulo $p^m$ on the normalized coordinates.
+If one works in a fixed residue class $z=z_0+Q_0 z'$ and
+applies the record theorem to $F(z_0+Q_0 z')$, the same
+factor argument applies directly in $z'$.
+
+
+\section{Archimedean volume modulo units}
+
+In $\Ainf=\prod_{v\mid\infty}K_v$ omit component pairs with
+$h_v=0$. Write
+\[
+ s=\sum_v d_v\log h_v,\qquad z_v=\log h_v-s/d .
+\]
+Here $z$ refers only to the archimedean logarithmic shape.
+Fix a half-open fundamental parallelepiped $\mathcal P$ for
+the unit lattice
+$\{(12\log|u_v|)_v:u\in\OO_K^\times\}$ in
+$\sum d_v z_v=0$. On the region $\mathcal B$ of pairs with
+$z\in\mathcal P$, the prescribed signs and
+$0<\prod_v|\Delta_v|^{d_v}\le1$, one has
+\begin{equation}\label{volume}
+       \vol(\mathcal B)=10^{r-1}R_K\prod_{v\mid\infty}V_v .
+\end{equation}
+Moreover for $0<\kappa<1/6$ and $T\ge1$,
+\begin{equation}\label{archtail}
+           \vol(\mathcal B\cap\{e^s>T\})
+                             \ll_{d,\kappa} R_K T^{-\kappa}.
+\end{equation}
+
+Indeed, at each place write $y_v=\log h_v$ and
+$\theta_v=(e^{-y_v/3}a_v,e^{-y_v/2}b_v)$ on the compact
+section $h_v=1$. For $\alpha_v=5d_v/6$, Lebesgue measure
+in these coordinates equals
+\[
+                  \alpha_v e^{\alpha_v y_v}\,dy_v\,d\nu_v
+\]
+for the finite measure $\nu_v$ obtained by projecting
+$h_v\le1$ onto the section. This follows by homogeneity on
+each set of directions. For every $\beta<d_v$, $\beta\ge0$,
+$|\Delta(\theta_v)|^{-\beta}$ is integrable on that section.
+Indeed on $1\le h_v\le2$ the discriminant map is a submersion
+along its zero set since the origin is absent. Hence the
+ordinary inverse power is integrable there in real dimension
+$d_v$ transverse to the zero set, giving the assertion by
+scaling. In particular
+\[
+                V_v=\int |\Delta(\theta_v)|^{-5d_v/6}d\nu_v
+\]
+with the indicated real sign restriction. These constants
+are finite and positive.
+
+Eliminate the last coordinate $z_r$.
+The Jacobian of $(s,z_1,\ldots,z_{r-1})\mapsto(y_v)_v$
+has absolute value $1/d_r$. The projected parallelepiped
+has volume $12^{r-1}R_K/\prod_{i<r}d_i$. For fixed directions
+the upper bound on $s$ is $-\log\prod_v|\Delta(\theta_v)|^{d_v}$.
+Integrating $e^{5s/6}$ up to that bound contributes $6/5$
+times its value there. Multiplying by $\prod\alpha_v$ gives
+\eqref{volume}. Integrating instead with the additional weight
+$e^{\kappa s}$ is finite and $O_{d,\kappa}(R_K)$ by the same
+argument. This proves \eqref{archtail}.
+
+\section{Uniform sieve on the unit quotient}
+
+We now prove \eqref{asymp}. Polynomial bounds in $D_K$ in this
+proof mean bounds by $C_d D_K^{C_d}$, where constants may
+increase a finite number of times. We can assume $D_K\le X$.
+For $D_K>X$ the error in \eqref{asymp} can absorb both
+\eqref{uniform} and the main term by increasing $C_d$. We
+recall the relevant polynomial bounds. By Minkowski there are
+integral class representatives of norm $O_d(\sqrt{D_K})$, hence
+also polynomially many classes by the ideal count. The regulator
+has a polynomial upper bound by the classical upper bound
+for $h_K R_K$ (alternatively by Brauer--Siegel in bounded
+degree). Its lower bound in bounded degree follows from the
+positive lower bound on the nonzero logarithm lengths and
+lattice packing. Thus a unit logarithm basis can be chosen of
+length polynomial in $D_K$, by successive minima and the
+lattice basis bounds in fixed dimension. Choose such a basis
+for $\mathcal P$. These estimates together with
+Lemma~\ref{local} and \eqref{volume} imply the claimed lower
+bound for \eqref{constant} and a polynomial upper bound.
+
+Take
+\[
+              H_0=X^{1+\gamma}
+\]
+with $\gamma>0$ a small constant depending only on $d$, to be
+chosen below. By Proposition~\ref{tail}, omitting $j=0,1728$
+and restricting to $H_E\le H_0$ costs
+$O_{d,\epsilon}((D_K X)^\epsilon(X^{5/6-\gamma/6}+X^{1/2}))$.
+Each class kept has representatives with the ideal $\cc$ equal
+to the chosen representative of its ideal class. They are
+exactly a unit orbit in $\cc^4\oplus\cc^6$ with $\M$ on the
+normalized local pairs. Imposing $z\in\mathcal P$ leaves
+$w_K/2$ distinct representatives, since the stabilizer of
+a pair with $AB\ne0$ consists of $\pm1$.
+
+The following reduction is important for uniformity. The
+logarithmic shape can be polynomially large in $D_K$, so a
+single balanced region can still have exponential coordinate
+sizes. Partition $\mathcal P$ by half-open unit cubes in the
+first $r-1$ coordinates. There are polynomially many pieces,
+each of bounded diameter. For any $z^0$ in a nonempty piece,
+Minkowski gives $u\in\OO_K\setminus\{0\}$ with
+\[
+          |u_v|\le C_d D_K^{1/(2d)}e^{-z^0_v/12}
+                                     \quad(v\mid\infty).
+\]
+The symmetric convex body defined by these inequalities has
+volume a large constant times $\sqrt{D_K}$ by $\sum d_v z^0_v=0$.
+Thus $1\le|\Nm_{K/\Q}u|\ll_d\sqrt{D_K}$, and the quantities
+$|u_v|e^{z^0_v/12}$ and their reciprocals are polynomially
+bounded. Multiply the pair by $(u^4,u^6)$ and replace the
+ideal by $\cc'=(u)\cc$ of polynomial norm. This is a bijection
+on the relevant ideal lattices and preserves normalized local
+data, $H_E$ and signs. The translated piece in shape coordinates
+now lies in $|z_v|\ll_d\log(2D_K)$ since the translation is
+\[
+             12\big(\log|u_v|-d^{-1}\log|\Nm_{K/\Q}u|\big)_v .
+\]
+The translated pieces for different original pieces need not
+be disjoint in their new coordinates. We always count each
+with its own lattice and shape restriction.
+
+On each new piece, $H_E\le H_0$ bounds all archimedean
+$A$-coordinates by $C_d D_K^{C_d}H_0^{1/(3d)}$ and likewise
+$B$-coordinates by $C_d D_K^{C_d}H_0^{1/(2d)}$. Use integral
+bases of $(\cc')^4,(\cc')^6$ of polynomial embedding length.
+Such bases exist by the lattice bounds just used, since nonzero
+integral elements have nonzero integral norm and the covolumes
+are polynomial. The inverse real coordinate changes are also
+polynomially bounded by determinants. In rational coordinates
+the enclosing rectangle may thus have side lengths
+\[
+             C_d D_K^{C_d}H_0^{1/(3d)}
+               \quad\text{or}\quad
+             C_d D_K^{C_d}H_0^{1/(2d)}
+\]
+for each of the two respective groups of $d$ coordinates.
+Its volume is $O_d(D_K^{C_d}H_0^{5/6})$. The coefficients of
+\eqref{poly} in these bases are polynomially bounded by expanding
+over the embeddings.
+
+In the translated piece apply \cite[Theorem 4.1]{contact} as
+in \cite[Section 4]{watkins}. We detail the uniformity for
+the real sets here. In the coordinates $z$ of \eqref{poly}
+first work in each residue class modulo $Q_0$ from
+Lemma~\ref{local} and the paragraph following \eqref{poly}.
+Use the record of the transformed polynomial with divisibility
+threshold two. It determines the local test and $M_L$. For
+each such record impose the shape restriction, prescribed signs,
+$H_E\le H_0$ and
+\begin{equation}\label{realtest}
+              0<\prod_v|\Delta_v|^{d_v}
+                            \le X M_L(\Nm\cc')^{12}.
+\end{equation}
+For integral points satisfying $\M$, this last condition is
+exactly the required cutoff, by taking the norm of the
+discriminant of the normalized local equations.
+
+On each line parallel to a coordinate axis the indicator
+of this real test has variation bounded by a constant depending
+only on $d$. Apart from the shape restrictions the tests are
+polynomial sign tests of bounded degree and number after
+splitting the maxima and signs. The shape restrictions use a
+bounded number of linear inequalities in the logarithms of
+the $h_v$, with arbitrary real coefficients. On intervals
+where the maxima and signs have been fixed and $h_v>0$,
+each participating logarithm is a fixed multiple of the
+logarithm of a positive polynomial of bounded degree.
+The derivative of a linear combination is a rational function
+of bounded degree, so the number of monotonicity intervals
+is bounded, including the constant case. This proves the
+variation assertion including boundary conventions.
+
+Tile each class rectangle by cubes with
+$J=\lfloor X^{1/(8d)}\rfloor$ consecutive integers in each
+new coordinate, allowing terminal strips of relative size
+$O_d(J/H_0^{1/(3d)})$. The coefficients and input coordinates
+are in a fixed polynomial range in $J$ for $D_K\le X$ and
+$0<\gamma<1$. The cited record theorem gives per cube a
+relative-to-volume error $O_d(J^{-1/3})$ for the comparison
+with independent Haar and real volume. Indeed its
+$O_\epsilon(J^{-1/2+\epsilon})$ estimate applies to bounded
+variation along coordinate lines with the uniform bound here:
+replace the residue-grid measures by integrals one coordinate
+at a time in the last grid comparison of its proof, obtaining
+$O_d(n^{-2d}n/J)$ per residue class of modulus $n\le J$
+for each summand of its finite difference. The support and
+the number of summands are unchanged. All truncation estimates
+use only the sup norm. The record theorem omits $F=0$, as
+required since $AB\Delta\ne0$. Averaging over the fixed
+residue classes restores Haar measure, and changing the image
+rectangles at the ends of classes costs at most the same strip
+error. Summing over the polynomially many pieces and classes
+of ideals gives total error
+\[
+       O_d\!\left(D_K^{C_d} H_0^{5/6}
+                    (J^{-1/3}+J/H_0^{1/(3d)})\right).
+\]
+Fix $\gamma=1/(100d)$, for example. This error saves a
+power of $X$ on the required scale, as do the earlier
+omissions with sufficiently small $\epsilon$.
+
+
+It remains to evaluate the main term. The real volume in
+rational coordinates is the Lebesgue volume in embeddings
+divided by
+\[
+          \covol((\cc')^4\oplus(\cc')^6)
+                 =4^{-r_2}D_K(\Nm\cc')^{10}.
+\]
+Scaling $A,B$ in all embeddings by
+$Y^{1/(3d)},Y^{1/(2d)}$ respectively, for
+$Y=X M_L(\Nm\cc')^{12}$, reduces \eqref{realtest} to the
+cutoff one. Its Jacobian $Y^{5/6}$ cancels the ideal power
+in the covolume. The restriction $H_E\le H_0$ becomes
+$e^s\le H_0/(X M_L)$. In these rescaled coordinates undo
+the translation in logarithmic shape. This preserves $s$,
+the norm of the discriminant and the volume, by scaling
+at the individual places with weighted product one.
+Therefore all pieces sum to the integral over the original
+$\mathcal P$ with this one additional height restriction.
+The Haar law of the local record is identical on each piece
+by the local coordinate identification.
+
+By \eqref{archtail} the cost of dropping the additional
+restriction, for $0<\kappa<1/6$, is bounded by a constant times
+\[
+       \frac{h_K R_K}{D_K}\, X^{5/6}
+       (X/H_0)^\kappa\, \EE[\one_\M M_L^{5/6+\kappa}].
+\]
+This again saves a power with polynomial dependence on $D_K$.
+Using \eqref{volume}, summing over classes, multiplying by
+$2/w_K$ and applying Lemma~\ref{local} now gives exactly
+\eqref{constant} and \eqref{asymp}. This proves
+Theorem~\ref{main}. \qed
+
+\begin{corollary}
+One may impose any condition on the full record of
+Lemma~\ref{local} and the ideal class of $\cc$ in
+\eqref{asymp}, with the same absolute error. Multiply the
+unrestricted main term by its probability under the following
+law. The class is uniform in $\Cl(K)$, independently of the
+finite local pairs, and those are independent with measures
+\[
+     I_{L,\pp}(5/6)^{-1}\one_{\M_\pp} M_{L,\pp}^{5/6}\,da\,db .
+\]
+In particular this gives a total variation comparison on this
+discrete data whenever the error in \eqref{asymp} is relatively
+small.
+\end{corollary}
+\begin{proof}
+Keep the corresponding bounded test throughout the argument.
+Changing the representative of the class or changing local
+generators alters the normalized local pairs by unit rescalings
+preserving the record. The main term is identical for each
+class before imposition of the test.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{voj} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, Theorem A,
+11 December 2026.
+\bibitem{ram} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/field-counts/ramification.pdf}
+{How many number fields can share a set of ramified primes?}
+\bibitem{contact} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/contact.pdf}
+{Uniform polynomial contact estimates from truncated Vojta}.
+\bibitem{watkins} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/watkins.pdf}
+{Rational elliptic curves ordered by conductor}.
+\bibitem{sil} J. H. Silverman, \emph{Advanced Topics in the
+Arithmetic of Elliptic Curves}, Springer, 1994.
+\end{thebibliography}
+\end{document}

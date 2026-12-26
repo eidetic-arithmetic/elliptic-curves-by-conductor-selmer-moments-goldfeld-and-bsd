@@ -1,0 +1,527 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cont}{\operatorname{cont}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{\mathsf T}
+\title{Short polynomial patches on quadratic congruences\\
+\large The repeated-prime sieve at full modulus and the
+discriminant of a rank-one lift}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We impose $b\equiv u\Phi(x)\pmod q$ on vectors $b$ of size
+about $q$, where the components of $\Phi$ are independent
+quadratic forms. For most $x$ the lattice of short multiples
+of $u x$ has a short basis. Using all its vectors at once,
+one obtains polynomial changes of $b$ which remain in the
+congruence and vary through a full-dimensional integral
+coordinate system locally. We deduce a power-saving comparison
+with real and finite volumes for tests of all repeated prime
+factors of a reduced polynomial, even after dividing out
+forced powers of $q$. For symmetric matrices this gives a
+uniform sieve for the discriminant on the rank-one
+congruences used by Bhargava, Shankar and Swaminathan in
+the second moment of $2$-Selmer groups.
+\end{abstract}
+
+\section{Statements}
+
+Fix a vector $\Phi=(\Phi_1,\ldots,\Phi_N)$ of linearly
+independent homogeneous integral quadratic forms on
+$\Z^n$. Write
+\[
+          L(v,w)=\Phi(v+w)-\Phi(v)-\Phi(w).
+\]
+Thus the homomorphism $(z_i)_{i\le n}\mapsto
+\sum_i L(e_i,z_i)$ onto its image in $\Z^N$ has finite
+cokernel. Indeed a functional on the target annihilating
+all these images annihilates $\Phi$ by polarization.
+
+Fix a degree and coefficient bound $D$ and a positive
+integer $K$. Let $X\ge2$. We use squarefree positive $q$
+and an integer $u$ with
+\begin{equation}\label{size}
+ X^{1-\eta}\le q\le X^{1+\eta},\qquad
+                    (u,q)=1,\qquad |u|\le X^\eta .
+\end{equation}
+Our sample consists of pairs
+\begin{equation}\label{sample}
+   x\in(\Z/q)^n,\qquad b\in\Z^N,\quad
+   |b|\le X^{1+\eta},\quad b\equiv u\Phi(x)\pmod q ,
+\end{equation}
+with the maximum norm. A vector $b$ is counted with its
+number of presentations. In the finite-place experiment let
+\[
+             b_f=u\Phi(x_f)+q z_f
+\]
+with independent Haar probability $x_f\in\widehat\Z^n$,
+$z_f\in\widehat\Z^N$.
+
+Consider a rational polynomial $F$ on $N$ variables such
+that
+\begin{equation}\label{good}
+ G(x,z)=F\big(u\Phi(x)+q z\big)\in\Z[x,z]
+\end{equation}
+has degree at most $D$, coefficients bounded by $X^D$
+and content at most $D$. Assume $F$ is reduced over $\Q$
+and nonconstant. This condition on the pullback permits
+$F$ to have denominators depending on $q$.
+The record $\mathcal R(b)$ contains:
+\begin{itemize}
+\item $b$ modulo a prescribed positive integer $m\le X^\eta$,
+\item for every prime $p$ with $v_p F(b)=j\ge2$, the label
+$p$, $j$ and $b\bmod p^{Kj}$.
+\end{itemize}
+Use the same conventions on the finite-place experiment.
+Omit integer zeros of $F$ when testing the record.
+
+\begin{theorem}\label{main}
+There are $\eta,\delta>0$ depending only on the fixed data
+such that, uniformly in \eqref{size} and \eqref{good},
+\begin{align}
+ \sum_{\eqref{sample},\ F(b)\ne0} T(b,\mathcal R(b))
+ &=q^{n-N}\int_{\R^N}\E\, T(y,\mathcal R(b_f))\,dy
+                  +O(X^{-\delta} X^N q^{n-N}).
+ \label{comparison}
+\end{align}
+Here $|T|\le1$, it vanishes outside $|y|\le X^{1+\eta}$,
+and for every record its real argument gives a function
+with superlevel sets in a fixed definable family in an
+o-minimal expansion of the reals. All dependence on the
+discrete record is arbitrary. The family is part of the
+fixed data.
+\end{theorem}
+
+The arithmetic input is the uniform polynomial contact
+theorem \cite[Theorem 3.1]{contact} from OpenAI's
+truncated Vojta theorem \cite{voj}. We need the uniformity
+as the polynomial varies, since its coefficients will be
+chosen separately near each point. The application in
+Section~\ref{rank} also uses the extended Riemann hypothesis
+for Dedekind zeta functions \cite{erh} to choose small
+representatives of local squareclasses.
+
+\section{Integral coordinates on a short patch}
+
+For $x\bmod q$ set
+\[
+  \Lambda_x=\{(d,y)\in\Z\oplus\Z^n:\ y\equiv d u x\bmod q\},
+ \qquad
+  \|(d,y)\|_*=\max(X^{-n\beta}|d|,\ X^\beta |y|/q)
+\]
+with $\beta=1/(10(n+1))$. These scaled lattices have
+covolume one. We take $\zeta>0$ sufficiently small relative
+to $\beta$ and $\eta$ sufficiently small relative to
+$\zeta$. Call $x$ good when the shortest nonzero norm is
+at least $X^{-\zeta}$.
+
+\begin{lemma}\label{short}
+The proportion of bad $x$ is $O(X^{-(n+1)\zeta})$.
+For every good $x$ there is a basis of $\Lambda_x$ with
+norms at most $C X^{n\zeta}$.
+\end{lemma}
+\begin{proof}
+A violating vector needs $0<|d|<X^{n\beta-\zeta}$.
+For fixed $d$ the proportion is at most
+\[
+       O\big((X^{-\beta-\zeta}+\gcd(d,q)/q)^n\big)
+                       \ll X^{-n(\beta+\zeta)}
+\]
+by counting residues of $du x$ in the indicated interval
+in each coordinate. Sum on $d$. Minkowski's second theorem
+then bounds the last successive minimum by $O(X^{n\zeta})$
+for good $x$. The standard basis bound in terms of that
+minimum gives the assertion, or one can successively pick
+a shortest vector in the orthogonal projection off the
+already chosen primitive sublattice, lifting it in a
+centered fundamental parallelepiped. This gives a primitive
+extension at each step and costs only a dimension constant.
+\end{proof}
+
+For a basis $(d_i,y_i)_{0\le i\le n}$ choose $w_i\in\Z^n$.
+Define the following simultaneous change:
+\begin{align}
+ h&=\sum_i d_i w_i,\qquad x'=x+h\bmod q,\notag\\
+ b'&=b+\sum_i L(y_i,w_i)+u\Phi(h),\qquad
+             y'_i=y_i+u d_i h .                         \label{patch}
+\end{align}
+Then $(x',b')$ satisfies the congruence in \eqref{sample}
+and $(d_i,y'_i)$ is a basis at $x'$. In fact
+$(d,y)\mapsto(d,y+u d h)$ is an isomorphism of lattices
+of determinant one. The map \eqref{patch}, including the
+basis, is inverted by replacing $w$ by $-w$, since
+$L(h,h)=2\Phi(h)$.
+
+\begin{lemma}\label{primitive}
+On every such patch the polynomial $F(b')$ in the
+$n(n+1)$ coordinates of $w$ is integral and reduced over
+$\Q$. Its content is bounded by a fixed constant. If the
+center, $q,u$ and basis have size bounded by a fixed power
+of $X$, so do its coefficients.
+\end{lemma}
+\begin{proof}
+Lift $x$ integrally, so
+$y_i=d_i u x+q z_i$ and $b=u\Phi(x)+q z$.
+The columns $(d_i,z_i)$ form a unimodular basis of
+$\Z^{n+1}$. We obtain
+\[
+       F(b')=G\left(x+\sum_i d_i w_i,\
+                          z+\sum_i L(z_i,w_i)\right).
+\]
+Apply the unimodular matrix separately to each coordinate
+of the list of $w_i$. The first sum in this formula becomes
+a free vector in $\Z^n$, and independently the second sum
+becomes $\sum_{i=1}^n L(e_i,w'_i)$ for $n$ further free
+vectors. It therefore contains $M\Z^N$ in its image for a
+fixed $M\ge1$. Over $\Q$ the substitution into $G$ is,
+up to free variables, an invertible affine change.
+The substitution giving $G$ from $F$ is likewise a polynomial
+change over $\Q$ after adjoining $x$. This proves reducedness.
+The content of the patch polynomial divides the content of
+$G(x+v,z+M v')$ by integral linear specialization using
+lifts of the standard generators. Integral translations
+preserve content, and scaling costs at most $M^D$.
+Finally we can take a lift $|x|\le q$, proving the coefficient
+bound by substitution.
+\end{proof}
+
+
+\section{All large repeated factors}
+
+For nonzero $F(b)$ put $P(b)=\prod_{p^2\mid F(b)}p^{v_pF(b)}$,
+and set $P(b)=\infty$ at zeros. The same convention is
+used for $b_f$.
+
+\begin{proposition}\label{tail}
+For every fixed $\alpha>0$, there are $\lambda,\eta>0$
+such that
+\begin{align}
+ \#\{(x,b)\text{ in \eqref{sample}}:P(b)>X^\alpha\}
+          &\ll X^{-\lambda} X^N q^{n-N},                \label{tail1}\\
+             \E P(b_f)^{1/(4D)} &\ll_\eps X^\eps .      \label{tail2}
+\end{align}
+The first estimate can use the same $\lambda$ for all
+sufficiently small $\eta$. It does not require squarefreeness
+of $q$.
+\end{proposition}
+\begin{proof}
+Recall the consequence of \cite[Theorem 3.1]{contact}
+for a reduced integral polynomial $G_0$ of degree $\le D$
+with bounded content and coefficients at most a fixed
+power of the sample side $J$. On a cube of $J$ consecutive
+integers per coordinate of polynomial size in $J$, the
+proportion with the corresponding $P>Y$ is
+\begin{equation}\label{contact}
+        O_\eps\big(J^\eps(J^{-1}+Y^{-1/(2D)})\big).
+\end{equation}
+Indeed $P\le |\cont G_0| M_2^D$ off the zeros, where
+$M_2$ is the contact modulus in that theorem: translation
+preserves minimum coefficient valuation and each step of
+rescaling can increase it by at most $D$. Integer zeros
+cost $O(J^{-1})$ by polynomial zero counting. The profinite
+moment estimate for $M_2$ proves \eqref{tail2} directly
+on $G$.
+
+For \eqref{tail1} the bad $x$ of Lemma~\ref{short} contribute
+\[
+             O\big(X^{-(n+1)\zeta+N\eta} X^N q^{n-N}\big)
+\]
+by counting $b$ in a single residue class. For each remaining
+$(x,b)$ with $P(b)>X^\alpha$, fix one short basis and
+use every array $w$ with entries in $[1,J]$ for
+$J=\lfloor X^{\beta/2}\rfloor$. All images in \eqref{patch}
+have $|b'|\le 2 X^{1+\eta}$. In fact the changes are
+\[
+ O\left(q X^{-\beta/2+n\zeta}+
+           X^{\eta+(2n+1)\beta+2n\zeta}\right)=o(q).
+\]
+The shear to $\Lambda_{x'}$ differs from the identity by
+an operator of scaled norm at most
+\[
+ O\big(X^{\eta+(2n+3/2)\beta+n\zeta}/q\big)=o(1).
+\]
+Thus the new lattice has shortest scaled length at least
+$X^{-\zeta}/2$ and the transported basis has norms
+$\le2C X^{n\zeta}$. For each image pair there are at most
+$O(X^{(n+1)^3\zeta})$ possible such bases by packing
+disjoint balls of radius $X^{-\zeta}/5$ around the individual
+basis vectors. The image pairs themselves number at most
+$O(X^{N\eta} X^N q^{n-N})$.
+
+Fix an image pair and one of these bases. Inverting the
+patch on the entire $w$-cube gives a polynomial satisfying
+Lemma~\ref{primitive}, with coefficient size polynomial
+in $J$. By \eqref{contact} the proportion of $w$ for which
+the inverse pair has $P>X^\alpha$ is $O(X^{-\rho})$ for
+a fixed $\rho>0$ depending on $\beta,\alpha,D$, independent
+of small $\zeta,\eta$. Inverting on the augmented data
+recovers the original pair uniquely. The factor $J^{n(n+1)}$
+therefore cancels in the double count. Choose $\zeta$
+so small that $(n+1)^3\zeta<\rho/3$, then $\eta$ small
+enough to keep a power saving in both parts.
+\end{proof}
+
+\section{Comparison at small additional moduli}
+
+\begin{lemma}\label{small}
+For some $\gamma,\lambda>0$ the comparison
+\eqref{comparison} holds with error
+$O(X^{-\lambda}X^N q^{n-N})$ for bounded tests depending
+only on the stated real coordinate and $b$ modulo one
+integer $m_1\le X^\gamma$, including the zeros of $F$.
+The constants may use the real family. This is valid for
+all sufficiently small $\eta$.
+\end{lemma}
+\begin{proof}
+First use a single residue $a\bmod m_1$ and a real
+coordinate box. Set $g=(m_1,q)$ and $q'=q/g$.
+There are
+\[
+ c=\#\{x_0\bmod g:u\Phi(x_0)\equiv a\bmod g\}
+\]
+possibilities at $g$, and for each the remaining condition
+on $b=a+m_1 v$ is modulo $q'$, coprime to $m_1$. Fourier
+expansion on $(\Z/q')^N$ gives at frequency zero
+$c q'^{\,n-N}$ times the count of $v$ in the box.
+Replace this count by the volume divided by $m_1^N$
+with error $O((1+X^{1+\eta})^{N-1})$ before the factor.
+The main coefficient is exactly
+$q^{n-N}\Prob[b_f\equiv a\bmod m_1]$, since this probability
+is $c g^{-n}(g/m_1)^N$.
+
+At a frequency of additive order $d>1$, $d\mid q'$,
+the complete $x$-sum has absolute value
+$O(q'^n d^{-1/2})$. Indeed at every sufficiently large
+prime dividing $d$ the phase is a nonzero quadratic form
+by independence and $u$ a unit. Diagonalization and the
+quadratic Gauss sum save a square root at that prime.
+The finitely many excluded primes cost a bounded factor
+since $q$ is squarefree. With $Y=2X^{1+\eta}+2$, summing
+the absolute geometric sums for the $v$-box over all
+nonzero frequencies of denominator $d$ costs at most
+\[
+             O_\eps(d Y^{N-1}X^\eps).
+\]
+For each coordinate the zero frequency costs $Y$, and
+the nonzero ones together $O(d\log(2d))$, since $m_1$
+is invertible modulo $d$. At least one coordinate is
+nonzero and $d\le Y$. Thus the error for this residue
+and box, including the zero frequency estimate, is
+\[
+ O_\eps\big(c q'^{\,n-N} Y^{N-1} X^\eps q'^{1/2}\big).
+\]
+Summing over residues costs at most
+$X^{O_{n,N}(\gamma)}$, in addition to the same bound
+with $c=1,q'=q$.
+
+To allow a definable real set, divide the enclosing
+box into $L^N$ equal cells, with $L$ of order
+$X^{1/(8N)}$. Only $O(L^{N-1})$ cells meet the boundary,
+uniformly for the fixed family. One proof takes the
+definable boundary, of dimension at most $N-1$. Its
+connected components wholly inside cells are uniformly
+bounded in number. For the others, count cells meeting
+the boundary on grid faces by induction, slicing on
+each axis. The slices have dimension at most $N-2$
+except at a uniformly bounded number of levels by
+o-minimality and the fiber dimension theorem. Exceptional
+levels cost $O(L^{N-1})$ as well. This argument starts
+with uniform finiteness in dimension one. The same
+reasoning counts cells meeting closures, or one can
+thicken the count by including immediate neighbors.
+Sum the box errors and use the volume estimate for the
+boundary cells in the main terms. Taking $\gamma,\eta$
+sufficiently small gives the claimed saving. Integration
+over superlevels gives the result for functions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For a fixed residue modulo $m$ and a finite set $U$
+of entries of the repeated-prime record, take the difference
+\[
+ T_U(y)=\sum_{V\subseteq U}(-1)^{|U|-|V|}T(y,V),
+\]
+retaining the fixed residue in all terms. The test may
+be extended by zero on unused records. Sum these differences
+over subrecords of the actual record with product
+$P_U=\prod_{p\in U}p^{j_p}\le X^\alpha$. Choose $\alpha$
+so small that $\eta+(K+2)\alpha<\gamma$ and
+$\alpha<\lambda/3$ for Lemma~\ref{small}, decreasing
+$\eta$ as needed. For each choice of the integer $P_U$
+the resulting summand is determined by $b$ modulo
+\[
+                           m P_U^{K+2}
+\]
+provided $F(b)$ is integral with no varying denominator.
+In general a power of $q$ may have to be included
+at a selected prime. More precisely, the identity
+$G(0,z)=F(qz)$ gives coefficient denominators dividing
+$q^D$ and $q$ is squarefree. Thus
+$m P_U^{K+D+2}$ suffices everywhere, and we choose
+$\alpha$ small enough for this larger exponent instead.
+For each residue the difference has $2^{|U|}\ll_\eps
+X^\eps$ terms in the given family, so applying the lemma
+and summing on $P_U$ saves a power.
+
+For $P\le X^\alpha$ the finite sum is exactly the original
+test by inversion. Elsewhere off the zeros its magnitude
+is at most $3^{\omega(P)}\ll_\eps P^\eps$, where
+$\omega$ counts distinct primes. For integer samples
+$P$ is of polynomial size by \eqref{good} with an
+integral lift of $x$ and the corresponding $z$.
+At integer zeros there are no entries of finite exact
+valuation, so only the empty term survives. Thus the
+integer error saves a power by \eqref{tail1}. For the
+finite-place law use \eqref{tail2} and decrease $\eta$
+to absorb the factor $X^{N\eta}$ in the enclosing volume.
+This proves the theorem.
+\end{proof}
+
+
+\section{The rank-one sieve}\label{rank}
+
+Let $n\ge3$ and let $A$ be a fixed integral symmetric
+$n$-by-$n$ matrix of determinant $\pm1$. On the space
+$\Sym_n$ of symmetric matrices put $N=n(n+1)/2$ and
+\[
+  \mathfrak D(B)=\disc_{x,y}\det(xA+yB),\qquad
+  F_q(B)=q^{-(n-1)(n-2)}\mathfrak D(B).
+\]
+For odd squarefree $q$ let $\B_q$ be the integral matrices
+$B$ of rank at most one modulo each prime dividing $q$.
+Let $B_f$ be Haar distributed on $\Sym_n(\widehat\Z)$
+conditionally on the same rank tests. The probability of
+those tests is $q^{n-N}$.
+
+\begin{corollary}\label{rankthm}
+The comparison of Theorem~\ref{main} holds with sum over
+$B\in\B_q$, each counted once, with the stated bound on
+its size and with $F=F_q$. In its integral use the law
+of $B_f$ just described. The estimates of
+Proposition~\ref{tail} hold with the same changes.
+In particular in size four the record tests every prime
+with $p^2\mid\mathfrak D(B)/q^6$, including primes dividing
+$q$ itself.
+\end{corollary}
+\begin{proof}
+Use $\Phi(r)=rr^t$. At each odd prime dividing $q$,
+a rank-one symmetric matrix can be written $u rr^t$
+in exactly two ways when $u$ runs over one representative
+of each unit squareclass: there is one class and a choice
+of two vectors. The zero matrix has two presentations too,
+one in each class. Thus there are exactly $p^n$ admissible
+matrices modulo $p$. Over $q$ average the graph counts over
+one representative $u$ per pattern of squareclasses.
+This counts each matrix once. The finite-place input in
+the theorem, averaged over the same representatives, is
+precisely the conditional Haar measure, by uniform lifting
+of each residue.
+
+For every fixed $\eta>0$, representatives can be taken
+$\le X^\eta$ once $X$ is sufficiently large. Indeed the
+primes up to $Y=X^\eta$ outside $q$ with prescribed
+Legendre symbols have log-weighted count
+\[
+        \frac{Y}{2^{\omega(q)}}+
+                    O\big(\sqrt{Y}\log^2(2qY)+\log(2q)\big).
+\]
+Expand the product of quadratic character indicators.
+The usual prime number theorem error on the Riemann
+hypothesis gives the estimate for each character, with
+the principal term only for the empty product. The
+hypothesis for these quadratic characters follows from
+\cite{erh} for rational and quadratic fields by
+factorization. The error absorbs prime powers and the
+omitted primes. The main term dominates by the divisor
+bound. Bounded $X$ can be absorbed in the comparison
+constants.
+
+For integrality, if $B=u rr^t+q C$ then
+\begin{equation}\label{lemma}
+ q\det(xA+yB/q)
+     =q\det(xA+yC)+u y\,r^t\operatorname{adj}(xA+yC)r.
+\end{equation}
+Its binary discriminant is $F_q(B)$ by homogeneity
+and change of variables. Hence \eqref{good} holds as
+to integrality and polynomial size. Away from $q$ the
+content divides the fixed content of $\mathfrak D$,
+by setting $r=0$. At $p\mid q$ work over an algebraic
+closure of the residue field and change basis to make
+$A$ the identity; $p$ is odd. Take $r$ the first basis
+vector and $C$ diagonal with entries after the first
+pairwise distinct. The right side of \eqref{lemma}
+is then a nonzero scalar times $y$ times $n-1$ distinct
+linear factors not proportional to $y$. Thus its
+discriminant is nonzero, proving the content bound.
+
+Finally $\mathfrak D$ is reduced. Over $\C$ the
+discriminant locus is the image of the incidence
+\[
+ v^t A v=0,\quad (B-\lambda A)v=0,\quad
+                [v]\in\mathbb P^{n-1},\quad\lambda\in\C .
+\]
+Indeed a repeated eigenvalue of $A^{-1}B$ either has
+an eigenspace of dimension at least two, containing
+an isotropic vector, or has a Jordan chain whose first
+vector is isotropic by self-adjointness. Conversely
+a simple eigenvalue has a nondegenerate eigenline,
+by orthogonality of different generalized eigenspaces.
+The incidence is irreducible since the quadric is and
+the condition on $B$ has constant rank $n$.
+The discriminant has a simple zero on this locus:
+in a hyperbolic plane of $A$ use the self-adjoint
+block $\left(\begin{smallmatrix}0&1\\t&0\end{smallmatrix}\right)$,
+with remaining eigenvalues fixed, distinct and nonzero.
+The factor $x^2-t$ contributes a simple zero at $t=0$.
+Thus the theorem and proposition apply.
+\end{proof}
+
+In the notation of \cite{bss} the squarefree part supported
+at primes exactly dividing the leading coefficient is the
+large modulus in the congruence condition. Formula
+\eqref{lemma} removes the forced multiplicity of the
+discriminant there. The change of coordinates in
+Lemma~\ref{primitive} explains why a polynomial sieve can
+be used even when ordinary residue boxes have only bounded
+side length after division by that modulus.
+
+\begin{thebibliography}{99}
+\bibitem{bss} M. Bhargava, A. Shankar and A. Swaminathan,
+\href{https://arxiv.org/abs/2110.09063}{The second moment
+of the size of the 2-Selmer group of elliptic curves}.
+\bibitem{contact} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/contact.pdf}
+{Uniform polynomial contact estimates from truncated Vojta}.
+\bibitem{voj} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, Theorem A,
+11 December 2026.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\end{thebibliography}
+\end{document}
+

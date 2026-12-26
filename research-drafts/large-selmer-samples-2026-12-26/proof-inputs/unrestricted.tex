@@ -1,0 +1,1449 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\sha}{\mathrm{Sha}}
+\newcommand{\urc}{\mathrm{ur}}
+\newcommand{\locp}{\operatorname{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Herm}{\operatorname{Herm}}
+\title{Uniform Goldfeld without restrictions on the initial Selmer rank\\
+\large Residual probes and large kernels in families of quadratic twists}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a uniform form of Goldfeld's conjecture for all
+elliptic curves over $\Q$ without rational two-torsion.
+The conductor can be any bounded power of the twist cutoff.
+We allow arbitrarily many additive primes and put no hypotheses
+on the initial Selmer groups. All fixed algebraic rank
+moments tend to one half. We construct a matrix of local
+conditions over a group ring using probes split only on
+two-torsion. A parity interpolation argument tests successive
+obstructions without listing the possible first pairings.
+For cyclic cubic two-torsion fields the first pairing varies
+in a space of Hermitian forms. Here a second observation,
+a signed Gauss sum, supplies the missing rank information.
+\end{abstract}
+
+\section{Statement and proof plan}
+
+Let $E/\Q$ be an elliptic curve of conductor $N$ with
+$E(\Q)[2]=0$, and write $M=E[2]$,
+$G=\Gal(\Q(M)/\Q)=S_3$ or $C_3$. For signed squarefree
+integers $d$ with $0<|d|\le X$ use the uniform measure.
+Write $E^d$ for the quadratic twist, and
+\[
+   S_j(d)=\im\big(\Sel_{2^j}(E^d)\to\Sel_2(E^d)\big),\qquad
+   s_j(d)=\dim_{\F_2} S_j(d),\qquad s_\infty=\lim_j s_j .
+\]
+The maps are induced by multiplication by $2^{j-1}$.
+Since $M(\Q)=0$, the ordinary $2^j$-Selmer groups are the
+$2^j$-torsion of the full $2^\infty$-Selmer group.
+In particular $s_\infty$ is its corank.
+
+\begin{theorem}\label{main}
+For every fixed $C>0$, uniformly for all such $E$ with
+$N\le X^C$,
+\[
+        \Prob(s_\infty=0)=\tfrac12+o_C(1),\qquad
+        \Prob(s_\infty=1)=\tfrac12+o_C(1).
+\]
+Except on a set of probability $o_C(1)$ the analytic rank
+and Mordell--Weil rank both equal $s_\infty\in\{0,1\}$,
+the Tate--Shafarevich group is finite and the exact
+Birch--Swinnerton-Dyer formula holds.
+\end{theorem}
+
+We use OpenAI's extended Riemann hypothesis \cite{erh}
+for the prime estimates, its bounded-degree Vojta theorem
+\cite{vojta} through the ramification bound \cite{ram}, and
+its exact BSD theorem \cite{bsd} for the final conclusions
+from low Selmer corank. The fixed-curve Selmer distribution
+theorems of Smith \cite{smith1,smith2,smith3} provide the
+background. Our companion \cite{tower} proves a joint
+law of Selmer towers with a logarithmic power saving
+for surjective mod-$2$ action under size conditions on
+the first rank and on certain bad prime sets. Here we
+allow either irreducible action and remove those conditions
+for the density conclusion. Section~\ref{allmom} also proves convergence of every
+fixed moment of the algebraic rank to one half.
+The key estimate there is a uniform bound for all
+fixed exponential moments of $s_2$, allowing $s_1$
+to be large.
+
+The proof varies a fixed number of large inert prime factors
+of $d$. All residual classes are held fixed. They may be
+numerous, or may fail to be detected at primes splitting
+a higher torsion field. Two steps overcome these problems.
+
+\begin{itemize}
+\item A cochain construction supplies one matrix on an entire
+product of sets of primes. Its residual matrix in a group
+ring retains a direct interpretation by local coordinates,
+even though only the two-torsion splits at the auxiliary
+places. This gives cancellation for a single entry of
+every successive obstruction.
+\item Instead of recovering the large first matrix one
+recovers the number of lifts of a \emph{pair} of classes
+by Fourier expansion. A weighted interpolation controls
+the inverse multiplicity of these lifts. For the $C_3$
+case the extra endomorphisms create a different tail
+for the rank. We distinguish two regimes by the dimension
+of a space on which the pairing is Hermitian.
+\end{itemize}
+
+\section{A presentation using only residual probes}\label{presentation}
+
+We first give the cochain construction. Fix a curve $A/\Q$
+with the specified $M$, a finite multiquadratic extension
+$K/\Q$ with group $\Delta$, and a finite set of places
+$\Sigma=\Sigma_0\sqcup\cP$. Suppose:
+\begin{enumerate}
+\item $\Sigma$ contains $2,\infty$, every place of bad
+reduction of $A$ and every ramified prime of $K$.
+\item $\cP$ consists of odd primes where $M$ is unramified
+with order-three Frobenius. The places of $\Sigma_0$
+split in $K$.
+\item $\Sigma_0$ includes a set $\cQ$ of good odd primes
+splitting $M$ and congruent to one modulo four, with a system
+of probes as specified below.
+\end{enumerate}
+The residual local cohomology in degrees zero, one and two
+vanishes at $\cP$ by the local Euler characteristic and
+duality. This remains true over the completions of $K$,
+since their residue degrees are powers of two. All twists
+$A^\chi$ by characters of $\Delta$ therefore have the same
+residual group $S=\Sel_2(A)$ of dimension $r$. Indeed
+at the other places of $\Sigma$ all characters are trivial,
+and outside $\Sigma$ all conditions are unramified.
+
+At $q\in\cQ$, take the two unramified coordinates on
+$H^1(\Q_q,M)$ and their two dual ramified coordinates,
+as in \cite[Section 2]{tower}. The latter can be taken
+using the quadratic character of the uniformizer $q$.
+Both summands are isotropic by the congruence on $q$ and
+the cross pairing is perfect. At each $q$ select one
+or both of the unramified coordinates so that the $r$
+selected coordinates, called probes, identify $S$ with
+$\F_2^r$. Use their dual coordinates on the ramified side.
+The residual relaxed condition at $q$ allows the selected
+ramified coordinates as well as all the unramified ones.
+We impose no splitting hypotheses on $A[4]$ or higher
+torsion at the probes.
+
+\begin{proposition}\label{matrix}
+For any $n\ge2$ there is an $r$ by $r$ matrix $B$ over
+$\Lambda=(\Z/2^n)[\Delta]$ with the following properties.
+\begin{enumerate}
+\item For a sign character $\chi$ of $\Delta$ write
+$B_\chi$ for its evaluation. Then $B_\chi\equiv0\bmod2$.
+The group $\Sel_{2^j}(A^\chi)$ for $j\le n$ is identified
+with $\ker(B_\chi\bmod2^j)$, compatibly with reduction
+and with the given probes at level one.
+\item If $1\le j<n$ and $x,y\in S_j(A^\chi)$, the
+successive alternating Cassels--Tate pairing with
+radical $S_{j+1}(A^\chi)$ is
+\begin{equation}\label{obstruction}
+              \beta_j(x,y)=y^{\mathsf t}
+                         (B_\chi \widetilde x/2^j)\bmod2
+\end{equation}
+for any lift $\widetilde x$ of $x$ in the kernel at level $j$.
+Here $S_j$ denotes the same image as in Section 1.
+\item For any quotient $\Delta'$ of $\Delta$, the image
+of $B$ over $\F_2[\Delta']$ is the graph of the residual
+relaxed group over the corresponding field. More precisely
+the selected unramified entries at all places over the probes
+may be prescribed freely and give a unique relaxed class.
+The matrix gives its selected ramified entries in the regular
+coordinates. This identification uses compatible choices of
+places over the split primes.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Put $T=A[2^n]\otimes_{\Z/2^n}\Lambda$ with diagonal action
+of the Galois group $G_\Sigma$ unramified outside $\Sigma$.
+The action on the second factor is by multiplication by
+its image in $\Delta$. We describe a free complex whose
+degree-one cohomology imposes the desired conditions.
+For continuous cochains write $C^\bullet(H,T)$. These
+modules are free over $\Lambda$, and commute with the
+finite base changes below. Indeed continuous functions
+on a profinite space with values in a finite module
+factor through finite partitions. Here we can use a
+countable sequence of refining partitions, and the
+inclusions of functions split with free complements
+by choosing one subcell of each cell.
+
+At each $v\in\Sigma_0$ choose a free integral presentation
+\[
+                 0\to P_0\to P_1\to A(\Q_v)\to0 .
+\]
+No finite generation of the local points is needed.
+Use the complex $U_v^\bullet=[P_0\to P_1]\otimes\Lambda$
+in degrees zero and one. It maps by $\alpha_v$ to
+$C^\bullet(G_v,T)$ for the local Galois group $G_v$.
+Indeed lift the map from $P_1$ to local points by
+division by $2^n$ over the algebraic closure to a map
+$f$ on the free group $P_1$. Use $f|_{P_0}$ in degree
+zero and the Galois coboundary of $f$ in degree one,
+extending linearly since the twist is trivial here.
+The degree-zero map induces an isomorphism on invariants
+and the degree-one map induces the Kummer inclusion.
+This holds also after reduction to any lower precision,
+by using the corresponding multiple of $f$, and includes
+the real place.
+
+Use the complex with terms
+\[
+ C^i=C^i(G_\Sigma,T)\oplus\bigoplus_{\Sigma_0}U_v^i
+                         \oplus\bigoplus_{\Sigma_0}C^{i-1}(G_v,T),
+ \quad
+ d(c,u,z)=(dc,du,\loc c-\alpha u-dz).
+\]
+Its degree-one cohomology after sign evaluation and
+any reduction of precision is precisely the ordinary
+Selmer group by the preceding local description and
+the cone exact sequence. At $\cP$ no condition is
+needed, since local degree-one cohomology vanishes by
+induction on the torsion filtration. Outside $\Sigma$
+every class is unramified and the ordinary condition
+is exactly unramified.
+
+Let $\mathfrak m$ be the maximal ideal of $\Lambda$
+generated by two and the augmentation ideal. It is
+nilpotent. Over the residue field the cohomology in
+degrees $0,1,2,3$ is respectively
+\[
+                          0,\quad S,\quad S^*,\quad 0 .
+\]
+Here is the duality argument. The kernel of
+$H^1(G_\Sigma,M)\to\bigoplus_\Sigma H^1(G_v,M)$
+vanishes since a class in it lies in $S$ and has zero
+probes. Thus by Poitou--Tate and $M(\Q)=0$, restriction
+in degree two is an isomorphism. Restriction in degree
+three is an isomorphism by the usual high-degree
+localization theorem, with only the real term possible
+\cite[Chapter VIII]{nsw}. The places of $\cP$ have
+zero local groups in these degrees. In the cone sequence
+the remaining degree-two group is the cokernel of
+localization modulo the Kummer spaces, identified with
+$S^*$ by the same duality. In particular the selected
+ramified coordinate vectors, placed in the last summand
+of $C^2$ at the probes, give a basis of this group
+dual to $S$.
+
+
+Over $\Lambda/2$ define $\pi:C^1\to(\Lambda/2)^r$
+by reading the specified components of the global
+cochain at a fixed Frobenius lift at each probe.
+Choose lifts on which the ramified uniformizer character
+is zero. This kills degree-zero coboundaries since the
+residual action is trivial there, including on the group
+ring. Define $\iota:(\Lambda/2)^r\to C^2$ by the
+corresponding ramified local cocycles in the last
+summand. These are cycles. Over the residue field the
+two maps realize the preceding isomorphisms on
+cohomology in degrees one and two respectively.
+
+Lift $\pi,\iota$ over $\Lambda$, retaining
+$\pi d^0=0$ and $d^2\iota=0$. For the first, $d^0$
+is split injective, since it is injective over the
+residue field, so lift on a complement. For the
+second lift each column modulo consecutive powers
+of $2$. If a tentative lift has differential in
+$2^i C^3$, the obstruction modulo $2^{i+1}$ is a
+degree-three cocycle over $\Lambda/2$. This cohomology
+vanishes: filter by the augmentation ideal, whose
+successive quotients give copies of the complex over
+the residue field. Subtract a correction in $2^i C^2$
+and continue. These arguments work for arbitrary ranks
+of free modules. In particular lifts of bases over the
+residue field give bases, since an endomorphism equal
+to the identity modulo a nilpotent ideal is invertible
+by a finite geometric series.
+
+The equations
+\begin{equation}\label{graph}
+            \pi c=x,\qquad d^1 c=\iota y,\qquad c\in C^1
+\end{equation}
+give a unique solution $(c\bmod d^0,y)$ for each $x$,
+persisting under every base change used here. To see this,
+choose lifts $D\subset C^1$ of a complement to the
+residual kernel of $d^1$, and $P\subset C^2$ of a
+complement to the residual kernel of $d^2$, using
+bases. Then
+\[
+        C^2=d^1D\oplus\iota\Lambda^r\oplus P,
+\]
+and $d^2$ on $P$ is split injective, all by the basis
+argument. Project $d^1$ to $d^1D$ along the other
+summands. Together with $\pi$ this projection gives
+an isomorphism
+\[
+         C^1/d^0C^0\longrightarrow d^1D\oplus\Lambda^r
+\]
+since it does so over the residue field. As $d^1$ has
+no $P$ component, this proves the claim. Write $y=Bx$.
+The reduction of $B$ over the residue field vanishes,
+so taking $y=0$ proves the first assertion.
+
+For a sign evaluation reduce \eqref{graph} at precision
+$j+1$ for an input $\widetilde x$ in the kernel at
+precision $j$. The right side of its second equation
+is $2^j$ times the residual local cocycles with
+coefficients $B_\chi\widetilde x/2^j$ modulo two.
+Thus the global component of $c$ is an actual cocycle
+lifting the given class. Its deviation from local
+Kummer lifts is supported at the probes and given by
+these very coordinates. Pairing that deviation with
+$y\in S_j(A^\chi)$ and summing local invariants gives
+\eqref{obstruction}, by the local description of
+the successive Cassels--Tate pairings
+\cite[Section 4]{smith1}, \cite[Section 2]{tower}.
+More explicitly one pairs a lift in $\Sel_{2^j}$
+of $x$ with the residual class $y$, using the extension
+by $M$ one level higher. This is the Cassels--Tate
+pairing of the two lifts in $\Sel_{2^j}$ multiplied by
+$2^{j-1}$, so it is alternating. Modulo the divisible
+subgroup the Cassels--Tate pairing is perfect, and this
+form detects exactly the finite summands of order $2^j$:
+in a cyclic summand of higher order the residual element
+lifts one level farther, while the order-$2^j$ summands
+pair perfectly on reduction modulo two. This proves the
+radical assertion. The formula requires no choice of
+skew-symmetric representatives for $B$.
+
+Finally over $\F_2[\Delta']$ both $\pi$ and $\iota$
+are the specified local operations. By Shapiro, the
+global component in \eqref{graph} is a class over the
+corresponding field. At each place of $\Sigma_0$ one
+has copies of the original local conditions, since the
+place splits. At the probes \eqref{graph} says precisely
+that the selected unramified vector is $x$, the selected
+ramified vector is $y$, and the remaining ramified
+entries are zero. At $\cP$ cohomology vanishes, and
+elsewhere the conditions are unramified. Conversely
+every such relaxed class solves the graph equations,
+since the deviation at each probe is given by $\iota y$
+modulo an ordinary class, with a local coboundary
+absorbed by the last summand of $C^1$. Uniqueness
+of the graph solution proves the final assertion.
+\end{proof}
+
+We will also use the matrix on an affine subcube of
+characters. For independent $\chi_1,\ldots,\chi_k$
+and base character $\chi_0$, let $\Delta'$ be the quotient
+cut out by the first $k$ characters, with generators
+$\sigma_i$ dual to them. The matrix for the subcube is
+obtained by the substitution
+\[
+    h\in\Delta\longmapsto \chi_0(h)[\bar h]
+                            \in(\Z/2^n)[\Delta'] .
+\]
+Its reduction modulo two is the graph of part 3,
+independent of $\chi_0$. For the vertices
+$B_\epsilon=B_{\chi_0\prod_i\chi_i^{\epsilon_i}}$,
+\begin{equation}\label{cube}
+       \sum_{\epsilon\in\{0,1\}^k}(-1)^{|\epsilon|}
+       B_\epsilon
+          = 2^k [\sigma_1\cdots\sigma_k]B'
+                                     \pmod {2^n},
+\end{equation}
+where $B'$ is the substituted matrix and brackets
+on the right extract an ordinary group coefficient.
+Indeed only that group element contributes to the
+alternating sum of sign evaluations.
+
+
+\section{Boxes with a fixed number of free primes}\label{boxes}
+
+Fix $k\ge2$ and $0<\delta<1/8$. Both are fixed while
+$X$ tends to infinity. Call a prime inert if it is
+coprime to $2N$ and its action on $M$ has order three.
+Use intervals of relative width $X^{-\delta/20}$ in
+$[X^\delta,X^{1/4}]$, omitting a final incomplete interval.
+For a sample $d$, arrange to have at least $k$ inert factors
+in the intervals. Apart from probability tending to zero
+as $\delta$ tends to zero after $X$ this is possible.
+Indeed the sum $T$ of reciprocal inert primes in the range
+is bounded below by $\frac13\log(1/(4\delta))+o(1)$ by
+effective Chebotarev under \cite{erh}. For ordinary positive
+integers up to $X$ the count of these factors has mean
+$T+o(1)$ and variance at most $T+o(1)$ by counting multiples
+of one and two primes, all at most $X^{1/4}$.
+Use Chebyshev and then restrict to squarefree integers,
+whose density is positive.
+
+Omit samples having two prime factors in a common interval.
+Their probability is
+\[
+  \ll \sum_{X^\delta<p\le X^{1/4}}\frac1p
+            \sum_{p<q\le (1+X^{-\delta/20})p}\frac1q
+                                  =o_\delta(1).
+\]
+Select the first $k$ occupied inert intervals and freeze
+every other prime and the sign, leaving
+\[
+                            d=d_* p_1\cdots p_k .
+\]
+We can require $|d_*|$ times the product of the upper
+endpoints to be at most $X$, at cost $O_k(X^{-\delta/20})$
+by counting the final segment at $X$. In each slot fix
+the conjugacy class on $M$ and the square classes at $2$
+and all odd primes dividing $Nd_*$. This gives boxes
+in which the free primes are independent uniform choices.
+Indeed there are no further conditions on them, including
+no symbols between them. Within each box $S=S_1(d)$ is
+constant as an actual subspace of $H^1(\Q,M)$ by the
+local descriptions in Section~\ref{presentation}.
+Put $r=\dim S$. Uniformly
+\begin{equation}\label{small}
+        r+\omega(2Nd_*)=o_C(\log X).
+\end{equation}
+In fact the classes are unramified outside $2Nd_*$:
+at the moving primes the residual cohomology is zero and
+the action on $M$ unramified. Use the fixed ramification
+bound for cohomology in \cite[Section 5]{ram}; the
+estimate for $\omega$ is elementary.
+
+We give the prime estimate used throughout. In any
+Galois field of degree $D=X^{o(1)}$ with sum of log
+ramified primes $X^{o(1)}$, the logarithmic discriminant
+is $X^{o(1)}$ by the local different bound. On intervals
+of lower endpoint $U\ge X^\delta$, upper endpoint at most
+$X$ and relative width $X^{-\delta/20}$, the prime
+count in a conjugacy-stable set is its group proportion
+times the logarithmic integral of the interval with
+absolute error $U^{1/2} X^{o(1)}$, even on summing the
+effective Chebotarev bounds \cite{lo,erh} over all classes.
+Thus with any nonempty conjugacy-stable conditions the
+conditional group law holds to error $O(X^{-\delta/3})$
+in total variation. The residual class and all the square
+classes in each slot above are such conditions in a
+field of degree $X^{o(1)}$ by \eqref{small}. The same
+estimates hold with $o(\log X)$ additional quadratic
+characters of polynomially bounded conductors each,
+omitting $X^{o(1)}$ specified primes if needed.
+In particular every occupied conditional interval has
+at least $X^{\delta/2}$ choices for large $X$.
+
+\subsection{Choosing probes for a pair}
+
+Fix one box, and, for a step $1\le j\le k$, freeze the
+last $k-j$ choices. Put them into $d_*$ and refine each
+remaining slot by fixing symbols at the newly frozen
+primes. All estimates above still hold. In particular
+the original set $S$ remains fixed. Take any two
+independent classes $x,y\in S$. We will produce
+coordinates taking $x,y$ to the first two basis vectors
+of $\F_2^r$, with those coordinates at a single probe.
+
+Write $D=\End_G M$, either $\F_2$ or $\F_4$. On
+the kernel of the action on $M$, values of cocycles
+of a $D$-basis of the $D$-span of $S$ fill a direct
+sum of copies of $M$. Indeed $H^1(G,M)=0$ by the
+order-three normal subgroup, and any proper $G$-submodule
+would be annihilated by a nonzero $G$-map to $M$ by
+simplicity. These values remain freely prescribable
+with the splitting of $\Q(i)$, since the direct sum
+is generated by commutators with lifts of an order-three
+element. Thus at a split prime the values of $x,y$ can
+be made an $\F_2$-basis of $M$, even if $y=\omega x$
+for some $\omega\in\F_4\setminus\F_2$ in cohomology.
+Apply Chebotarev in the field of these cocycles,
+$M$ and $\Q(i)$, choosing a place to give the desired
+values. This gives the first probe prime. For singleton
+probes we can prescribe an arbitrary functional on
+$S$: in the $\F_4$ case extend it $\F_2$-linearly to
+the $D$-span and use the trace pairing on $\F_4$.
+Choose a basis of functionals killing $x,y$ to
+complete the coordinates. All these primes can be
+chosen distinct, away from $2Nd_*$, of size between
+$X^{\delta/4}$ and $2X^{\delta/4}$ by the same prime
+estimate with this lower exponent and dyadic width.
+The degree of the cocycle field is $X^{o(1)}$ by
+\eqref{small}.
+
+Partition the remaining independent choices by the
+square classes of each prime at every probe. There
+are $o(\log X)$ added conditions per slot by \eqref{small}.
+On each resulting product choose a reference twist
+$A$ and let $K$ be generated by the square roots of
+all products of two choices in one slot, over all
+the $j$ slots. This may be a very large field.
+Nevertheless the hypotheses of Section~\ref{presentation}
+hold, taking $\cP$ to be the union of the sets of possible
+free primes and $\Sigma_0$ to contain $\infty,2$, the
+fixed bad and twist primes and the probes. The reference
+twist has good reduction at the probes. We obtain one
+matrix $B$ with $n=j+1$, and write $B(p_1,\ldots,p_j)$
+for its evaluation on the character changing the
+reference twist to the indicated twist. The field $K$
+itself will never be used for prime counting.
+
+
+\section{One entry at the top precision}\label{one}
+
+With the fixed pair and the refined product just chosen,
+write $B$ also for its varying evaluation. Use the additive
+character $e(z)=\exp(2\pi\sqrt{-1}\,z)$.
+
+\begin{lemma}\label{cancel}
+There is $\nu>0$ depending only on $k,\delta$ such that
+for every integral linear form $P$ on the matrix entries,
+\[
+      \left|\EE e\left(\frac{B_{21}}{2^{j+1}}
+                           +\frac{P(B)}{2^j}\right)\right|
+                                      \ll X^{-\nu}.
+\]
+\end{lemma}
+\begin{proof}
+Decompose by the Legendre symbols between the free primes,
+multiplying by indicator functions of each pattern in
+the product measure. There are boundedly many patterns.
+For each apply Cauchy--Schwarz once per variable, bounding
+the $2^j$-th power of the absolute expectation by the
+average of the alternating product on cubes with two
+independent choices per slot. Every vertex must obey
+the pattern. Repeated choices in any slot cost
+$O_k(X^{-\delta/2})$. For the rest, the switches between
+the two choices in each slot are independent quadratic
+characters since they ramify on disjoint pairs of primes.
+They are trivial locally at the other switched primes by
+the fixed symbols at all vertices, using quadratic
+reciprocity and the fixed square classes at two.
+By \eqref{cube} the lower phase disappears and the top
+phase is a sign from the $21$ entry of the residual
+relaxed graph on this particular multiquadratic cube.
+We describe the governing sign to check the different
+residual hypotheses here.
+
+Fix the first $j-1$ pairs of primes and let $K_0$ be
+their switch field, $\Delta_0=\Gal(K_0/\Q)$,
+$R=\F_2[\Delta_0]$, $W=M\otimes R$. Use the invariant
+pairing
+\[
+       (m\otimes u,n\otimes v)
+                    =\langle m,n\rangle[1](uv)
+\]
+where $\langle\ ,\ \rangle$ is the additive Weil pairing.
+Let $\tau$ be the product of the $j-1$ dual generators.
+Use $K_0=\Q$ and $\tau=1$ for $j=1$. Via Shapiro take
+$a,b\in H^1(\Q,W)$ corresponding to the residual relaxed
+classes over $K_0$ with selected unramified vectors
+$e_1,\tau e_2$, respectively. These are fixed independently
+of the two last choices $p,p'$, since the corresponding
+primes have zero residual cohomology over $K_0$ and
+all the other relevant local conditions over $K_0$
+are fixed. Their augmentations are precisely $x,y$
+by the graph description or corestriction.
+
+Here are details of the last-switch calculation of
+\cite[Section 4]{tower}. The cup $a\cup b$ vanishes in
+the global Brauer group. Indeed by Shapiro the pairing is
+the sum of pairings over $K_0$, zero locally at ordinary
+places by Kummer isotropy and at every probe except the
+first because both selected unramified vectors vanish
+there. The selected ramified spaces are isotropic.
+The lone remaining invariant vanishes by reciprocity.
+Use cocycles and fix $d\gamma=a\cup b$ with $\gamma$
+unramified off $2N$, the frozen primes, the first
+$j-1$ pairs and the probes. As in \cite[Section 3]{prime},
+kill extra odd inertia characters by adding a quadratic
+character. For an element $g$ acting by order three on
+$M$ put
+\[
+             \psi(g)=\big((g-1)^{-1}a(g),b(g)\big)+\gamma(g).
+\]
+The inverse exists on $W$, since the action on $R$
+is unipotent. This function is conjugation invariant
+by the cocycle and cochain identities.
+
+The last switch $\chi$ of $pp'$, written additively,
+adds the variable $t=\sigma_j-1$ with $t^2=0$ at
+residual precision. The residual relaxed class with
+vector $e_1$ over the whole cube has a representative
+$a+t a'$ with $da'=\chi\cup a$, since reduction at
+$t=0$ gives the preceding graph, and the action gains
+the factor $1+t\chi$. Use reciprocity on the cocycle
+\[
+                         a'\cup b+\chi\cup\gamma .
+\]
+At the probes the $t$ coordinate has zero selected
+unramified entries. Thus the total contribution there
+extracts the coefficient of $\tau$ in its second ramified
+entry, precisely the desired top coefficient. At other
+places where $\chi$ is trivial the $t$ coordinate is
+locally Kummer under Shapiro, hence has zero pairing.
+At remaining unramified ordinary places all terms are
+unramified. At either last prime $p,p'$ one has locally
+$a=dP$ for $P=(g-1)^{-1}a(g)$ with $g$ Frobenius.
+Subtract $\chi\cup P$ from $a'$ to obtain a cocycle,
+whose cup with $b$ has zero invariant since $b$
+vanishes locally. Thus the invariant is that of
+$\chi\cup(P\cup b+\gamma)$, namely $\psi(g)$ by
+unramifiedness of the parenthesis. This proves that
+the sign on the cube is
+\begin{equation}\label{twosigns}
+              (-1)^{\psi(\mathrm{Frob}_p)+
+                                \psi(\mathrm{Frob}_{p'})}.
+\end{equation}
+
+The single sign has group mean zero conditional on the
+action on $M,\Delta_0$ and all the prescribed quadratic
+characters. To prove this, consider the joint values
+of $a,b$ on the kernel of the action on $M,\Delta_0$.
+They form an $R$-submodule of $W^2$ by conjugation:
+$K_0$ is disjoint from $\Q(M)$ by ramification.
+The augmentations range over the full image of $x,y$
+on the kernel of $M$, as restricting further to $K_0$
+does not change it by the same commutator argument
+as for the probes. If $x,y$ are independent over $D$,
+this image is $M^2$. Otherwise it is the graph of
+multiplication by $\omega\in\F_4\setminus\F_2$.
+
+Adjoin $a,b,\gamma$ to the action on $M,\Delta_0$;
+the cochain identity gives a group in which the
+commutator of two lifts over the identity with values
+$(a_1,b_1),(a_2,b_2)$ changes just the central bit
+by
+\[
+                         (a_1,b_2)+(a_2,b_1).
+\]
+Choose any two attainable augmentation pairs
+$(u_i,v_i)\in M^2$ with
+$\langle u_1,v_2\rangle+\langle u_2,v_1\rangle=1$.
+Such choices exist also for the graph, since the
+adjoint of $\omega$ is $\omega^2$ and
+$\omega+\omega^2=1$. Take any lift of the first
+pair and a lift of the second multiplied by
+$\sum_{h\in\Delta_0} h$ in the $R$-submodule.
+The commutator bit is precisely one, since the norm
+element sums the coordinates. This pure central
+involution, being a commutator, survives every
+quadratic character test and interchanges the two
+signs as asserted.
+
+The field for the group has degree bounded solely in
+terms of $k$ before adding quadratic characters and
+ramifies only on the support specified for $\gamma$.
+After adding the characters it still satisfies the
+prime estimate in Section~\ref{boxes}. The last two
+choices in \eqref{twosigns} have separate symbol tests
+against the earlier choices, and none against each
+other. Thus their contribution to the cube average is
+$O(X^{-\delta/3})$, including the cost of removing
+the diagonal. The stated estimate follows on taking
+the $2^j$-th root.
+\end{proof}
+
+We will apply the lemma multiplied by functions of
+$B\bmod 2^j$ admitting expansions into additive characters
+with sum of absolute coefficients $X^{o(1)}$. In
+particular indicators of linear congruences in these
+entries cost at most one in this norm. For fixed $i\le j$,
+\[
+         |\ker(B\bmod 2^i)|=2^{s_1+\cdots+s_i}
+\]
+by the structure theorem. The left side admits such
+an expansion: sum the indicators over all input vectors,
+at cost at most $2^{ir}=X^{o(1)}$ by \eqref{small}.
+Fixed polynomial expressions in these counts have
+the same property. So do additive signs linear in
+$\beta_1$ if $j\ge2$, since $\beta_1$ is $B/2\bmod2$
+in these coordinates by Proposition~\ref{matrix}.
+
+
+\section{The two types of first pairing}\label{first}
+
+Here we work on the original box of Section~\ref{boxes},
+before any pair-dependent choice of probes. All subsequent
+rank estimates concern the resulting ordinary distribution
+on this box. Write $B_1=\beta_1$ intrinsically on $S$,
+and $s=s_2=\dim\rad B_1$.
+
+For $S_3$ put $\mathcal A=\Alt(S)$.
+For $C_3$ write $D=\F_4=\F_2(\omega)$,
+$V=S\cap\omega S$ inside $DS$,
+and use
+\[
+           w=\dim_D V,\qquad h=r-2w .
+\]
+Then $V$ is a $D$-space and an $\F_2$-basis of a
+complement $H$ in $S$ extends a $D$-basis of $V$
+to a $D$-basis of $DS$. Indeed a relation over $D$
+modulo $V$ would give a linear combination in $H$
+whose multiple by $\omega$ belongs to $S$, thus lying
+in $V$. Define $\mathcal A$ to be the space of alternating
+forms on $S$ whose restriction to $V$ is the trace to
+$\F_2$ of a Hermitian form over $D$. The entries on
+$H$ and between $H$ and $V$ are unrestricted.
+
+\begin{lemma}\label{affine}
+On one box $B_1$ lies in a fixed coset $B_0+\mathcal A$.
+For any affine linear system of conditions on $B_1$,
+its probability differs from that for the uniform law
+on this coset by $O(X^{-\delta/3})$.
+\end{lemma}
+\begin{proof}
+Vary one free prime $p$. As in \cite[Section 3]{prime},
+for any linear functional on alternating forms, written
+as a sum of evaluations at $a_i,b_i\in S$, choose a
+single cochain $\gamma$ with
+\[
+                    d\gamma=\sum_i a_i\cup b_i
+\]
+unramified outside $2Nd_*$. Indeed all cocycles are
+unramified outside this set, and every cup vanishes
+as a cohomology class by local Kummer isotropy.
+The variation of the test between choices $p,p'$ is
+the sum of the values at the two Frobenius elements of
+the conjugation-invariant bit
+\[
+        \psi(g)=\sum_i\langle (g-1)^{-1}a_i(g),b_i(g)\rangle
+                                                     +\gamma(g).
+\]
+For clarity the local comparison in \cite{prime} also
+works here at the other inert factors of the twist:
+the two residual classes there are coboundaries, and
+the switch and all cochains in the resulting expression
+$\chi\cup(P\cup b_i+\gamma_i)$ are unramified, giving
+zero. Here one can take individual $\gamma_i$ unramified
+outside the same fixed set and sum them to obtain $\gamma$.
+
+Use the Galois field giving the action on $M$ and the
+cocycles of a $D$-basis of $DS$. Choose representatives
+on $S$ by $D$-linearity from this basis. On the kernel
+of the action on $M$ the evaluations run through
+$\operatorname{Hom}_D(DS,M)$ by Section~\ref{boxes}.
+Adjoining $\gamma$ gives at most a central extension
+of order two over this field. The commutator bit of
+two lifts over the identity on $M$ is the test on
+\begin{equation}\label{generator}
+      (a,b)\longmapsto
+            \langle f(a),g(b)\rangle+\langle g(a),f(b)\rangle
+\end{equation}
+for the corresponding maps $f,g$. The span of these
+forms is exactly $\mathcal A$. In the $S_3$ case use
+pairs of ordinary coordinate functionals times two
+elements of $M$ pairing to one. In the $C_3$ case
+identify $M=D$ with pairing
+$\langle u,v\rangle=\Tr_{D/\F_2}(uv^2)$. Formula
+\eqref{generator} generates traces of all Hermitian
+forms on $DS$: take pairs of coordinate functionals
+with arbitrary coefficients for the off-diagonal
+entries, and $g=\omega f$ for a diagonal entry.
+Restriction gives exactly the stated space by the
+basis description of $DS$ and the trace pairing.
+
+For a test nonzero on $\mathcal A$ the pure central
+involution thus survives all quadratic character
+constraints and interchanges the signs, giving mean
+$O(X^{-\delta/3})$ for the additive sign by the prime
+estimate. For a test vanishing on $\mathcal A$
+we need only the $C_3$ case. The kernel over $C_3$
+in the extended group is now abelian. It is elementary
+abelian: if a central bit was added, the squaring map
+to this bit factors through the original evaluation
+module and is $C_3$-invariant, hence zero. Lift a
+generator of $C_3$ to an element of order three.
+The kernel splits as a $C_3$-module into its original
+evaluation module and the possible trivial central
+bit. That extra coordinate consequently comes from a
+quadratic character unramified outside $2Nd_*$.
+For either nonidentity residual action the conjugacy
+class in this group is determined by the action and
+that bit, since the action minus one is invertible
+on the evaluation module. Thus $\psi$ is constant
+in the slot, by the fixed square classes and the
+fixed residual conjugacy class. Varying one slot
+at a time proves constancy of the test on the whole
+box. Finally expand the indicator of any linear
+system into characters with sum of absolute coefficients
+one. This proves the lemma.
+\end{proof}
+
+\subsection{Large non-Hermitian part}
+
+In the $C_3$ case define the alternating form on $V$
+\[
+              D_0(x,y)=B_1(\omega x,y)+B_1(x,\omega^2 y).
+\]
+It is independent of the draw by Lemma~\ref{affine},
+and satisfies $D_0(\omega x,y)=D_0(x,\omega y)$.
+In particular its radical is a $D$-space. It is
+the trace of a $D$-bilinear alternating form, since
+$\alpha\mapsto D_0(\alpha x,y)$ determines its
+$D$-valued coefficient by the trace pairing and
+$D_0(\omega x,x)=0$ from the displayed formula.
+Write $\rho$ for the rank of this $D$-bilinear form.
+
+Put $T_b(s)=\prod_{i=0}^{b-1}(2^s-2^i)$, the number
+of ordered independent $b$-tuples in the radical.
+The following alternative is stated along sequences
+of boxes so no rate of growth of the parameters is
+required.
+
+\begin{lemma}\label{moments}
+If $G=S_3$, or if $G=C_3$ and $\max(h,\rho)$ tends
+to infinity, then for every fixed positive integer $b$
+\[
+       \limsup_{X\to\infty}\EE T_b(s)
+                  \ll (b+1)^2 2^{b(b+1)/2}
+\]
+with an absolute constant.
+\end{lemma}
+\begin{proof}
+For each tuple the radical condition is linear, so by
+Lemma~\ref{affine} we may work with the uniform coset
+law. The total error is $O(2^{br}X^{-\delta/3})=o(1)$.
+For $S_3$ there are $br-b(b+1)/2$ independent constraints
+for each tuple if $b\le r$, giving the result directly.
+
+In the $C_3$ case let $W$ be the span of the tuple,
+$W_0=W\cap V$, $a=\dim_{\F_2} W_0$,
+$v=\dim_D(W_0\cap\omega W_0)$. Then
+$\dim_D DW_0=a-v$. The number of tuples of this type
+is bounded by an absolute constant times two to the power
+\begin{equation}\label{tuplecount}
+     b^2+2v(w-v)+(a-2v)(2w-a)
+                     +(b-a)(h-b+a)+(2w-a)(b-a).
+\end{equation}
+Indeed choose the $D$-linear part of $W_0$ (the $D$-subspace
+of dimension $v$), the remaining binary quotient inside
+$V$ modulo that part, the projection into $H$, its
+lift modulo $W_0$, and a basis of $W$. Here the usual
+Gaussian binomial estimates have absolute implied constants.
+
+The number of independent conditions in the variation
+space $\mathcal A$ to put $W$ in the radical is
+\begin{equation}\label{tuplecost}
+       (b-a)r-\tfrac{(b-a)(b-a+1)}2+
+           (h-b+a)a+2w(a-v)-(a-v)^2 .
+\end{equation}
+For this codimension we may shear $H$ into $V$ to
+take $W$ to the direct sum of $W_0$ and its projection,
+since such shears preserve $\mathcal A$. The first
+term with its subtraction fixes the rows from that
+projection, the next pairs $W_0$ against the remaining
+$H$. The last two terms put $DW_0$ in the Hermitian
+radical, because vanishing of the trace against all
+of $V$ forces Hermitian vanishing. Hermitian matrices
+of size $w$ have binary dimension $w^2$. In an affine
+coset these conditions have probability zero or two
+to the negative of \eqref{tuplecost}. Subtracting
+\eqref{tuplecost} from \eqref{tuplecount} gives
+\begin{equation}\label{difference}
+            \tfrac{b(b+1)}2+ba-\tfrac{a(a+1)}2-ah-v^2 .
+\end{equation}
+When $h\ge b$ this suffices.
+
+When $\rho$ is sufficiently large in terms of $b$,
+we use also $D_0|_{W_0}=0$ for a tuple in the radical.
+This saves in \eqref{tuplecount} a further
+$\binom a2-v^2$ in the exponent up to an absolute
+constant factor for large $\rho$. Here is the count.
+Choose a uniform $D$-independent list of length $a-v$
+in $V$, using the first $v$ as $D$-generators and
+the rest as binary generators of $W_0$. This gives
+the uniform distribution on spaces of that type by
+transitivity. For fixed $b$ and $\rho\to\infty$ the
+alternating $D$-pairings among these vectors become
+uniform independent above the diagonal. Indeed sample
+independent uniform draws first. Dependence of their
+projections modulo the radical has probability
+$O_b(4^{-\rho})$, and while earlier projections are
+independent the pairings with the next vector are
+uniform by surjectivity. Conditioning the full list
+to be $D$-independent costs another $o_b(1)$ in
+total variation. For vanishing of $D_0$ the pairs
+involving one of the first $v$ must vanish over $D$,
+and pairs of the remaining $a-2v$ need zero trace.
+This costs
+\[
+                 v(v-1)+2v(a-2v)+\binom{a-2v}2
+                                =\binom a2-v^2
+\]
+bits. The resulting exponent in \eqref{difference}
+is at most $b(b+1)/2$ since $b-a\le h$.
+Sum over $a,v$ to conclude.
+\end{proof}
+
+
+\subsection{A signed observation in the remaining case}
+
+Suppose $G=C_3$ and $h,\rho$ are bounded along the
+sequence. Put $V_0=\rad D_0$ in $V$ and $w_0=\dim_D V_0$.
+Thus $V_0$ has bounded binary codimension $c=h+2\rho$
+in $S$. The relation
+$B_1(\omega x,y)=B_1(x,\omega^2 y)$ on $V_0$
+says precisely that $B_1$ there is the trace of a
+Hermitian form $F$. Indeed the trace pairing recovers
+$F(x,y)$ from $B_1(\alpha x,y)$ as $\alpha$ ranges
+over $D$. The relation gives conjugate linearity in
+the second argument and symmetry of $B_1$ gives the
+Hermitian identity. Write $v=\dim_D\rad F$. Then
+\[
+                    s\le 2v+c .
+\]
+We will use the signed observation
+\begin{equation}\label{gauss}
+             Z=(-2)^v=(-2)^{-w_0}
+                       \sum_{x\in V_0}(-1)^{B_1(x,\omega x)} .
+\end{equation}
+In fact $B_1(x,\omega x)=F(x,x)$ because
+$\Tr_{D/\F_2}(\omega^2)=1$. In diagonal coordinates
+each nonzero Hermitian direction gives sum $1-3=-2$
+and a radical direction gives four. Such coordinates
+exist by splitting off a vector of value one until
+the form vanishes, using the perfect trace pairing
+to see that a Hermitian form vanishing on the diagonal
+is zero. The expression on the right of \eqref{gauss}
+is a sum of characters of $B_1$ with absolute coefficient
+sum $2^{w_0}=X^{o(1)}$.
+
+\begin{lemma}\label{hermtail}
+For each fixed positive integer $b$ in this case,
+\[
+             \limsup_{X\to\infty}\EE
+                   \prod_{i=0}^{b-1}(4^v-4^i)\le 2^{b^2}.
+\]
+\end{lemma}
+\begin{proof}
+Restriction to $V_0$ of the uniform coset law gives
+a uniform Hermitian form, since every Hermitian
+variation there extends to $V$. For any ordered
+$D$-independent tuple of length $b$, radical membership
+imposes $2w_0 b-b^2$ independent binary conditions,
+by the dimension of the remaining Hermitian matrix.
+There are at most $4^{w_0 b}$ tuples when $b\le w_0$
+and none otherwise. Apply Lemma~\ref{affine} to these
+linear conditions with total error $o(1)$ by \eqref{small}.
+\end{proof}
+
+\section{Removing the multiplicity of a lift}
+
+We prove the following statement on the original boxes.
+Here $S_j=S_j(d)$ and $s_j=s_j(d)$.
+\begin{proposition}\label{halve}
+For each fixed $2\le j\le k$ one has uniformly
+\[
+         \EE \sum_{\substack{x,y\in S_j\\x,y\ \mathrm{independent}}}
+                          (-1)^{\beta_j(x,y)}=o(1).
+\]
+\end{proposition}
+
+\begin{proof}
+We may pass to an arbitrary sequence of boxes and then
+a subsequence so one of the regimes in Lemmas
+\ref{moments} and \ref{hermtail} applies. The asserted
+uniformity follows by this subsequence criterion.
+In the first regime put $Z=2^s$ with $s=s_2$, passing
+also to a fixed parity of $s$, that of $r$. In the
+second use \eqref{gauss}. Put
+\[
+        L_j=2^{s_2+\cdots+s_{j-1}},
+\]
+with $L_2=1$, and denote the signed sum in the proposition
+by $T$. We first claim for every fixed polynomial $P$
+that
+\begin{equation}\label{tilt}
+                    \EE\big[L_j^2\, T\,P(L_j,Z)\big]=o(1).
+\end{equation}
+
+Sum over all ordered independent pairs in $S$, of which
+there are at most $2^{2r}=X^{o(1)}$. For a given pair
+freeze the last $k-j$ slots and refine the product as
+in Section~\ref{boxes} for that pair. In its chosen
+coordinates $x=e_1,y=e_2$. Each member of $S_j$ has
+exactly $2^r L_j$ lifts in $\ker(B\bmod 2^j)$, since
+the kernel of reduction to $S$ consists of twice the
+kernel at the preceding precision. Thus the summand,
+including the factor $L_j^2$ but before multiplying
+by $P$, equals
+\begin{equation}\label{liftcount}
+  2^{-2r}
+       \sum_{\substack{u,w\in(\Z/2^j)^r\\
+                       \bar u=e_1,\ \bar w=e_2}}
+       \one_{Bu=Bw=0\bmod2^j}\,
+               e\left(\frac{w^{\mathsf t}Bu}{2^{j+1}}\right).
+\end{equation}
+Use fixed representatives in the phase. This identity
+follows from \eqref{obstruction}, including when there
+are no lifts. Its phase is the one of Lemma~\ref{cancel}
+up to a lower linear phase. The indicators are lower
+linear constraints. Both $L_j=2^{-r}|\ker(B\bmod 2^{j-1})|$
+and in the first regime $Z=2^{-r}|\ker(B\bmod4)|$ are
+available by the expansions at the end of Section~\ref{one}.
+Here $j\ge2$ is essential. In the other regime use
+\eqref{gauss}; the space $V_0$ was fixed throughout
+the original box. Thus all the additional factors have
+expansions into lower linear phases with absolute
+coefficient sum $X^{o(1)}$. There are $X^{o(1)}$
+terms in \eqref{liftcount}. Lemma~\ref{cancel} therefore
+gives \eqref{tilt} on summing and averaging, with
+all pair-dependent partitions removed.
+
+To remove $L_j^2$, first record the tails in the two
+regimes. For positive integers $a$ one has respectively
+\begin{align}
+    \limsup\EE 2^{as}&\ll (a+1)^2 2^{a(a+1)/2},
+                                                   \label{binarytail}\\
+    \limsup\EE 2^{av}&\ll 2^{a^2/4}.              \label{quadtail}
+\end{align}
+Indeed at $s\ge b$ the product $T_b(s)$ is at least
+a fixed positive constant times $2^{bs}$, giving
+$\limsup\Prob(s\ge b)\ll (b+1)^2 2^{-b(b-1)/2}$.
+Similarly $\limsup\Prob(v\ge b)\ll2^{-b^2}$.
+Pass to any limiting law to sum these bounds against
+$2^{as}$ or $2^{av}$ and complete squares. The
+corresponding expectations converge along such a
+subsequence, since the same product estimates of
+fixed order $a+1$ give uniform integrability.
+This proves \eqref{binarytail} and \eqref{quadtail}
+with absolute implied constants.
+
+The following cutoff procedure uses the spacing of
+the possible observations. In the first regime let
+$z_i=2^{\epsilon+2i}$, where $\epsilon\in\{0,1\}$
+is the fixed parity of $s$. In the second let
+$z_i=(-2)^i$. The possible $Z$ are $z_i$ with $i\ge0$.
+For $b<K$ let $Q_{b,K}$ be the polynomial of degree at
+most $K$ taking value one at $z_0,\ldots,z_b$ and zero
+at $z_{b+1},\ldots,z_K$. For fixed $b$ and every fixed
+positive integer $a$, in the respective regimes,
+\begin{align}
+ \lim_{K\to\infty}\limsup_{X\to\infty}
+     \EE\big[2^{as}|Q_{b,K}(Z)-\one_{Z\in\{z_0,\ldots,z_b\}}|\big]
+                                                &=0,\label{cut1}\\
+ \lim_{K\to\infty}\limsup_{X\to\infty}
+     \EE\big[2^{av}|Q_{b,K}(Z)-\one_{Z\in\{z_0,\ldots,z_b\}}|\big]
+                                                &=0.\label{cut2}
+\end{align}
+At later nodes Lagrange interpolation gives the bounds
+$O_b(2^{Ks-K(K+1)})$ or $O_b(2^{Kv-K(K+1)/2})$.
+For each of the first $b+1$ nodes the denominator
+product is bounded below by a constant times the
+product of the later node magnitudes, and the numerator
+by a constant times $|Z|^K$, by geometric spacing.
+Insert \eqref{binarytail} or \eqref{quadtail}, giving
+an exponent $-K^2/2+O_{a,b}(K)$ or
+$-K^2/4+O_{a,b}(K)$. The signed sum in \eqref{gauss} preserves
+the strict saving in the second regime by halving
+the exponent in the size of each node.
+
+On the first $b+1$ nodes there is a fixed bound on $s$,
+also in the second regime by $s\le2v+c$. Hence $L_j$
+lies in a fixed finite set of positive integers there.
+Choose a fixed polynomial $P_b$ agreeing with $t^{-2}$
+on this set. Use $P_b(L_j)Q_{b,K}(Z)$ for $P$ in
+\eqref{tilt} and take $K$ to infinity after $X$.
+The cost of replacing $Q_{b,K}$ by the cutoff indicator
+tends to zero by \eqref{cut1} or \eqref{cut2}, since
+$|T|\le2^{2s}$ and $L_j\le2^{(j-2)s}$. We obtain
+$\EE[T\one_{Z\in\{z_0,\ldots,z_b\}}]=o(1)$.
+Finally the same moment bounds make the omitted
+part arbitrarily small for large $b$. This proves
+the proposition.
+\end{proof}
+
+
+\section{Completion of the proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The first paired count has a bound independent even
+of the two rank regimes:
+\[
+                \limsup_{X\to\infty}\EE T_2(s_2)\ll1
+\]
+on any sequence of boxes, with absolute implied constant.
+Indeed take $b=2$ in the proof of Lemma~\ref{moments},
+where \eqref{difference} is bounded absolutely from
+above without further hypotheses. At every step
+$2\le j\le k$ a pair surviving to $S_{j+1}$ has
+$\beta_j(x,y)=0$. Thus Proposition~\ref{halve} gives
+\[
+        \EE T_2(s_{j+1})\le\tfrac12\EE T_2(s_j)+o(1).
+\]
+Consequently the probability that $s_{k+1}\ge2$
+is $O(2^{-k})+o(1)$, with absolute leading constant
+since $T_2(2)=6$. The inequality is uniform in the
+boxes. Reinstate the omitted samples, take $X$ to
+infinity, then $\delta$ to zero, and finally $k$ to
+infinity. This proves $\Prob(s_\infty\ge2)=o_C(1)$.
+All the $s_j$ including $s_\infty$ have the same
+parity by alternation.
+
+We check the parity distribution separately, without
+restricting to inert factors. Use the intervals of
+Section~\ref{boxes}, requesting just one prime coprime
+to $2N$ there, with no Frobenius restriction. The same
+counting argument leaves probability tending to one as
+$\delta\to0$ after $X$. Freeze all but the first such
+prime and the sign, writing $d=\epsilon u p$ with
+$u>0$ fixed. The curve $E^u$ still has conductor bounded
+by a fixed power of $X$, since a twist away from its
+prime divisors preserves the local conductor exponent
+and at a new odd good prime the ramified twist has
+exponent two, with a fixed bound at two.
+The argument in \cite[Section 2]{prime} applies to
+$E^u$: keeping the finite square classes of $\epsilon p$
+at two and all bad primes fixed, switching the sign of
+$d$ gives opposite parities. In detail the real Kummer
+intersection changes the parity for positive discriminant,
+and changing the sign of the permutation of Frobenius
+at $p$ does so for negative discriminant. These two effects
+are complementary. We can fix finite classes at every
+prime of $2Nu$. They have the same distribution for both
+signs up to $o(1)$ by Section~\ref{boxes}, since
+multiplication by $-1$ permutes the unit classes. Thus
+the two parities have limiting probability one half.
+This proves the two asserted proportions. Applying
+\cite{bsd} at two gives the remaining statements.
+\end{proof}
+
+\section{Uniform moments from products of moving primes}\label{allmom}
+
+The density argument used a fixed number of inert factors.
+For moments it is essential to control the twists outside
+those boxes as well. We use a different partition and vary
+many prime factors together. There will be no condition on
+their splitting types.
+
+\begin{theorem}\label{mom}
+For every fixed $C,b>0$, uniformly under $N\le X^C$,
+\[
+                     \EE_d 2^{b s_2(d)}\ll_{C,b}1 .
+\]
+Consequently the $o(1)$-probability exceptions in
+Theorem~\ref{main} have $o(1)$ mass even weighted by
+$2^{b s_2(d)}$. For every fixed $J>0$,
+\[
+         \EE_d\big(\operatorname{rank}E^d(\Q)\big)^J
+                        =\tfrac12+o_{C,J}(1).
+\]
+The same holds for moments of the $2^\infty$-Selmer corank.
+\end{theorem}
+
+We first prove a uniform averaging estimate on products
+of primes. Throughout this section $\mathcal A$ for a
+space $S$ has the meaning in Section~\ref{first}. For a
+uniform $F\in\mathcal A$ one has
+\begin{equation}\label{uniformhom}
+                  \EE |\rad F|^b \ll_b 1
+\end{equation}
+for each fixed positive integer $b$, for every such
+space $S$. Indeed \eqref{difference} is bounded above
+in terms of the tuple length alone, so the counting proof
+gives all fixed independent tuple moments in the uniform
+law without any parameter restrictions. For $S_3$ the
+same follows from the direct count. Use
+$2^{bs}\ll_b 1+T_b(s)$ to get \eqref{uniformhom}.
+
+Put $L=\log X$, $Y=L^{200}$. Use bins of primes
+\[
+                  H/(1+L^{-2})<p\le H
+\]
+partitioning the range above $Y$ up to the first
+upper endpoint at least $X$, always excluding divisors
+of $2N$. Select occupied bins for $d$ from largest
+downwards, taking \emph{all} their prime factors until
+the product of the corresponding upper endpoints with
+multiplicity reaches $X^{1/2}$. The procedure may fail
+to reach this product. On success let the total number
+of selected primes be $\ell$ and write
+\[
+                       d=d_* p_1\cdots p_\ell .
+\]
+Freeze $d_*$ and the selected bins with their
+multiplicities. We also allow the resulting products
+to run slightly past $X$: include the whole box if
+$|d_*|$ times all the selected upper endpoints is at
+most $2X$. Every original success is included for large
+$X$ since $\ell\le\log X/\log Y$ there. Require the
+same selection rule, determined by the bin data and
+$d_*$, in these enlarged boxes. Thus their elements
+are distinct as signed integers over all boxes and
+each has $|d|\le2X$. Within a box the choices amount
+to independent uniform subsets of the eligible primes
+of each bin with their specified cardinalities.
+
+\begin{lemma}\label{product}
+On every enlarged box, for each fixed positive integer $b$,
+\[
+                       \EE 2^{b s_2(d)}\ll_b 2^{4b\ell}
+\]
+for $X$ sufficiently large in terms of $C,b$.
+\end{lemma}
+\begin{proof}
+Use the joint square classes of $p_1\cdots p_\ell$
+at $2Nd_*$ as profile, without fixing the classes of
+the individual primes. For one profile let $S$ be
+the group defined by the Kummer conditions of its
+twist at those places and infinity and the unramified
+conditions elsewhere. Its dimension $r$ satisfies
+\eqref{small} as before. Put
+\[
+ U(d)=\ker\left(S\to\bigoplus_{p\mid d/d_*}
+                                M/(\mathrm{Frob}_p-1)M\right),
+        \qquad F_d=\beta_1(d)|_{U(d)} .
+\]
+Then $U(d)\subseteq S_1(d)$ and its codimension in
+each of $S$ and $S_1(d)$ is at most $2\ell$. Indeed
+at each selected prime the unramified and the actual
+ramified conditions are transverse and each has dimension
+at most two. Thus $s_2(d)\le\dim\rad F_d+2\ell$.
+
+For ordered lists $\mathbf x,\mathbf y$ of $b$ elements
+of $S$ write $\lambda(F)=\sum_i F(x_i,y_i)$. With
+$U=U(d)$ the identity
+\[
+  |\rad F_d|^b=
+           |U|^{-b}\sum_{\mathbf x,\mathbf y\in U^b}
+                               (-1)^{\lambda(F_d)}
+\]
+follows by orthogonality. The sum is nonnegative.
+We can therefore bound the factor in front by
+$2^{2\ell b}|S|^{-b}$ before averaging. For pairs of
+lists with $\lambda$ annihilating $\mathcal A$ bound
+the sign by one and omit the restrictions to $U$.
+Their total number divided by $|S|^b$ is exactly
+\eqref{uniformhom}, by averaging the same identity
+on $S$ over uniform $F\in\mathcal A$.
+This contributes $O_b(1)$ before the factor $2^{2\ell b}$
+even on summing over profiles, retaining their probabilities.
+
+For the other tests include both the profile indicator
+and the requirement that all classes in the two lists
+localize to zero at every selected prime. The resulting
+signed expectation is $O_b(X^{-1/6})$ for each choice.
+To prove this, choose representatives and a single
+cochain $\gamma$ as in Lemma~\ref{affine}, unramified
+outside $2Nd_*$. For an element $g$ at which all these
+classes vanish on restriction to the cyclic group,
+put
+\[
+       \psi(g)=\gamma(g)+\sum_i \langle P_i,y_i(g)\rangle,
+                  \qquad (g-1)P_i=x_i(g).
+\]
+As in \cite[Section 3]{prime}, the expression is independent
+of the $P_i$ and conjugation invariant. Define $f(p)$
+to be $(-1)^{\psi(\mathrm{Frob}_p)}$ when all the required
+localizations vanish and zero otherwise.
+On the fixed profile the tested sign with the localization
+indicator equals
+\[
+                          \pm\prod_{i=1}^\ell f(p_i)
+\]
+with one constant sign. Indeed compare any two admissible
+products as in \cite[Lemma 3.1]{prime}. The twisting
+character between them is trivial at the fixed places,
+and each prime occurring in just one product contributes
+the indicated $\psi$. At a prime common to both products
+the classes are locally coboundaries and the switch is
+unramified, giving zero by the identical local computation
+with an unramified first factor. This also proves the
+claim if no admissible products occur, by taking either
+sign.
+
+Expand the profile indicator as an average of quadratic
+characters of the product with signs. Thus it suffices
+to bound the average of the product of $f(p)\xi(p)$
+for any one such character $\xi$. In every selected bin
+the prime sum of $f(p)\xi(p)$ is
+\begin{equation}\label{shortbin}
+                       O_{b,C}(\sqrt H\, L^3).
+\end{equation}
+Indeed the field recording the action on $M$, just
+these $2b$ cocycles, $\gamma$ and $\xi$ has bounded
+degree in terms of $b$ only. It is unramified outside
+$2Nd_*$, with logarithmic discriminant $O_{b,C}(L)$.
+The commutator calculation \eqref{generator} supplies
+a pure central involution since the test is nonzero
+on $\mathcal A$. This bit survives $\xi$ and preserves
+the localization tests, so the group mean is zero.
+Use effective Chebotarev as above, allowing also for
+the excluded divisors of $2Nd_*$. In particular we
+have avoided charging the entire field of $S$ to
+each short bin.
+
+There are $Q\gg H/L^3$ eligible primes in such a bin
+by the same prime estimate. For $a$ draws from this bin,
+sum over ordered distinct primes. The distinctness
+indicator expands over permutations of $a$ letters,
+with their signs, requiring the variables along each
+cycle to be equal. Indeed for any equality pattern the
+sum of signs on its stabilizer is zero except when all
+entries are distinct. For singleton cycles use
+\eqref{shortbin}, and for a cycle of length $j\ge2$
+use $Q\le H^{j/2}$. Thus the absolute sum is at most
+$a!(C_{b,C}L^3\sqrt H)^a$. The product over bins of
+the counts of ordered distinct tuples is at least
+half the product of the corresponding $Q^a$ for
+large $X$, since $\ell\le\log(2X)/\log Y$ and
+$Q\gg L^{197}$. On dividing, the absolute average is
+bounded by
+\[
+       2\ell!\,(C'_{b,C}L^6)^\ell X^{-1/4}
+                           \ll_{b,C} X^{-1/6}.
+\]
+Here we used the product of the upper endpoints and
+$\ell\le (1+o(1))L/(200\log L)$.
+This proves the signed estimate. All profiles and
+lists combined have cardinality $X^{o(1)}$ by
+\eqref{small}. Hence their errors are negligible.
+Restoring the two factors of $2^{2\ell b}$ proves
+the lemma.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{mom}]
+For a prime set $\mathcal D$ put
+$P_\mathcal D(d)=\prod_{p\mid d,\ p\in\mathcal D}p$.
+Counting multiples after expanding the product gives
+for every $z>0$
+\begin{equation}\label{rankin}
+ \frac1{2X}\sum_{1\le d\le2X}P_\mathcal D(d)^z
+                  \le\prod_{p\in\mathcal D}
+                          \left(1+\frac{p^z-1}{p}\right).
+\end{equation}
+Take first $\mathcal D$ to consist of primes up to $Y$
+and all divisors of $2N$, with $z=1/400$.
+The logarithm of the product is $O_C(\sqrt L+1)$
+by summing $p^{-1+z}$ over integers up to $Y$ and
+bounding the contribution of larger prime divisors
+by $O_C(LY^{-1+z})$. If the bin selection fails and
+$|d|>X^{3/4}$, then $P_\mathcal D(d)>X^{1/4}$.
+These failures and the smaller integers have power-small
+probability by \eqref{rankin}. Their weighted contribution
+tends to zero since $2^{bs_2(d)}=X^{o(1)}$ uniformly
+by \cite[Section 5]{ram} on the full ramification
+support $2Nd$.
+
+On successful enlarged boxes we claim that, counting
+distinct integers up to $2X$, the proportion with
+$\ell>t$ is $O_{A,C}(\exp(-At))$ for every fixed
+$A>0$. Take integers $3\le t\le\log(2X)/\log Y$
+and put $Z=X^{2/t}$. The last selected upper endpoint
+is at most $Z$ if $\ell>t$, for otherwise the product
+of the selected primes alone would exceed $2X$.
+All eligible prime factors greater than $Z$ therefore
+occur in preceding bins, whose upper endpoint product
+is less than $X^{1/2}$. Unless $|d|\le X^{3/4}$,
+the product of factors up to $Z$ together with those
+supported on $2N$ exceeds $X^{1/4}$. Apply
+\eqref{rankin} with this set and $z=4At/L$.
+The product on the right is $O_{A,C}(1)$: for
+$p\le Z$ use $p^z-1\ll_A z\log p$ and
+$\sum_{p\le Z}(\log p)/p\ll\log Z$. For larger
+divisors of $2N$ use $Z\ge Y$, $z\le1/2$ for large
+$X$, and the bound $O_C(LY^{-1/2})$ on the sum
+of $p^{-1+z}$. This proves the tail estimate,
+including the smaller integers since $t=o(L)$.
+
+All fixed exponential moments of $\ell$ on these
+boxes are thus bounded. Lemma~\ref{product}, positivity
+when using the enlarged cutoff, and the positive density
+of squarefree integers prove the first assertion for
+integer $b$, hence for all $b>0$. Apply Cauchy--Schwarz
+to the exceptional set of Theorem~\ref{main} with a
+doubled exponent. Finally the algebraic rank is at
+most $s_\infty\le s_2$ by Kummer theory, so the two
+moment assertions follow.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{smith1} A. Smith,
+\href{https://arxiv.org/abs/2207.05674}{The distribution
+of $\ell^\infty$-Selmer groups in degree $\ell$ twist
+families I}.
+\bibitem{smith2} A. Smith,
+\href{https://arxiv.org/abs/2207.05143}{The distribution
+of $\ell^\infty$-Selmer groups in degree $\ell$ twist
+families II}.
+\bibitem{smith3} A. Smith,
+\href{https://arxiv.org/abs/2503.17619}{The Birch and
+Swinnerton-Dyer conjecture implies Goldfeld's conjecture}.
+\bibitem{nsw} J. Neukirch, A. Schmidt and K. Wingberg,
+\emph{Cohomology of Number Fields}, second edition,
+Springer, 2008.
+\bibitem{lo} J. Lagarias and A. Odlyzko,
+\emph{Effective versions of the Chebotarev density
+theorem}, Algebraic Number Fields (1977), 409--464.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{bsd} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}
+{Exact Birch--Swinnerton-Dyer formula from low Selmer
+corank}, 7 October 2026.
+\bibitem{vojta} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026.
+\bibitem{ram} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/field-counts/ramification.pdf}
+{How many number fields can share a set of ramified primes?}
+\bibitem{tower} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/tower.pdf}
+{One matrix for a cube of twists}.
+\bibitem{prime} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/prime-twists.pdf}
+{Small prime twists of every elliptic curve without rational two-torsion}.
+\end{thebibliography}
+\end{document}
+

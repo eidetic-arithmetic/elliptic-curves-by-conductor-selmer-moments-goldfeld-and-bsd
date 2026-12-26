@@ -1,0 +1,612 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\title{Uniform polynomial contact estimates from truncated Vojta\\
+\large Short intervals, moving coefficients and the multivariate power-free sieve}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Applying the effective truncated Vojta theorem of OpenAI to a
+configuration of nearby points, we bound the product of the local
+precisions required to evaluate a polynomial. In one variable
+the large values obey a spacing law uniform in all coefficients of
+polynomial size, including singular and reducible specializations.
+A prescribed set of primes of polynomial product can be charged
+at full precision. In several variables we use this freedom on the
+discriminant of a moving line section. For reduced polynomials
+of bounded degree with coefficients of polynomial size we obtain
+a power-free sieve with error $O_\epsilon(B^{-1+1/k+\epsilon})$
+in boxes of side $B$. The estimate is in total variation on an
+entire record of prime powers and applies simultaneously to varying
+polynomials with a reduced product. No estimate uniform in degree
+is asserted.
+\end{abstract}
+
+\section{The local quantity}
+
+Throughout $B\ge2$. Bounds are uniform for fixed dimension, degree
+bound $d$, height exponent $C$ and $\epsilon>0$. Integral points
+and coefficients in a polynomial range have absolute values at
+most $B^C$. We may increase this exponent by a fixed amount.
+All logarithms are natural. The global arithmetic input is
+\cite[Theorem A]{vojta}. We explain the uniformity argument in
+detail because applying that theorem separately to each polynomial
+would give no such uniformity.
+
+Write $v_p(p)=1$, $v_p(0)=\infty$. Let $F$ be a nonzero integral
+polynomial in $D$ variables and $x$ integral with $F(x)\ne0$.
+For $\ell\ge0$ put
+\[
+  r_p(x,\ell)=\min_{\alpha} v_p\big([Z^\alpha]F(x+p^\ell Z)\big).
+\]
+It depends only on $x\bmod p^\ell$ by integral translation in $Z$.
+The last depth of change $a_p(F,x)$ is the least $\ell\ge0$ at
+which $r_p(x,\ell)=v_p F(x)$. In fact the minimum strictly
+increases at each step until this happens, since all nonconstant
+coefficients then gain at least one. Thus
+\begin{equation}\label{depth}
+   a_p(F,x)=\max\left(0,\ \max_{1\le|\alpha|\le d}
+     \left\lceil\frac{v_p F(x)-v_p [Z^\alpha]F(x+Z)}
+                             {|\alpha|}\right\rceil\right)
+               \le v_p F(x)
+\end{equation}
+where zero coefficients may be omitted. Scalar content has no
+effect. This is the single-polynomial form of the precision
+in \cite{boxes}.
+
+For a finite prime set $S$ define
+\begin{equation}\label{cost}
+ L_S(F,x)=\prod_{p\in S}p^{a_p(F,x)}
+                   \prod_{p\notin S}p^{(a_p(F,x)-1)_+}.
+\end{equation}
+
+\begin{theorem}[Uniform spacing]\label{spacing}
+Let $F\in\Z[t]$ be any nonzero polynomial of degree at most $d$
+in the stated coefficient range. Suppose $\prod_{p\in S}p\le B^C$.
+In every interval of length $H\ge1$ there are at most
+$O_{d,C,\epsilon}(1)$ integers $t$ in the stated range with
+\[
+                  F(t)\ne0,\qquad L_S(F,t)>H B^\epsilon .
+\]
+In particular the count with $L_S(F,t)\ge T$ in an interval of
+length $B$ is $O_{d,C,\epsilon}(1+B^{1+\epsilon}/T)$ for $T\ge1$.
+\end{theorem}
+
+For a separable monic polynomial and $p\nmid\disc F$ the depth
+at $p$ equals $v_p F(t)$. For $F=(t-b)^d$ it equals $v_p(t-b)$.
+The second example illustrates why taking the raw valuation in
+Theorem \ref{spacing} would be false. For $F=t$ and $S$ containing
+a single prime, counting multiples of powers of that prime exhibits
+the $B/T$ scale. We give the multivariate application below.
+
+\section{Many shifts and a single contact count}
+
+It suffices to prove Theorem \ref{spacing} for polynomials of a
+fixed positive exact degree $e\le d$. Treat the coefficient vector
+$\theta$ as a point of the open subset of $\A^{e+1}$ where the
+leading coefficient does not vanish. We work over $\Q$. By
+Noetherian induction we may prove the result for the coefficient
+points on a nonempty open subset of any fixed irreducible locally
+closed subvariety $U$ of this space. Indeed the complement is
+then handled on its finitely many smaller components. This is
+induction on coefficient space, independently of $B,H,S$.
+
+Shrink $U$ so it is smooth, admitting a smooth projective
+compactification $M$. Choose nonzero rational functions
+$z_1,\ldots,z_m$ on $M$, $m=\dim M$, such that
+$\omega=\bigwedge_j \dd z_j/z_j$ is nonzero. Use $1$ for $m=0$.
+Shrink so that these functions have no zeros or poles on $U$ and
+the form is regular and nonvanishing there. For any fixed ample
+height $h_M$ on $M$,
+\begin{equation}\label{base}
+                         h_M(\theta)\ll_{U,C}\log B .
+\end{equation}
+This follows by expressing the projective coordinates of the
+embedding as rational functions of the coefficients on a smaller
+dense open. In particular the height of any fixed effective
+divisor on $M$ off its support is bounded above by this order,
+by comparison with a large ample multiple.
+
+Fix an integer $n\ge2$, to be chosen large after $M$ and
+$\omega$. Put
+\[
+    Y=M\times\PP^1\times\PP^{n-1},\qquad
+    t_1=t,\quad t_i=t+h_i\quad(2\le i\le n)
+\]
+on the affine part of the last two factors. Define the polynomials
+$F^{[j]}$ by $F(t+u)=\sum_{j=0}^e F^{[j]}(t)u^j$.
+Take a projective log resolution $\pi:X\to Y$ of the union
+of the divisors of the rational functions
+\[
+     z_l,\qquad F_\theta^{[j]}(t_i)
+                    \quad(1\le i\le n,\ 0\le j\le e)
+\]
+together with the boundary of $U\times\A^n$, including the
+inverse image of the support of $\divi\omega$ in the boundary.
+One may resolve the entire closed complement of the open on
+which these functions are nonzero and regular. Use the reduced
+normal crossings boundary $D_X$ on $X$, including the exceptional
+locus. The map is an isomorphism on the open just specified.
+Let $E=K_{X/Y}$ denote the effective relative canonical divisor
+given by the Jacobian.
+
+\begin{lemma}\label{local}
+There is a constant $C_0$ depending on the coefficient stratum,
+$d,C$ and the fixed base choices, independent of $n$, such that
+for integral parameters and $t_i$ in the stated range in this
+open, with lift $P$, one has
+\begin{equation}\label{low}
+  h_{E+D_X}(P)-N^{(1)}(D_X,P)
+       \ \ge\ \sum_{i=1}^n\log L_S(F_\theta,t_i)
+                     - C_0\log B-O_n(1).
+\end{equation}
+Here $N^{(1)}$ counts finite contacts with the reduced boundary,
+once per prime as in \cite{vojta}. The bounded error can depend
+on all choices including $n$ and the model.
+\end{lemma}
+\begin{proof}
+Use the rational volume form
+$\Omega=\omega\wedge\dd t_1\wedge\cdots\wedge\dd t_n$ on $Y$.
+In each slot independently keep $\dd t_i$ or replace it by
+$\dd\log F_\theta^{[j]}(t_i)$, $0\le j<e$, meaning the algebraic
+logarithmic differential. The new form is $c\Omega$ with
+\begin{equation}\label{log}
+                  c=\prod_{i\ {\rm replaced}}
+                     (j_i+1)\frac{F_\theta^{[j_i+1]}(t_i)}
+                                      {F_\theta^{[j_i]}(t_i)} .
+\end{equation}
+The wedge with $\omega$ kills every differential in base directions.
+In particular the number of different points used need not be
+bounded by any dimension of the coefficient stratum.
+
+Over $M\times\A^n$ the form $\pi^*(c\Omega)$ has at worst
+logarithmic poles on $D_X$. Indeed the pullbacks of the functions
+used in logarithmic differentials are locally monomials in
+boundary coordinates times units, and the other factors
+$\dd t_i$ are regular. Hence, with $D_\infty$ the sum of the
+two hyperplanes at infinity of the last factors, the divisor
+\[
+           E+D_X+\pi^*\divi_Y\Omega+\divi_X(c\circ\pi)
+                                 +A_n\pi^*D_\infty
+\]
+is effective for some $A_n$ valid for all the finitely many choices.
+Here $\divi_Y\Omega$ is the pullback of $\divi_M\omega$ plus
+divisors at infinity, by the unit determinant change of variables.
+
+At every finite prime $p$ use local Weil functions, normalized
+with $\log p$. The terms at infinity on $Y$ give zero at integral
+$t,h_i$. Write $b_p$ for a local height of the positive part
+of $\divi_M\omega$, chosen nonnegative up to bounded model errors.
+By \eqref{base} one has
+$\sum_{p<\infty} b_p\le C'_0\log B+O(1)$ with $C'_0$ independent
+of $n$. The effective divisor inequality implies
+\begin{equation}\label{ell}
+      \lambda_{E+D_X,p}(P)\ \ge\
+                  -v_p(c)\log p-b_p-O_{n,p}(1).
+\end{equation}
+All local errors here and below vanish away from finitely many
+primes and their sum is $O_n(1)$. This also follows by extending
+the divisor relations to models away from those primes and using
+bounded comparison of local heights at the remaining ones. One
+may choose a different $c$ at each $p$.
+
+In each slot the best value of $-v_p$ of the corresponding factor
+of \eqref{log}, including the choice $1$, is at least
+$a_p(F_\theta,t_i)-v_p(e!)$. Indeed the largest successive drop
+of the integral valuations of $F^{[j]}$ is at least the ceiling
+of any average drop from $j=0$, by telescoping. Use
+\eqref{depth}. The integer factors in \eqref{log} therefore cost
+at most $n\log(e!)$ in total. At a prime with some positive depth,
+subtracting a truncated contact costs at most $\log p$ once.
+For $p\notin S$ this is covered by subtracting one from each
+positive depth in \eqref{cost}. For $p\in S$ charge it to
+$\sum_{p\in S}\log p\le C\log B$, just once across all slots.
+At primes where every depth is zero simply use effectivity of $E$
+and the ordinary local height of $D_X$ dominating truncated
+contact, up to the bounded model errors. At the real place use
+the lower bound for a local height of the effective $E+D_X$.
+This proves \eqref{low}.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem \ref{spacing}]
+Take the big line bundle on $X$ pulled back from the exterior
+product of a fixed ample bundle on $M$ and the hyperplane
+bundles of the last two factors of $Y$. Apply
+\cite[Theorem A]{vojta} to $X,D_X$ over $\Q$ with degree bound
+one and tolerance one. For points outside a proper closed
+exceptional set, using $K_X=\pi^*K_Y+E$ gives
+\[
+             h_{E+D_X}(P)-N^{(1)}(D_X,P)
+       \le -h_{K_Y}(\pi P)+h_A(P)+O_n(1) .
+\]
+There is no variable discriminant term. The right side for
+$t_i$ in one interval of length $H\ge1$ is bounded by
+\[
+                      n\log H+C_1\log B+O_n(1),
+\]
+since the canonical degree on $\PP^{n-1}$ is $-n$,
+$|h_i|\le H$, and $|t|,|h_i|\le 2B^C$. The other canonical
+terms and the ample height use \eqref{base}. In particular
+$C_1$ does not grow with $n$. Combining with Lemma \ref{local}
+gives
+\begin{equation}\label{average}
+       \sum_i\log L_S(F_\theta,t_i)
+            \le n\log H+(C_0+C_1)\log B+O_n(1).
+\end{equation}
+Fix $n$ with $n\epsilon>C_0+C_1+1$.
+
+The image of the exceptional set together with the omitted
+boundary is contained in a proper closed subset of $Y$. Over
+a smaller affine open of $U$, in coordinates $t_1,\ldots,t_n$
+this subset lies in the zero set of a polynomial not identically
+zero over the function field. Shrink $U$ by requiring one nonzero
+coefficient to remain nonzero. The degrees in the slots are
+bounded by a fixed $D_0$. For each parameter in this open, any
+set of more than $D_0$ distinct integers has an $n$-fold Cartesian
+power escaping that zero set, by univariate interpolation in each
+coordinate. If all these integers violated the asserted spacing
+bound, \eqref{average} would fail for the escaping tuple for
+large $B$. Bounded $B$ is harmless by the polynomial range.
+Noetherian induction now finishes the spacing assertion, even
+for specializations with persistent repeated factors. For the
+tail partition the interval into pieces of length
+$T/(2B^\epsilon)$ if this is at least one, and otherwise use the
+trivial bound.
+\end{proof}
+
+The same proof applies to the maximum of the depths of any fixed
+number of polynomials with simultaneous nonzero values. Include
+all the relevant derivatives in the boundary and choose a
+polynomial independently in every slot at every prime. Alternatively
+the depth of a product equals the maximum of the individual depths
+by multiplicativity of Gauss norms at every radius.
+
+
+\section{Controlling all directions by a few lines}
+
+Now $F\in\Z[x_1,\ldots,x_D]$ has positive degree at most $d$ and
+is reduced over $\Q$, meaning it has no repeated nonconstant
+irreducible factor. Its coefficients and the points under
+consideration are in a polynomial range. Fix $k\ge2$. For $F(x)\ne0$
+define
+\begin{align}
+ b_p(x)&=a_p(F,x)\1_{\{p^k\mid F(x)\}},&
+ M_k(x)&=\prod_p p^{b_p(x)},\qquad \gamma=1-1/k. \label{mod}
+\end{align}
+At a good smooth contact one has
+$b_p(x)=v_p F(x)$ if this valuation is at least $k$, and zero
+otherwise. At a singular contact the smaller depth in \eqref{mod}
+suffices to record the valuation by successive tests. We allow
+arbitrary nonzero content.
+
+\begin{theorem}\label{tails}
+For any box of $B$ consecutive integers in each coordinate in the
+stated range, with $x$ uniform there, one has uniformly for $T\ge1$
+\[
+      \Prob[F(x)\ne0,\ M_k(x)\ge T]
+                \ll_\epsilon B^\epsilon(B^{-1}+T^{-\gamma}).
+\]
+For $X$ uniform in $\widehat\Z^D$ the record modulus is finite
+almost surely and for every $0<\eta<\gamma$,
+\[
+                     \E M_k(X)^{\gamma-\eta}\ll_{\epsilon,\eta}
+                                                 B^\epsilon .
+\]
+The constants can also depend on the fixed parameters $D,d,C,k$.
+\end{theorem}
+
+Here and below for profinite inputs divisibility and the local
+depth are read at the corresponding component. We prove both
+bounds, keeping track of primes of bad reduction.
+
+\begin{lemma}\label{dirs}
+For each fixed $\delta>0$ there is a finite choice of integral
+directions $v$ with first coordinate one such that at every integer
+$x$ in the box with $F(x)\ne0$ some direction has
+\begin{equation}\label{loss}
+   \sum_p\big(a_p(F,x)-a_p(F(x+tv),0)\big)\log p
+                                 \le\delta\log B+O_\delta(1).
+\end{equation}
+All directions may have bounded size independently of $B,F$.
+For each individual prime and $x\in\Z_p^D$ with $F(x)\ne0$,
+one of the same directions has no loss except at a fixed finite
+set of primes, where the loss is bounded by a constant.
+\end{lemma}
+\begin{proof}
+This is a finite-direction variant of \cite[Section 3]{boxes}.
+For $D=1$ use $v=1$. Otherwise take
+$v=(1,h,h^m,\ldots,h^{m^{D-2}})$ with $m>d$ fixed and
+$1\le h\le N$, $N$ a sufficiently large fixed integer.
+For $a=a_p(F,x)>0$ choose in \eqref{depth} an attaining degree
+$j$ and within it a coefficient of smallest valuation $u$. Evaluate
+the degree $j$ part of $F(x+Z)$ divided by $p^u$ on $v$.
+This is a polynomial $Q(h)$ of bounded degree $L$ with a unit
+coefficient over $\Z_p$, by homogeneity and distinct exponents.
+The loss in \eqref{loss} at $p$ before multiplication by $\log p$
+is nonnegative and bounded by $\min(a,v_p Q(h))$.
+
+For $p>N>L$ this is zero at all but $L$ choices of $h$.
+For $p\le N$ it is at most $C_{p,N}$ at all but $L$ choices,
+by interpolation on any $L+1$ of the integers using the maximum
+valuation of the finitely many Vandermonde determinants. Averaging
+over $h$ bounds the left side of \eqref{loss} on average by
+$(L/N)\log |F(x)|+O_N(1)$. Choose $N$ using
+$\log|F(x)|\ll_{C,D,d}\log B$. The same interpolation argument
+at an individual prime gives the last assertion.
+\end{proof}
+
+\begin{proof}[Integer bound of Theorem \ref{tails}]
+For each of the finite directions use integral coordinates
+$x=(t,y+t v')$ where $v=(1,v')$ and write $P_y(t)=F(t,y+t v')$.
+Its coefficients for fixed integer $y$ satisfy a polynomial bound.
+If its generic degree in $t$ is zero there is no depth on that
+line away from zeros. Otherwise its leading coefficient and the
+resultant with its derivative have nonzero product $R(y)$.
+Indeed the factors of $F$ depending just on $y$ become units
+over $\Q(y)$ and the positive-degree factors are separable and
+distinct by Gauss's lemma. This integral $R$ has bounded degree
+and coefficients of polynomial size. The fibers $R(y)=0$ account
+for $O(B^{D-1})$ points by polynomial zero counting, since the
+new coordinates vary in boxes of side $O(B)$, possibly translated.
+For $D=1$ the resultant is a nonzero constant.
+
+For each remaining $y$ take $S_y$ to consist of all primes dividing
+$R(y)$, of product at most $B^{C'}$ with a fixed $C'$.
+In the degree-zero case we may instead take the prime divisors
+of the nonzero constant on the line. At any prime outside $S_y$
+with $p^k\mid P_y(t)$ the derivative is a unit, so the line depth
+is $v_pP_y(t)\ge k$. Thus the line charge in \eqref{cost} is
+at least $\gamma$ times that depth. At the primes of $S_y$ the
+charge is the entire line depth, including singular contacts.
+By Lemma \ref{dirs} the direction chosen for $x$ therefore satisfies
+\[
+                 \log L_{S_y}(P_y,t)
+                     \ge \gamma\log M_k(x)-\delta\log B-O_\delta(1)
+\]
+unless in an exceptional fiber already counted. For each line
+apply Theorem \ref{spacing} in the $t$ interval of length $B$,
+using tolerance $\delta$. Sum over $O(B^{D-1})$ lines and the
+fixed list of directions and choose $2\delta\le\epsilon$.
+\end{proof}
+
+\begin{proof}[Profinite bound of Theorem \ref{tails}]
+First, for any nonzero polynomial $P\in\Z_p[t]$ of degree at
+most $d$,
+\[
+             \Prob_{t\in\Z_p}[a_p(P,t)\ge b]\le d p^{-b}
+                           \qquad (b\ge1).
+\]
+Indeed on the disk $t+p^{b-1}\Z_p$ the Gauss valuation is strictly
+less than $v_p P(t)$ exactly when at least one algebraic root is
+at distance of valuation strictly greater than $b-1$. This follows
+by factoring over an algebraic closure and multiplying the Gauss
+norms of the linear factors. All rational $p$-adic points in such
+a ball belong to one class modulo $p^b$, by the ultrametric
+inequality and integral valuations on the ground field.
+
+Use the individual-prime conclusion of Lemma \ref{dirs} and slice
+in the same integral coordinates, now under Haar probability.
+It follows that uniformly at every prime,
+\begin{equation}\label{one}
+                     \Prob[a_p(F,X)\ge b]\ll p^{-b}.
+\end{equation}
+At the fixed small primes absorb the bounded loss into the
+constant. The exceptional fibers where the polynomial is identically
+zero have Haar measure zero by polynomial zero counting. Declare
+bad the fixed small primes and the primes dividing the content
+of any of the nonzero $R$ above. Their product is at most
+$B^{C''}$ for fixed $C''$, increasing the exponent if necessary.
+Outside these primes one also has
+\begin{equation}\label{sing}
+      \Prob[a_p(F,X)\ge b,\ p\mid F(X),\
+                     \nabla F(X)\equiv0\bmod p]\ll p^{-1-b}.
+\end{equation}
+Indeed a direction witnessing depth at least $b$ has positive
+generic degree, and the indicated event forces $p\mid R(y)$
+since the directional derivative vanishes. There are proportion
+$O(1/p)$ such $y$ by polynomial zero counting modulo $p$.
+For each use the line bound. Sum over the finite directions.
+
+For a good prime the contribution to the local expectation
+of $p^{(\gamma-\eta)b_p}$ beyond one is bounded by
+\[
+ C\sum_{a\ge k}p^{-a(1/k+\eta)}
+       +C\sum_{1\le a<k}p^{-1-a(1/k+\eta)}.
+\]
+Indeed $0<a_p<k$ at a $k$-fold contact requires a vanishing
+gradient by \eqref{depth}. These bounds are summable over good
+primes. At bad primes \eqref{one} suffices to bound the factor
+by a fixed constant. A product of distinct primes at most $B^{C''}$
+has $O_{C''}(\log B/\log\log(3B))$ factors, by comparison with
+a factorial. Independence and monotone convergence give the
+asserted moment bound.
+\end{proof}
+
+
+\section{All repeated factors with their residue data}
+
+Let $\mathcal H_k(x)$ give for each $p^k\mid F(x)$ its exact
+valuation $v_p F(x)$, the successive values $r_p(x,j)$ up to
+$a_p(F,x)$, and $x\bmod p^{a_p(F,x)}$. The initial $r_p(x,0)$
+are the fixed content valuations. Include one separate symbol
+for $F(x)=0$. For $X$ profinite the record is finite almost
+surely by Theorem \ref{tails} and the content bound. For example,
+from the record for a product one also obtains all valuations
+of its factors at the recorded primes. Indeed the Gauss valuation
+of the product is the sum of the Gauss valuations of the factors.
+As soon as it stabilizes they all stabilize, and the residues at
+that precision determine their values.
+
+\begin{theorem}\label{tv}
+Under the hypotheses of Theorem \ref{tails} one has
+\begin{equation}\label{tvbound}
+ \left|\E h(\mathcal H_k(x),u(x))
+                -\E h(\mathcal H_k(X),U)\right|
+                    \ll_\epsilon B^{-1+1/k+\epsilon}.
+\end{equation}
+Here $u(x)$ is the coordinate in $[0,1]^D$ obtained by subtracting
+the lower vertex of the integer box and dividing by $B$, and $U$
+is uniform on that cube, independent of $X$. The test is arbitrary
+on records and has absolute value and Lipschitz constant in the
+real argument bounded by one. In particular this gives total
+variation on the complete discrete record. The same assertion
+holds for bounds $\tau(M_k)^A$ on both quantities, for any fixed
+$A\ge0$, with bound one at the failure symbol. Here $\tau$ denotes
+the number of positive divisors.
+\end{theorem}
+
+\begin{proof}
+It suffices to bound a test vanishing at failure, since the
+proportion of polynomial zeros in the box is $O_d(1/B)$ by
+induction in the variables. Define the record at finite precision
+$\ell$ at a prime as follows. Use the empty local entry if
+$r_p(x,\ell)<k$. Otherwise give this latest valuation, together
+with the history and residue up to the last actual change through
+level $\ell$, using depth zero in the absence of a change. These
+entries depend only on the input modulo $p^\ell$. At all but
+finitely many primes the initial record is empty. One can define
+the test on any partial records not extendible to full inputs by
+zero, retaining the bounds with the modulus of the supplied data.
+
+For each $n\ge1$ apply the product of the differences between
+precision $b$ and $b-1$ at $p^b\parallel n$, with baseline precision
+zero elsewhere. Denote the resulting test by $D_n$. For $n=1$
+take the baseline. This is a function on the residue grid modulo
+$n$ and the real argument. It vanishes unless
+\begin{equation}\label{support}
+     r_p(x,b)>r_p(x,b-1),\quad r_p(x,b)\ge k
+                                 \qquad(p^b\parallel n).
+\end{equation}
+On nonzero inputs this implies $n\mid M_k(x)$ and the same is
+true almost surely in the profinite experiment. On that support
+the bounds for the supremum and Lipschitz constant of $D_n$ are
+$2^{\#\{p:p\mid n\}}\tau(n)^A$ since each supplied modulus divides $n$ and there are at most $2^{\#\{p:p\mid n\}}$ terms. Telescoping in each prime gives
+the exact expansion $\sum_{n\ge1}D_n=h$ on every nonzero integer
+input and almost surely under Haar probability. Only finitely
+many terms are then nonzero.
+
+Truncate at $n\le B$. The sum of absolute values omitted on
+nonzero inputs is bounded by
+$\tau(M_k)^{A+2}\1_{\{M_k>B\}}$. For the integer experiment use
+$M_k\mid |F(x)|\le B^{C'}$ and the divisor bound
+$\tau(m)\ll_\delta m^\delta$ for every $\delta>0$.
+For the profinite experiment use the moment in Theorem \ref{tails}
+with arbitrarily small $\eta>0$. Both errors are
+$O_\epsilon(B^{-\gamma+\epsilon})$.
+
+There is a separate correction on the integer zero set because
+the truncated sum need not vanish there. At a zero with nonzero
+gradient choose a nonzero partial derivative value $g$. For
+$p\nmid g$ one has $r_p(x,b)=b$ for $b\ge1$. Thus \eqref{support}
+forces every such prime exponent in $n$ to be at least $k$.
+The number of eligible $n\le B$ is $O_\epsilon(B^{1/k+\epsilon})$.
+Indeed sum $n^{-1/k-\delta}$ over all eligible integers. The Euler
+product outside the prime divisors of $g$ converges and that over
+these divisors is at most $O_\delta(1)$ per prime. Use
+$0<|g|\le B^{C'}$ and the factorial bound on their number.
+At a singular zero use the trivial $B$ terms. There are
+$O_d(B^{D-2})$ such zeros for $D\ge2$ and none in one variable.
+For an elementary proof, choose a bounded integral direction
+with first coordinate one where the top homogeneous part of $F$
+is nonzero, by interpolation. On every line in this direction
+the polynomial has the same positive degree with constant leading
+coefficient. A singular zero forces the nonzero resultant from
+the proof of Theorem \ref{tails} to vanish at $y$. Count these
+$O_d(B^{D-2})$ transverse coordinates, then at most $d$ roots
+on each line. Together with the divisor bound for $n\le B$ these
+estimates give the claimed order for the correction at zeros.
+
+Finally in each residue class modulo $n\le B$ the box average
+of a function of the real coordinate, including the frequency
+of the class, differs from $n^{-D}$ times its uniform integral
+by at most
+\[
+       C_D n^{-D}\frac nB
+               \left(\|h\|_\infty+\operatorname{Lip}(h)\right).
+\]
+This follows by partitioning into cubes of side $n/B$ and
+estimating the boundary layer. Thus the total comparison cost
+for the truncated terms is at most
+\[
+  \frac{C_D}B\sum_{n\le B}n\tau(n)^{A+1}
+                              \Prob[n\mid M_k(X)]
+       \le \frac{C_D}B
+          \E\big[\min(B,M_k(X))\tau(M_k(X))^{A+2}\big] .
+\]
+Use $\min(B,M)\le B^{1-\gamma+2\eta}M^{\gamma-2\eta}$ for
+$0<2\eta<\gamma$ and absorb divisor powers in $M^\eta$.
+Theorem \ref{tails}, with small enough tolerances, finishes
+\eqref{tvbound}.
+\end{proof}
+
+\begin{cor}\label{density}
+For each reduced $F$ in the stated range the number of inputs
+in the box for which $F(x)$ is nonzero and $k$-free is
+\[
+ B^D\prod_p\left(1-p^{-kD}
+            \#\{u\bmod p^k:F(u)\equiv0\bmod p^k\}\right)
+                +O_\epsilon(B^{D-1+1/k+\epsilon}).
+\]
+The product may vanish by local obstruction. For a fixed number
+of polynomials of bounded degree in the same coefficient range
+whose product is reduced, the same error applies to simultaneous
+$k$-freeness, using the product of the local probabilities of
+this simultaneous event. The joint records also satisfy
+\eqref{tvbound}.
+\end{cor}
+\begin{proof}
+Use the empty-record test or the product record and read off
+the factor valuations and their individual last changes. The local
+factors follow by independence. Outside the finitely many bad
+primes the proof of Theorem \ref{tails} bounds the probability
+of a $k$-fold contact by $O(p^{-k}+p^{-2})$.
+\end{proof}
+
+The power in the record estimate cannot be improved uniformly.
+Take $F(t)=t$ on $[1,B]$. A recorded prime in
+$(B^{1/k},2B^{1/k}]$ is impossible in that box. Its existence
+under the profinite law has probability
+$\asymp B^{-1+1/k}/\log B$, by independence and the prime number
+theorem. This example concerns the full record. It does not give
+a lower bound of that size on the empty-record test alone.
+
+\begin{thebibliography}{9}
+\bibitem{vojta}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang},
+Theorem A, 11 December 2026.
+\bibitem{boxes}
+Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/boxes.pdf}{A sharp power of the box size in the polynomial gcd sieve}.
+\bibitem{radicals}
+Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/radicals.pdf}{Spacing of repeated prime factors in polynomial values}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,644 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\sha}{\mathrm{Sha}}
+\newcommand{\urc}{\mathrm{ur}}
+\newcommand{\locp}{\operatorname{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Small prime twists of every elliptic curve without rational two-torsion\\
+\large First obstructions on moving kernels}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every elliptic curve over $\Q$ with irreducible two-torsion
+we obtain a positive proportion of signed prime twists of each
+of the analytic ranks zero and one, with the full
+Birch--Swinnerton-Dyer formula. Uniformity reaches primes of
+any fixed positive power of the conductor, in intervals down
+to the square-root scale with an epsilon loss. For surjective
+action the two proportions are at least $20.97\%$ and
+$41.94\%$. The estimate works separately for each sign and
+each set of local square classes at the bad primes, with the
+rank dictated by parity. In the proof the same Frobenius
+evaluation that cuts the first group down to a kernel also
+specifies a family of central extensions recovering the
+next pairing there. Measuring the radical instead of all
+matrix entries keeps the error small even for very large
+initial Selmer groups.
+\end{abstract}
+
+\section{Statements}
+
+Let $E/\Q$ have conductor $N$ and $E(\Q)[2]=0$.
+Let $p$ run through primes not dividing $2N$ in the interval
+$X<p\le X+Y$, where for fixed $C>0$ and $0<\theta<1/2$,
+\begin{equation}\label{range}
+                 N\le X^C,\qquad X^{1/2+\theta}\le Y\le X .
+\end{equation}
+Write $M=E[2]$, $\Delta$ for a Weierstrass discriminant and
+$G$ for the image on $M$. Thus $G=S_3$ or $C_3$, the
+latter exactly when $\Delta$ is a square. Use each prime twice,
+with $d=p,-p$. Denote the quadratic twist by $E^d$.
+Set
+\[
+             c_{2a}=\prod_{i=1}^a(1-2^{1-2i}),
+                   \qquad c_\infty=\lim_{a\to\infty}c_{2a}
+                       =0.419422\ldots .
+\]
+
+\begin{theorem}\label{main}
+Uniformly in \eqref{range}, the proportions of $d$ for which
+the analytic and Mordell--Weil ranks of $E^d$ both equal
+$j$, the Tate--Shafarevich group is finite and killed by $2$
+on its $2$-primary part, and the full Birch--Swinnerton-Dyer
+leading-term formula holds are bounded below as follows:
+\[
+\begin{array}{c|cc}
+                    &j=0&j=1\\\hline
+ G=S_3 & c_\infty/2-o(1)&c_\infty-o(1)\\
+ G=S_3\text{ or }C_3 & 1/6-O(X^{-\theta/2})&
+                       5/12-O(X^{-\theta/2}).
+\end{array}
+\]
+In particular for each $\eps>0$ each rank occurs with the
+stated properties for some $|d|$ prime of size
+$O_\eps(N^\eps)$.
+\end{theorem}
+
+The stronger local assertion is as follows. Fix a sign
+$\epsilon=\pm1$ and the square classes of $d=\epsilon p$
+at all finite places of $2N$. Call this a profile.
+Each class at a finite place is required to be a unit
+class. The parity of $\dim\Sel_2(E^d)$ is constant within
+each profile.
+
+\begin{theorem}\label{local}
+In every profile the lower bound for the rank prescribed
+by this parity is twice the entry in Theorem~\ref{main},
+with the same uniformity.
+\end{theorem}
+
+The proof uses three results of OpenAI. The extended
+Riemann hypothesis for Dedekind zeta functions \cite{erh}
+gives effective Chebotarev. The fixed ramification theorem
+of \cite{ram}, using the bounded-degree Vojta theorem
+\cite{vojta}, controls the size of every initial group.
+The exact BSD theorem \cite{bsd} is applied at two once
+the $2^\infty$-Selmer corank is at most one. For a fixed
+curve the limiting lower bounds on the Selmer side in
+dyadic intervals require only the ordinary Chebotarev
+theorem. We use the quadratic spaces for local Kummer
+conditions of Klagsbrun--Mazur--Rubin \cite{kmr}, and a
+variation formula for Cassels--Tate extending the calculation
+of Morgan \cite[Section 3]{morgan}. The proof includes the
+places where the twist changes the residual Selmer group,
+in particular primes splitting completely in the two-torsion
+field. In the companion \cite{tower} we studied all obstruction
+levels under twists with many prime factors.
+
+\section{The kernel chosen by one prime}
+
+Fix a profile. Take $S\subset H^1(\Q,M)$ defined by the
+Kummer conditions of the profile at $\infty,2N$, and the
+unramified conditions elsewhere. Put $r=\dim S$ over $\F_2$.
+For a prime in the profile let $g$ be its Frobenius on $M$ and
+\[
+ \begin{aligned}
+        m&=\dim M^g,\qquad
+  \ell_p:S\to M/(g-1)M,\quad a\mapsto a(\mathrm{Frob}_p)\bmod(g-1)M,\\
+        j_p&=\rk\ell_p,\qquad U_p=\ker\ell_p,\qquad
+                          S(p)=\Sel_2(E^{\epsilon p}).
+ \end{aligned}
+\]
+The kernel is unambiguous under conjugation. Choose cocycle
+representatives linearly on $S$. They are unramified outside
+$2N$ since $M$ is. Throughout \eqref{range} we have
+\begin{equation}\label{entropy}
+                     r+\omega(2N)=o(\log X).
+\end{equation}
+Indeed the cohomology group unramified outside $2N$ has
+size $O_\delta((2N)^\delta)$ for every $\delta>0$
+by \cite[Section 5]{ram}, and the estimate for the number
+of prime factors is elementary.
+
+\begin{lemma}\label{change}
+One has
+\[
+   U_p\subseteq S(p),\qquad
+   \dim S(p)/U_p\le m-j_p,\qquad
+   \dim S(p)\equiv r+m\pmod2 .
+\]
+\end{lemma}
+\begin{proof}
+At $p$ the unramified local condition $L$ and the ramified
+twist condition $L'$ are transverse totally singular
+Lagrangians of dimension $m$, by \cite[Sections 3,5]{kmr}.
+The latter reference supplies a common quadratic refinement
+for all local twists with global reciprocity. Thus the image
+$B$ of the group relaxed at $p$ is another such Lagrangian:
+isotropy follows by reciprocity and self-annihilation by
+Poitou--Tate duality. Its intersection with $L$ has dimension
+$j_p$. Since the pairing between $L$ and $L'$ is perfect,
+$\dim(B\cap L')\le m-j_p$. Both localizations have common
+kernel $U_p$, and the three-Lagrangian parity identity
+\cite[Corollary 2.5]{kmr} gives the congruence.
+\end{proof}
+
+The sign of the permutation $g$ is $(-1)^m$, detected by
+$\Q(\sqrt\Delta)$, so $m\bmod2$ is fixed by the profile.
+Moreover the two signs with \emph{the same finite classes
+of $d$} give opposite parities. Indeed the ratio of their
+Frobenius signs is $\sgn(\Delta)$ by complex conjugation.
+The changes in $S$ occur only at the real place. There the
+codimension of the intersection of Kummer spaces equals
+the dimension of the quotient by complex norms
+\cite[Section 5]{kmr}. The norm image is the identity component,
+so this codimension is one for $\Delta>0$ and zero otherwise.
+Applying the same parity identity proves the assertion.
+The profiles for each sign have equal mass up to relative
+error $O(X^{-\theta/2})$ by the estimate below. This will
+deduce Theorem~\ref{main} from Theorem~\ref{local}.
+
+For later use, write $\beta_p$ for the Cassels--Tate
+pairing on $S(p)$, with values in $\F_2$, and put
+\[
+                 R_p=\rad(\beta_p|_{U_p}).
+\]
+The pairing is alternating and its radical on $S(p)$ is
+the image of $\Sel_4(E^{\epsilon p})$ in $S(p)$
+\cite{ms,morgan}. In particular if
+\begin{equation}\label{criterion}
+             \dim R_p+(m-j_p)\le1,
+\end{equation}
+the full radical has dimension at most one, since its
+intersection with $U_p$ lies in $R_p$. Its dimension
+is then the prescribed parity in $\{0,1\}$.
+As there is no rational two-torsion,
+$\Sel_{2^\infty}[2^i]=\Sel_{2^i}$ via the natural inclusions.
+Thus the image of $\Sel_4$ has dimension the corank plus
+the number of finite cyclic summands of order at least
+four. The corank has that same parity by the successive
+alternating Cassels--Tate pairings, equivalently by the
+alternating nondegenerate pairing on $\sha$ modulo its
+divisible subgroup. Therefore the corank equals the
+prescribed parity and all finite summands have order two.
+Invoke \cite{bsd} to obtain all the stated conclusions.
+
+
+\section{The governing extension on a prescribed kernel}
+
+Write $\langle\ ,\ \rangle$ for the Weil pairing on $M$
+with values in $\F_2$. For $a,b\in S$ choose a continuous
+cochain $\gamma$ unramified outside $2N$ with
+\[
+                  d\gamma=a\cup b
+\]
+using this pairing. Indeed local Kummer isotropy and
+Brauer reciprocity give a cochain. At every odd prime
+outside $2N$ its restriction to inertia is a character
+since $a,b$ are unramified. Those restrictions are zero
+except at finitely many primes. Add the quadratic character
+of their product to kill the nonzero restrictions, using
+uniqueness of the nonzero quadratic inertia character at
+an odd prime. The cochain identity then gives unramifiedness.
+For an element $h$ of the Galois group acting as $g$ on
+$M$, whenever $a(h),b(h)\in(g-1)M$ put
+\begin{equation}\label{psi}
+       \psi_{a,b}(h)=\langle P,b(h)\rangle+\gamma(h),
+                        \qquad (g-1)P=a(h).
+\end{equation}
+This is well defined since $M^g$ annihilates $(g-1)M$.
+It is conjugation invariant: for $khk^{-1}$ use
+$kP+a(k)$ and the extra terms cancel by the cochain
+identity.
+
+\begin{lemma}\label{compare}
+For two primes $p,p'$ of the same profile and
+$a,b\in U_p\cap U_{p'}$,
+\[
+           \beta_p(a,b)+\beta_{p'}(a,b)
+                =\psi_{a,b}(\mathrm{Frob}_p)+
+                            \psi_{a,b}(\mathrm{Frob}_{p'}).
+\]
+\end{lemma}
+\begin{proof}
+Take the primes distinct. Let $\chi$ be the additive
+quadratic character of $pp'$. In the comparison with
+\cite[Proposition 3.3]{morgan} the moving primes may
+have fixed vectors and one of the two curves has bad
+reduction there. We give the cochain calculation.
+
+Use the formula for the pairing attached to
+$0\to M\to E^d[4]\to M\to0$ in
+\cite[Definition 3.2]{ms}, as in \cite[Section 3]{morgan}.
+Identify the underlying modules of order $16$ by twisting,
+so the two actions differ by $(-1)^\chi$. Lift $a$ to
+the same $1$-cochain $f$ in both modules. The two
+coboundaries, valued in $M$, differ by $\chi\cup a$.
+The global correcting $2$-cochains with coboundaries
+$df\cup b$ can therefore be chosen to differ by
+$\chi\cup\gamma$. In the local formula the term before
+this correction is $(f-\phi_v)\cup b$, with $\phi_v$
+a local Kummer cocycle lifting $a$ exactly. We view
+the difference $f-\phi_v$ in $M$. Thus to sum the two
+pairings we take the local invariants of
+\[
+        (\phi_v'-\phi_v)\cup b+\chi\cup\gamma .
+\]
+At places of $\infty,2N$ the local actions and Kummer
+conditions agree, and the lifts can be identical. At
+good odd places away from both primes all terms can
+be taken unramified, hence give zero. Indeed an unramified
+cocycle can be lifted by choosing any lift of its
+Frobenius value. At $p$ choose $P$ as in \eqref{psi}
+with $h=\mathrm{Frob}_p$. Then $a=dP$ locally and we
+take the two coboundaries of the same lift of $P$.
+Their difference is $\chi\cup P$. This gives the
+local invariant of $\chi\cup(P\cup b+\gamma)$, namely
+$\psi_{a,b}(\mathrm{Frob}_p)$ because the second factor
+is an unramified character and the first ramifies at
+the odd prime. The argument at $p'$ is identical.
+\end{proof}
+
+To specify the moving kernels let $L$ be the field
+recording the action on $M$, the values of the cocycles
+of a basis of $S$, and all quadratic characters prescribing
+the unit square classes at $2N$ (applied to $p$ for
+the fixed sign). This is a Galois field by the cocycle
+law. Its group has order at most $6\cdot 4^r 2^{1+\omega(2N)}$.
+The conjugacy class of $\mathrm{Frob}_p$ in this group
+determines the profile, $m$ and $U=U_p$. We call such
+a class within the profile a cell. At this point the
+field is constructed using the $S$ for that profile.
+
+\begin{lemma}\label{frobenius}
+As $p$ varies in its profile, its Frobenius cell has,
+up to total variation $O(X^{-\theta/2})$, the distribution
+from a uniform element of $\Gal(L/\Q)$ conditioned on the
+profile. In this distribution:
+\begin{enumerate}
+\item If the permutation sign is negative, $m=1$.
+Otherwise $m=0,2$ with respective probabilities $2/3,1/3$.
+\item For $G=S_3$ and given $g$, the map $\ell_p$ is
+a uniform linear map from $S$ to $M/(g-1)M$, using an
+element of the group to give the evaluations.
+\item For $G=C_3$ and $m=2$, put $t=2^{-r}$. There is
+a number $z\ge t^2$ such that the probabilities for
+$j_p=0,1,2$ are
+\[
+                      z,\quad 3(t-z),\quad 1-3t+2z .
+\]
+For $G=S_3$ and $m=2$ these formulas hold with $z=t^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Identify $D=\operatorname{End}_G M$ with $\F_2$ in
+the $S_3$ case and $\F_4$ in the $C_3$ case. The cohomology
+$H^1(G,M)$ is zero by the normal subgroup of order three,
+which has no invariants. Thus a $D$-basis of the span
+of $S$ stays independent on restriction to the kernel
+of the action on $M$. Its joint values there fill $M^u$,
+where $u$ is the size of this basis. Indeed the image is
+a $G$-submodule and any proper submodule would be killed
+by a nonzero $G$-map to $M$ by simplicity and semisimplicity
+of a direct sum of simple modules. The kernel $M^u$
+is generated by its commutators with lifts of $G$, using
+an element of order three. Hence the quadratic characters
+do not restrict these evaluations. The only possible
+intersection of the $M$-field with the prescribed
+multiquadratic field is the sign field, already among
+the characters. This gives the first two assertions.
+
+For $g=1$ and $G=C_3$ the evaluations give a uniform
+$\F_4$-linear form on the $\F_4$-span restricted to $S$.
+The zero map has probability $z=4^{-u}$. Each nonzero
+$\F_2$-linear functional on $M$ annihilates the image with
+probability $t$, since the trace pairing on $\F_4$ is
+perfect and any form on $S$ extends linearly over $\F_2$
+to the span. A line is killed by just one such functional.
+The probabilities follow by counting the three functionals.
+For $S_3$ use the uniform map instead.
+
+Here and in the next lemma we use the following uniform
+Chebotarev estimate. In a Galois extension unramified outside
+$2N$ with degree $D_0=X^{o(1)}$, the logarithmic discriminant
+is $O(D_0\log(2ND_0))$ by the local different bound.
+Thus the effective theorem \cite{lo} under \cite{erh}
+on the indicated interval gives the group proportions
+times $\int_X^{X+Y}\dd t/\log t$, with absolute error
+$X^{1/2+o(1)}$ even summing over all classes. Omitting
+the primes of $2N$ is harmless. Conditioning on any
+nonempty cell loses a factor at most $X^{o(1)}$ since
+its group mass is at least $1/D_0$. By \eqref{entropy}
+this applies to $L$. It applies also to the unit class
+conditions alone, all equally frequent by the Chinese
+remainder theorem on the unit groups modulo eight and
+the odd bad primes. This proves all stated approximations.
+\end{proof}
+
+
+\begin{lemma}\label{fourier}
+Within a given cell let $\lambda$ be any nonzero linear
+functional on the space of alternating forms on $U$.
+When $G=C_3$ suppose further that $\lambda$ is decomposable,
+that is, evaluation at two fixed independent vectors. Then
+\begin{equation}\label{fourierbd}
+       \big|\EE_p(-1)^{\lambda(\beta_p|_U)}\big|
+                                  \le X^{-\theta+o(1)}
+\end{equation}
+uniformly in the cell and the test.
+\end{lemma}
+\begin{proof}
+Write $\lambda$ as a sum of evaluations at disjoint pairs
+$a_i,b_i$ in a basis of $U$, possible by putting the
+corresponding alternating form on the dual space in
+standard form. Add the corresponding cochains to get
+$\gamma$ with $d\gamma=\sum_i a_i\cup b_i$. By
+Lemma~\ref{compare} the sign being tested is up to a
+constant the Frobenius sign from $\sum_i\psi_{a_i,b_i}$.
+The field $L'$ adding just $\gamma$ to $L$ has degree
+at most two over $L$. Explicitly the pairs
+$(h,\gamma(h))$, with the first coordinate reduced to
+$\Gal(L/\Q)$, form a group under the extension law
+given by that sum of cups.
+
+We show that the central element changing just $\gamma$
+is present. On the kernel of the action on $M$ the
+commutator in the extension has first coordinate trivial
+and last coordinate
+\begin{equation}\label{comm}
+       \sum_i\big(\langle a_i(h),b_i(k)\rangle+
+                              \langle a_i(k),b_i(h)\rangle\big).
+\end{equation}
+For $S_3$ this takes the value one by prescribing just
+$a_1(h)$ and $b_1(k)$ pairing to one and all other
+values zero, by the independence in the preceding proof.
+For $C_3$ there is just one pair $a,b$ and the same
+proof applies if it is independent over $\F_4$. Otherwise
+$b=\alpha a$ on the kernel with
+$\alpha\in\F_4\setminus\F_2$. Its adjoint under the
+alternating pairing is $\alpha^2$, since multiplication
+by $\alpha$ preserves this pairing. Thus \eqref{comm}
+is $\langle a(h),a(k)\rangle$ by $\alpha+\alpha^2=1$,
+and again takes value one. The central element therefore
+interchanges the two signs above every element of the
+cell. The conditional Chebotarev estimate gives
+\eqref{fourierbd}.
+\end{proof}
+
+\section{Recovering the radical without the full matrix}
+
+In the $S_3$ case Fourier inversion already gives a
+uniform alternating matrix in total variation up to
+$X^{-\theta+o(1)}2^{\binom{\dim U}2}$.
+For unrestricted $r$ there is a different conclusion.
+The next theorem concerns the radical as a \emph{subspace},
+so in particular it gives the multiplicities of all
+possible nullities.
+
+\begin{theorem}\label{radical}
+Within each cell for $G=S_3$, the law of $R_p\subset U$
+differs in total variation by $o(1)$ from that of the
+radical of a uniform alternating form on $U$, uniformly
+in \eqref{range}. For either group and $u=\dim U$,
+\[
+                     \EE_p |R_p|=3-2^{1-u}
+                                      +O(X^{-\theta/2}).
+\]
+\end{theorem}
+\begin{proof}
+Write $R$ for a random radical from one of the two laws.
+For any fixed nonzero $x\in U$, inclusion in $R$ is a
+linear system of $u-1$ independent equations on the
+alternating matrix, by extending $x$ to a basis. Every
+nonzero Fourier test of this system is decomposable, so
+\[
+              \Prob(x\in R_p)=2^{1-u}+O(X^{-\theta+o(1)})
+\]
+by expanding its zero indicator as an average of
+characters. This proves the expectation after summing
+and using \eqref{entropy}, also for $u=0$ directly.
+
+Take $G=S_3$. By the same argument for a subspace
+$W\subset U$ of dimension $b$,
+\begin{equation}\label{inc}
+             \Prob(W\subseteq R_p)
+           = 2^{-bu+b(b+1)/2}+O(X^{-\theta+o(1)}).
+\end{equation}
+Indeed setting the first $b$ rows to zero imposes
+$bu-b(b+1)/2$ independent constraints. The comparison
+law gives the main term exactly. Consequently if
+$h=\dim R$ and
+\[
+                T_b(h)=\prod_{i=0}^{b-1}(2^h-2^i),
+\]
+counting ordered independent vectors gives for either law
+\[
+                 \EE T_b(h)\le 2^{b(b+1)/2}+o(1)
+\]
+for each fixed $b$. This uses $2^{bu}=X^{o(1)}$.
+It follows that the upper tail at $h\ge b$ is
+$O(2^{-b(b-1)/2})+o(1)$ by the lower bound
+$T_b(h)\gg 2^{bh}$ there with absolute constant.
+
+Fix $a$ in the parity of $u$ and a positive integer $k$.
+For each $a$-dimensional $W$ estimate the indicator
+$R=W$ by
+\[
+           \one_{W\subseteq R}\, Q_{a,k}(2^h),
+           \qquad Q_{a,k}(z)=
+         \prod_{i=1}^k\frac{z-2^{a+2i}}{2^a-2^{a+2i}}.
+\]
+The sum over $W$ of the absolute differences between
+the expectations of this expression under the two laws
+is $o(1)$: expand the polynomial, and realize
+$2^{ih}\one_{W\subseteq R}$ as the number of ordered
+$i$-tuples whose span with $W$ lies in $R$. Use
+\eqref{inc} on at most $2^{(a+k)u}$ terms per power
+over all $W$. The approximation to the indicator is
+exact for $h\le a+2k$ by parity. Above this cutoff
+the polynomial is bounded by
+$O(2^{k(h-a)-k(k+1)})$, and the number of $a$-spaces
+in $R$ is $O(2^{a(h-a)})$ by counting bases, with
+absolute constants. Thus the sum of expected absolute
+approximation errors is
+\[
+  \ll 2^{-a^2-ka-k(k+1)}\EE T_{a+k}(h)
+        \ll 2^{-a(a-1)/2-k(k+1)/2}+o(1).
+\]
+Use this for $a\le k$, and the tail bound thereafter.
+Letting $k$ tend to infinity after $X$ proves the
+uniform total variation claim.
+\end{proof}
+
+
+\section{Counting both parities}
+
+\begin{proof}[Proof of Theorems~\ref{local} and \ref{main}]
+Use only cells where either $j_p=m$, or $j_p=m-1$
+and $r+m$ is odd. In all these cases \eqref{criterion}
+holds whenever the alternating form on $U$ has the
+smallest possible nullity. Indeed in the latter case
+$u=r-m+1$ is even.
+
+For a uniform alternating form on $u$ variables this
+probability is
+\[
+       A_u=\begin{cases}
+             c_u &u\ \text{even},\\
+             2c_{u+1} &u\ \text{odd}.
+           \end{cases}
+\]
+In even dimension the first row has to be nonzero, with
+probability $1-2^{1-u}$. Given such a row, clear its
+partner to get a uniform alternating form in two fewer
+variables, proving the product formula. In odd dimension
+each of the $2^u-1$ lines lies in the radical with
+probability $2^{1-u}$, after which the quotient form
+is uniform. Asking it to be nonsingular gives the result.
+
+First take $G=S_3$. Use Theorem~\ref{radical} and
+Lemma~\ref{frobenius}, and write $t=2^{-r}$. The following
+lower bounds hold up to $o(1)$:
+\[
+\begin{array}{c|cc}
+ & r+m\ \text{even} & r+m\ \text{odd}\\\hline
+  \sgn(g)=-1 & c_{r+1} & (2-t)c_r\\
+  \sgn(g)=+1 & (1-t/3)c_r & (2-t/3)c_{r+1}.
+\end{array}
+\]
+Indeed for negative sign one has $m=1$ and the weight
+on $j_p=1$ is $1-t$. Thus the two entries are
+$(1-t)A_{r-1}$ and $(1-t)A_{r-1}+tA_r$.
+For positive sign use the inert contribution $2A_r/3$
+and add
+\[
+  \frac13\left((1-t)(1-2t)A_{r-2}+
+                \one_{r\ \mathrm{odd}}\,3t(1-t) A_{r-1}\right).
+\]
+Terms with a negative subscript have weight zero and
+are omitted. These expressions give the displayed table.
+Every entry in the first column is at least $c_\infty$
+and every entry in the second at least $2c_\infty$:
+use $c_\infty\le (1-2^{-s-1})c_s$ for even $s$.
+
+For the power-saving bounds, valid also when $G=C_3$,
+use the first moment in Theorem~\ref{radical}. A radical
+larger than the minimum has size at least four if $u$
+is even, and at least eight otherwise. Thus the success
+probability is at least, up to $O(X^{-\theta/2})$,
+\[
+          B_u=\begin{cases}
+               (1+2^{1-u})/3 & u\ \text{even},\\
+               (5+2^{1-u})/6 & u\ \text{odd}.
+          \end{cases}
+\]
+For negative sign substituting $B$ for $A$ gives
+$(1-t)(1+4t)/3\ge 1/3$ in the even-rank column and
+$(5+t)/6\ge5/6$ in the odd-rank column. For positive
+sign the bound is
+\[
+   \frac13\left(2 B_r+(1-3t+2z)B_{r-2}
+                   +\one_{r\ \mathrm{odd}}\,3(t-z)B_{r-1}\right).
+\]
+Here the same zero-weight convention applies. In even
+rank this is at least
+$(3+9t-22t^2+16t^3)/9\ge1/3$ by $z\ge t^2$.
+In odd rank the coefficient of $z$ is
+$2(1-2t)/9\ge0$, so this gives at least
+$(15+3t+4t^2-8t^3)/18\ge5/6$.
+This proves the profile estimates, with the errors
+unchanged on averaging because all cell estimates
+are uniform. The parity comparison in Section 2
+then proves the signed-prime assertion. To obtain
+the least-twist bound, take $X$ at least a sufficiently
+large fixed constant and comparable to $N^\eps$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{kmr} Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}{Disparity in Selmer
+ranks of quadratic twists of elliptic curves}.
+\bibitem{morgan} A. Morgan,
+\href{https://arxiv.org/abs/2309.02374}{Hasse principle
+for Kummer varieties in the case of generic $2$-torsion}.
+\bibitem{ms} A. Morgan and A. Smith,
+\href{https://arxiv.org/abs/2103.08530}{The Cassels--Tate
+pairing for finite Galois modules}.
+\bibitem{lo} J. Lagarias and A. Odlyzko,
+\emph{Effective versions of the Chebotarev density
+theorem}, Algebraic Number Fields (1977), 409--464.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{bsd} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}
+{Exact Birch--Swinnerton-Dyer formula from low Selmer
+corank}, 7 October 2026.
+\bibitem{vojta} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026.
+\bibitem{ram} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/field-counts/ramification.pdf}
+{How many number fields can share a set of ramified primes?}
+\bibitem{tower} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/tower.pdf}
+{One matrix for a cube of twists}.
+\end{thebibliography}
+\end{document}
+

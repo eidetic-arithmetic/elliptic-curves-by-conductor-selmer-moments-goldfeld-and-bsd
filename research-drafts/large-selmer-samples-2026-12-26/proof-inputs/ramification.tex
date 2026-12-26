@@ -1,0 +1,726 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\F}{\mathbb F}
+\title{How many number fields can share a set of ramified primes?\\
+\large Moving projections, inertia and the weak upper bound in Malle's conjecture}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We use OpenAI's bounded-degree Vojta theorem to prove that for
+each $n,\epsilon$ there are $O_{n,\epsilon}(R^\epsilon)$ number
+fields of degree $n$ ramified only at primes dividing $R$. We
+deduce the discriminant multiplicity bound, Malle's upper bound
+with an epsilon loss in every transitive action, and the
+subpower bound for torsion of fixed exponent in ideal class
+groups. A single auxiliary projection, varying with the family
+of fields, permits counting in very eccentric regions even in
+the presence of short generators. Simultaneous approximation at
+the infinite places measures the volume of this region. At
+finite places a flag of inertia eigenspaces supplies essentially
+the determinant of the lattice of relative trace-zero integers.
+The error in this last gain is charged once per prime across
+arbitrarily many fields.
+\end{abstract}
+
+\section{The statement and the role of the common prime set}
+
+For a number field $K$ let $D_K$ be its absolute discriminant.
+All counts are up to isomorphism, over the given base if a base
+is specified. Write $\rad$ for the product of distinct rational
+prime divisors, with $\rad(1)=1$.
+
+\begin{theorem}\label{main}
+For each $n\ge1$ and every $\epsilon>0$, uniformly for positive
+integers $R$,
+\begin{equation}\label{claim}
+ \#\{K:[K:\Q]=n,\ \rad D_K\mid R\}
+                            \ll_{n,\epsilon}R^\epsilon .
+\end{equation}
+\end{theorem}
+
+Our global input is \cite[Theorem A]{vojta} of OpenAI,
+in fact only the case with empty boundary. For the counting problem
+and consequences see also \cite{malle,ev,ptbw,lemke}. We give two
+parts of the argument in detail that are absent in the simpler
+near-linear count of \cite{count}. First, the volume needed to
+test \eqref{claim} can be large, and a ball of that volume may
+contain many lattice points from just one field. A thin slice
+of a much larger ball removes this problem, at the cost of
+adding one projective parameter to the variety used in Vojta's
+inequality. Second, the determinant cost of a trace-zero lattice
+is now too high even after exploiting the root discriminant of
+the compositum. Resolving coordinate subspaces at the finite
+places recovers that cost. The same relative canonical divisor
+controls the approximations at both kinds of places, with
+potentially different centers at every place.
+
+Here and throughout, assertions with fixed degree allow the
+constants in \cite{vojta} to depend on that degree. We never
+apply an estimate with a degree parameter tending to infinity
+with $R$. No uniformity as $n$ grows is claimed.
+
+\subsection{Reduction to primitive extensions}
+
+We may take $R$ squarefree and $R\ge2$. In degree $n$ the
+discriminant is bounded by $C_n R^{n-1}$ under the ramification
+condition. Indeed for $p>n$ the discriminant exponent is at most
+$n-1$ by tameness. At the remaining primes use the local different
+bound $e-1+e v_p(e)$ in normalized integral valuation for a local
+extension of $\Q_p$ of ramification index $e$. Thus bounded
+$R$ can always be treated by Hermite finiteness.
+
+Suppose $K/L$ has degree $m\ge2$, $[L:\Q]=b$ and $bm=n$,
+and no intermediate field strictly between $L$ and $K$.
+Call this a primitive extension. We will prove
+\begin{equation}\label{rel}
+ \#\{K/L\ \text{primitive}:[K:L]=m,\ \rad D_K\mid R\}
+                           \ll_{n,\epsilon}R^\epsilon
+\end{equation}
+uniformly in $L$. This suffices by induction on degree.
+Indeed every field of degree greater than one has a maximal
+proper subfield, possibly $\Q$, with discriminant supported at
+the same allowed primes by the tower formula. Apply induction
+and \eqref{rel}, each with exponent $\epsilon/2$, and sum over
+the finitely many possible degrees.
+
+Fix $L$ and the relative signature, ordering the $n$ embeddings
+of $K$ in $b$ blocks of $m$ above the ordered embeddings of $L$.
+We can split into boundedly many families with complex conjugation
+given by the same involution $\iota$. Partition further into
+$O_n(\log(2R))$ bands
+\begin{equation}\label{band}
+                 V\le\sqrt{D_K/D_L}<2V,\qquad V\ge1
+\end{equation}
+with dyadic $V$. Let $d=b(m-1)$. Use the vector space
+\[
+ \cV=\{x\in\C^n:\text{the sum on each block is zero}\},\quad
+ \cV_\R=\{x\in\cV:x_{\iota j}=\overline{x_j}\}.
+\]
+It is defined over $\Q$ with coordinates obtained by dropping
+the last entry of each block. Its real form $\cV_\R$ has real
+dimension $d$. Fix an isomorphism $A:\C^d\to\cV$, defined over
+$\Q(i)$, carrying $\R^d$ onto this real form. Such a basis is
+obtained by solving the block equations in real and imaginary
+parts, with rational coefficients. Only a bounded list of these
+choices depending on $n$ will be needed.
+
+For fixed small $0<\eta<1/4$ suppose there are at least
+$R^{3\eta}$ distinct fields in a family and band. We will obtain
+a contradiction for large $R$. It is enough to do so for every
+fixed $\eta$ since the band count can be absorbed in the exponent.
+All polynomial size bounds below, except where explicitly noted,
+will have exponents depending only on $n$.
+
+\section{Lattices and a common thin slice}
+
+Write $j_K$ for the ordered embedding map and put
+\[
+        \Lambda_K=A^{-1}j_K\{x\in\cO_K:\Tr_{K/L}x=0\}
+                                         \subset\R^d.
+\]
+We recall the following facts and their proofs to make the
+uniformity clear.
+
+\begin{lemma}\label{packing}
+One has $\covol(\Lambda_K)\asymp_n V$ and nonzero lengths are
+bounded below by a positive constant depending only on $n$.
+Fix $C_0>0$. Let $U$ be a nonsingular real $d$ by $d$ matrix
+with $\|U\|,\|U^{-1}\|\le R^{C_0}$. Suppose a collection of $M$
+fields of the family satisfies
+\begin{equation}\label{hyp}
+  M|\det U|/V\ge R^\eta,\qquad
+                   \Lambda_K\cap U[-2,2]^d=\{0\}.
+\end{equation}
+There is $C_2=C_2(n,C_0)$ with the following property.
+For any fixed $k,D_0$ and sufficiently large $R$ there is a
+translate $z+U[-1,1]^d$, $\|z\|\le R^{C_2}$, whose union of lattice
+hits, mapped by $A$ back to $\cV$, has $k$-fold Cartesian power
+escaping every nonzero polynomial on $\cV^k$ of degree at most
+$D_0$. For each polynomial the escaping tuple may be different.
+\end{lemma}
+\begin{proof}
+This is the lattice argument of \cite[Lemmas 3.2--4.2]{count}.
+In the metric $\sum_j|x_j|^2$ on the embedding space, the
+integer lattice has covolume $\sqrt{D_K}$. Its orthogonal
+projection onto the block-constant subspace is
+$\Tr_{K/L}(\cO_K)/m$ repeated in the blocks, of covolume
+comparable to $\sqrt{D_L}$ since it is between the repeated
+copies of $\cO_L$ and $m^{-1}\cO_L$. Divide the covolumes and
+apply the fixed linear change. The lower length bound follows
+from the absolute norm of a nonzero integer.
+
+Before the fixed change of coordinates, Euclidean dual vectors
+are $\overline{j_K(y)}$ with $\Tr_{K/L}y=0$ and
+$mD_K y\in\cO_K$. Indeed use the nondegenerate trace pairing
+on the orthogonal complement of $L$ for the absolute trace,
+and pair $y$ with $mx-\Tr_{K/L}x$ for all $x\in\cO_K$ to
+obtain the denominator bound by the integral basis trace matrix.
+Dual lattices of distinct fields intersect only at zero, since
+equality at the first entry places $y$ in the intersection of
+the two embedded fields. This is precisely the embedded $L$
+by primitivity and nonisomorphism. Its trace-zero subspace over
+$L$ is zero.
+
+Consequently for two distinct fields any sum of dual frequencies
+of lengths at most $R^{C_0+2}$, other than the pair of zeros,
+has length at least $R^{-C_3}$ for some $C_3(n,C_0)$.
+Undo the fixed dual change and multiply a nonzero coordinate
+by $mD_KD_{K'}$. It is a nonzero algebraic integer of degree
+at most $(n!)^2$ all of whose conjugates are polynomially
+bounded by the complete lists. Use its nonzero norm. The same
+argument for one dual vector gives polynomial lower spacing in
+each dual lattice.
+
+For a smooth nonnegative bump $f\le1$ supported inside $(-1,1)^d$,
+average
+\[
+           H_K(z)=\sum_{\lambda\in\Lambda_K}f(U^{-1}(\lambda-z))
+\]
+against a smooth compactly supported probability density in the
+unit ball dilated by $R^{C_2}$. After division by
+$q_K=|\det U|/\covol(\Lambda_K)$, Poisson summation gives
+Fourier coefficients $\widehat f(U^\top\nu)$ on the dual
+lattice, up to sign. Their absolute sum is polynomially bounded
+and the tail beyond $R^{C_0+2}$ decays faster than every fixed
+power by the spacing bound and rapid decay, since
+$\|U^\top\nu\|\ge R^{-C_0}\|\nu\|$. Choose $C_2>C_3+1$.
+All nonconstant retained terms in each single sum and in each
+product for distinct fields average to arbitrary power accuracy
+by Fourier decay of the dilated density. Hence
+\[
+  \E H_K=q_K(\textstyle\int f+O_f(R^{-1})),\qquad
+  \E H_KH_{K'}=q_Kq_{K'}((\textstyle\int f)^2+O_f(R^{-1}))
+                                                 \quad(K\ne K').
+\]
+For positive integral, $\sum H_K$ has mean $\gg_f R^\eta$ and
+variance at most the mean plus $O_f(R^{-1}(\sum q_K)^2)$ since
+$0\le H_K\le1$ by \eqref{hyp}.
+
+Choose $D_0+1$ distinct nodes on each axis of the open cube.
+A sufficiently small perturbation of the resulting product
+mesh still has its $k$-fold power determining all polynomials
+of degree at most $D_0$, by interpolation and a nonzero maximal
+minor of the evaluation matrix. Use a bump in each of these
+small neighborhoods. Chebyshev's inequality and a finite union
+bound give one translate with a hit in every neighborhood in
+normalized coordinates. The interpolation property persists
+under the invertible affine map to the actual positions and
+the complexification of $A$. Neither $k$ nor the degree of the
+exceptional equation affects the choice of $C_2$.
+\end{proof}
+
+
+\begin{lemma}\label{normal}
+There are exponents $C_0,C_1,C_4$ depending only on $n$ for
+which the following holds. Set
+\[
+           T=R^{C_1},\qquad w=V R^{-\eta}T^{-(d-1)}.
+\]
+For $d\ge2$ one can choose a rational normal
+$u\in\PP^{d-1}(\Q)$ of height at most $C_4\log R$, avoiding
+any given fixed proper closed subset for sufficiently large
+$R$, so that the matrix $U$ with orthogonal columns of lengths
+$w,T,\ldots,T$, first column in direction $u$, satisfies
+\eqref{hyp} for at least half the fields in the band.
+Also $\|U\|,\|U^{-1}\|\le R^{C_0}$. For $d=1$ take the unique
+normal and $U=w$.
+\end{lemma}
+\begin{proof}
+Suppose first $d\ge2$. All lattices have fundamental domains
+of diameter at most $R^{C_5}$ for some $C_5(n)$. Indeed their
+shortest vectors have length bounded below, so the successive
+minima theorem bounds the last minimum by a constant times
+the determinant. A parallelepiped of $d$ independent vectors
+of that order bounds the covering radius of the full lattice.
+Use the Voronoi domain. Hence for $t\ge R^{C_5}$ each lattice
+has $O_n(t^d/V)$ points of length at most $t$, by comparing
+volumes. Below that cutoff there are at most $O_n(R^{d C_5})$
+points by the lower spacing bound.
+
+Choose $C_1$ sufficiently large that $T\ge R^{C_5}$ and
+$w R^{d C_5}\ll_n R^{-1}$ for every band. This is possible since
+$V\ll_n R^{(n-1)/2}$. For a normal uniformly distributed on
+the annulus $1\le\|\widetilde u\|\le2$, a nonzero vector
+$\lambda$ is in $U[-2,2]^d$ only if
+\[
+         \|\lambda\|\le 2\sqrt d T,\qquad
+                 |\widetilde u\cdot\lambda|\le4w .
+\]
+This has probability at most $C_d w/\|\lambda\|$ within the
+length cutoff. The same estimate holds on a uniform rational
+grid of step $1/M_0$, $M_0=\lceil R^{C_4}\rceil$, in that
+annulus, if $C_4$ is sufficiently large depending only on $n$.
+Indeed the grid cubes enlarge the slab by at most
+$C_d T/M_0\le w$, and the total volume of the annular grid
+cubes stays bounded below. Increasing $C_4$ by one if necessary
+absorbs constant height factors, or one may take
+$M_0=\lfloor R^{C_4}/3\rfloor$ to have the stated projective
+height bound. We use the latter convention.
+
+The expected number of nonzero vectors in the difference body
+is therefore
+\[
+         O_n(w R^{dC_5}+w T^{d-1}/V)=O_n(R^{-\eta}),
+\]
+by dyadic summation using $d\ge2$. Summing over the fields and
+applying Markov gives that all but a vanishing fraction of
+normal choices leave at least half the fields free of such
+differences. Any fixed proper closed subset of the parameter
+space also costs a vanishing fraction by polynomial zero
+counting on the grid. Choose a remaining direction. The volume
+is $V R^{-\eta}$ so half the original $R^{3\eta}$ fields suffice
+in \eqref{hyp}. The two matrix bounds follow from the stated
+ranges by increasing $C_0$.
+
+In dimension one the spacing of each lattice is its covolume,
+comparable to $V$, hence $w=VR^{-\eta}$ already gives the
+required exclusion. There are no long axes, and $T$ will have
+coefficient zero wherever it could affect the estimate.
+\end{proof}
+
+The dependence of the normal on the fields is important.
+The next construction treats the normal as a coordinate of
+the testing variety. Its height costs a bounded multiple of
+$\log R$ once, independently of the number of fields tested.
+
+
+\section{One Jacobian and many flags}
+
+We give the geometric calculation over a fixed number field
+$E_0$ containing $i$ and all $n!$-th roots of unity. It may be
+taken to be $\Q(\zeta_{4n!})$. Fix $k\ge3$ for now and put
+\[
+          N=dk,\qquad r=d(k-1),\qquad s=k-1,\qquad
+          Y=\PP^{d-1}\times\PP^N .
+\]
+On the first factor use the normal $u$. The second factor is
+the projective completion of $\cV^k$, written $[x_0:x_1:\cdots:x_k]$
+where each $x_i$ for $i>0$ is a row in $\cV$ and $x_0$ is scalar.
+Write $H_u,H_x$ for the two hyperplane classes. For $d=1$ take
+$H_u=0$. All varieties and centers used below are independent
+of the fields and $R$.
+
+\subsection{The centers}
+
+Use the finite permutation group of the $n$ entries preserving
+the system of $b$ blocks. It acts on $\cV$. Take the following
+finite list of centers.
+\begin{enumerate}
+\item For every $k$ permutations $g_i$ in this group put
+$y_i=g_ix_i$. Define $F$ by $y_i=y_1$ for $2\le i\le k$.
+Define $S$ by
+\[
+              u^\top A^{-1}(y_i-y_1)=0\quad(2\le i\le k).
+\]
+Then $F\subseteq S$ are smooth of codimensions $r,s$.
+Indeed $S$ is a projective subbundle cut out by $s$ fiberwise
+independent equations, and $F$ is a constant projective subbundle.
+Use both conjugates of $A$. If $d=1$ the two centers agree.
+\item Take every possible joint action
+$g=(g_1,\ldots,g_k)$ on $\cV^k$. Fix an $E_0$-linear eigenbasis
+of coordinate functions $l_1,\ldots,l_N$ for that action, thus
+$l_j(g x)=\chi_j l_j(x)$ with $\chi_j$ roots of unity.
+This is possible since the order divides $n!$. For every ordering
+of the forms use the centers $C_j$ given by
+$l_1=\cdots=l_j=0$, $2\le j\le N$. These are products with
+linear subspaces of the second factor. Include Galois conjugates
+of all the choices as well.
+\end{enumerate}
+Let $\pi:Z\to Y$ be a common smooth projective resolution
+principalizing the ideals of all the centers, an isomorphism
+outside their union. For a center $C$ let $B_C$ be the effective
+divisor of its pulled back ideal. Let $J_\pi=K_{Z/Y}$ be the
+effective divisor of the Jacobian.
+
+\begin{lemma}\label{jac}
+For each of the first pairs, and each of the second flags,
+respectively,
+\[
+       J_\pi\ge (r-s)B_F+(s-1)B_S,\qquad
+       J_\pi\ge\sum_{j=2}^N B_{C_j}.
+\]
+These are separate inequalities on the same variety.
+\end{lemma}
+\begin{proof}
+For functions $f_1,\ldots,f_t$ in a smooth coordinate system
+with orders $a_i$ along a prime divisor of $Z$ after pullback,
+the Jacobian has order at least $\sum_i a_i-1$ when the
+functions are regular near the generic image. Indeed locally
+each pullback equals a uniformizer to power $a_i$ times a unit,
+and only one differential of the uniformizer can occur in the
+wedge of their differentials with the remaining regular ones.
+
+At a prime with positive order $a$ on the ideal of $S$, let
+$b'\le a$ be its order on the ideal of $F$. If $b'>0$ take
+adapted smooth coordinates cutting out the two nested centers.
+The first $s$ have orders at least $a$ and another $r-s$
+at least $b'$. Thus the bound is at least
+$sa+(r-s)b'-1\ge(s-1)a+(r-s)b'$. For $b'=0$ use just $S$.
+When $a=0$ both terms vanish.
+
+For the second flag trivialize the hyperplane bundle near the
+generic image and let $a_i$ be the orders of the linear forms
+in that trivialization. Those vanishing at the image are part of
+smooth coordinates by independence. The order on $C_j$ is
+$\min_{i\le j}a_i$. If $a_1>0$, the sum starting with $j=2$
+is bounded by $\sum_i a_i-a_1\le\sum_i a_i-1$.
+If $a_1=0$ it vanishes. This proves the second assertion.
+\end{proof}
+
+\subsection{At infinity}
+
+Take a normal and hits supplied by the preceding lemmas, and set
+$x_0=1$. For a tuple of hits write $x=(x_1,\ldots,x_k)$ for its
+image in $\cV^k$ under $A$. Its entries are algebraic integers.
+We will exclude the centers and a further proper closed subset
+below. Let $P$ be the unique lift of $(u,[1:x])$ on this open.
+In any complex embedding of a common field of definition we can
+choose the inverse permutations of the rows so that $y_i$ are
+the original rows, since embeddings permute the complete lists
+respecting restriction to $L$. The parameter $u$ is rational.
+In the relevant complex chart the original choice of $A$ is
+available because both conjugates were included. Thus for
+$d\ge2$,
+\[
+ \max_{i>1}\|y_i-y_1\|\ll_n T,\qquad
+ \max_{i>1}|u^\top A^{-1}(y_i-y_1)|\ll_n \|u\| w.
+\]
+The second estimate holds also for $d=1$.
+
+Use local heights normalized so their sum is the absolute
+logarithmic height, with archimedean terms averaged over all
+embeddings. The pulled back ideals of the selected $F,S$ have
+local heights given up to $O_{n,k}(1)$ by the negative logarithms
+of the maximum absolute value of their defining sections divided
+by the coordinate norms of their multidegrees. This follows
+from the absence of a base point after removing the ideal divisor
+on $Z$ and compactness at an infinite place. For $F$ the degree
+is $(0,1)$ and for $S$ it is $(1,1)$, so the factor $\|u\|$
+cancels. By Lemma \ref{jac}, using the relevant pair at each
+embedding, the archimedean contribution to $h_{J_\pi}(P)$ is
+at least
+\begin{equation}\label{arch}
+       (r-1) h_x-(r-s)\log T-(s-1)\log w-O_{n,k}(1),
+       \qquad h_x=h([1:x]).
+\end{equation}
+We used integrality of the affine coordinates to obtain $h_x$
+from the archimedean average. In dimension one the first comparison
+has coefficient zero.
+
+\subsection{At finite places}
+
+Take $E$ to be the compositum of $E_0$ and the normal closures
+of the $k$ fields $K_i$ of the hits. Its degree over $\Q$ is
+bounded in terms of $n,k$. Enlarge the fixed set of small primes
+to include bad primes of all the models and changes of basis used
+above. At the remaining primes $p$ the residue characteristic is
+greater than $n$, the extension is tame, and $E_0$ is unramified.
+The normalized valuation $v$ at a place of $E$ above $p$ has
+$v(p)=1$. For an inertia generator $\tau$ its action on the rows
+is one of the joint permutations $g$. Use the corresponding
+eigenbasis. The coefficients of the forms are fixed by inertia,
+so
+\[
+                        \tau l_j(x)=\chi_j l_j(x).
+\]
+If inertia has order $e$, its action on a uniformizer modulo
+the square of the maximal ideal is multiplication by a primitive
+$e$-th root in the residue field, by tame ramification. Call this
+residue root $\zeta$. Write $\overline{\chi_j}=\zeta^{a_j}$,
+$0\le a_j<e$, where the bar here is reduction. Then
+\begin{equation}\label{age}
+        v(l_j(x))\ge a_j/e,\qquad
+        \sum_{j=1}^N a_j/e
+               =\frac12\sum_{i=1}^k (v_p D_{K_i}-v_p D_L).
+\end{equation}
+Indeed a nonzero integral eigen-coordinate is a uniformizer power
+times a unit and inertia fixes the residue of the unit. Its
+integral order is therefore $a_j$ modulo $e$. We may exclude
+zero coordinates. For the identity, the representation of a
+row plus the block-constant representation is the full permutation
+representation. A cycle of length $l$ contributes the weights
+$0,1/l,\ldots,(l-1)/l$ in some order and hence $(l-1)/2$.
+The tame discriminant exponent equals the sum of $l-1$ over
+the cycles of inertia on the embeddings, by the local tame
+different formula. Subtract the contribution from the action on
+the embeddings of $L$. This proves \eqref{age}, including at
+primes ramified in the base.
+
+Order the eigen-coordinates by decreasing valuation. The local
+height of $B_{C_j}$ is the minimum of the first $j$ valuations
+times $\log p$ before the absolute place weight, since the
+projective norm of $[1:x]$ is one. Thus the second inequality
+of Lemma \ref{jac} supplies the sum of all the valuations
+except the largest. This is nondecreasing in each input, or
+one can just omit the corresponding single weight in \eqref{age}.
+The loss is at most one across all rows. At places over $p\mid R$
+outside the fixed exceptional primes we obtain a contribution at
+least
+\[
+              \left(\frac12\sum_i(v_p D_{K_i}-v_p D_L)-1\right)
+                                                       \log p
+\]
+after summing over those places with absolute weights, which
+sum to one over a rational prime. At other primes use effectivity.
+Local height comparisons have bounded total error, since the
+finite list of divisors and identities extends over the integers
+outside finitely many primes. At those omitted primes the total
+lost discriminant contribution is $O_{n,k}(1)$ by the fixed-degree
+local bound. Therefore the finite contribution to $h_{J_\pi}(P)$
+is at least
+\begin{equation}\label{finite}
+           \frac12\sum_i\log(D_{K_i}/D_L)-\log R-O_{n,k}(1)
+                   \ge k\log V-\log R-O_{n,k}(1).
+\end{equation}
+
+
+\section{Proof of the ramification bound}
+
+We now specify the order of all choices. Fix $n,\eta$, the
+signature pattern and the dimensions. Lemmas \ref{normal}
+and \ref{packing} give exponents depending only on $n$.
+In particular
+\[
+     h_x\le C_n\log R+O_{n,k}(1),\qquad
+     h_u=h(u)\le C_n\log R+O_n(1)
+\]
+for the contemplated tuples, with coefficients independent of
+$k$. The first bound follows from the polynomial size of the
+translation and the box and the fact that all conjugates are
+among the complete lists. Also $|\log w|+\log T\le C_n\log R$.
+
+Fix $k$ large depending on $n,\eta$. Use \cite[Theorem A]{vojta}
+on $Z$ over $E_0$, with empty divisor, tolerance one, big bundle
+$\pi^*(H_u+H_x)$, and relative degree bound $(n!)^k$. This is
+applicable to the contemplated points, since adjoining the
+normal closures to $E_0$ costs at most that degree. The root
+discriminant of $E$ satisfies
+\begin{equation}\label{rd}
+                        \log\rd(E)\le\log R+O_{n,k}(1).
+\end{equation}
+Indeed outside the fixed small primes the extension is unramified
+off the allowed set and the tame root discriminant exponent is
+less than one. At the remaining primes use the local different
+bound in this fixed degree. The root discriminant of the point
+field over $\Q$ is no larger by the tower formula. Thus the
+conclusion of the input, off a fixed proper closed set, is
+\begin{equation}\label{upper}
+      h_{K_Z}(P)\le\log R+h_u+h_x+O_{n,k}(1).
+\end{equation}
+
+The image under $\pi$ of the excluded locus, together with all
+centers and the coordinate hyperplanes that were to be avoided,
+is contained in a proper closed subset of $Y$. Choose a nonzero
+bihomogeneous equation vanishing there. Upon restricting to
+$x_0=1$ it is still a nonzero polynomial in the row coordinates
+with homogeneous coefficients in $u$. Apply Lemma \ref{normal}
+to avoid the vanishing of one nonzero coefficient. Then apply
+Lemma \ref{packing} with the degree in the rows of that equation.
+It gives $k$ hits at which the equation does not vanish, and
+hence a point satisfying \eqref{upper}. Both steps work for
+all sufficiently large $R$, irrespective of how complicated
+the fixed equation is. This is why pairwise frequency separation
+in Lemma \ref{packing}, before fixing $k$, suffices.
+
+On the other hand $K_Z\sim J_\pi-\pi^*(dH_u+(N+1)H_x)$.
+By \eqref{arch} and \eqref{finite},
+\begin{align*}
+ h_{K_Z}(P)
+   &\ge k\log V-\log R-dh_u-(d+2)h_x\\
+   &\hspace{10mm}-(d-1)(k-1)\log T-(k-2)\log w-O_{n,k}(1)\\
+   &\ge k\eta\log R-C'_n\log R-O_{n,k}(1).
+\end{align*}
+In the second line of estimates the cancellation uses exactly
+$T^{d-1}w=V R^{-\eta}$. The terms left over from this substitution
+are bounded in modulus by $O_n(\log R)$. All coefficients in
+$C'_n$ are independent of $k$. Choosing $k$ so $k\eta$ exceeds
+the combined coefficients of $\log R$ on the two sides gives
+a contradiction for large $R$. This proves \eqref{rel} and
+Theorem \ref{main}.
+
+\section{Consequences}
+
+\subsection{Fixed discriminant and permutation groups}
+
+\begin{cor}\label{mult}
+For fixed $n$ the number of fields of degree $n$ and discriminant
+of absolute value $D$ is $O_{n,\epsilon}(\rad(D)^\epsilon)$.
+The count of fields of degree $n$ with $\rad D_K\le Y$ is
+$O_{n,\epsilon}(Y^{1+\epsilon})$.
+\end{cor}
+\begin{proof}
+Use Theorem \ref{main} with $R=\rad(D)$ for the first claim
+and sum it over squarefree $R\le Y$ for the second.
+\end{proof}
+
+Let $G\le S_n$ be transitive, $n\ge2$, and put
+\[
+               a=\min_{1\ne g\in G}
+                  \big(n-\#\{\text{cycles of }g\}\big).
+\]
+This convention uses the minimum index itself.
+
+\begin{cor}[Weak Malle upper bound]\label{malle}
+For every number field $L$ and every such action the number of
+extensions $K/L$ of degree $n$ whose normal closure acts on the
+embeddings over $L$ through a conjugate of $G$, with
+$\Nm_{L/\Q}\mathfrak d_{K/L}\le X$, is
+\[
+                        O_{L,n,\epsilon}(X^{1/a+\epsilon}).
+\]
+One can use the explicit dependence
+$O_{[L:\Q],n,\epsilon}((\rad D_L)^\epsilon X^{1/a+\epsilon})$
+if the support away from $D_L$ is counted as below.
+\end{cor}
+\begin{proof}
+For a rational prime $p>n$ unramified in $L$ that ramifies
+in $K$, some place of $L$ above $p$ has a nonidentity relative
+inertia generator. Its discriminant exponent is the index on
+the relative embeddings and is at least $a$. That place contributes
+at least $p^a$ to the norm. Hence the product $r$ of all such
+rational primes is at most $X^{1/a}$. All ramification of the
+absolute field is supported on
+$r\rad(D_L)\prod_{p\le n}p$. Apply Theorem \ref{main} in degree
+$n[L:\Q]$ and sum over $r\le X^{1/a}$. Each absolute field
+admits at most $[L:\Q]$ embeddings of the base in it, so passage
+to $L$-isomorphism classes costs a bounded factor.
+\end{proof}
+
+This gives an exponent upper bound. No lower bound or prediction
+of the logarithmic factor is used.
+
+\subsection{Torsion and descent}
+
+\begin{cor}[Class group torsion]\label{class}
+For fixed $n,l\ge1$ and every $\epsilon>0$,
+\[
+             |\Cl(K)[l]|\ll_{n,l,\epsilon}(\rad D_K)^\epsilon
+                          \qquad([K:\Q]=n).
+\]
+\end{cor}
+\begin{proof}
+For a prime $q$ dividing $l$, the number of index $q$ subgroups
+of the ideal class group is $(|\Cl(K)[q]|-1)/(q-1)$, by counting
+nonzero homomorphisms to $\Z/q$ up to scalars. By the Hilbert
+class field theorem these give distinct cyclic extensions of
+degree $q$ unramified at all finite primes, up to $K$-isomorphism.
+Their absolute discriminants have radical $\rad D_K$.
+Use Theorem \ref{main} in degree $nq$ and the bounded number
+of base embeddings. Finally
+$|\Cl(K)[q^j]|\le|\Cl(K)[q]|^j$ by successive multiplication
+by $q$. Use suitably small tolerances and multiply over $q$.
+\end{proof}
+
+
+More generally the same count bounds the entire space of
+low-degree descent data without requiring an abelian acting
+group. Let $S$ be a finite set of finite places of a field $K$
+of degree $n$, and put
+\[
+       R=\rad\left(D_K\prod_{\mathfrak p\in S}
+                                     \Nm_{K/\Q}\mathfrak p\right).
+\]
+Use $G_{K,S}$ for the Galois group of the maximal extension
+unramified outside $S$ and the infinite places.
+
+\begin{cor}\label{descent}
+For any finite group $M$ of order at most $l$ with continuous
+$G_{K,S}$-action by automorphisms, the number of continuous
+cocycles, and in particular the size of the pointed set
+$H^1(G_{K,S},M)$, is $O_{n,l,\epsilon}(R^\epsilon)$.
+For an abelian variety $B/K$ of dimension $g$ and fixed integer
+$m\ge2$, let $S$ contain the places of bad reduction and those
+over $m$. Then
+\[
+                   |\operatorname{Sel}_m(B/K)|
+                               \ll_{n,g,m,\epsilon} R^\epsilon .
+\]
+In particular the rank over $K$ is $o_{n,g}(\log R)$ as
+$R\to\infty$, using $m=2$.
+\end{cor}
+\begin{proof}
+A cocycle $c$ for the action $\rho$ gives a homomorphism
+$\sigma\mapsto(c(\sigma),\rho(\sigma))$ into
+$M\rtimes\operatorname{Aut}(M)$, of bounded order. The fixed
+field of the kernel has bounded absolute degree and ramification
+supported over the indicated rational primes. By Theorem
+\ref{main} there are $O_{n,l,\epsilon}(R^\epsilon)$ choices
+even counting embeddings into a fixed algebraic closure.
+For each choice only boundedly many maps of its Galois group
+are possible. This proves the first assertion.
+
+Apply it to $B[m]$, of order $m^{2g}$. Away from $S$ the action
+is unramified and a local Kummer class is unramified, since
+multiplication by $m$ on the abelian scheme at good reduction
+is finite \'etale and a local point extends by properness.
+Thus every Selmer cocycle factors through $G_{K,S}$, as inertia
+away from $S$ acts trivially on $B[m]$ and hence has zero
+coboundaries there. Finally $B(K)/m B(K)$ injects into the
+Selmer group and has size at least $m^{\operatorname{rank}B(K)}$.
+\end{proof}
+
+\paragraph{Scope.}
+The finite-place estimate here allows a loss of one per prime
+over all the fields together. A finer bound via individual tame
+characters is developed in \cite{inertia}. The use of a fixed
+ramification set makes the simpler coordinate flags sufficient.
+The constants provided by this proof need not be small and
+no power of a logarithm is asserted in place of $R^\epsilon$.
+
+\begin{thebibliography}{9}
+\bibitem{vojta} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang},
+Theorem A, 11 December 2026.
+\bibitem{malle} G. Malle, \emph{On the distribution of Galois groups},
+J. Number Theory 92 (2002), 315--329.
+\bibitem{ev} J. S. Ellenberg and A. Venkatesh,
+\emph{The number of extensions of a number field with fixed
+degree and bounded discriminant},
+Ann. of Math. (2) 163 (2006), 723--741.
+\bibitem{ptbw} L. B. Pierce, C. L. Turnage-Butterbaugh and M. M. Wood,
+\href{https://arxiv.org/abs/1709.09637}{An effective Chebotarev
+density theorem for families of number fields, with an application
+to $\ell$-torsion in class groups}.
+\bibitem{lemke} R. J. Lemke Oliver,
+\href{https://arxiv.org/abs/2310.00601}{Upper bounds for the
+number of number fields with prescribed Galois group}.
+\bibitem{count} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/field-counts/count.pdf}{Counting number fields by discriminant}.
+\bibitem{inertia} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/field-counts/inertia.pdf}{Tame inertia as a lower bound for the relative canonical height}.
+\end{thebibliography}
+\end{document}
+

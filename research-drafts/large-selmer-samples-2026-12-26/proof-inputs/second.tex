@@ -1,0 +1,1194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\title{The second moment of the $2$-Selmer group\\
+\large An asymptotic with power saving by height,
+discriminant and conductor}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain the Poonen--Rains value $15$ for the second moment
+of the size of the $2$-Selmer group over elliptic curves
+over $\Q$. The estimate holds with power saving for all
+three orderings and jointly with the local corrections
+relating them. We use Bhargava--Shankar--Swaminathan's
+parametrization of a second Selmer class over a binary
+quartic. Keeping the leading coefficient fixed, we compare
+the two orbit counts directly. The large modulus of the
+lift is handled by the polynomial patches of the companion
+paper. The comparison includes the repeated-prime tail on
+these congruences.
+\end{abstract}
+
+\section{The result}
+
+Represent each $\Q$-isomorphism class once by
+\[
+ E:y^2=x^3+Ux+V,\qquad U,V\in\Z,\qquad
+ \Delta=-16(4U^3+27V^2)\ne0 ,
+\]
+with no prime satisfying $p^4\mid U,\ p^6\mid V$.
+Let $H_E=\max(|U|^3,V^2)$ and write $N_E,D_E$ for the
+conductor and absolute minimal discriminant. Let
+$S_E=|\Sel_2(E/\Q)|$.
+
+For a positive integer $Q$, record $U,V\bmod Q$ and
+\[
+             (p,v_p\Delta,v_pN_E,v_pD_E)
+       \quad (p=2,3\text{ or }p^2\mid\Delta).
+\]
+For each record choose a test region in the real $(U,V)$
+plane from any fixed definable family in the real
+exponential field. All parameters of the test may depend
+on the record and cutoff. Write $T(E)$ for its indicator.
+The empty and full tests are allowed.
+
+\begin{theorem}\label{main}
+For $L=H,N,D$ there exist $\rho,\delta>0$ such that
+uniformly for $1\le Q\le Y^\rho$ and these tests,
+\begin{equation}\label{mean}
+   \sum_{L_E\le Y} T(E)(S_E^2-15)=O(Y^{5/6-\delta}).
+\end{equation}
+The constants may depend on the definable family. In
+particular all three orderings give limiting second
+moment $15$ and variance $6$, with power saving.
+\end{theorem}
+
+The value is predicted in \cite{pr}.
+Bhargava--Shankar--Swaminathan \cite{bss} established
+an upper bound $15$ in the height ordering and identified
+a tail estimate needed for equality. We use their
+algebraic construction and give a new counting argument.
+Our arithmetic inputs include OpenAI's truncated Vojta
+theorem and extended Riemann hypothesis for Dedekind
+zeta functions \cite{voj,erh} through the companion
+results \cite{contact,ram,nf,patch,first}.
+In particular we use the following conclusions there.
+\begin{enumerate}
+\item The first moment comparison \cite[Theorem 1.1]{first}
+holds with $S_E-3$ in place of $S_E^2-15$. The unweighted
+counts of all curves have positive main terms of order
+$Y^{5/6}$ by \cite[Theorem 1.1]{nf}.
+\item The fixed ramification estimate \cite[Section 5]{ram}
+gives
+\begin{equation}\label{point}
+                  S_E\ll_\epsilon N_E^\epsilon
+\end{equation}
+for each $\epsilon>0$. We have $N_E\le D_E\ll H_E$.
+\item In counting integral matrices with rank at most one
+modulo each prime of a large squarefree modulus $q$, the
+real and finite distributions of the discriminant after
+division by the forced factor $q^6$ can be compared jointly,
+including the digits at every repeated prime. We give the
+precise application of \cite[Corollary 5.1]{patch} below.
+\end{enumerate}
+
+Use the parameter $Y=X^6$ for height. We will prove
+\begin{equation}\label{target}
+ \sum_{H_E\le X^6} T(E)(S_E-1)(S_E-2)
+       =4\sum_{H_E\le X^6}T(E)(S_E-1)+O(X^{5-\delta_0})
+\end{equation}
+for some $\delta_0>0$. The two sides count a pair of
+independent Selmer classes and a single nonzero class
+respectively, with the factor four coming from the
+Tamagawa number of the group for the second class.
+
+\section{The two representations}
+
+\subsection{The first class}
+
+Use the determinant-normalized action of $G_1=\PGL_2$
+on binary quartics
+\[
+ f(x,y)=a x^4+b x^3y+c x^2y^2+dxy^3+e y^4.
+\]
+Set
+\begin{align*}
+ I&=12ae-3bd+c^2=-48U,\\
+ J&=72ace+9bcd-27ad^2-27eb^2-2c^3=-1728V .
+\end{align*}
+Then $\disc f=(4I^3-J^2)/27=2^8\Delta$. We use only
+nonsingular forms. Write $C_f$ for the smooth double
+cover $z^2=f(x,y)$ of the projective line. Its Jacobian is
+identified with $E$ via these invariants.
+
+By \cite{bs2} and \cite[Theorem 4.1]{bss}, the locally
+soluble rational orbits with fixed invariants correspond
+to $\Sel_2(E/\Q)$, with $E[2]$ as stabilizer. For the
+given scaling of the invariants the soluble local orbits
+have integral representatives at every finite place when
+$U,V$ are integral there. The class $\pi_f$ of $f$
+is represented by the torsor of roots of $f$ under
+$E[2]$. These are the points of $C_f$ whose doubles
+as divisors represent its degree two bundle. We retain
+only $f$ without a rational root, equivalently
+$\pi_f\ne0$, in particular $a\ne0$.
+
+\subsection{The second class}
+
+Fix the positive integer $\kappa$ of
+\cite[Theorem 3.2]{bss} for degree four. Put
+\begin{equation}\label{monic}
+ g(x,y)=a^{-1}f(x,\kappa a y),\qquad
+             \disc g=\kappa^{12}a^6\disc f .
+\end{equation}
+For $a\ne0$ this is a bijection between $f$ with that
+leading coefficient and monic quartics $g$. Take $A$
+the four-by-four antidiagonal matrix with ones on the
+antidiagonal and let $B$ range over $\Sym_4$. Set
+\[
+        T_B=-A^{-1}B,\qquad \inv(B)=\det(xA+yB).
+\]
+Thus $\inv(B)=g$ means $T_B$ has characteristic
+polynomial $g(t,1)$. The group $G_2=\PSO_A$ acts by
+conjugation on $T_B$. Equivalently a proper similitude
+$P$ with multiplier $\lambda$ acts on $B$ by
+$\lambda P^{-t} B P^{-1}$, modulo scalar matrices $P$.
+Here proper means $\det P=\lambda^2$.
+
+We use $G_2\simeq\PGL_2\times\PGL_2$. Indeed
+$\frac12 x^t A x=x_1x_4+x_2x_3$ is the determinant on
+the matrix with rows $(x_1,x_2),(-x_3,x_4)$. The action
+of a pair by left and inverse right multiplication on
+these matrices gives the indicated isomorphism after
+passing to projective groups. It has trivial kernel there
+and gives the connected group of dimension six.
+In particular all group elements over our fields are
+represented by proper similitudes.
+
+Here are the orbit facts needed from
+\cite[Proposition 2.2, Sections 2.4 and 3]{bss}.
+For nonsingular $g$ the geometric fiber is a single
+orbit. Put $K_g=K[t]/g(t,1)$ over a ground field $K$
+of characteristic zero. A section is given by multiplication
+by $t$ with the pairing
+\[
+            [t^3](zw\bmod g)=\Tr_{K_g/K}(zw/g'(t)),
+\]
+where $g'$ is the derivative of $g(t,1)$.
+Its Gram matrix in the power basis is antitriangular
+with ones on the antidiagonal, so it is carried to $A$
+by a triangular basis change over $K$ polynomial in
+the coefficients of $g$. Indeed one clears the last
+row and column using the first basis vector and continues
+on the inner block, with division only by two.
+The stabilizer consists of the even sign changes on
+the four eigenlines modulo simultaneous negation:
+\[
+ H=(\Res_{K_g/K}\mu_2)^{\Nm=1}/\mu_2=E[2].
+\]
+Here the identification uses the even subsets of the
+four branch points of $f$ modulo complements.
+
+Use the torsor of transporters from this section to $B$
+to assign $\eta(B)\in H^1(K,E[2])$. For $f$ soluble over
+a completion $K=\Q_v$, call $B$ soluble if $\eta(B)$
+belongs to the Kummer image of $E(K)/2E(K)$.
+It is the Jacobian of $C_f$ which occurs in this condition,
+including when $a$ is a nonsquare. The scaling by
+$\kappa$ in \eqref{monic} just rescales $y$ in $f$
+before monicization. Every local Kummer class occurs
+in precisely one soluble $G_2(K)$-orbit over $g$.
+For locally soluble $f$ the rational $G_2$-orbits soluble
+at all places similarly correspond to $\Sel_2(E/\Q)$.
+These assertions use the map in \cite[(18)--(19)]{bss}
+and the split first form there. Injectivity also follows
+directly by descent of a transporter for equal classes.
+The choice of section among the two distinguished classes
+below is harmless since translating by $\pi_f$ preserves
+the Kummer images for soluble $f$ and the Selmer group
+for locally soluble $f$.
+
+\begin{lemma}\label{dist}
+For $f$ locally soluble without a rational root there
+are exactly $S_E-2$ locally soluble rational orbits over
+$g$ for which
+\begin{equation}\label{vanish}
+      v^t A T_B^i v=0\qquad(0\le i\le2)
+\end{equation}
+has no nonzero solution $v\in\Q^4$. In every such orbit
+the restriction of $B$ to each rational totally
+$A$-isotropic plane is nonsingular.
+\end{lemma}
+
+\begin{proof}
+Call an orbit distinguished when the image of $\eta(B)$
+in $H^1(K,(\Res_{K_g/K}\mu_2)/\mu_2)$ is trivial.
+By the norm exact sequence with kernel $H$ the kernel
+on $H^1$ consists of zero and the connecting image of
+$-1$ in $\mu_2(K)$. The fiber over $-1$ comprises the
+odd subsets modulo complements, the torsor of the four
+roots of $f$. Hence the two classes over $\Q$ here are
+exactly $0,\pi_f$.
+
+For clarity we verify the geometric test. Regard $K^4$
+as a free rank-one $K_g$-module via $T_B$. The pairing
+has the form $\Tr(\alpha zw/g'(t))$ for some
+$\alpha\in K_g^\times$, by self-adjointness and trace
+duality. The above image is the squareclass of $\alpha$
+modulo $K^\times$, by comparison with the section on the
+four eigenlines. Indeed extracting the four square roots
+gives the diagonal isometry over a splitting extension,
+with signs chosen for the proper orientation. Its sign
+cocycle modulo simultaneous negation gives exactly this
+image. The kernel on squareclasses consists of the scalars
+by the sequence for the diagonal $\mu_2$.
+In these coordinates \eqref{vanish} says
+\[
+      \Tr(\alpha v^2 t^i/g'(t))=0\qquad(0\le i\le2).
+\]
+These three independent linear conditions on $\alpha v^2$
+cut out the scalar line, by the coefficient identity for
+the section. For $v\ne0$ the scalar is nonzero by
+separability, so such $v$ exists precisely in the
+distinguished case. In particular $v$ then has every
+eigencomponent nonzero, and $v,T_Bv$ span a totally
+$A$-isotropic plane on which $B$ has $v$ in its radical.
+Conversely a radical vector on such a plane has $T_Bv$
+in the same plane, since the plane is its own orthogonal
+complement for $A$. This gives all three equations.
+\end{proof}
+
+We always mean this rank condition on the restriction to
+a plane in testing for distinguished orbits. A common
+isotropic vector for $A,B$ alone would supply only two
+of the equations.
+
+\section{Local masses}
+
+\subsection{The integral sets}
+
+Use $K_{1p}=\PGL_2(\Z_p)$ and
+$K_{2p}=\PGL_2(\Z_p)^2$ in the coordinates above. The
+latter consists of classes represented by proper
+similitudes preserving the integral lattice with unit
+multiplier. To check the converse inclusion, diagonalize
+the two matrices by integral row and column operations
+over $\Z_p$. If their action by left and inverse right
+multiplication preserves the matrix lattice up to a
+scalar, all differences of elementary divisor exponents,
+one from each matrix, are equal. Thus the two gaps
+vanish. These compact groups preserve the integral sets
+and the rank tests below. Give them Haar volume one when
+defining the local masses.
+
+Fix $p_0$ large, including all primes dividing $6\kappa$.
+For a nonzero integer $a$ let
+\begin{equation}\label{qdef}
+ q=q(a)=\prod_{\substack{p>p_0\\p\parallel a}}p,\qquad
+ \B_{q,p}=\{B\in\Sym_4(\Z_p):
+                  \operatorname{rank}(B\bmod p)\le1
+                                  \text{ if }p\mid q\}.
+\end{equation}
+Let $V_{1p}$ consist of all integral quartics and
+$V_{2p}=\B_{q,p}$. Every soluble local orbit of the
+second representation for an integral soluble $f$ has
+a representative in $V_{2p}$. For integrality this is
+\cite[Theorem 3.2]{bss}. In particular the change to
+the prescribed antidiagonal $A$ at $p=2$ is included
+via the bounded-denominator isometry of
+\cite[Lemma 3.10 and Section 3.2.3]{bss}, clearing the
+denominators on the second form by the fixed scaling of
+$y$. A determinant sign can be adjusted by interchanging
+the two generators of a hyperbolic pair of $A$.
+For the extra rank test see
+\cite[Sections 3.2.1--3.2.2, Theorem 4.2 and Section 7.2]{bss}.
+In detail the integral pairs arising for $f(x,\kappa y)$
+at $p\mid q$ can be made special at $a$, so their second
+form has all $i$-minors divisible by $a^{i-1}$. The factor
+three in that theorem is a unit here and can be removed
+afterwards. The unimodular split first form of determinant
+one is carried to $A$ integrally by the classification
+of unimodular forms at odd primes, taking determinant one
+for the change of basis by using a reflection if needed.
+This preserves the rank test. Conversely for $B\in V_{2p}$
+at $p\mid q$ the $i$-minors are divisible by $p^{i-1}$,
+by elementary divisors. Thus $f$ recovered by
+\eqref{monic} is integral at these primes.
+
+For $w\in V_{ip}$ nonsingular use the mass
+\begin{equation}\label{mass}
+ m_{ip}(w)=
+   \frac{\one_{\{w\ {\rm soluble}\}}}
+   {\vol\{h\in G_i(\Q_p):hw\in V_{ip}\}}.
+\end{equation}
+For $i=2$ only use the mass when $f$ is integral soluble,
+and assign zero weight otherwise. We impose integrality
+and primitivity of $(U,V)$ separately. The denominators
+are finite by finiteness of the transporter as discussed
+below, and are at least one.
+
+\begin{lemma}\label{units}
+At $p>p_0$ an integral quartic $f$ with
+$v_p\disc f\le1$ has $m_{1p}(f)=1$. If also $p^2\nmid a$,
+then every $B\in V_{2p}$ with $\inv(B)=g$ has
+$m_{2p}(B)=1$.
+\end{lemma}
+\begin{proof}
+The first assertion is \cite[Proposition 3.18]{bs2}.
+We give a direct local proof of the second assertion
+to cover the large modulus in \eqref{qdef}.
+
+Absorb the fixed unit powers of $\kappa$ into $b,c,d,e$
+in this paragraph. Write
+\[
+  g(t,1)=t^4+bt^3+ac t^2+a^2d t+a^3e,\qquad
+  Y_1=(t^2+bt)/a,\quad Z_1=(t^3+bt^2+ac t)/a^2.
+\]
+The span $R$ of $1,t,Y_1,Z_1$ over $\Z_p$ in $K_g$ is
+an order. Indeed
+\begin{align*}
+ tY_1&=aZ_1-ct,& t Z_1&=-dt-ae,\\
+ Y_1^2&=-dt-ae+b Z_1-cY_1,&
+ Y_1 Z_1&=-dY_1-e(t+b),\\
+ Z_1^2&=-dZ_1-e(Y_1+c).
+\end{align*}
+Its discriminant $a^{-6}\disc g$ has valuation at most
+one. Hence it is maximal, and the algebra is unramified
+or has just one ramified quadratic factor with the
+remaining factors unramified. This follows from the index
+formula and the tame discriminant exponent
+$\sum_j (e_j-1)f_j$ for the factor ramification and residue
+degrees $e_j,f_j$.
+
+Under $t\mapsto T_B$ the lattice $\Lambda=\Z_p^4$ is
+stable under $R$. For $p\parallel a$ this follows from
+the rank condition. Indeed the entries of
+$T_B^2+bT_B+ac I$ and $T_B^3+bT_B^2+acT_B+a^2d I$
+are sums with signs of two- and three-minors respectively,
+by expansion of $\operatorname{adj}(xI-T_B)$, so these
+matrices are divisible by $p,p^2$ respectively. Thus
+$Y_1,Z_1$ preserve the lattice. For $p\nmid a$ stability
+is immediate. The lattice is consequently free of rank
+one over the product of discrete valuation rings $R$.
+
+If a proper similitude $P$ of multiplier $\lambda$
+transports $B$ to another such $B'$, then
+$P\Lambda=\gamma\Lambda'$ for some
+$\gamma\in K_g^\times$, with $\Lambda'$ the standard
+lattice for $B'$. Taking duals with the pairing $A$
+gives
+\[
+              \gamma^{-1}\Lambda'
+                      =\lambda^{-1}\gamma\Lambda'
+\]
+by self-duality and self-adjointness. An unramified
+factor exists, so $v_p\lambda$ is even. After rescaling
+$P$ the multiplier is a unit, whence $\gamma\in R^\times$
+and $P$ represents a member of $K_{2p}$. This proves the
+denominator is one.
+
+It remains to see that all these points are soluble.
+Choose a base point $B_0$ from a soluble orbit, available
+by the integral construction. For each $B$ choose an
+$R$-generator of the lattice. In these coordinates the
+pairing is $\Tr(\beta zw)$ with $\beta$ a generator of
+the inverse different, by self-duality. Write
+$u=\beta/\beta_0\in R^\times$ and let
+$\epsilon\in\Z_p^\times$ be the ratio to the base point
+of determinants of the generator bases (using the same
+$\Z_p$-basis of $R$). Then $\Nm u=\epsilon^2$. The
+number of compact orbits is bounded by the number of
+classes of such pairs under
+\[
+     (u,\epsilon)\longmapsto
+          (u\gamma^2 s,\epsilon\Nm(\gamma)s^2),
+      \qquad \gamma\in R^\times,\quad s\in\Z_p^\times .
+\]
+Indeed $\gamma$ changes the generator. When the remaining
+pairings differ by $s$ and the determinant ratio is
+$s^2$, matching the generator bases gives a proper integral
+similitude intertwining the operators.
+
+For $r$ factors the units modulo squares have order $2^r$.
+The norm map on their squareclasses is the sum modulo two
+over factors with odd $e_j$, by reduction to the residue
+norm, so is surjective. Thus $u$ has $2^{r-1}$ possibilities
+up to squares. Divide by two if some $f_j$ is odd, by
+scalar nonsquare multiplication. The two orientations
+for $\epsilon$ can add a factor of two only if every
+$e_j f_j$ is even, since otherwise $-1$ in one odd-degree
+factor changes the sign. This gives the upper bounds
+\[
+\begin{array}{c|ccccc|cc}
+ &\multicolumn{5}{c|}{\text{unramified degrees}}&
+        \multicolumn{2}{c}{\text{ramified quadratic plus}}\\
+ &1111&112&13&4&22&11&2\\ \hline
+ &4&2&1&2&4&2&2 .
+\end{array}
+\]
+In every column the bound equals $|E[2](\Q_p)|$, by
+counting the invariant even subsets modulo complement.
+In the last two columns inertia contains a transposition
+and the partition into its pair and the complementary
+pair is invariant. For odd $p$ the number of Kummer
+classes is $|E[2](\Q_p)|$, by the local multiplication
+by two formula. Each has a representative and they give
+distinct orbits. This exhausts the bounds, as needed.
+\end{proof}
+
+\subsection{Precision and adelic passage}
+
+\begin{lemma}\label{digits}
+For nonsingular integral $f$, the mass $m_{1p}$, the
+integrality and primitivity tests for $U,V$, and the
+local correction data in Section 1 are determined by
+$f$ to precision $C(1+v_p\disc f)$ digits. For
+$B\in V_{2p}$ all these tests on the recovered $f$,
+its integrality, and $m_{2p}$ when needed, are determined
+by $B$ to precision
+\[
+                   C(1+v_p\disc g+v_p a).
+\]
+Here $C$ is fixed, and the congruence modulo $Q$ in
+Section 1 may require $v_p Q$ additional digits.
+\end{lemma}
+\begin{proof}
+For $f$ use \cite[Lemma 4.1]{first}. Recovering $f$
+from $B$ by \eqref{monic} loses at most
+$4v_p\kappa+3v_p a$ digits. If it is integral,
+$v_p\disc f\le v_p\disc g$.
+
+For $B$ the transporter
+\[
+       (h,B)\longmapsto (B,hB)
+\]
+from $G_2$ times the nonsingular locus to its fiber
+square over the monic invariants is finite \'etale.
+Indeed acting on the section is a surjective \'etale
+map since the differential of the invariant map is
+onto there and the stabilizers have dimension zero,
+and it is a torsor under the finite \'etale group $H$.
+After this base change on the first entry the assertion
+for the transporter follows from the same torsor.
+Each matrix entry of the representation of $h$ therefore
+satisfies a monic polynomial with coefficients polynomial
+in $B,hB$ divided by fixed powers of $\disc g$ and fixed
+scalars. If both are integral each entry has valuation
+at least $-C_1(1+v_p\disc g)$. For a sufficiently close
+$B'$ the discriminant valuation is unchanged, and every
+such $h$ carries $B'$ to an integral point congruent to
+$hB\bmod p$. The converse follows by symmetry, so the
+denominator in \eqref{mass} is unchanged.
+
+For the numerator the transporter from the section is an
+$E[2]$-torsor over the parameter space with $a\disc g\ne0$.
+Twist $E$ by this torsor using translations. The result is
+a smooth projective family whose local solubility is the
+Kummer test, by the exact sequence for multiplication by
+two. Projectivity follows also from its finite map to $E$
+induced by multiplication by two. Use an embedding over
+the affine base and finitely many standard affine charts.
+On each chart cover the smooth family by finitely many
+principal opens with a generating list of equations
+and an invertible fiber Jacobian minor of the corresponding
+codimension, including the minor as a factor of the open
+polynomial. Clear denominators. By the Nullstellensatz a
+fixed nonzero integer times a fixed power of $a\disc g$
+belongs to the ideal of all open polynomials and the
+original equations, since their common zero set lies over
+$a\disc g=0$. At a point use the projective chart with
+integral coordinates. Some open polynomial and its minor
+have valuation $\ll 1+v_p(a\disc g)$. Under the indicated
+perturbation, Hensel's lemma in the minor variables, with
+the others fixed, lifts to a solution remaining in this
+open if $C$ is large. Again use symmetry. This is the
+precision argument of \cite[Section 4]{first}.
+\end{proof}
+
+Let $\Gamma_i=G_i(\Q)\cap\prod_p K_{ip}$. Each group here
+has class number one for these compacts, since a collection
+of local lattices in $\Q_p^2$ standard almost everywhere
+comes from a free integral lattice in $\Q^2$. Thus
+$\Gamma_1=\PGL_2(\Z)$ and $\Gamma_2=\PGL_2(\Z)^2$.
+For a fixed rational soluble-at-all-places orbit with
+the integral representatives above, the sum over its
+integral $\Gamma_i$-orbits of
+\begin{equation}\label{adelic}
+       \frac{\prod_p m_{ip}(w)}{|\Stab_{\Gamma_i}(w)|}
+\end{equation}
+equals $1/|E[2](\Q)|$. Indeed for a rational representative
+$w_0$, the finite adeles taking it into the required sets
+have volume $\prod_p m_{ip}^{-1}$. Left cosets of the
+compacts are represented by rational elements, unique
+up to left $\Gamma_i$, and the right action of the
+rational stabilizer gives exactly the integral orbits
+with multiplicity $|E[2](\Q)|/|\Stab_{\Gamma_i}(w)|$.
+This also proves existence of simultaneous representatives.
+The products are finite by Lemma~\ref{units}.
+
+
+\section{Averaging and the common volume}
+
+\subsection{Real weights}
+
+At infinity fix Haar measures on the two groups from
+nonzero invariant rational top forms. Take bounded
+semialgebraic neighborhoods $C_i$ of the identity with
+compact closure and positive volume. For each soluble
+real orbit choose one representative $w_0$, depending
+semialgebraically on the invariants and orbit and also,
+for the second action, on $a$. We can do this with
+the bounds
+\begin{align}
+ |f_0|&\ll X &&(H_E\le X^6),\label{real1}\\
+ |B_0|&\ll R &&(g=x^4+\textstyle\sum_{j=1}^4 g_j x^{4-j}y^j,
+                                  \ |g_j|\le R^j).\label{real2}
+\end{align}
+For \eqref{real1} use the real sections in
+\cite[Section 6]{first}. For \eqref{real2}, the eigenvalues
+are $O(R)$ by the root bound. Decompose a real self-adjoint
+operator into orthogonal real eigenlines and real planes
+for pairs of nonreal conjugate eigenvalues. Each real
+line can have pairing $1$ or $-1$. On a plane use pairing
+$\operatorname{diag}(1,-1)$ and a block
+$\left(\begin{smallmatrix}z&w\\-w&z\end{smallmatrix}\right)$
+for roots $z\pm iw$, by scaling the complex eigenvector
+to a fixed nonzero square norm. The pairing has signature
+$(2,2)$, so finitely many fixed changes of basis and their
+orientation reversals suffice to obtain representatives
+for all orbits. Each bound uses maximum norm. The Kummer
+test is semialgebraic by the projective family in
+Lemma~\ref{digits}, so we can select representatives
+from these lists by real quantifiers.
+
+For $w$ in the corresponding real orbit set
+\begin{equation}\label{xi}
+ \xi_i(w)=
+ \frac{\#\{c\in C_i:c w_0=w\}}
+      {|\Stab_{G_i(\R)}(w)|\,\vol C_i}.
+\end{equation}
+Use zero off the soluble orbits. The weights are bounded
+with finitely many semialgebraic level sets, uniformly
+in the parameters. For each soluble $w$,
+\[
+          \int_{G_i(\R)}\xi_i(h^{-1}w)\,dh=1,
+\]
+as each transporter from $w_0$ to $w$ contributes one
+translate of $C_i^{-1}$. Consequently integration of the
+sum over integral points with these weights over a
+fundamental domain $\mathcal F_i$ for
+$\Gamma_i\backslash G_i(\R)$ gives the sum over integral
+orbits with reciprocal integral stabilizers. This follows
+by unfolding each orbit separately. Extra invariant tests
+and the finite masses are unchanged in the unfolding.
+
+\subsection{The identity before replacing sums}
+
+Use $f'=(b,c,d,e)$ for the four free coefficients at
+fixed $a$. For $h_1\in\mathcal F_1$ write
+$W(f;h_1)$ for the product of
+\begin{itemize}
+\item $\xi_1(h_1^{-1}f)$, the height cutoff $H_E\le X^6$
+and the test $T(E)$,
+\item the integral primitive invariant conditions and
+$\prod_p m_{1p}(f)$.
+\end{itemize}
+Use zero at singular points. Over real and profinite
+variables use the same expression with the real
+invariants, height and location read at infinity and
+the record and finite conditions read at the finite places.
+When needed write $W(f_\infty,f_f;h_1)$ for this version.
+The finite quartic must be integral, otherwise the weight
+is zero. In particular all real tests are allowed to
+depend on the joint finite record.
+
+By \eqref{adelic} the first average is
+\begin{align}
+ I_1&=\sum_{H_E\le X^6} T(E)\frac{S_E-1}{|E[2](\Q)|}
+ \nonumber\\
+ &=\int_{\mathcal F_1}
+          \sum_{a\ne0}\ \sum_{f'\in\Z^4}^{*}
+                          W(f;h_1)\,dh_1,\label{I1}
+\end{align}
+where the star excludes rational roots of $f$. To
+obtain
+\[
+ I_2=\sum_{H_E\le X^6}
+              T(E)\frac{(S_E-1)(S_E-2)}{|E[2](\Q)|^2}
+\]
+multiply each contributing summand in \eqref{I1} by
+$(S_E-2)/|E[2](\Q)|$. For that individual integral $f$,
+Lemma~\ref{dist}, \eqref{adelic} and the second unfolding
+express the multiplier as
+\[
+    \int_{\mathcal F_2}
+       \sum_{\substack{B\in\B_q,\ \inv(B)=g\\
+                          B\ \mathrm{not\ distinguished}}}
+              \xi_2(h_2^{-1}B)\prod_p m_{2p}(B)\,dh_2,
+ \qquad
+ \B_q=\Sym_4(\Z)\cap\prod_p\B_{q,p}.
+\]
+Thus for fixed $a,h_1,h_2$ the new sum is simply
+\begin{equation}\label{I2}
+  \sum_{B\in\B_q}^{**}
+       W(f;h_1)\xi_2(h_2^{-1}B)\prod_p m_{2p}(B)
+\end{equation}
+where $f$ is recovered from $\inv(B)$ by \eqref{monic}.
+The double star excludes $f$ with a rational root and
+distinguished $B$. All sums and integrals here are
+nonnegative. In particular we can discard tails of the
+first average in either count by using \eqref{point}
+before opening the second average.
+
+\subsection{Comparison on volumes}
+
+For fixed $a,h_1$ put
+\begin{equation}\label{V}
+ V(a,h_1)=\int_{\R^4}\int_{\ZZ^4}
+           W(f_\infty,f_f;h_1)\,df'_f\,df'_\infty ,
+\end{equation}
+with $a$ the same fixed integer at all places and
+additive Haar probability on $\ZZ^4$. For the second
+count integrate the summand of \eqref{I2} without the
+double star over $B_\infty\in\Sym_4(\R)$,
+$B_f\in\prod_p\B_{q,p}$ with ordinary additive measures,
+giving each $\Sym_4(\Z_p)$ volume one.
+Write $V_2(a,h_1,h_2)$ for this volume.
+
+\begin{lemma}\label{vol}
+For each $a,h_1$ and every $h_2$,
+\begin{equation}\label{four}
+         \vol(\mathcal F_2)V_2(a,h_1,h_2)=4V(a,h_1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We disintegrate over the four coefficients of $g$ and
+then $f'$. The orbit Jacobian for the second action
+with invariant volume form $\omega$ as used at infinity
+is a nonzero rational constant $J_A$ in the formula
+\[
+                 dB=|J_A|_v\,|\omega|_v\,dg
+\]
+locally on a group chart. Here $dg$ denotes additive
+measure in the four coefficients, and in integrating over
+the whole group one divides by the local stabilizer order.
+See also \cite[Theorem 5.2]{bss}. To see constancy, at $B$
+contract the coordinate volume form by the six infinitesimal
+group vectors from a fixed rational basis. The result
+is proportional to the wedge of the four invariant
+differentials, both nonzero over the nonsingular locus.
+The ratio is invariant since the action and the adjoint
+representation have determinant one. Its value at the
+polynomial section is polynomial, by evaluating on the
+four derivatives of the section. The two forms have equal
+coefficient degree $6=\sum_{j=1}^4(j-1)$, so the invariant
+ratio is constant by scaling. Normalizing by $\omega$
+only changes the fixed rational constant.
+
+At infinity the integral of $\xi_2(h_2^{-1}B)$ on each
+soluble orbit with group measure is one. At $p$, integration
+on such an orbit of $\one_{\B_{q,p}}m_{2p}$ with group
+measure $|\omega|_p$ contributes exactly
+$\tau_p=\int_{K_{2p}}|\omega|_p$ by \eqref{mass} and the
+existence of an integral representative in the indicated
+set. All other orbits contribute zero. In each case the
+remaining orbit count divided by stabilizer order is
+\[
+           \frac{|E(\Q_v)/2E(\Q_v)|}{|E[2](\Q_v)|}
+                          =|2|_v^{-1}
+\]
+by the derivative of multiplication by two on the
+compact local group. These computations concern precisely
+the soluble $f$ allowed by $W$.
+
+The change to $f'$ gives $dg=|\kappa^{10}a^6|_v\,df'$.
+Thus the factors from two, the orbit Jacobian and this
+last change cancel by the product formula. The product
+$\vol(\mathcal F_2)\prod_p\tau_p$ is the Tamagawa number
+of $G_2$, namely four, by class number one and the
+Tamagawa number two of $\PGL_2$ \cite[(57)]{bss}.
+This proves \eqref{four} first with separate local tests
+of the $f$ variables. For completeness, on bounding the
+real coefficients and imposing the integral local
+conditions, these are finite measures. The required local
+mass products are defined almost everywhere, since the
+repeated primes outside a finite set have summable
+probabilities for the two reduced discriminants on the
+corresponding spaces, as also follows from the record
+estimates below. The equality on cylinders passes to
+all joint measurable tests of $f_\infty,f_f$ by the
+monotone class theorem. The excluded singular fibers
+have measure zero.
+\end{proof}
+
+
+\section{Removing the two cusps}
+
+\subsection{The first group}
+
+We use the ordinary modular fundamental domains. For
+$\PGL_2$ we can take a triangular factor with bounded
+unipotent part, diagonal $(s^{-1},s)$ and compact right
+factor, using the lower unipotent and $s$ bounded below
+by a positive constant. The measure is bounded after
+integration over the bounded factors by a constant times
+$d^\times s/s^2$. Replacing $s$ by a fixed multiple we
+can take $s\ge1$ in all ensuing estimates. Under the
+action $(\det h)^{-2}f((x,y)h)$ the five coefficient
+bounds on the support of \eqref{I1} are, by \eqref{real1},
+\begin{equation}\label{firstbox}
+              \ll X(s^{-4},s^{-2},1,s^2,s^4).
+\end{equation}
+In particular $a\ne0$ forces $s\ll X^{1/4}$, so each
+indicated bound is at least a fixed positive constant
+and the raw lattice count is $O(X^5)$.
+
+Choose small positive parameters $\lambda,\beta,\gamma$
+with $\lambda$ sufficiently small compared with $\beta$
+and $\beta$ sufficiently small compared with $\gamma$.
+Both counts $I_1,I_2$ can be restricted, with errors
+$O(X^{5-\delta_1})$ for some $\delta_1>0$, to
+\begin{equation}\label{keep}
+       s\le X^\lambda,\qquad
+       X^{1-\beta}\le |a|\le C_0 X,\qquad
+       |a|/q\le X^\beta
+\end{equation}
+for a fixed large $C_0$. Indeed the discarded group
+tail costs $O_\epsilon(X^{5-2\lambda+\epsilon})$ by
+\eqref{point} before opening the second count. On the
+remaining group range the four free coordinates have
+$O(X^{4+O(\lambda)})$ possibilities. The number of
+discarded $a$ is $O(X^{1-\beta/2})$: up to a bounded
+factor the quotient $|a|/q$ is squareful, and the sum
+of reciprocals of squareful integers larger than $Z$ is
+$O(Z^{-1/2})$ by writing them as $m^2 n^3$ with $n$
+squarefree. This proves the restriction. In particular
+\begin{equation}\label{qsize}
+                 X^{1-2\beta}\le q\le C_0 X.
+\end{equation}
+
+\subsection{The second group}
+
+For fixed $a,h_1$ in \eqref{keep}, the coefficients of
+$g$ satisfy $|g_j|\le R^j$ on the support of the real
+weights, for $R=C_1 X^{1+4\lambda}$ with $C_1$ large
+and $R\ge q$. Use the two modular domains for $G_2$.
+In the matrix model of Section 2, take the opposite
+transpose inverse in the first $\PGL_2$ factor so the
+transformation on the coordinates of the form $B$ uses
+two lower triangular factors. This automorphism preserves
+the arithmetic subgroup. Write $u,v$ for the squares of
+the two diagonal parameters, with $u\ge v\ge1$ after
+interchanging the middle two coordinates if necessary
+and absorbing fixed constants. The Haar measure after
+bounded factors is
+$\ll d^\times u\,d^\times v/(uv)$.
+If $B=(b_{ij})$, in the order
+\[
+            11,12,13,14,22,23,24,33,34,44
+\]
+the bounds from \eqref{real2} are
+\begin{equation}\label{secondbox}
+       \ll R\left(\frac1{uv},\frac1u,\frac1v,1,
+                    \frac vu,1,v,\frac uv,u,uv\right).
+\end{equation}
+Indeed the basis weights of the inverse transpose
+similitude normalized by the square root of the absolute
+multiplier are
+$(1,\ v,\ u,\ uv)/\sqrt{uv}$. Bounded lower triangular
+left factors in each tensor component preserve these
+bounds up to constants.
+
+\begin{lemma}\label{cusp}
+Over $u>X^\gamma$ the integral of the count of
+nondistinguished nonsingular $B\in\B_q$ in
+\eqref{secondbox} is
+\[
+              \ll_\epsilon
+         q^{-6}R^\epsilon\left(R^{10}X^{-\gamma}+R^9\right).
+\]
+\end{lemma}
+\begin{proof}
+The first two coordinate vectors span a totally
+$A$-isotropic plane. Thus
+\[
+                b_{12}^2-b_{11}b_{22}=q k\ne0
+\]
+for an integer $k$ by Lemma~\ref{dist} and the rank
+tests. In particular $u\ll R/\sqrt q$.
+
+Suppose first $b_{11}=0$. The rank tests imply that
+$q$ divides every entry in the first row. Since
+$b_{12}\ne0$ we have $u\ll R/q$. All nine remaining
+side bounds are $\gg q$. There are exactly $q^3$
+admissible residues for these nine variables, since
+at each $p\mid q$ the symmetric three-by-three lower
+block has rank at most one. Indeed in size $n$ every
+nonzero symmetric rank-one matrix over $\F_p$ is
+$r ww^t$, with $r\ne0,\ w\ne0$, with $p-1$
+presentations, giving $p^n$ choices including zero.
+The count is therefore $O(R^9uv/q^6)$. The factor
+$uv$ cancels the denominator of the group measure, and
+the remaining integrals cost at most logarithms.
+
+Suppose now $b_{11}\ne0$ and fix
+$l=\gcd(b_{11},q)$. We have $l\ll R/(uv)$, and $l$
+divides all first row entries. The number of triples
+$b_{11},b_{12},b_{22}$ is
+\[
+                   \ll_\epsilon R^{3+\epsilon}/(lqu^3).
+\]
+Indeed choose $b_{12}$ in $O(R/(ul))$ ways and
+$0<|k|\ll R^2/(qu^2)$. A nonzero product
+$b_{11}b_{22}=b_{12}^2-qk$ has $O_\epsilon(R^\epsilon)$
+factorizations. If it vanishes then $b_{22}=0$ and
+$q\mid b_{12}\ne0$, giving
+$O(R^2/(u^2vlq))$ possibilities by counting $b_{11}$
+and $b_{12}$ directly, within the bound.
+The two remaining first row entries cost $O(R^2/(vl^2))$.
+For the remaining five entries all side bounds are
+$\gg q$, with product $R^5u^3v$. Their residues modulo
+$q/l$ are forced since $b_{11}$ is a unit there. Modulo
+$l$ there are at most $l^3$ choices by the three-by-three
+rank count. The resulting bound is
+\[
+       \ll_\epsilon
+       \frac{R^{3+\epsilon}}{lqu^3}\,
+       \frac{R^2}{vl^2}\,\frac{R^5u^3v\,l^3}{q^5}
+                        =\frac{R^{10+\epsilon}}{q^6}.
+\]
+Sum over divisors $l$ and integrate using the remaining
+Haar tail $O(X^{-\gamma})$, decreasing the auxiliary
+$\epsilon$ first.
+\end{proof}
+
+Consequently in \eqref{I2} we may restrict to
+$u\le X^\gamma$ with power saving in $X^5$ after
+summing over $a$ and integrating over $h_1$. Indeed
+\eqref{qsize} gives the total error
+\[
+       O_\epsilon\big(
+          X^{5+40\lambda+12\beta+\epsilon}
+                   (X^{-\gamma}+X^{-1})\big).
+\]
+For the volume in Lemma~\ref{vol} the same restriction
+costs at most $O(X^{5+O(\lambda)-\gamma})$, since
+$V(a,h_1)\ll X^{4+O(\lambda)}$ by \eqref{firstbox}
+and $V_2$ is independent of $h_2$.
+
+
+\section{The two volume replacements}
+
+All estimates here are uniform on \eqref{keep} and, for
+the second count, $u\le X^\gamma$. The coordinate boxes
+may be enlarged to cubes of radii
+\[
+                 J_1=C_2 X^{1+4\lambda},\qquad
+                 J_2=C_2 X^{1+4\lambda+2\gamma}
+\]
+in four and ten variables respectively.
+
+\subsection{Dropping the two global exclusions}
+
+\begin{lemma}\label{avoid}
+For some fixed $\zeta>0$, when $\lambda,\beta,\gamma$
+are small enough, the exclusions in the star of
+\eqref{I1} cost $O(X^{4-\zeta})$ in the first cube.
+Those in the double star of \eqref{I2} cost
+$O(X^{10-\zeta}q^{-6})$ in $\B_q$ in the second cube.
+Only nonsingular points are considered.
+\end{lemma}
+\begin{proof}
+We exhibit a positive density of forbidden residues for
+each exclusion at every sufficiently large prime
+$p\nmid a\kappa$. In the first cube a root over $\Q$
+would reduce to a root over $\F_p$ by using a primitive
+pair of coordinates. At fixed nonzero leading coefficient,
+irreducible quartics supply the required positive fraction.
+For the second cube, a rational root would give a root
+of the monic $g\bmod p$. There are $\gg p^4$ irreducible
+monic quartics and each occurs via the section. Its orbit
+under $\SO_A(\F_p)$ has $\gg p^6$ elements since the
+group has order $\asymp p^6$ and the stabilizer has
+bounded order by distinct eigenvalues.
+
+For the distinguished exclusion a rational solution of
+\eqref{vanish} would similarly give a nonzero solution
+modulo $p$. Use the $\gg p^4$ monic quartics splitting
+into four distinct roots $t_j$. In their eigenbasis
+prescribe the pairing with entries $\alpha_j/g'(t_j)$,
+where exactly two $\alpha_j$ are nonsquares, the others
+nonzero squares. The pairing is split, since its
+determinant is a square by the Vandermonde formula and
+it has dimension four. Carry it to $A$ over $\F_p$.
+The argument of Lemma~\ref{dist} forces
+$\alpha_j v_j^2$ to be constant for any solution, so
+none is nonzero. Again each orbit supplies $\gg p^6$
+points.
+
+Take the indicated primes in $[X^\nu,2X^\nu]$ for
+fixed small $\nu>0$. Their number $P$ is
+$\gg X^\nu/\log X$. Compare with uniform finite residues
+for each prime and each pair of distinct primes. In the
+first cube the relative error, normalized by the cube
+volume, is $O(X^{2\nu}/J_1)$. In the second,
+\cite[Lemma 4.1 and proof of Corollary 5.1]{patch}
+gives error $O(X^{10-\zeta_1}q^{-6})$ for some fixed
+$\zeta_1>0$ for the unweighted cube with any such
+residue test. Indeed the small-modulus comparison there
+includes the singular points, and averaging the quadratic
+graphs over unit squareclasses counts the rank condition
+exactly. Take $2\nu$ smaller than its modulus exponent,
+and the cube and $q$ exponents in its allowed range.
+The product finite law gives independent uniform residues
+at the selected primes since none divides $q$. The total
+mass for the cube is its volume times $q^{-6}$ up to
+the stated error, by the same comparison. 
+
+Thus in either cube, with the uniform probability on
+its allowed lattice points, the sum of the forbidden
+indicators has expectation $\gg P$ and variance
+$O(P+P^2 X^{-\zeta_2})$ for some fixed $\zeta_2>0$.
+These estimates follow by expanding the first two moments,
+using the product law and the comparisons just given.
+Chebyshev's inequality bounds the proportion avoiding
+all the forbidden residues by
+$O(P^{-1}+X^{-\zeta_2})$. Apply this separately to each
+exclusion. The savings are fixed independently of the
+small parameters in the cube sizes, so decreasing these
+parameters proves the lemma.
+\end{proof}
+
+\subsection{Replacing the first sum}
+
+With fixed $a$, the discriminant of $f$ as a polynomial
+in $f'$ is reduced. Over $\Q$ this follows by rescaling
+to monic quartics, whose discriminant locus over an
+algebraic closure is irreducible by parametrizing one
+double root and two other roots, with multiplicity one
+by the family $(x^2-t)(x-1)(x-2)$. The content is bounded
+independently of $a$, since the coefficient of
+$b^2c^2d^2$ is one.
+
+Use the precision comparison \cite[Lemma 2.1]{first}
+with this polynomial and with additional modulus a
+fixed multiple of a fixed power of $Q$. We recall the
+uniformity for this moving polynomial. Its degree and
+content are bounded and its coefficients have size
+polynomial in the cube side. For the product
+$P=\prod_{p^2\mid\disc f}p^{v_p\disc f}$ the tail
+$P>J_1^\alpha$ saves a power for each fixed $\alpha>0$,
+both on the box and in Haar measure. This is
+\cite[Theorem 3.1]{contact} since $P$ is bounded by
+the content times a fixed power of the contact modulus,
+by translating the coefficients before scaling. For
+each $P_0\le J_1^\alpha$ use residue classes modulo
+the additional modulus times $P_0^C$, with $C$ large
+enough for Lemma~\ref{digits}. In every class the
+translated and dilated polynomial is reduced and still
+has polynomially bounded coefficients relative to the
+new cube side. Thus \cite[Theorem 4.1]{contact} tests
+$P=P_0$ with power saving there, uniformly in the
+class. As explained in \cite[Lemma 2.1]{first}, this
+works with bounded coordinatewise variation by replacing
+residue grid sums by integrals in each coordinate.
+The sum over $P_0$ still saves a power for sufficiently
+small $\alpha$ and sufficiently small exponent of $Q$.
+This is precisely where uniformity in the polynomial
+in \cite{contact} is useful.
+
+The weights of \eqref{I1} without the star have this
+form by Lemmas~\ref{units} and \ref{digits}, using an
+additional fixed power of the small primes in the
+modulus. Their real parts are bounded with uniformly
+bounded coordinatewise variation, by the semialgebraic
+level sets in \eqref{xi} and o-minimality. Integer
+zeros are omitted. Combining with Lemma~\ref{avoid},
+we obtain, for some $\zeta_3>0$,
+\begin{equation}\label{rep1}
+      \sum_{f'\in\Z^4}^{*} W(f;h_1)
+                    =V(a,h_1)+O(X^{4-\zeta_3}).
+\end{equation}
+
+\subsection{Replacing the second sum}
+
+On $\B_q$ use the polynomial
+\begin{equation}\label{Fq}
+        F_q(B)=q^{-6}\disc\det(xA+yB)
+                   =\kappa^{12}(a/q)^6\disc f .
+\end{equation}
+Apply \cite[Corollary 5.1]{patch} with matrix size four.
+The record in that result consists of $B$ modulo a
+small additional integer $m$ and, for all primes with
+$j=v_pF_q(B)\ge2$, the prime, $j$ and $B\bmod p^{Kj}$
+for any fixed $K$. We take
+\[
+               m=(C_3 Q |a|/q)^{C_4}
+\]
+with fixed sufficiently divisible $C_3$ containing
+the primes through $p_0$ and fixed sufficiently large
+$C_4,K$. We check carefully that this record suffices.
+
+At $p\mid q$ the recovered $f$ is integral and
+$v_p\disc g=j+6$, where $j=v_p F_q(B)$, including
+$j=0,1$. At other primes $v_p\disc g=j$.
+Also $v_p a\le1+v_p(|a|/q)$. Thus where $p\mid m$
+or $j\ge2$, the available precision suffices for
+Lemma~\ref{digits} by taking the maximum of the two
+available precisions, increasing the constants to
+absorb their sum. Where $p\nmid m$ and $j<2$, the
+recovered $f$ is automatically integral, either by the
+rank condition or because the change of variables is
+a unit. Its discriminant valuation is $j$, so the
+invariants are integral primitive at this prime and
+no correction is recorded. Both masses are one by
+Lemma~\ref{units}. This argument also applies to the
+finite-place law. Hence no extra prime test at the
+primes of $q$ is required. In particular a prime of
+$q$ of size comparable to the entire box is allowed.
+
+The real superlevel sets are in a fixed definable
+family for every finite record. Besides the stated real
+tests we use the bounded level sets \eqref{xi}, the
+polynomial invariants and the linear change back from
+$g$ to $f$ at fixed $a$. Unused or impossible records
+can be given zero weight. By the cited comparison and
+Lemma~\ref{avoid}, expression \eqref{I2} is therefore
+\begin{equation}\label{rep2}
+         V_2(a,h_1,h_2)+O(X^{10-\zeta_4}q^{-6})
+\end{equation}
+for some fixed $\zeta_4>0$. Indeed the prefactor
+$q^{-6}$ for the conditional finite distribution in
+\cite{patch} converts it exactly to the ordinary additive
+measure restricted to the rank tests, as used in
+Lemma~\ref{vol}.
+
+All choices can be made in order. Fix the required
+precision constants and real families first. The
+small-modulus and rank comparisons and the first
+precision comparison supply fixed positive saving
+exponents and fixed admissible neighborhoods of the
+exponents in the box sizes and moduli. Choose $\nu$
+in Lemma~\ref{avoid} small for the former comparison.
+Then take $\gamma$ sufficiently small for all the
+box and avoidance estimates, $\beta$ sufficiently small
+relative to $\gamma$, the exponent allowed for $m$
+and the savings in \eqref{rep2}, and finally $\lambda$
+sufficiently small relative to $\beta$ and the remaining
+savings. Take $\rho$ sufficiently small for $Q\le X^{6\rho}$
+in both comparisons. In particular $12\beta<\zeta_4$,
+so summing \eqref{rep2} over $a$ and integrating over
+the groups costs a power saving in $X^5$ by
+\eqref{qsize}. The same conclusion holds for
+\eqref{rep1}.
+
+\section{The moment and the orderings}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By the first truncation and \eqref{rep1}, $I_1$ equals
+the sum and integral of $V(a,h_1)$ over \eqref{keep}
+with a power saving in $X^5$. By the two truncations
+and \eqref{rep2}, $I_2$ equals the corresponding sum
+and integral of $V_2(a,h_1,h_2)$ to the same quality,
+restoring the $h_2$ volume tail by Section 5. Thus
+Lemma~\ref{vol} gives
+\[
+                         I_2=4I_1+O(X^{5-\delta_2})
+\]
+for some $\delta_2>0$.
+
+The rational stabilizer factors can be removed on both
+sides. A nonzero point in $E[2](\Q)$ gives an integral
+root $r$ of $x^3+Ux+V$, with $|r|\ll X$.
+There are $O(X^3)$ choices of $r,U$ and these determine
+$V$. Their contribution including the Selmer weights is
+$O_\epsilon(X^{3+\epsilon})$ by \eqref{point}. This gives
+\eqref{target}. Expanding and using the first moment
+comparison gives the second moment $7\cdot3-6=15$
+with power saving in the height ordering.
+
+For $L=N,D$ choose a fixed small $\theta>0$. By
+\cite[Proposition 3.1]{nf} and \eqref{point}, curves
+with $L_E\le Y$ but $H_E>Y^{1+\theta}$ contribute
+\[
+                  O_\epsilon(Y^{5/6-\theta/6+\epsilon}
+                                        +Y^{1/2+\epsilon})
+\]
+even with the squared Selmer weight. For the remaining
+curves use the height result at $Y^{1+\theta}$. The
+test $L_E\le Y$ is an allowed real test at each record,
+since $|\Delta|/L_E$ is determined by the record. The
+saving for this family is fixed independently of
+$\theta$. Taking $\theta$ sufficiently small and then
+$\epsilon$ sufficiently small proves \eqref{mean}.
+The unweighted asymptotics and the first moment give
+the final assertions.
+\end{proof}
+
+The comparison controls the second moment even with
+the joint finite corrections. It does not identify the
+full distribution. For a third moment the present
+argument would require control of two second-class
+lifts over the same quartic, with equality of their
+four resolvent coefficients and a further exclusion
+for linear dependence.
+
+\begin{thebibliography}{99}
+\bibitem{pr} B. Poonen and E. Rains,
+\href{https://arxiv.org/abs/1009.0287}{Random maximal
+isotropic subspaces and Selmer groups}.
+\bibitem{bs2} M. Bhargava and A. Shankar,
+\href{https://arxiv.org/abs/1006.1002}{Binary quartic
+forms having bounded invariants, and the boundedness
+of the average rank of elliptic curves}.
+\bibitem{bss} M. Bhargava, A. Shankar and A. Swaminathan,
+\href{https://arxiv.org/abs/2110.09063}{The second moment
+of the size of the 2-Selmer group of elliptic curves}.
+\bibitem{voj} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, Theorem A,
+11 December 2026.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{contact} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/contact.pdf}
+{Uniform polynomial contact estimates from truncated Vojta}.
+\bibitem{ram} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/field-counts/ramification.pdf}
+{How many number fields can share a set of ramified primes?}
+\bibitem{nf} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/number-fields.pdf}
+{Counting elliptic curves over varying number fields}.
+\bibitem{first} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/selmer.pdf}
+{Selmer averages by conductor}.
+\bibitem{patch} Companion paper,
+\href{https://github.com/Jason1649/Math/blob/main/research/power-separation/patches.pdf}
+{Short polynomial patches on quadratic congruences}.
+\end{thebibliography}
+\end{document}
+
